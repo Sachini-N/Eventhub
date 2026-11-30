@@ -8,25 +8,14 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react()],
- main
-
     esbuild: {
       drop: mode === 'production' ? ['console', 'debugger'] : [],
     },
-main
     build: {
       rollupOptions: {
         output: {
           manualChunks(id) {
             if (id.includes('node_modules')) {
- main
-              if (id.includes('react') || id.includes('react-dom') || id.includes('react-router')) {
-                return 'vendor-react';
-              }
-              if (id.includes('lucide-react')) {
-                return 'vendor-icons';
-              }
-
               if (id.includes('react-router') || id.includes('@remix-run')) {
                 return 'vendor-router';
               }
@@ -42,7 +31,6 @@ main
               if (id.includes('dompurify')) {
                 return 'vendor-sanitize';
               }
- main
               return 'vendor';
             }
           },
