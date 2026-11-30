@@ -367,6 +367,7 @@ img {
   aspect-ratio: 16 / 10;
   overflow: hidden;
   background: var(--trace-gradient-soft);
+  border-bottom: 1px solid #eef2f9;
 }
 
 .project-card-img {
