@@ -20,7 +20,7 @@ export function ProjectHeader({
         </h1>
 
         <p className="project-header-subtitle">
-          Discover the projects, programmes and initiatives driving innovation and entrepreneurship
+          Discover the projects, innovation and entrepreneurship
           through TRACE Sri Lanka.
         </p>
 

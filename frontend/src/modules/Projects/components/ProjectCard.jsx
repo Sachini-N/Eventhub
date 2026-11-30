@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 
 export function ProjectCard({ project }) {
-  return (
-    <Link to={`/projects/${project.slug}`} className="project-card" aria-label={`View ${project.name}`}>
+  const cardContent = (
+    <>
       <div
         className={`project-card-media ${project.imageFit === 'contain' ? 'is-contain' : ''}`}
         style={project.imageBg ? { backgroundColor: project.imageBg } : undefined}
@@ -32,6 +32,26 @@ export function ProjectCard({ project }) {
           </span>
         </div>
       </div>
+    </>
+  );
+
+  if (project.externalUrl) {
+    return (
+      <a
+        href={project.externalUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="project-card"
+        aria-label={`View ${project.name}`}
+      >
+        {cardContent}
+      </a>
+    );
+  }
+
+  return (
+    <Link to={`/projects/${project.slug}`} className="project-card" aria-label={`View ${project.name}`}>
+      {cardContent}
     </Link>
   );
 }

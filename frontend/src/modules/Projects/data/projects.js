@@ -12,11 +12,13 @@ export const projects = [
     id: 'expert-city',
     slug: 'expert-city',
     name: 'Expert City',
-    shortDescription: 'Technology and Innovation Park.',
+    shortDescription: 'Technology and Innovation Park in the heart of colombo.',
     category: 'Innovation Park',
     statusLabel: 'Active Hub',
-    eyebrow: 'TRACE Flagship • Technology & Innovation Park',
+    eyebrow: 'TRACE Flagship • Technology & Innovation Park in the heart of colombo',
     image: expertCityImg,
+    imageFit: 'contain',
+    imageBg: '#FFFFFF',
     intro:
       'Sri Lanka’s premier technology and innovation park dedicated to catalyzing world-class R&D, enterprise collaboration, and high-impact digital ventures.',
     heroStats: [
@@ -143,12 +145,12 @@ export const projects = [
     slug: 'angel-x',
     name: 'Angel X',
     shortDescription: 'Investment Platform for Startups and Angel Investors.',
-    category: 'Venture Capital',
+    category: 'Investments',
     statusLabel: 'Active Platform',
     eyebrow: 'TRACE Venture Network • Capital & Angel Syndication',
     image: angelXImg,
     imageFit: 'contain',
-    imageBg: '#242426',
+    imageBg: '#FFFFFF',
     intro:
       'A curated early-stage investment platform bridging Sri Lanka’s most promising founders with seasoned angel investors, diaspora capital, and institutional syndicates.',
     heroStats: [
@@ -288,10 +290,12 @@ export const projects = [
     name: 'Research Plus',
     shortDescription:
       'Research and Development Grant together with Leadership and Innovation Skills Development Program.',
-    category: 'R&D & Leadership',
+    category: 'Grants',
     statusLabel: 'Grant Open',
     eyebrow: 'Our Research and Development Fund • TRACE Research Plus',
     image: researchPlusImg,
+    imageFit: 'contain',
+    imageBg: '#FFFFFF',
     intro:
       'TRACE Research and Development Grant: Fuelling Ideas That Shape the Future — a flagship national initiative empowering innovators ready to turn applied research into real-world impact.',
     heroStats: [
@@ -300,7 +304,7 @@ export const projects = [
       { icon: 'TrendingUp', label: '2026 Target', value: 'Up to 30 Projects' },
     ],
     about: {
-      title: 'The R&D Grant',
+      title: 'Grant',
       paragraphs: [
         'The TRACE Research and Development (R&D) Grant is a flagship national initiative led by TRACE (Technologically Re-Awakening Culture of Excellence) to support applied research that addresses pressing challenges while strengthening Sri Lanka’s innovation ecosystem.',
         'The grant exists to bridge the gap between research and commercialization, encouraging bold, practical ideas and nurturing a culture of creativity, entrepreneurship, and collaboration. It is open to researchers, university teams, startups, and independent innovators who have progressed beyond the idea stage and are prepared to scale their solutions.',
@@ -463,10 +467,12 @@ export const projects = [
     slug: 'bread-center',
     name: 'Bread Center',
     shortDescription: 'Business Research and Development Center for Food Tech Startups.',
-    category: 'Food Tech R&D',
+    category: 'Facilitation Center',
     statusLabel: 'National Hub',
     eyebrow: 'TRACE Sector Hub • Food & Agriculture Innovation',
     image: breadCenterImg,
+    imageFit: 'contain',
+    imageBg: '#FFFFFF',
     intro:
       'The Business Research and Development (BREAD) Center is a pioneering national incubation and innovation facility dedicated to enhancing Sri Lanka’s food and agriculture entrepreneurship ecosystem. Jointly owned by the National Enterprise Development Authority (NEDA) and Wayamba University of Sri Lanka, and operating under the Ministry of Industries, the center is currently managed by TRACE Sri Lanka.',
     heroStats: [
@@ -667,14 +673,16 @@ export const projects = [
   {
     id: 'theory-to-trade',
     slug: 'theory-to-trade',
+    externalUrl: 'https://t2t.lk/',
     name: 'Theory to Trade',
     shortDescription:
       'Career-readiness and industry-immersion initiative designed to bridge the gap between university education and real-world workplace expectations.',
-    category: 'Career Readiness',
+    category: 'Skill Development',
     statusLabel: 'Talent Pipeline',
     eyebrow: 'TRACE Talent Initiative • Industry Immersion & Careers',
     image: theoryToTradeImg,
-    imagePosition: 'center 22%',
+    imageFit: 'contain',
+    imageBg: '#FFFFFF',
     intro:
       'A structured career-readiness and industry-immersion initiative bridging academic foundations with live engineering, product, and corporate workplace expectations.',
     heroStats: [
@@ -799,12 +807,14 @@ export const projects = [
   {
     id: 'unicorn',
     slug: 'unicorn',
-    name: 'Unicorn',
-    shortDescription: 'University Incubator Network for Startups.',
+    name: 'University Incubator Network for Startup',
+    shortDescription: 'University Incubator Network for Startups in Sri Lanka.',
     category: 'Incubator Network',
     statusLabel: 'National Network',
     eyebrow: 'TRACE Campus Ecosystem • University Incubator Network',
     image: unicornsImg,
+    imageFit: 'contain',
+    imageBg: '#FFFFFF',
     intro:
       'A connected University Incubator Network for Startups uniting campus entrepreneurship cells across Sri Lanka to nurture student-led ventures from ideation to investment.',
     heroStats: [
@@ -931,7 +941,7 @@ export const projects = [
     slug: 'speakup-sri-lanka',
     name: 'SpeakUp Sri Lanka (SHED)',
     shortDescription: 'Platform to connect professionals and policy lobbying.',
-    category: 'Policy & Civic Tech',
+    category: 'Policy lobbiying',
     statusLabel: 'Advocacy Platform',
     eyebrow: 'TRACE Civic Tech Platform • Citizen Voice & Policy Action',
     image: speakupImg,
