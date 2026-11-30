@@ -59,6 +59,18 @@ export function ProjectDetails({ project }) {
 
   const handleFormSubmit = (e) => {
     e.preventDefault();
+    const payload = {
+      name: formState.name,
+      email: formState.email,
+      subject: `Project Inquiry: ${project.name}`,
+      programOfInterest: project.name,
+      message: `${formState.organization ? `[Organization: ${formState.organization}]\n` : ''}${formState.message}`,
+    };
+    fetch('/api/academy/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }).catch(() => {});
     setSubmitted(true);
     setFormState({ name: '', email: '', organization: '', message: '' });
   };
@@ -100,6 +112,7 @@ export function ProjectDetails({ project }) {
             alt={project.name}
             className="hero-banner-img"
             style={project.imagePosition ? { objectPosition: project.imagePosition } : undefined}
+            loading="eager" decoding="async"
           />
           <div className="hero-banner-scrim" />
 
@@ -136,7 +149,7 @@ export function ProjectDetails({ project }) {
 
               {project.about.applyNow && (
                 <div className="about-actions">
-                  {project.about.applyNow.url ? (
+                  {project.about.applyNow.url && !project.about.applyNow.url.includes('...') ? (
                     <a
                       href={project.about.applyNow.url}
                       target="_blank"
@@ -208,6 +221,7 @@ export function ProjectDetails({ project }) {
                         alt={eventItem.title}
                         className="event-poster-img"
                         loading="lazy"
+                        decoding="async"
                       />
                     ) : (
                       <div className="event-poster-fallback">
@@ -276,7 +290,7 @@ export function ProjectDetails({ project }) {
                     aria-label={`View photo: ${photo.title}`}
                   >
                     <div className="gallery-media">
-                      <img src={photo.src} alt={photo.title} className="gallery-img" loading="lazy" />
+                      <img src={photo.src} alt={photo.title} className="gallery-img" loading="lazy" decoding="async" />
                       <span className="gallery-zoom-badge" aria-hidden="true">
                         <ZoomIn size={16} />
                       </span>
@@ -560,7 +574,7 @@ export function ProjectDetails({ project }) {
             >
               <X size={18} />
             </button>
-            <img src={lightboxPhoto.src} alt={lightboxPhoto.title} className="lightbox-img" />
+            <img src={lightboxPhoto.src} alt={lightboxPhoto.title} className="lightbox-img" loading="lazy" decoding="async" />
             <div className="lightbox-caption-bar">
               <h3>{lightboxPhoto.title}</h3>
               <p>{lightboxPhoto.caption}</p>

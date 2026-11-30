@@ -1,8 +1,12 @@
 import bcrypt from 'bcryptjs';
 
-// Pre-hashed passwords for quick in-memory testing
-const adminHashedPassword = bcrypt.hashSync('admin123', 10);
-const userHashedPassword = bcrypt.hashSync('user123', 10);
+// Read seed passwords from environment variables (no hardcoded credentials in source)
+const adminHashedPassword = process.env.ADMIN_SEED_PASSWORD
+  ? bcrypt.hashSync(process.env.ADMIN_SEED_PASSWORD, 10)
+  : '';
+const userHashedPassword = process.env.ADMIN_SEED_PASSWORD
+  ? bcrypt.hashSync(process.env.ADMIN_SEED_PASSWORD, 10)
+  : '';
 
 class MockStore {
   constructor() {
@@ -105,9 +109,9 @@ class MockStore {
           'Idea Pitching and Presentation',
         ],
         coordinator: {
-          name: 'Dilshan Perera',
+          name: 'Ms. Neranjana Rashmi',
           email: 'projects@trace.lk',
-          title: 'Head of Programs & Incubation',
+          title: 'Executive - Project Management',
           phone: '+94 70 151 0444',
         },
         status: 'Active',
@@ -167,9 +171,9 @@ class MockStore {
           'Pre-Incubation Endorsement & TRACE Affiliation Ceremony',
         ],
         coordinator: {
-          name: 'Dilshan Perera',
+          name: 'Ms. Neranjana Rashmi',
           email: 'projects@trace.lk',
-          title: 'Head of Programs & Incubation',
+          title: 'Executive - Project Management',
           phone: '+94 70 151 0444',
         },
         status: 'Active',

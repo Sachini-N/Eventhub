@@ -4,6 +4,8 @@ import Notification from '../models/Notification.js';
 import User from '../models/User.js';
 import { mockStore } from '../config/mockStore.js';
 import { sendEmailNotification } from '../utils/emailService.js';
+import logger from '../../../common/logger.js';
+import { parsePagination } from '../../../common/pagination.js';
 
 const isDbConnected = () => mongoose.connection.readyState === 1;
 
@@ -41,7 +43,7 @@ const dispatchContactEmails = ({ name, email, subject, programOfInterest, messag
         </div>
       </div>
     `,
-  }).catch((err) => console.warn('[Academy Contact Admin Email Notice]', err.message));
+  }).catch((err) => logger.warn({ err: err.message }, '[Academy Contact Admin Email Notice]'));
 
   // 2. Confirmation copy to sender
   sendEmailNotification({
@@ -62,7 +64,7 @@ const dispatchContactEmails = ({ name, email, subject, programOfInterest, messag
         </div>
       </div>
     `,
-  }).catch((err) => console.warn('[Academy Contact User Email Notice]', err.message));
+  }).catch((err) => logger.warn({ err: err.message }, '[Academy Contact User Email Notice]'));
 };
 
 // @desc    Submit contact message from homepage
@@ -341,12 +343,18 @@ export const groupMessagesBySender = (rawMessages) => {
 export const getAllContactMessages = async (req, res, next) => {
   try {
     const { status } = req.query;
+    const { page, limit, skip } = parsePagination(req.query);
 
     if (isDbConnected()) {
       const filter = status ? { status } : {};
-      const rawMessages = await ContactMessage.find(filter).sort({ createdAt: -1 });
+      const rawMessages = await ContactMessage.find(filter)
+        .select('-__v')
+        .sort({ createdAt: -1 })
+        .skip(skip)
+        .limit(limit)
+        .lean();
       const messages = groupMessagesBySender(rawMessages);
-      return res.json({ success: true, count: messages.length, data: messages });
+      return res.json({ success: true, count: messages.length, page, data: messages });
     }
 
     let list = groupMessagesBySender(mockStore.contactMessages);
@@ -410,7 +418,7 @@ export const updateContactMessageStatus = async (req, res, next) => {
             });
           }
         } catch (notifErr) {
-          console.warn('Failed to dispatch notification for contact reply:', notifErr.message);
+          logger.warn({ err: notifErr.message }, 'Failed to dispatch notification for contact reply');
         }
       }
 
@@ -476,15 +484,21 @@ export const getMyContactMessages = async (req, res, next) => {
     const userEmail = req.user.email ? req.user.email.toLowerCase() : '';
 
     if (isDbConnected()) {
+      const { page, limit, skip } = parsePagination(req.query);
       const rawMessages = await ContactMessage.find({
         $or: [
           { userId: userId },
           { email: userEmail },
         ],
-      }).sort({ createdAt: -1 });
+      })
+        .select('-__v')
+        .sort({ createdAt: -1 })
+        .skip(skip)
+        .limit(limit)
+        .lean();
 
       const messages = groupMessagesBySender(rawMessages);
-      return res.json({ success: true, count: messages.length, data: messages });
+      return res.json({ success: true, count: messages.length, page, data: messages });
     }
 
     const list = mockStore.contactMessages.filter(

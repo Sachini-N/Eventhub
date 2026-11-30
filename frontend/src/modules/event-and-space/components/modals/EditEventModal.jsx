@@ -197,14 +197,14 @@ export default function EditEventModal({
 
     setUploadingGallery(true);
     let authToken = token || localStorage.getItem('eventhub_token');
+    const refreshToken = localStorage.getItem('eventhub_refresh_token');
 
-    // Auto-heal admin session token if missing
-    if (!authToken) {
+    if (!authToken && refreshToken) {
       try {
-        const authRes = await fetch('/api/auth/login', {
+        const authRes = await fetch('/api/auth/refresh', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: 'admin@trace.lk', password: 'admin123' }),
+          body: JSON.stringify({ refreshToken }),
         });
         const authData = await authRes.json();
         if (authData.success && authData.data?.token) {
@@ -290,14 +290,14 @@ export default function EditEventModal({
 
     try {
       let authToken = token || localStorage.getItem('eventhub_token');
+      const refreshToken = localStorage.getItem('eventhub_refresh_token');
 
-      // Auto-heal admin session token if missing in localStorage
-      if (!authToken) {
+      if (!authToken && refreshToken) {
         try {
-          const authRes = await fetch('/api/auth/login', {
+          const authRes = await fetch('/api/auth/refresh', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email: 'admin@trace.lk', password: 'admin123' }),
+            body: JSON.stringify({ refreshToken }),
           });
           const authData = await authRes.json();
           if (authData.success && authData.data?.token) {
@@ -305,7 +305,7 @@ export default function EditEventModal({
             localStorage.setItem('eventhub_token', authToken);
           }
         } catch (authErr) {
-          console.warn('Auto auth refresh fallback error:', authErr);
+          console.warn('Token refresh error:', authErr);
         }
       }
 
@@ -351,13 +351,12 @@ export default function EditEventModal({
         body: JSON.stringify(payload),
       });
 
-      // If token expired or forbidden, refresh admin session and retry once
-      if (response.status === 401 || response.status === 403) {
+      if ((response.status === 401 || response.status === 403) && refreshToken) {
         try {
-          const authRes = await fetch('/api/auth/login', {
+          const authRes = await fetch('/api/auth/refresh', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email: 'admin@trace.lk', password: 'admin123' }),
+            body: JSON.stringify({ refreshToken }),
           });
           const authData = await authRes.json();
           if (authData.success && authData.data?.token) {
@@ -587,6 +586,7 @@ export default function EditEventModal({
                     e.target.onerror = null;
                     e.target.src = DEFAULT_EVENT_BANNER;
                   }}
+                  loading="lazy" decoding="async"
                 />
                 <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: 'linear-gradient(180deg, transparent 0%, rgba(15,23,42,0.85) 100%)', padding: '0.5rem 0.8rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <span style={{ color: '#ffffff', fontSize: '0.8rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '5px' }}>
@@ -654,6 +654,7 @@ export default function EditEventModal({
                       src={speakerAvatar}
                       alt="Speaker"
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                      loading="lazy" decoding="async"
                     />
                   ) : (
                     <>
@@ -839,7 +840,7 @@ export default function EditEventModal({
               <div className="edit-gallery-grid">
                 {gallery.map((photo, idx) => (
                   <div key={idx} className="edit-gallery-item">
-                    <img src={photo.url} alt={photo.caption || 'Event photo'} />
+                    <img src={photo.url} alt={photo.caption || 'Event photo'} loading="lazy" decoding="async" />
                     <span className="photo-caption-tag">{photo.caption || 'Photo'}</span>
                     <button
                       type="button"

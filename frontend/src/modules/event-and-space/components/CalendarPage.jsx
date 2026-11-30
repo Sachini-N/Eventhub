@@ -23,7 +23,9 @@ export default function CalendarPage({
 
       if (userEmail) {
         try {
-          const res = await fetch(`/api/registrations/user/${encodeURIComponent(userEmail.trim())}`);
+          const authToken = localStorage.getItem('eventhub_token');
+          const headers = authToken ? { Authorization: `Bearer ${authToken}` } : {};
+          const res = await fetch(`/api/registrations/user/${encodeURIComponent(userEmail.trim())}`, { headers });
           const data = await res.json();
 
           if (data.success && data.data) {
@@ -354,6 +356,7 @@ export default function CalendarPage({
                       'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80'
                     }
                     alt={selectedEvent.title}
+                    loading="lazy" decoding="async"
                   />
                   <span className="registered-badge-pill">
                     <i className="fa-solid fa-circle-check"></i> Registered

@@ -1,6 +1,41 @@
+const mongoose = require("mongoose");
+const bcrypt = require("bcryptjs");
 const User = require("../model/User");
-const { signToken } = require("../middleware/authMiddleware");
+const { signToken, signRefreshToken, verifyToken } = require("../middleware/authMiddleware");
 const crypto = require("crypto");
+const logger = require("../../../common/logger");
+const { parsePagination } = require("../../../common/pagination");
+
+// Sync Event & Space user record to Innovation Academy users collection (unified single account)
+const syncToAcademyUser = async (userDoc, plainPassword = null) => {
+  try {
+    if (mongoose.connection.readyState !== 1 || !userDoc?.email) return;
+    const acadCol = mongoose.connection.collection("academy_users");
+    const emailClean = userDoc.email.toLowerCase().trim();
+    const mappedRole = ["admin", "super_admin", "branch_admin"].includes(userDoc.role) ? "admin" : "participant";
+    const existing = await acadCol.findOne({ email: emailClean });
+    if (!existing) {
+      const hashedPassword = plainPassword ? await bcrypt.hash(plainPassword, 10) : userDoc.password;
+      await acadCol.insertOne({
+        name: userDoc.name,
+        email: emailClean,
+        password: hashedPassword,
+        phone: userDoc.contactNumber || "",
+        organization: "",
+        bio: "",
+        avatar: userDoc.avatar || "",
+        role: mappedRole,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      });
+    } else if (plainPassword) {
+      const hashedPassword = await bcrypt.hash(plainPassword, 10);
+      await acadCol.updateOne({ email: emailClean }, { $set: { password: hashedPassword, updatedAt: new Date() } });
+    }
+  } catch (err) {
+    logger.warn({ err: err.message }, "Cross-module user sync notice");
+  }
+};
 
 // POST /api/auth/signup
 const signupUser = async (req, res) => {
@@ -17,8 +52,8 @@ const signupUser = async (req, res) => {
       return res.status(400).json({ success: false, message: "Please enter a valid email address (e.g. name@domain.com)." });
     }
 
-    if (password.length < 6) {
-      return res.status(400).json({ success: false, message: "Password must be at least 6 characters long." });
+    if (password.length < 8) {
+      return res.status(400).json({ success: false, message: "Password must be at least 8 characters long." });
     }
 
     if (confirmPassword && password !== confirmPassword) {
@@ -50,8 +85,11 @@ const signupUser = async (req, res) => {
     });
 
     await user.save();
+    await syncToAcademyUser(user);
 
-    const token = signToken({ id: user._id, email: user.email, role: user.role });
+    const tokenPayload = { id: user._id, email: user.email, role: user.role, tokenVersion: user.tokenVersion || 0 };
+    const token = signToken(tokenPayload);
+    const refreshToken = signRefreshToken(tokenPayload);
 
     res.status(201).json({
       success: true,
@@ -64,8 +102,10 @@ const signupUser = async (req, res) => {
           contactNumber: user.contactNumber,
           avatar: user.avatar || "",
           role: user.role,
+          mustChangePassword: Boolean(user.mustChangePassword),
         },
         token,
+        refreshToken,
       },
     });
   } catch (error) {
@@ -83,7 +123,23 @@ const loginUser = async (req, res) => {
     }
 
     const emailClean = email.toLowerCase().trim();
-    const user = await User.findOne({ email: emailClean });
+    let user = await User.findOne({ email: emailClean });
+
+    // Unified auth bridge: if user registered on Innovation Academy first, auto-provision in Event & Space
+    if (!user && mongoose.connection.readyState === 1) {
+      const acadUser = await mongoose.connection.collection("academy_users").findOne({ email: emailClean });
+      if (acadUser && acadUser.password && (await bcrypt.compare(password, acadUser.password))) {
+        user = new User({
+          name: acadUser.name || emailClean.split("@")[0],
+          email: emailClean,
+          password,
+          contactNumber: acadUser.phone || "",
+          avatar: acadUser.avatar || "",
+          role: acadUser.role === "admin" ? "admin" : "user",
+        });
+        await user.save();
+      }
+    }
 
     if (!user) {
       return res.status(401).json({ success: false, message: "Invalid email or password." });
@@ -94,11 +150,17 @@ const loginUser = async (req, res) => {
       return res.status(401).json({ success: false, message: "Invalid email or password." });
     }
 
-    const token = signToken({ id: user._id, email: user.email, role: user.role });
+    syncToAcademyUser(user).catch(() => {});
+
+    const tokenPayload = { id: user._id, email: user.email, role: user.role, tokenVersion: user.tokenVersion || 0 };
+    const token = signToken(tokenPayload);
+    const refreshToken = signRefreshToken(tokenPayload);
 
     res.json({
       success: true,
-      message: "Logged in successfully!",
+      message: user.mustChangePassword
+        ? "Logged in. Please change your temporary password immediately."
+        : "Logged in successfully!",
       data: {
         user: {
           id: user._id,
@@ -107,8 +169,10 @@ const loginUser = async (req, res) => {
           contactNumber: user.contactNumber,
           avatar: user.avatar || "",
           role: user.role,
+          mustChangePassword: Boolean(user.mustChangePassword),
         },
         token,
+        refreshToken,
       },
     });
   } catch (error) {
@@ -185,8 +249,8 @@ const changePassword = async (req, res) => {
       return res.status(400).json({ success: false, message: "Please provide both Current Password and New Password." });
     }
 
-    if (newPassword.length < 6) {
-      return res.status(400).json({ success: false, message: "New password must be at least 6 characters long." });
+    if (newPassword.length < 8) {
+      return res.status(400).json({ success: false, message: "New password must be at least 8 characters long." });
     }
 
     const user = await User.findById(req.user._id);
@@ -201,64 +265,132 @@ const changePassword = async (req, res) => {
 
     // Set new password (the pre-save hook in User.js automatically hashes it with bcrypt)
     user.password = newPassword;
+    user.mustChangePassword = false;
+    user.tokenVersion = (user.tokenVersion || 0) + 1;
     await user.save();
+    await syncToAcademyUser(user, newPassword);
 
-    console.log(`[AUTH] Password changed successfully for ${user.email}`);
+    logger.info({ email: user.email }, "[AUTH] Password changed successfully");
 
+    const tokenPayload = { id: user._id, email: user.email, role: user.role, tokenVersion: user.tokenVersion };
     res.json({
       success: true,
       message: "Password changed successfully!",
+      data: {
+        token: signToken(tokenPayload),
+        refreshToken: signRefreshToken(tokenPayload),
+      },
     });
   } catch (error) {
-    console.error("Change password error:", error);
+    logger.error({ err: error.message }, "Change password error");
     res.status(500).json({ success: false, message: "Failed to change password", error: error.message });
   }
 };
 
-// Seed default Admin User if none exists
-const seedAdminUser = async () => {
+// POST /api/auth/refresh (Exchange valid refresh token for a new access token)
+const refreshTokenUser = async (req, res) => {
   try {
-    const adminExists = await User.findOne({ $or: [{ email: "admin@trace.lk" }, { role: "admin" }] });
-    if (!adminExists) {
-      const admin = new User({
-        name: "TRACE Admin",
-        email: "admin@trace.lk",
-        password: "admin123",
-        contactNumber: "+94 11 234 5678",
-        role: "admin",
-        avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80",
-      });
-      await admin.save();
-      console.log("Default Admin user seeded successfully (admin@trace.lk / admin123)");
+    const incomingToken =
+      req.body?.refreshToken ||
+      (req.headers.authorization && req.headers.authorization.startsWith("Bearer ")
+        ? req.headers.authorization.split(" ")[1]
+        : null);
+
+    if (!incomingToken) {
+      return res.status(401).json({ success: false, message: "Refresh token is required" });
     }
-  } catch (err) {
-    console.error("Error seeding admin user:", err);
+
+    const decoded = verifyToken(incomingToken);
+    if (!decoded || !decoded.id) {
+      return res.status(401).json({ success: false, message: "Invalid or expired refresh token" });
+    }
+
+    const user = await User.findById(decoded.id).select("-password");
+    if (!user) {
+      return res.status(401).json({ success: false, message: "User account no longer exists" });
+    }
+
+    if (typeof decoded.tokenVersion === "number" && (user.tokenVersion || 0) !== decoded.tokenVersion) {
+      return res.status(401).json({ success: false, message: "Refresh token has been revoked" });
+    }
+
+    const tokenPayload = { id: user._id, email: user.email, role: user.role, tokenVersion: user.tokenVersion || 0 };
+    return res.json({
+      success: true,
+      data: {
+        token: signToken(tokenPayload),
+        refreshToken: signRefreshToken(tokenPayload),
+      },
+    });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: "Failed to refresh token", error: error.message });
   }
 };
 
-// In-memory cache for registered users (Admin Portal)
-let usersCache = [];
-
-// GET /api/auth/users (Get all registered users for Admin)
-const getAllUsers = async (req, res) => {
-  res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
-
-  if (usersCache.length > 0) {
-    res.json({ success: true, count: usersCache.length, data: usersCache });
-    User.find().select("-password -resetPasswordOtp -resetPasswordOtpExpires").sort({ createdAt: -1 }).lean()
-      .then((fresh) => {
-        if (Array.isArray(fresh)) usersCache = fresh;
-      })
-      .catch(() => {});
-    return;
+// POST /api/auth/logout (Revoke all active JWTs for the current user by incrementing tokenVersion)
+const logoutUser = async (req, res) => {
+  try {
+    if (req.user?._id) {
+      await User.findByIdAndUpdate(req.user._id, { $inc: { tokenVersion: 1 } });
+    }
+    return res.json({ success: true, message: "Logged out and active tokens revoked" });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: "Logout failed", error: error.message });
   }
+};
+
+// Seed default Admin User if none exists (reads password from ADMIN_SEED_PASSWORD env var and forces password change on first login)
+const seedAdminUser = async () => {
+  try {
+    const seedEmail = (process.env.ADMIN_SEED_EMAIL || "admin@trace.lk").toLowerCase().trim();
+    const adminExists = await User.findOne({ $or: [{ email: seedEmail }, { role: "admin" }] });
+    if (!adminExists) {
+      const seedPassword = process.env.ADMIN_SEED_PASSWORD;
+      if (!seedPassword || seedPassword.length < 8) {
+        logger.info("No admin user found in DB. Set ADMIN_SEED_PASSWORD (min 8 chars) in .env to seed an initial admin.");
+        return;
+      }
+      const admin = new User({
+        name: "TRACE Admin",
+        email: seedEmail,
+        password: seedPassword,
+        contactNumber: "+94 11 234 5678",
+        role: "admin",
+        mustChangePassword: true,
+        avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80",
+      });
+      await admin.save();
+      await syncToAcademyUser(admin, seedPassword);
+      logger.info({ email: seedEmail }, "Initial Admin user seeded with mustChangePassword=true");
+    }
+  } catch (err) {
+    logger.error({ err: err.message }, "Error seeding admin user");
+  }
+};
+
+// GET /api/auth/users (Get registered users for Admin with pagination)
+const getAllUsers = async (req, res) => {
+  res.setHeader("Cache-Control", "private, max-age=15");
+  const { page, limit, skip } = parsePagination(req.query);
 
   try {
-    const users = await User.find().select("-password -resetPasswordOtp -resetPasswordOtpExpires").sort({ createdAt: -1 }).lean();
-    if (Array.isArray(users)) {
-      usersCache = users;
-    }
-    res.json({ success: true, count: users.length, data: users });
+    const [users, total] = await Promise.all([
+      User.find()
+        .select("-password -resetPasswordOtp -resetPasswordOtpExpires")
+        .sort({ createdAt: -1 })
+        .skip(skip)
+        .limit(limit)
+        .lean(),
+      User.countDocuments(),
+    ]);
+    res.json({
+      success: true,
+      count: users.length,
+      total,
+      page,
+      totalPages: Math.ceil(total / limit),
+      data: users,
+    });
   } catch (error) {
     res.status(500).json({ success: false, message: "Failed to fetch registered users", error: error.message });
   }
@@ -271,7 +403,6 @@ const deleteUser = async (req, res) => {
     if (!deletedUser) {
       return res.status(404).json({ success: false, message: "User not found" });
     }
-    usersCache = usersCache.filter(u => String(u._id) !== String(req.params.id));
     res.json({ success: true, message: "User account deleted successfully" });
   } catch (error) {
     res.status(500).json({ success: false, message: "Failed to delete user", error: error.message });
@@ -327,7 +458,7 @@ const sendRealEmail = async ({ to, subject, html }) => {
       !cleanUser.includes("your_gmail_address");
 
     if (isRealConfigured) {
-      console.log(`Sending REAL email via Gmail SMTP (${cleanUser}) to: ${to}`);
+      logger.info({ to }, `Sending REAL email via Gmail SMTP (${cleanUser})`);
       transporter = nodemailer.createTransport({
         host: process.env.EMAIL_HOST || "smtp.gmail.com",
         port: parseInt(process.env.EMAIL_PORT || "587", 10),
@@ -338,7 +469,7 @@ const sendRealEmail = async ({ to, subject, html }) => {
         },
       });
     } else {
-      console.log(`Sending test email via Ethereal SMTP fallback to: ${to}`);
+      logger.info({ to }, "Sending test email via Ethereal SMTP fallback");
       const testAccount = await nodemailer.createTestAccount();
       transporter = nodemailer.createTransport({
         host: "smtp.ethereal.email",
@@ -361,7 +492,7 @@ const sendRealEmail = async ({ to, subject, html }) => {
     const previewUrl = nodemailer.getTestMessageUrl(info);
     return { success: true, messageId: info.messageId, previewUrl };
   } catch (err) {
-    console.error("Nodemailer dispatch error:", err);
+    logger.error({ err: err.message }, "Nodemailer dispatch error");
     return { success: false, error: err.message };
   }
 };
@@ -373,6 +504,10 @@ const createBranchAdmin = async (req, res) => {
 
     if (!name || !email || !password || !branch) {
       return res.status(400).json({ success: false, message: "Please provide Name, Email, Password, and Branch." });
+    }
+
+    if (password.length < 8) {
+      return res.status(400).json({ success: false, message: "Password must be at least 8 characters long." });
     }
 
     const emailClean = email.toLowerCase().trim();
@@ -558,7 +693,7 @@ const forgotPassword = async (req, res) => {
     user.resetPasswordOtpExpires = expires;
     await user.save();
 
-    console.log(`[AUTH] Password reset code generated for ${user.email}: ${otp}`);
+    logger.info({ email: user.email }, "[AUTH] Password reset code generated");
 
     const emailSubject = `🔐 TRACE Event Hub - Password Reset Code: ${otp}`;
     const emailHtml = `
@@ -609,7 +744,7 @@ const forgotPassword = async (req, res) => {
       previewUrl: emailResult.previewUrl || null,
     });
   } catch (error) {
-    console.error("Forgot password error:", error);
+    logger.error({ err: error.message }, "Forgot password error");
     res.status(500).json({ success: false, message: "Failed to send password reset code.", error: error.message });
   }
 };
@@ -655,8 +790,8 @@ const resetPassword = async (req, res) => {
       return res.status(400).json({ success: false, message: "Please provide email, verification code, and new password." });
     }
 
-    if (newPassword.length < 6) {
-      return res.status(400).json({ success: false, message: "Password must be at least 6 characters long." });
+    if (newPassword.length < 8) {
+      return res.status(400).json({ success: false, message: "Password must be at least 8 characters long." });
     }
 
     const emailClean = email.toLowerCase().trim();
@@ -680,18 +815,21 @@ const resetPassword = async (req, res) => {
 
     // Set new password (the pre-save hook will automatically hash with bcrypt)
     user.password = newPassword;
+    user.mustChangePassword = false;
+    user.tokenVersion = (user.tokenVersion || 0) + 1;
     user.resetPasswordOtp = undefined;
     user.resetPasswordOtpExpires = undefined;
     await user.save();
+    await syncToAcademyUser(user, newPassword);
 
-    console.log(`[AUTH] Password successfully reset for user ${user.email}`);
+    logger.info({ email: user.email }, "[AUTH] Password successfully reset for user");
 
     res.json({
       success: true,
       message: "Your password has been successfully reset! You can now log in with your new password.",
     });
   } catch (error) {
-    console.error("Reset password error:", error);
+    logger.error({ err: error.message }, "Reset password error");
     res.status(500).json({ success: false, message: "Failed to reset password.", error: error.message });
   }
 };
@@ -699,6 +837,8 @@ const resetPassword = async (req, res) => {
 module.exports = {
   signupUser,
   loginUser,
+  refreshTokenUser,
+  logoutUser,
   getMe,
   updateUserProfile,
   seedAdminUser,

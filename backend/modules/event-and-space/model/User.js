@@ -37,6 +37,14 @@ const userSchema = new mongoose.Schema(
       default: "TRACE Main Branch (Colombo)",
     },
     permissions: [String],
+    mustChangePassword: {
+      type: Boolean,
+      default: false,
+    },
+    tokenVersion: {
+      type: Number,
+      default: 0,
+    },
     resetPasswordOtp: {
       type: String,
       default: null,
@@ -62,5 +70,8 @@ userSchema.pre("save", async function () {
 userSchema.methods.comparePassword = async function (candidatePassword) {
   return await bcrypt.compare(candidatePassword, this.password);
 };
+
+// High Performance Query Indexes
+userSchema.index({ role: 1, createdAt: -1 });
 
 module.exports = mongoose.model("User", userSchema);
