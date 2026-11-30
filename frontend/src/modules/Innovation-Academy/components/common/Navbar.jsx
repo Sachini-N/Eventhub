@@ -168,6 +168,7 @@ export default function Navbar() {
               src="/innovation-academy/trace-logo.png"
               alt="TRACE Innovation Academy - Powered by T2T"
               className="h-10 sm:h-12 w-auto object-contain transition-transform group-hover:scale-[1.02]"
+              loading="lazy" decoding="async"
             />
           </Link>
 
@@ -182,16 +183,6 @@ export default function Navbar() {
               }`}
             >
               Home
-            </button>
-            <button
-              onClick={() => handleNavClick('#about')}
-              className={`text-[14px] font-semibold transition-colors cursor-pointer ${
-                location.hash === '#about'
-                  ? 'text-[#006398]'
-                  : 'text-[#44474c] hover:text-[#006398]'
-              }`}
-            >
-              About TRACE
             </button>
 
             {/* Programs Nav Item (Direct clickable link + Dropdown for sub-links) */}
@@ -337,9 +328,9 @@ export default function Navbar() {
             </div>
 
             <button
-              onClick={() => handleNavClick('#contact')}
+              onClick={() => handleNavClick('/contact')}
               className={`text-[14px] font-semibold transition-colors cursor-pointer ${
-                location.hash === '#contact'
+                location.pathname === '/contact'
                   ? 'text-[#006398]'
                   : 'text-[#44474c] hover:text-[#006398]'
               }`}
@@ -473,6 +464,7 @@ export default function Navbar() {
                             src={user.avatar}
                             alt={user.name}
                             className="w-full h-full object-cover rounded-full"
+                            loading="lazy" decoding="async"
                           />
                         ) : (
                           <span>
@@ -666,16 +658,6 @@ export default function Navbar() {
           >
             Home
           </button>
-          <button
-            onClick={() => handleNavClick('#about')}
-            className={`block w-full text-left px-3 py-2 rounded-md text-base font-semibold transition-colors ${
-              location.hash === '#about'
-                ? 'bg-[#eaedff] text-[#006398]'
-                : 'text-[#44474c] hover:bg-[#eaedff]'
-            }`}
-          >
-            About TRACE
-          </button>
 
           {/* Mobile Programs Section */}
           <div>
@@ -748,9 +730,9 @@ export default function Navbar() {
           </div>
 
           <button
-            onClick={() => handleNavClick('#contact')}
+            onClick={() => handleNavClick('/contact')}
             className={`block w-full text-left px-3 py-2 rounded-md text-base font-semibold transition-colors ${
-              location.hash === '#contact'
+              location.pathname === '/contact'
                 ? 'bg-[#eaedff] text-[#006398]'
                 : 'text-[#44474c] hover:bg-[#eaedff]'
             }`}

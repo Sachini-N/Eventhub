@@ -4,13 +4,12 @@ const multerCloudinary = require('multer-storage-cloudinary');
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
+const logger = require('./logger');
 
-// Ensure local uploads directories exist
+// Ensure local backend uploads directory exists
 const backendUploadDir = path.join(__dirname, '..', 'public', 'uploads');
-const frontendUploadDir = path.join(__dirname, '..', '..', 'frontend', 'public', 'uploads');
 try {
   fs.mkdirSync(backendUploadDir, { recursive: true });
-  fs.mkdirSync(frontendUploadDir, { recursive: true });
 } catch (e) {}
 
 // Configure Cloudinary SDK
@@ -29,15 +28,22 @@ if (isCloudinaryConfigured) {
   });
 }
 
-const buildUploadParams = (file) => {
-  const isVideo = file.mimetype && file.mimetype.startsWith('video/');
+const ALLOWED_IMAGE_MIMES = new Set([
+  'image/jpeg',
+  'image/jpg',
+  'image/png',
+  'image/webp',
+  'image/gif',
+  'image/avif',
+]);
+const ALLOWED_IMAGE_EXTS = /\.(jpe?g|png|webp|gif|avif)$/i;
+
+const buildUploadParams = () => {
   return {
     folder: 'eventhub_uploads',
-    resource_type: isVideo ? 'video' : 'image',
-    allowed_formats: isVideo
-      ? ['mp4', 'mov', 'avi', 'mkv', 'webm']
-      : ['jpg', 'jpeg', 'png', 'webp', 'gif'],
-    transformation: isVideo ? [{ quality: 'auto' }] : [{ width: 1200, crop: 'limit', quality: 'auto' }],
+    resource_type: 'image',
+    allowed_formats: ['jpg', 'jpeg', 'png', 'webp', 'gif', 'avif'],
+    transformation: [{ width: 1200, crop: 'limit', quality: 'auto', fetch_format: 'auto' }],
   };
 };
 
@@ -70,7 +76,7 @@ if (isCloudinaryConfigured) {
       }
     }
   } catch (err) {
-    console.error('Failed to initialize Cloudinary storage, falling back to local disk storage:', err.message);
+    logger.error({ err: err.message }, 'Failed to initialize Cloudinary storage, falling back to local disk storage');
     storage = null;
   }
 }
@@ -89,9 +95,19 @@ if (!storage) {
   });
 }
 
+const imageFileFilter = (req, file, cb) => {
+  const mimeOk = Boolean(file.mimetype && ALLOWED_IMAGE_MIMES.has(file.mimetype.toLowerCase()));
+  const extOk = Boolean(file.originalname && ALLOWED_IMAGE_EXTS.test(file.originalname));
+  if (mimeOk && extOk) {
+    return cb(null, true);
+  }
+  return cb(new Error('Invalid file type. Only image files (JPG, PNG, WebP, GIF, AVIF) up to 10MB are allowed.'));
+};
+
 const upload = multer({
   storage,
-  limits: { fileSize: 500 * 1024 * 1024 }, // 500MB max limit for high-def videos
+  limits: { fileSize: 10 * 1024 * 1024 }, // 10MB max limit for images
+  fileFilter: imageFileFilter,
 });
 
 module.exports = { cloudinary, upload, isCloudinaryConfigured };

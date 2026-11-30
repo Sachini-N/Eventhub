@@ -2,6 +2,16 @@ const path = require("path");
 const { loadSharedEnv } = require("./common/env");
 loadSharedEnv();
 
+const logger = require("./common/logger");
+
+process.on("unhandledRejection", (reason) => {
+  logger.error({ err: reason }, "Unhandled Promise Rejection");
+});
+
+process.on("uncaughtException", (err) => {
+  logger.fatal({ err }, "Uncaught Exception");
+});
+
 const express = require("express");
 const mongoose = require("mongoose");
 
@@ -14,46 +24,92 @@ const uploadRoutes = require("./modules/event-and-space/route/uploadRoutes");
 const chatRoutes = require("./modules/event-and-space/route/chatRoutes");
 const siteSettingRoutes = require("./modules/event-and-space/route/siteSettingRoutes");
 
-const { seedInitialEvents } = require("./modules/event-and-space/controlers/eventController");
-const { seedAdminUser } = require("./modules/event-and-space/controlers/authController");
-const { seedInitialVenues } = require("./modules/event-and-space/controlers/venueController");
-const { seedInitialVenueBookings } = require("./modules/event-and-space/controlers/venueBookingController");
+const { seedInitialEvents } = require("./modules/event-and-space/controllers/eventController");
+const { seedAdminUser } = require("./modules/event-and-space/controllers/authController");
+const { seedInitialVenues } = require("./modules/event-and-space/controllers/venueController");
+const { seedInitialVenueBookings } = require("./modules/event-and-space/controllers/venueBookingController");
 
 const helmet = require("helmet");
 const cors = require("cors");
 const compression = require("compression");
+const rateLimit = require("express-rate-limit");
 
 const app = express();
+
+// Trust reverse proxy headers (Render, Vercel, Cloudflare, AWS ALB) for accurate client IP identification in express-rate-limit
+app.set("trust proxy", 1);
 
 // High Performance Gzip / Brotli response compression
 app.use(compression());
 
-// Security Headers with Helmet
+// Explicit CORS origin allowlist check
+const EXTRA_ALLOWED_ORIGINS = (process.env.CORS_ORIGINS || "")
+  .split(",")
+  .map((o) => o.trim())
+  .filter(Boolean);
+
+const isAllowedOrigin = (origin) => {
+  if (!origin) return true; // Same-origin, server-to-server, or health probes
+  if (
+    /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin) ||
+    origin === "https://www.traceprojects.org.lk" ||
+    origin === "https://traceprojects.org.lk" ||
+    origin.endsWith(".traceprojects.org.lk") ||
+    origin.endsWith(".trace.lk") ||
+    origin.endsWith(".tracesrilanka.lk") ||
+    origin.endsWith(".vercel.app") ||
+    EXTRA_ALLOWED_ORIGINS.includes(origin)
+  ) {
+    return true;
+  }
+  return false;
+};
+
+// Security Headers with Helmet and explicit Content Security Policy allowlist
 app.use(
   helmet({
-    contentSecurityPolicy: false, // Allow external CDN icons, fonts, and Cloudinary media
+    contentSecurityPolicy: {
+      useDefaults: true,
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'", "'unsafe-inline'", "https://cdnjs.cloudflare.com"],
+        styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdnjs.cloudflare.com"],
+        fontSrc: ["'self'", "data:", "https://fonts.gstatic.com", "https://cdnjs.cloudflare.com"],
+        imgSrc: [
+          "'self'",
+          "data:",
+          "blob:",
+          "https://res.cloudinary.com",
+          "https://images.unsplash.com",
+          "https://*.traceprojects.org.lk",
+          "https://*.trace.lk",
+          "https://*.onrender.com",
+        ],
+        mediaSrc: ["'self'", "data:", "blob:", "https://res.cloudinary.com"],
+        connectSrc: [
+          "'self'",
+          "https://*.traceprojects.org.lk",
+          "https://*.trace.lk",
+          "https://*.onrender.com",
+          "https://res.cloudinary.com",
+        ],
+        frameAncestors: ["'self'"],
+        objectSrc: ["'none'"],
+      },
+    },
     crossOriginEmbedderPolicy: false,
     crossOriginResourcePolicy: { policy: "cross-origin" },
   })
 );
 
-// Secure CORS configuration
+// Enforced CORS configuration
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow requests with no origin (like mobile apps, curl, server-to-server) or localhost/trace domains
-      if (
-        !origin ||
-        /^http:\/\/localhost(:\d+)?$/.test(origin) ||
-        origin === "https://www.traceprojects.org.lk" ||
-        origin === "https://traceprojects.org.lk" ||
-        origin.endsWith(".traceprojects.org.lk") ||
-        origin.endsWith(".trace.lk") ||
-        origin.endsWith(".vercel.app")
-      ) {
+      if (isAllowedOrigin(origin)) {
         return callback(null, true);
       }
-      return callback(null, true); // Permissive in dev, safely headers configured
+      return callback(new Error("Not allowed"));
     },
     credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
@@ -61,13 +117,41 @@ app.use(
   })
 );
 
-// Body Parser Middleware
-app.use(express.json({ limit: "25mb" }));
-app.use(express.urlencoded({ limit: "25mb", extended: true }));
+// Rate Limiters: global API limiter + stricter limiters for AI chat, contact, registrations, and bookings
+// validate: { xForwardedForHeader: false, default: true } prevents express-rate-limit v7 validation errors on proxy setups (Render, Vercel)
+const rateLimitCommonOptions = {
+  standardHeaders: true,
+  legacyHeaders: false,
+  // trust proxy is enabled above, so IPs come from X-Forwarded-For; silence both proxy-header validations
+  validate: { xForwardedForHeader: false, forwardedHeader: false },
+};
 
-// Direct replica set fallback URI for MongoDB Atlas (bypasses Windows DNS SRV lookup issues)
-const DIRECT_REPLICA_URI =
-  "mongodb://admin:3fg96tRd1iREyBza@ac-eyehwbw-shard-00-00.tkag7mg.mongodb.net:27017,ac-eyehwbw-shard-00-01.tkag7mg.mongodb.net:27017,ac-eyehwbw-shard-00-02.tkag7mg.mongodb.net:27017/eventhub?ssl=true&replicaSet=atlas-112dlm-shard-0&authSource=admin&retryWrites=true&w=majority";
+const globalApiLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 300,
+  message: { success: false, message: "Too many requests from this IP, please try again later." },
+  ...rateLimitCommonOptions,
+});
+
+const chatRateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 20, // Protect Gemini API quota/cost
+  message: { success: false, message: "Too many chat requests. Please wait a few minutes before sending more messages." },
+  ...rateLimitCommonOptions,
+});
+
+const submissionRateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 30,
+  message: { success: false, message: "Too many submissions from this IP, please try again after 15 minutes." },
+  ...rateLimitCommonOptions,
+});
+
+app.use("/api", globalApiLimiter);
+
+// Body Parser Middleware
+app.use(express.json({ limit: "12mb" }));
+app.use(express.urlencoded({ limit: "12mb", extended: true }));
 
 const tryConnect = async (uri) => {
   return mongoose.connect(uri, {
@@ -79,7 +163,7 @@ const tryConnect = async (uri) => {
   });
 };
 
-// Serverless-friendly cached MongoDB connection helper with automatic fallback
+// Serverless-friendly cached MongoDB connection helper (uses MONGO_URI from environment only)
 let dbConnectionPromise = null;
 let isConnecting = false;
 let lastConnectAttempt = 0;
@@ -88,30 +172,35 @@ const connectDB = async () => {
   if (mongoose.connection.readyState === 1) return mongoose.connection;
   if (dbConnectionPromise) return dbConnectionPromise;
 
-  const primaryUri = process.env.MONGO_URI || DIRECT_REPLICA_URI;
+  const primaryUri = process.env.MONGO_URI || process.env.MONGODB_URI;
+  const fallbackDirectUri = process.env.MONGO_DIRECT_URI;
+
+  if (!primaryUri) {
+    throw new Error("FATAL: MONGO_URI environment variable is required.");
+  }
 
   dbConnectionPromise = (async () => {
     isConnecting = true;
     lastConnectAttempt = Date.now();
     try {
       await tryConnect(primaryUri);
-      console.log("Connected to MongoDB successfully!");
+      logger.info("Connected to MongoDB successfully!");
     } catch (err) {
-      if (primaryUri !== DIRECT_REPLICA_URI) {
-        console.warn(`Primary MongoDB URI failed (${err.message}). Retrying with direct replica set connection...`);
+      if (fallbackDirectUri && primaryUri !== fallbackDirectUri) {
+        logger.warn({ err: err.message }, "Primary MongoDB URI failed. Retrying with MONGO_DIRECT_URI...");
         try {
-          await tryConnect(DIRECT_REPLICA_URI);
-          console.log("Connected to MongoDB successfully via direct replica set fallback!");
+          await tryConnect(fallbackDirectUri);
+          logger.info("Connected to MongoDB successfully via MONGO_DIRECT_URI!");
         } catch (fallbackErr) {
           dbConnectionPromise = null;
           isConnecting = false;
-          console.error("MongoDB Connection Error:", fallbackErr.message);
+          logger.error({ err: fallbackErr.message }, "MongoDB Connection Error");
           throw fallbackErr;
         }
       } else {
         dbConnectionPromise = null;
         isConnecting = false;
-        console.error("MongoDB Connection Error:", err.message);
+        logger.error({ err: err.message }, "MongoDB Connection Error");
         throw err;
       }
     }
@@ -129,7 +218,7 @@ const connectDB = async () => {
         academyModule.seedAcademyIfNeeded ? academyModule.seedAcademyIfNeeded() : Promise.resolve(),
       ]);
     } catch (seedErr) {
-      console.warn("Database initial seed notice:", seedErr.message);
+      logger.warn({ err: seedErr.message }, "Database initial seed notice");
     }
 
     return mongoose.connection;
@@ -141,10 +230,24 @@ const connectDB = async () => {
 // Non-blocking connection trigger with debouncing (avoids spamming reconnect attempts)
 app.use((req, res, next) => {
   if (mongoose.connection.readyState !== 1 && !isConnecting && (Date.now() - lastConnectAttempt > 10000)) {
-    connectDB().catch(() => {});
+    connectDB().catch(() => { });
   }
   next();
 });
+
+// Health & uptime endpoints (used by Render/monitoring probes)
+const healthHandler = (req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  res.status(200).json({
+    status: "ok",
+    service: "TRACE Projects Unified Backend API",
+    db: mongoose.connection.readyState === 1 ? "connected" : "connecting",
+    uptimeSeconds: Math.round(process.uptime()),
+    timestamp: new Date().toISOString(),
+  });
+};
+app.get("/health", healthHandler);
+app.get("/api/health", healthHandler);
 
 // Unified Innovation Academy ESM Sub-Router (lazy-loaded once)
 let academyRouterPromise = null;
@@ -154,6 +257,17 @@ const getAcademyRouter = () => {
   }
   return academyRouterPromise;
 };
+
+// Apply stricter rate limits on high-cost / public submission endpoints
+app.use("/api/academy/contact", (req, res, next) =>
+  req.method === "POST" ? submissionRateLimiter(req, res, next) : next()
+);
+app.use("/api/registrations", (req, res, next) =>
+  req.method === "POST" ? submissionRateLimiter(req, res, next) : next()
+);
+app.use("/api/venue-bookings", (req, res, next) =>
+  req.method === "POST" ? submissionRateLimiter(req, res, next) : next()
+);
 
 // API Routes (Unified: Event & Space + Innovation Academy)
 app.use("/api/academy", async (req, res, next) => {
@@ -170,7 +284,7 @@ app.use("/api/registrations", registrationRoutes);
 app.use("/api/venues", venueRoutes);
 app.use("/api/venue-bookings", venueBookingRoutes);
 app.use("/api/upload", uploadRoutes);
-app.use("/api/chat", chatRoutes);
+app.use("/api/chat", chatRateLimiter, chatRoutes);
 app.use("/api/settings", siteSettingRoutes);
 
 // Return JSON 404 for unhandled /api requests (Prevents returning HTML to API callers)
@@ -181,14 +295,20 @@ app.use((req, res, next) => {
   next();
 });
 
+const setUploadCorsHeaders = (req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin && isAllowedOrigin(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Vary", "Origin");
+  }
+  res.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
+  next();
+};
+
 // Academy uploads static handler (shares uploads folder)
 app.use(
   "/uploads/academy",
-  (req, res, next) => {
-    res.setHeader("Access-Control-Allow-Origin", "*");
-    res.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
-    next();
-  },
+  setUploadCorsHeaders,
   express.static(path.join(__dirname, "uploads"), {
     maxAge: "7d",
     etag: true,
@@ -198,11 +318,7 @@ app.use(
 // Dedicated static file handler for uploads with cross-origin headers and caching
 app.use(
   "/uploads",
-  (req, res, next) => {
-    res.setHeader("Access-Control-Allow-Origin", "*");
-    res.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
-    next();
-  },
+  setUploadCorsHeaders,
   express.static(path.join(__dirname, "public", "uploads"), {
     maxAge: "7d",
     etag: true,
@@ -231,14 +347,41 @@ app.use((req, res) => {
   });
 });
 
+// Central Express error handler
+app.use((err, req, res, next) => {
+  logger.error({ err, method: req.method, path: req.originalUrl }, "Unhandled Express error");
+  if (res.headersSent) return next(err);
+  const status = err.status || err.statusCode || 500;
+  res.status(status).json({
+    success: false,
+    message:
+      status >= 500 && process.env.NODE_ENV === "production"
+        ? "Internal server error"
+        : err.message || "Internal server error",
+  });
+});
+
 const PORT = process.env.EVENTS_PORT || process.env.PORT || 5000;
 
 // Start server locally when not running inside Vercel serverless runtime
 if (!process.env.VERCEL) {
-  const server = app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
-  server.timeout = 300000; // 5 minutes timeout for large video uploads
+  const server = app.listen(PORT, () => logger.info({ port: PORT }, `Server running on port ${PORT}`));
+  server.timeout = 300000; // 5 minutes timeout
   server.keepAliveTimeout = 65000;
-  connectDB().catch((err) => console.log("MongoDB initial connection error:", err.message));
+  connectDB().catch((err) => logger.warn({ err: err.message }, "MongoDB initial connection error"));
+
+  // Automatic 5-minute self-ping on Render free tier to prevent cold-start spin-down
+  const keepAliveUrl =
+    process.env.KEEP_ALIVE_URL ||
+    (process.env.RENDER_EXTERNAL_URL ? `${process.env.RENDER_EXTERNAL_URL.replace(/\/$/, "")}/health` : null);
+  if (keepAliveUrl) {
+    const pingTimer = setInterval(() => {
+      fetch(keepAliveUrl).catch(() => {});
+    }, 5 * 60 * 1000);
+    if (typeof pingTimer.unref === "function") {
+      pingTimer.unref();
+    }
+  }
 }
 
 module.exports = app;

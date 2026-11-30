@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
+import logger from '../../../common/logger.js';
 import User from '../models/User.js';
 import Program from '../models/Program.js';
 import Workshop from '../models/Workshop.js';
@@ -12,7 +13,7 @@ dotenv.config();
 
 export const seedData = async () => {
   try {
-    console.log('[Seeder] Initializing database seeding for TRACE Sri Lanka...');
+    logger.info('[Seeder] Initializing database seeding for TRACE Sri Lanka...');
 
     // Clear existing collections
     await User.deleteMany();
@@ -23,41 +24,51 @@ export const seedData = async () => {
     await ContactMessage.deleteMany();
     await Notification.deleteMany();
 
-    // 1. Create Admin and Participant Users
-    const adminUser = await User.create({
-      name: 'Dilshan Perera',
-      email: 'admin@trace.lk',
-      password: 'admin123',
-      role: 'admin',
-      phone: '+94 70 151 0444',
-      organization: 'TRACE Expert City Secretariat',
-      bio: 'Head of Programs & Incubation at TRACE Sri Lanka, Bay 05 Maradana.',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
-    });
+    // 1. Create Admin and Participant Users (only if ADMIN_SEED_PASSWORD is provided in env)
+    const seedPassword = process.env.ADMIN_SEED_PASSWORD;
+    let participantUser = null;
+    let participantUser2 = null;
+    if (seedPassword && seedPassword.length >= 8) {
+      await User.create({
+        name: 'Dilshan Perera',
+        email: process.env.ADMIN_SEED_EMAIL || 'admin@trace.lk',
+        password: seedPassword,
+        role: 'admin',
+        mustChangePassword: true,
+        phone: '+94 70 151 0444',
+        organization: 'TRACE Expert City Secretariat',
+        bio: 'Head of Programs & Incubation at TRACE Sri Lanka, Bay 05 Maradana.',
+        avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
+      });
 
-    const participantUser = await User.create({
-      name: 'Kavindu Senanayake',
-      email: 'kavindu@eng.mrt.ac.lk',
-      password: 'user123',
-      role: 'participant',
-      phone: '+94 77 123 4567',
-      organization: 'University of Moratuwa - Electronic & Telecom Eng',
-      bio: 'Computer vision and IoT robotics researcher aiming to build deep-tech hardware startups.',
-      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
-    });
+      participantUser = await User.create({
+        name: 'Kavindu Senanayake',
+        email: 'kavindu@eng.mrt.ac.lk',
+        password: seedPassword,
+        role: 'participant',
+        mustChangePassword: true,
+        phone: '+94 77 123 4567',
+        organization: 'University of Moratuwa - Electronic & Telecom Eng',
+        bio: 'Computer vision and IoT robotics researcher aiming to build deep-tech hardware startups.',
+        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
+      });
 
-    const participantUser2 = await User.create({
-      name: 'Nimna Jayawardena',
-      email: 'nimna@heliostech.lk',
-      password: 'user123',
-      role: 'participant',
-      phone: '+94 71 987 6543',
-      organization: 'Helios AgriTech Solutions',
-      bio: 'AgriTech IoT founder with pre-seed prototype seeking institutional mentorship.',
-      avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80',
-    });
+      participantUser2 = await User.create({
+        name: 'Nimna Jayawardena',
+        email: 'nimna@heliostech.lk',
+        password: seedPassword,
+        role: 'participant',
+        mustChangePassword: true,
+        phone: '+94 71 987 6543',
+        organization: 'Helios AgriTech Solutions',
+        bio: 'AgriTech IoT founder with pre-seed prototype seeking institutional mentorship.',
+        avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80',
+      });
 
-    console.log('[Seeder] Users created (Admin: admin@trace.lk / admin123, Participant: kavindu@eng.mrt.ac.lk / user123)');
+      logger.info('[Seeder] Users created with ADMIN_SEED_PASSWORD and mustChangePassword=true');
+    } else {
+      logger.info('[Seeder] ADMIN_SEED_PASSWORD not set; skipping default user seeding.');
+    }
 
     // 2. Create the TWO Main Programs
     const program1 = await Program.create({
@@ -110,9 +121,9 @@ export const seedData = async () => {
         'Idea Pitching & Feedback',
       ],
       coordinator: {
-        name: 'Dilshan Perera',
+        name: 'Ms. Neranjana Rashmi',
         email: 'projects@trace.lk',
-        title: 'Head of Programs & Incubation',
+        title: 'Executive - Project Management',
         phone: '+94 70 151 0444',
       },
       status: 'Active',
@@ -171,9 +182,9 @@ export const seedData = async () => {
         'Pitch Deck Development & Investment Readiness',
       ],
       coordinator: {
-        name: 'Dilshan Perera',
+        name: 'Ms. Neranjana Rashmi',
         email: 'projects@trace.lk',
-        title: 'Head of Programs & Incubation',
+        title: 'Executive - Project Management',
         phone: '+94 70 151 0444',
       },
       status: 'Active',
@@ -183,7 +194,7 @@ export const seedData = async () => {
       cohort: 'Cohort 08 (Execution Phase)',
     });
 
-    console.log('[Seeder] Programs created (Program 01 & Program 02)');
+    logger.info('[Seeder] Programs created (Program 01 & Program 02)');
 
     // 3. Create Workshops connected to their parent programs
     // PROGRAM 01 WORKSHOPS
@@ -411,50 +422,52 @@ export const seedData = async () => {
       },
     ]);
 
-    console.log('[Seeder] Workshops created for both programs');
+    logger.info('[Seeder] Workshops created for both programs');
 
     // 4. Create Program Registrations (enrolling participant in Program 01)
-    await ProgramRegistration.create({
-      referenceNumber: 'REG-TRC-2025-0101',
-      userId: participantUser._id,
-      programId: program1._id,
-      programSlug: program1.slug,
-      programTitle: program1.title,
-      fullName: participantUser.name,
-      email: participantUser.email,
-      phoneNumber: participantUser.phone,
-      organization: participantUser.organization,
-      additionalInformation:
-        'Enrolled in Cohort 12 to commercialize robotics and computer vision research.',
-      status: 'Active',
-      reviewedBy: 'Dilshan Perera (Head of Admissions)',
-      reviewedAt: new Date(),
-    });
+    if (participantUser && participantUser2) {
+      await ProgramRegistration.create({
+        referenceNumber: 'REG-TRC-2025-0101',
+        userId: participantUser._id,
+        programId: program1._id,
+        programSlug: program1.slug,
+        programTitle: program1.title,
+        fullName: participantUser.name,
+        email: participantUser.email,
+        phoneNumber: participantUser.phone,
+        organization: participantUser.organization,
+        additionalInformation:
+          'Enrolled in Cohort 12 to commercialize robotics and computer vision research.',
+        status: 'Active',
+        reviewedBy: 'Dilshan Perera (Head of Admissions)',
+        reviewedAt: new Date(),
+      });
 
-    await ProgramRegistration.create({
-      referenceNumber: 'REG-TRC-2025-0201',
-      userId: participantUser2._id,
-      programId: program2._id,
-      programSlug: program2.slug,
-      programTitle: program2.title,
-      fullName: participantUser2.name,
-      email: participantUser2.email,
-      phoneNumber: participantUser2.phone,
-      organization: participantUser2.organization,
-      additionalInformation:
-        'Agritech seed prototype looking for Bay 05 incubation and sensor testing.',
-      status: 'Active',
-      reviewedBy: 'Dilshan Perera (Head of Admissions)',
-      reviewedAt: new Date(),
-    });
+      await ProgramRegistration.create({
+        referenceNumber: 'REG-TRC-2025-0201',
+        userId: participantUser2._id,
+        programId: program2._id,
+        programSlug: program2.slug,
+        programTitle: program2.title,
+        fullName: participantUser2.name,
+        email: participantUser2.email,
+        phoneNumber: participantUser2.phone,
+        organization: participantUser2.organization,
+        additionalInformation:
+          'Agritech seed prototype looking for Bay 05 incubation and sensor testing.',
+        status: 'Active',
+        reviewedBy: 'Dilshan Perera (Head of Admissions)',
+        reviewedAt: new Date(),
+      });
 
-    console.log('[Seeder] Program Registrations seeded (automatically granting workshop access)');
+      logger.info('[Seeder] Program Registrations seeded (automatically granting workshop access)');
+    }
 
     // 5. Create Sample Industry Visit Requests
     await VisitRequest.create([
       {
         referenceNumber: 'VIS-TRC-801',
-        userId: participantUser._id,
+        userId: participantUser ? participantUser._id : undefined,
         organizationName: 'University of Moratuwa - IEEE Student Branch',
         organizationType: 'University / Faculty',
         contactPerson: 'Kavindu Senanayake',
@@ -523,7 +536,7 @@ export const seedData = async () => {
       },
     ]);
 
-    console.log('[Seeder] Industry Visit Requests seeded');
+    logger.info('[Seeder] Industry Visit Requests seeded');
 
     // 6. Create Contact Messages
     await ContactMessage.create([
@@ -549,10 +562,10 @@ export const seedData = async () => {
     ]);
 
     // 7. Notifications (No demo notifications - real notifications only)
-    console.log('[Seeder] Notifications and Contact Messages seeded successfully!');
+    logger.info('[Seeder] Notifications and Contact Messages seeded successfully!');
     return true;
   } catch (error) {
-    console.error('[Seeder Error]:', error);
+    logger.error({ err: error.message }, '[Seeder Error]');
     return false;
   }
 };
@@ -563,13 +576,13 @@ if (process.argv[1]?.includes('seeder.js')) {
   mongoose
     .connect(mongoURI)
     .then(async () => {
-      console.log('Connected to MongoDB. Running seeder...');
+      logger.info('Connected to MongoDB. Running seeder...');
       await seedData();
-      console.log('Seeding complete. Exiting...');
+      logger.info('Seeding complete. Exiting...');
       process.exit(0);
     })
     .catch((err) => {
-      console.error('Seeder connection error:', err);
+      logger.error({ err: err.message }, 'Seeder connection error');
       process.exit(1);
     });
 }
