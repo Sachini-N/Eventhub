@@ -69,7 +69,11 @@ router.get('/health', (req, res) => {
 
 const publicCache = (req, res, next) => {
   if (req.method === 'GET') {
-    res.setHeader('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+    if (req.query._t || req.headers.authorization) {
+      res.setHeader('Cache-Control', 'no-store');
+    } else {
+      res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=10, must-revalidate');
+    }
   }
   next();
 };

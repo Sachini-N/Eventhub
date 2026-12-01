@@ -1,7 +1,6 @@
 import mongoose from 'mongoose';
 import Workshop from '../models/Workshop.js';
 import Program from '../models/Program.js';
-import ProgramRegistration from '../models/ProgramRegistration.js';
 import { mockStore } from '../config/mockStore.js';
 import { connectDB } from '../config/db.js';
 import { parsePagination } from '../../../common/pagination.js';
@@ -64,44 +63,15 @@ export const getWorkshopBySlug = async (req, res, next) => {
         return res.status(404).json({ success: false, message: 'Workshop not found' });
       }
 
-      let hasAccess = false;
-      let registrationStatus = null;
-
-      if (req.user) {
-        if (req.user.role === 'admin') {
-          hasAccess = true;
-          registrationStatus = 'Admin Access';
-        } else {
-          const registration = await ProgramRegistration.findOne({
-            userId: req.user.id || req.user._id,
-            $or: [
-              { programId: workshop.programId?._id || workshop.programId },
-              { programSlug: workshop.programSlug },
-            ],
-            status: { $in: ['Approved', 'Active'] },
-          });
-
-          if (registration) {
-            hasAccess = true;
-            registrationStatus = registration.status;
-          }
-        }
-      }
-
       const workshopData = workshop.toObject();
-      if (!hasAccess) {
-        workshopData.meetingLink = null;
-        workshopData.isLocked = true;
-      } else {
-        workshopData.isLocked = false;
-      }
+      workshopData.isLocked = false;
 
       return res.json({
         success: true,
         data: workshopData,
         access: {
-          hasAccess,
-          status: registrationStatus,
+          hasAccess: true,
+          status: req.user?.role === 'admin' ? 'Admin Access' : 'Open Access',
           parentProgramSlug: workshop.programSlug,
           parentProgramTitle: workshop.programTitle || workshop.programId?.title,
         },
@@ -114,43 +84,15 @@ export const getWorkshopBySlug = async (req, res, next) => {
       return res.status(404).json({ success: false, message: 'Workshop not found' });
     }
 
-    let hasAccess = false;
-    let registrationStatus = null;
-
-    if (req.user) {
-      if (req.user.role === 'admin') {
-        hasAccess = true;
-        registrationStatus = 'Admin Access';
-      } else {
-        const userId = req.user.id || req.user._id;
-        const registration = mockStore.programRegistrations.find(
-          (r) =>
-            (r.userId === userId || r.email === req.user.email) &&
-            r.programSlug === workshop.programSlug &&
-            (r.status === 'Approved' || r.status === 'Active')
-        );
-
-        if (registration) {
-          hasAccess = true;
-          registrationStatus = registration.status;
-        }
-      }
-    }
-
     const workshopData = { ...workshop };
-    if (!hasAccess) {
-      workshopData.meetingLink = null;
-      workshopData.isLocked = true;
-    } else {
-      workshopData.isLocked = false;
-    }
+    workshopData.isLocked = false;
 
     res.json({
       success: true,
       data: workshopData,
       access: {
-        hasAccess,
-        status: registrationStatus,
+        hasAccess: true,
+        status: req.user?.role === 'admin' ? 'Admin Access' : 'Open Access',
         parentProgramSlug: workshop.programSlug,
         parentProgramTitle: workshop.programTitle,
       },
@@ -167,9 +109,9 @@ export const createWorkshop = async (req, res, next) => {
       title,
       description,
       programId,
-      date,
-      startTime,
-      endTime,
+      date = '',
+      startTime = '',
+      endTime = '',
       venue,
       isOnline,
       meetingLink,
@@ -206,9 +148,9 @@ export const createWorkshop = async (req, res, next) => {
         programId: parentProgram._id,
         programSlug: parentProgram.slug,
         programTitle: parentProgram.title,
-        date,
-        startTime,
-        endTime,
+        date: date || '',
+        startTime: startTime || '',
+        endTime: endTime || '',
         venue: venue || 'TRACE Expert City, Bay 05, Maradana',
         isOnline: Boolean(isOnline),
         meetingLink: meetingLink || '',
@@ -252,9 +194,9 @@ export const createWorkshop = async (req, res, next) => {
       programId: parentProgram._id || parentProgram.id,
       programSlug: parentProgram.slug,
       programTitle: parentProgram.title,
-      date,
-      startTime,
-      endTime,
+      date: date || '',
+      startTime: startTime || '',
+      endTime: endTime || '',
       venue: venue || 'TRACE Expert City, Bay 05, Maradana',
       isOnline: Boolean(isOnline),
       meetingLink: meetingLink || '',

@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import Navbar from '../components/common/Navbar';
 import Footer from '../components/common/Footer';
-import { useAuth } from '../context/AuthContext';
 import { workshopService } from '../services/api';
 import { formatImageUrl, handleImageError } from '../utils/imageUrl';
 import {
@@ -11,11 +10,9 @@ import {
   MapPin,
   User,
   Video,
-  Lock,
   CheckCircle2,
   AlertCircle,
   ExternalLink,
-  ArrowLeft,
   BookOpen,
   Info,
   ShieldCheck,
@@ -24,10 +21,8 @@ import {
 
 export default function WorkshopDetailPage() {
   const { programSlug, workshopSlug } = useParams();
-  const { user, isAuthenticated, isAdmin } = useAuth();
 
   const [workshop, setWorkshop] = useState(null);
-  const [access, setAccess] = useState({ hasAccess: false, status: null });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -39,7 +34,6 @@ export default function WorkshopDetailPage() {
         const res = await workshopService.getWorkshopBySlug(workshopSlug);
         if (res.success && res.data) {
           setWorkshop(res.data);
-          setAccess(res.access || { hasAccess: false });
         } else {
           setError('Workshop not found');
         }
@@ -51,7 +45,7 @@ export default function WorkshopDetailPage() {
     };
 
     fetchWorkshop();
-  }, [workshopSlug, user]);
+  }, [workshopSlug]);
 
   if (loading) {
     return (
@@ -92,7 +86,6 @@ export default function WorkshopDetailPage() {
     );
   }
 
-  const hasAccess = access?.hasAccess || isAdmin;
   const isOnline = workshop.isOnline;
   const isCompleted = workshop.status === 'Completed';
 
@@ -146,7 +139,7 @@ export default function WorkshopDetailPage() {
                   <div className="flex items-center justify-between text-slate-700">
                     <span className="font-semibold flex items-center gap-1.5 truncate">
                       <MapPin className="w-3.5 h-3.5 text-[#006398] shrink-0" />
-                      <span className="truncate">{isOnline ? 'Online Google Meet' : 'Bay 05, TRACE Expert City'}</span>
+                      <span className="truncate">{isOnline ? 'Online Google Meet' : 'Bay 07, TRACE Expert City'}</span>
                     </span>
                     {workshop.capacity && (
                       <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200/60 whitespace-nowrap shrink-0">
@@ -176,13 +169,12 @@ export default function WorkshopDetailPage() {
                   </span>
 
                   <span
-                    className={`px-3 py-1 rounded-full text-xs font-bold ${
-                      workshop.status === 'Ongoing'
+                    className={`px-3 py-1 rounded-full text-xs font-bold ${workshop.status === 'Ongoing'
                         ? 'bg-amber-100 text-amber-800 border border-amber-200'
                         : workshop.status === 'Completed'
-                        ? 'bg-slate-100 text-slate-700 border border-slate-200'
-                        : 'bg-emerald-100 text-emerald-800 border border-emerald-200'
-                    }`}
+                          ? 'bg-slate-100 text-slate-700 border border-slate-200'
+                          : 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                      }`}
                   >
                     {workshop.status || 'Upcoming'}
                   </span>
@@ -220,7 +212,7 @@ export default function WorkshopDetailPage() {
                         Session Date
                       </span>
                       <span className="text-xs sm:text-sm font-bold text-slate-900 truncate block">
-                        {workshop.date}
+                        {workshop.date || 'To Be Announced'}
                       </span>
                     </div>
                   </div>
@@ -235,7 +227,9 @@ export default function WorkshopDetailPage() {
                         Timing
                       </span>
                       <span className="text-xs sm:text-sm font-bold text-slate-900 truncate block">
-                        {workshop.startTime} {workshop.endTime ? `– ${workshop.endTime}` : ''}
+                        {workshop.startTime || workshop.endTime
+                          ? [workshop.startTime, workshop.endTime].filter(Boolean).join(' – ')
+                          : 'To Be Announced'}
                       </span>
                     </div>
                   </div>
@@ -250,7 +244,7 @@ export default function WorkshopDetailPage() {
                         Venue / Location
                       </span>
                       <span className="text-xs sm:text-sm font-bold text-slate-900 truncate block" title={workshop.venue}>
-                        {isOnline ? 'Online Google Meet' : (workshop.venue || 'TRACE Expert City, Bay 05')}
+                        {isOnline ? 'Online Google Meet' : (workshop.venue || 'TRACE Expert City, Bay 07')}
                       </span>
                     </div>
                   </div>
@@ -272,90 +266,61 @@ export default function WorkshopDetailPage() {
                 </div>
               </div>
 
-              {/* IMPORTANT ACCESS & REGISTRATION SECTION */}
+              {/* WORKSHOP JOIN & ACCESS SECTION */}
               <div>
-                {hasAccess ? (
-                  <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-6 text-emerald-900 shadow-sm">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                      <div className="flex items-start gap-3.5">
-                        <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
-                          <ShieldCheck className="w-6 h-6" />
-                        </div>
-                        <div>
-                          <h3 className="text-base font-bold text-emerald-950">
-                            Program Access Granted: Unlocked
-                          </h3>
-                          <p className="text-xs text-emerald-800 mt-0.5">
-                            You are enrolled in <strong>{workshop.programTitle}</strong>. You have automatic
-                            admission to this session. No separate registration is required.
-                          </p>
-                        </div>
+                <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-6 text-emerald-900 shadow-sm">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="flex items-start gap-3.5">
+                      <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                        <ShieldCheck className="w-6 h-6" />
                       </div>
-
-                      {/* Actions for online vs physical */}
-                      {isCompleted ? (
-                        <span className="px-4 py-2 rounded-lg bg-slate-200 text-slate-800 font-bold text-xs uppercase self-start sm:self-auto">
-                          Session Completed
-                        </span>
-                      ) : isOnline ? (
-                        workshop.meetingLink ? (
-                          <a
-                            href={workshop.meetingLink}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="px-6 py-3 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white font-bold text-xs uppercase tracking-wider flex items-center gap-2 shadow-md self-start sm:self-auto transition-all"
-                          >
-                            <Video className="w-4 h-4" />
-                            <span>Join Workshop</span>
-                            <ExternalLink className="w-3.5 h-3.5" />
-                          </a>
-                        ) : (
-                          <div className="px-4 py-2 rounded-lg bg-emerald-200/60 text-emerald-900 text-xs font-semibold self-start sm:self-auto">
-                            Meeting link will open 15m before start
-                          </div>
-                        )
-                      ) : (
-                        <div className="px-4 py-2 rounded-lg bg-emerald-200/60 text-emerald-900 text-xs font-semibold self-start sm:self-auto">
-                          Physical Attendance Confirmed • Bay 05 Desk
-                        </div>
-                      )}
+                      <div>
+                        <h3 className="text-base font-bold text-emerald-950">
+                          Open Workshop Access: Ready to Join
+                        </h3>
+                        <p className="text-xs text-emerald-800 mt-0.5">
+                          No program registration is required to join this workshop. Anyone interested in{' '}
+                          <strong>{workshop.title}</strong> can attend directly.
+                        </p>
+                      </div>
                     </div>
 
-                    {/* Additional instructions if present */}
-                    {workshop.additionalInstructions && (
-                      <div className="mt-4 pt-4 border-t border-emerald-200 text-xs text-emerald-900">
-                        <strong>Joining Instructions:</strong> {workshop.additionalInstructions}
+                    {/* Actions for online vs physical */}
+                    {isCompleted ? (
+                      <span className="px-4 py-2 rounded-lg bg-slate-200 text-slate-800 font-bold text-xs uppercase self-start sm:self-auto">
+                        Session Completed
+                      </span>
+                    ) : isOnline ? (
+                      workshop.meetingLink ? (
+                        <a
+                          href={workshop.meetingLink}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="px-6 py-3 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white font-bold text-xs uppercase tracking-wider flex items-center gap-2 shadow-md self-start sm:self-auto transition-all"
+                        >
+                          <Video className="w-4 h-4" />
+                          <span>Join Workshop</span>
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      ) : (
+                        <div className="px-4 py-2 rounded-lg bg-emerald-200/60 text-emerald-900 text-xs font-semibold self-start sm:self-auto">
+                          Meeting link will open 15m before start
+                        </div>
+                      )
+                    ) : (
+                      <div className="px-4 py-2 rounded-lg bg-emerald-200/60 text-emerald-900 text-xs font-semibold self-start sm:self-auto">
+                        Open In-Person Session • {workshop.venue || 'Bay 07 Desk'}
                       </div>
                     )}
                   </div>
-                ) : (
-                  <div className="rounded-2xl bg-amber-50 border border-amber-200 p-6 text-amber-950 shadow-sm">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                      <div className="flex items-start gap-3.5">
-                        <div className="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center shrink-0">
-                          <Lock className="w-5 h-5" />
-                        </div>
-                        <div>
-                          <h3 className="text-base font-bold text-amber-950">
-                            Enrollment in Parent Program Required
-                          </h3>
-                          <p className="text-xs text-amber-800 mt-1 max-w-xl">
-                            Workshops at TRACE Sri Lanka are accessible exclusively to participants
-                            enrolled in their parent program (<strong>{workshop.programTitle}</strong>).
-                            There is no separate workshop fee or registration.
-                          </p>
-                        </div>
-                      </div>
 
-                      <Link
-                        to={`/programs/${programSlug || 'program-01'}#register`}
-                        className="px-5 py-2.5 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white font-bold text-xs uppercase tracking-wider shrink-0 self-start sm:self-auto shadow-sm transition-all"
-                      >
-                        Join {workshop.programTitle || 'Program'}
-                      </Link>
+                  {/* Additional instructions if present */}
+                  {workshop.additionalInstructions && (
+                    <div className="mt-4 pt-4 border-t border-emerald-200 text-xs text-emerald-900">
+                      <strong>Joining Instructions:</strong> {workshop.additionalInstructions}
                     </div>
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
             </div>
           </div>
@@ -454,7 +419,7 @@ export default function WorkshopDetailPage() {
                 <div className="space-y-3 text-xs text-[#44474c]">
                   <div>
                     <span className="font-bold text-[#131b2e] block">Location:</span>
-                    <span>{workshop.venue || 'TRACE Expert City, Bay 05, Maradana'}</span>
+                    <span>{workshop.venue || 'TRACE Expert City, Bay 07, Maradana'}</span>
                   </div>
                   <div>
                     <span className="font-bold text-[#131b2e] block">Session Capacity:</span>
@@ -462,7 +427,7 @@ export default function WorkshopDetailPage() {
                   </div>
                   <div>
                     <span className="font-bold text-[#131b2e] block">Equipment / Tools:</span>
-                    <span>Hardware benches &amp; prototype kits provided at Bay 05.</span>
+                    <span>Hardware benches &amp; prototype kits provided at Bay 07.</span>
                   </div>
                 </div>
               </div>
@@ -470,11 +435,11 @@ export default function WorkshopDetailPage() {
               <div className="p-6 rounded-2xl bg-[#f2f3ff] border border-[#dae2fd]">
                 <h4 className="text-xs font-bold text-[#00476e] uppercase tracking-wider mb-2 flex items-center gap-1.5">
                   <Info className="w-4 h-4 text-[#006398]" />
-                  <span>Important Access Policy</span>
+                  <span>Workshop Access Information</span>
                 </h4>
                 <p className="text-xs text-[#44474c] leading-relaxed">
-                  Participants enrolled in Program 01 access all Program 01 workshops. Participants
-                  enrolled in Program 02 access all Program 02 workshops. No individual tickets are sold.
+                  No program registration is required to join this workshop. Anyone interested in
+                  this session can attend directly online or at TRACE Expert City.
                 </p>
               </div>
 
@@ -496,7 +461,7 @@ export default function WorkshopDetailPage() {
                     </a>
                   </p>
                   <p className="text-[11px] text-slate-400 pt-1">
-                    Bay 05, TRACE Expert City, Maradana, Colombo 10
+                    Bay 07, TRACE Expert City, Maradana, Colombo 10
                   </p>
                 </div>
               </div>

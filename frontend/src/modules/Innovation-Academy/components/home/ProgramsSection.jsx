@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Brain, Rocket, Check, ArrowRight, Award, Clock } from 'lucide-react';
+import { Brain, Rocket, Check, ArrowRight, Award, Clock, Lock } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { registrationService } from '../../services/api';
 import { DEFAULT_PROGRAMS } from '../../data/defaultPrograms';
@@ -204,13 +204,20 @@ export default function ProgramsSection({ programs = [] }) {
 
                   {/* Bottom Footer Bar */}
                   <div className="pt-5 border-t border-[#e2e8f0] flex items-center justify-end">
-                    <Link
-                      to={`/programs/${progSlug}#register`}
-                      className="py-2.5 px-6 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-sm hover:shadow-md inline-flex items-center justify-center gap-1.5"
-                    >
-                      <span>Enroll Now</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
+                    {prog.enrollmentOpen === false ? (
+                      <span className="py-2.5 px-6 rounded-lg bg-slate-200 text-slate-600 font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-1.5 cursor-not-allowed select-none">
+                        <Lock className="w-3.5 h-3.5" />
+                        <span>Registration Closed</span>
+                      </span>
+                    ) : (
+                      <Link
+                        to={`/programs/${progSlug}#register`}
+                        className="py-2.5 px-6 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-sm hover:shadow-md inline-flex items-center justify-center gap-1.5"
+                      >
+                        <span>Enroll Now</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    )}
                   </div>
                 </div>
               </div>

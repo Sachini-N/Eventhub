@@ -328,6 +328,13 @@ export default function Navbar() {
             </div>
 
             <button
+              type="button"
+              className="text-[14px] font-semibold transition-colors cursor-pointer text-[#44474c] hover:text-[#006398]"
+            >
+              Facilitator
+            </button>
+
+            <button
               onClick={() => handleNavClick('/contact')}
               className={`text-[14px] font-semibold transition-colors cursor-pointer ${
                 location.pathname === '/contact'
@@ -728,6 +735,14 @@ export default function Navbar() {
               </div>
             )}
           </div>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block w-full text-left px-3 py-2 rounded-md text-base font-semibold transition-colors text-[#44474c] hover:bg-[#eaedff]"
+          >
+            Facilitator
+          </button>
 
           <button
             onClick={() => handleNavClick('/contact')}

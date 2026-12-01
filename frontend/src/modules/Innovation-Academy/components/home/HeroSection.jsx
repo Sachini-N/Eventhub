@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Sparkles, ArrowRight } from 'lucide-react';
 
 export default function HeroSection() {
@@ -46,15 +47,22 @@ export default function HeroSection() {
             through hands-on prototyping, human-centered design, and high-growth incubation.
           </p>
 
-          {/* CTA Button */}
-          <div className="pt-2 w-full">
+          {/* CTA Buttons */}
+          <div className="pt-2 w-full flex flex-col sm:flex-row gap-3">
             <a
-              href="#programs"
-              className="w-full inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#006398] hover:bg-[#0284c7] text-white font-extrabold text-xs uppercase tracking-wider shadow-xl shadow-black/50 border border-sky-400/30 transition-all text-center"
+              href="#showcase"
+              className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#006398] hover:bg-[#0284c7] text-white font-extrabold text-xs uppercase tracking-wider shadow-xl shadow-black/50 border border-sky-400/30 transition-all text-center"
             >
               <span>EXPLORE INNOVATION</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </a>
+            <Link
+              to="/programs"
+              className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md text-white font-extrabold text-xs uppercase tracking-wider shadow-xl shadow-black/40 border border-white/30 transition-all text-center"
+            >
+              <span>EXPLORE PROGRAMS</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
 
           {/* Bottom Atmosphere Pill */}
@@ -119,13 +127,19 @@ export default function HeroSection() {
               through hands-on prototyping, human-centered design, and high-growth incubation.
             </p>
 
-            <div className="pt-3">
+            <div className="pt-3 flex flex-wrap items-center gap-3">
               <a
-                href="#programs"
+                href="#showcase"
                 className="inline-block px-7 py-3 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white font-extrabold text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5"
               >
                 EXPLORE INNOVATION
               </a>
+              <Link
+                to="/programs"
+                className="inline-block px-7 py-3 rounded-lg bg-white hover:bg-[#e8f1fd] text-[#006398] border border-[#006398]/30 hover:border-[#006398] font-extrabold text-xs uppercase tracking-wider shadow-sm hover:shadow-md transition-all hover:-translate-y-0.5"
+              >
+                EXPLORE PROGRAMS
+              </Link>
             </div>
           </div>
         </div>

@@ -430,12 +430,14 @@ export default function ProgramDetailPage() {
                           <div className="flex flex-wrap items-center gap-4 text-xs text-[#44474c]">
                             <span className="flex items-center gap-1">
                               <Calendar className="w-3.5 h-3.5 text-[#006398]" />
-                              {w.date}
+                              {w.date || 'Date TBA'}
                             </span>
-                            <span className="flex items-center gap-1">
-                              <Clock className="w-3.5 h-3.5 text-[#006398]" />
-                              {w.startTime}
-                            </span>
+                            {(w.startTime || w.endTime) && (
+                              <span className="flex items-center gap-1">
+                                <Clock className="w-3.5 h-3.5 text-[#006398]" />
+                                {[w.startTime, w.endTime].filter(Boolean).join(' – ')}
+                              </span>
+                            )}
                             <span className="flex items-center gap-1">
                               <User className="w-3.5 h-3.5 text-[#006398]" />
                               {w.speakerName}
@@ -543,6 +545,26 @@ export default function ProgramDetailPage() {
                   </div>
                 )}
 
+                {program.enrollmentOpen === false ? (
+                  <div className="p-5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 space-y-3">
+                    <div className="flex items-center gap-2.5 font-extrabold text-sm text-rose-800">
+                      <Lock className="w-4 h-4 text-rose-600 shrink-0" />
+                      <span>Registration Currently Closed</span>
+                    </div>
+                    <p className="text-xs text-rose-800/90 leading-relaxed">
+                      Online enrollment for <strong>{program.title}</strong> is currently closed.
+                      Please check back soon or explore our other Innovation Academy programs.
+                    </p>
+                    <Link
+                      to="/programs"
+                      className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-lg bg-[#0B192C] hover:bg-[#1e293b] text-white font-bold text-xs uppercase tracking-wider transition-colors"
+                    >
+                      <span>Browse All Programs</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                ) : (
+                  <>
                 {!isAuthenticated && (
                   <div className="mb-6 p-4 rounded-xl bg-[#f2f3ff] border border-[#dae2fd] text-xs sm:text-sm text-[#00476e]">
                     <div className="flex items-center gap-2 font-extrabold mb-1.5 text-sm text-[#0B192C]">
@@ -662,6 +684,8 @@ export default function ProgramDetailPage() {
                     )}
                   </button>
                 </form>
+                  </>
+                )}
               </div>
             </div>
           </div>

@@ -5,7 +5,7 @@ import Footer from '../components/common/Footer';
 import { programService } from '../services/api';
 import { DEFAULT_PROGRAMS } from '../data/defaultPrograms';
 import { formatImageUrl } from '../utils/imageUrl';
-import { Brain, Rocket, ArrowRight, CheckCircle2, Calendar, Award, Clock } from 'lucide-react';
+import { Brain, Rocket, ArrowRight, CheckCircle2, Calendar, Award, Clock, Lock } from 'lucide-react';
 
 export default function ProgramsPage() {
   const [programs, setPrograms] = useState(() => {
@@ -192,8 +192,16 @@ export default function ProgramsPage() {
                           <Award className="w-4 h-4" />
                           {isProg1 ? 'TRACE Certification' : 'Venture Endorsement'}
                         </span>
-                        <span className="font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">
-                          {prog.cohort || 'Admissions Open'}
+                        <span
+                          className={`font-semibold px-2 py-0.5 rounded ${
+                            prog.enrollmentOpen === false
+                              ? 'text-rose-700 bg-rose-50'
+                              : 'text-emerald-600 bg-emerald-50'
+                          }`}
+                        >
+                          {prog.enrollmentOpen === false
+                            ? 'Registration Closed'
+                            : prog.cohort || 'Admissions Open'}
                         </span>
                       </div>
 
@@ -204,13 +212,24 @@ export default function ProgramsPage() {
                         >
                           View Curriculum
                         </Link>
-                        <Link
-                          to={`/programs/${progSlug}#register`}
-                          className="py-3 px-4 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white font-bold text-xs uppercase tracking-wide text-center transition-colors flex items-center justify-center gap-1.5 shadow-sm"
-                        >
-                          <span>Enroll Now</span>
-                          <ArrowRight className="w-4 h-4" />
-                        </Link>
+                        {prog.enrollmentOpen === false ? (
+                          <button
+                            type="button"
+                            disabled
+                            className="py-3 px-4 rounded-lg bg-slate-200 text-slate-600 font-bold text-xs uppercase tracking-wide text-center flex items-center justify-center gap-1.5 cursor-not-allowed"
+                          >
+                            <Lock className="w-4 h-4" />
+                            <span>Registration Closed</span>
+                          </button>
+                        ) : (
+                          <Link
+                            to={`/programs/${progSlug}#register`}
+                            className="py-3 px-4 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white font-bold text-xs uppercase tracking-wide text-center transition-colors flex items-center justify-center gap-1.5 shadow-sm"
+                          >
+                            <span>Enroll Now</span>
+                            <ArrowRight className="w-4 h-4" />
+                          </Link>
+                        )}
                       </div>
                     </div>
                   </div>

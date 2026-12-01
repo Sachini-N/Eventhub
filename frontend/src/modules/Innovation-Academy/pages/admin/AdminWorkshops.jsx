@@ -40,7 +40,7 @@ export default function AdminWorkshops() {
     date: '',
     startTime: '',
     endTime: '',
-    venue: 'TRACE Expert City, Bay 05, Maradana',
+    venue: 'TRACE Expert City, Bay 07, Maradana',
     isOnline: false,
     meetingLink: '',
     speakerName: '',
@@ -117,10 +117,10 @@ export default function AdminWorkshops() {
       title: '',
       programId: programs[0]?._id || '',
       description: '',
-      date: 'Saturday, July 12, 2025',
-      startTime: '10:00 AM',
-      endTime: '01:00 PM',
-      venue: 'TRACE Expert City, Bay 05, Maradana',
+      date: '',
+      startTime: '',
+      endTime: '',
+      venue: 'TRACE Expert City, Bay 07, Maradana',
       isOnline: false,
       meetingLink: '',
       speakerName: '',
@@ -144,9 +144,9 @@ export default function AdminWorkshops() {
       title: w.title,
       programId: w.programId?._id || w.programId,
       description: w.description,
-      date: w.date,
-      startTime: w.startTime,
-      endTime: w.endTime,
+      date: w.date || '',
+      startTime: w.startTime || '',
+      endTime: w.endTime || '',
       venue: w.venue,
       isOnline: Boolean(w.isOnline),
       meetingLink: w.meetingLink || '',
@@ -297,43 +297,44 @@ export default function AdminWorkshops() {
                       )}
                       <div className="space-y-2">
                         <div className="flex items-center justify-between">
-                        <span
-                          className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                            w.status === 'Ongoing'
+                          <span
+                            className={`px-2 py-0.5 rounded text-[10px] font-bold ${w.status === 'Ongoing'
                               ? 'bg-amber-100 text-amber-800'
                               : w.status === 'Completed'
-                              ? 'bg-slate-100 text-slate-700'
-                              : 'bg-emerald-100 text-emerald-800'
-                          }`}
-                        >
-                          {w.status}
-                        </span>
-                        <span className="text-xs font-semibold text-[#75777d]">
-                          {w.isOnline ? 'Virtual Google Meet' : 'Bay 05 Physical'}
-                        </span>
-                      </div>
-
-                      <h4 className="text-base font-bold text-[#0B192C] leading-snug line-clamp-2">
-                        {w.title}
-                      </h4>
-
-                      <div className="pt-2 text-xs text-[#44474c] space-y-1">
-                        <div className="flex items-center gap-2">
-                          <Calendar className="w-3.5 h-3.5 text-[#006398]" />
-                          <span>{w.date}</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Clock className="w-3.5 h-3.5 text-[#006398]" />
-                          <span>
-                            {w.startTime} – {w.endTime}
+                                ? 'bg-slate-100 text-slate-700'
+                                : 'bg-emerald-100 text-emerald-800'
+                              }`}
+                          >
+                            {w.status}
+                          </span>
+                          <span className="text-xs font-semibold text-[#75777d]">
+                            {w.isOnline ? 'Virtual Google Meet' : 'Bay 07 Physical'}
                           </span>
                         </div>
-                        <div className="flex items-center gap-2">
-                          <User className="w-3.5 h-3.5 text-[#006398]" />
-                          <span className="truncate">{w.speakerName}</span>
+
+                        <h4 className="text-base font-bold text-[#0B192C] leading-snug line-clamp-2">
+                          {w.title}
+                        </h4>
+
+                        <div className="pt-2 text-xs text-[#44474c] space-y-1">
+                          <div className="flex items-center gap-2">
+                            <Calendar className="w-3.5 h-3.5 text-[#006398]" />
+                            <span>{w.date || 'Date TBA'}</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Clock className="w-3.5 h-3.5 text-[#006398]" />
+                            <span>
+                              {w.startTime || w.endTime
+                                ? [w.startTime, w.endTime].filter(Boolean).join(' – ')
+                                : 'Time TBA'}
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <User className="w-3.5 h-3.5 text-[#006398]" />
+                            <span className="truncate">{w.speakerName}</span>
+                          </div>
                         </div>
                       </div>
-                    </div>
                     </div>
 
                     <div className="mt-5 pt-3 border-t border-[#e2e8f0] flex items-center justify-between gap-2">
@@ -411,325 +412,321 @@ export default function AdminWorkshops() {
               )}
 
               <form onSubmit={handleSaveWorkshop} className="space-y-4">
-              <div>
-                <label className="block text-xs font-bold text-[#131b2e] mb-1">
-                  Workshop Title <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  name="title"
-                  required
-                  value={formData.title}
-                  onChange={handleFormChange}
-                  placeholder="e.g. Design Thinking & Grand Challenges"
-                  className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
-                />
-              </div>
-
-              {/* Parent Program Selection */}
-              <div>
-                <label className="block text-xs font-bold text-[#131b2e] mb-1">
-                  Parent Program <span className="text-red-500">*</span>
-                </label>
-                <select
-                  name="programId"
-                  required
-                  value={formData.programId}
-                  onChange={handleFormChange}
-                  className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none bg-white"
-                >
-                  {programs.map((p) => (
-                    <option key={p._id} value={p._id}>
-                      {p.title} ({p.badge || p.slug})
-                    </option>
-                  ))}
-                </select>
-                <span className="text-[11px] text-[#75777d] mt-0.5 block">
-                  Participants enrolled in this parent program will automatically have access.
-                </span>
-              </div>
-
-              <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs font-bold text-[#131b2e]">
-                    Workshop Description <span className="text-red-500">*</span>
-                  </label>
-                  <span className="text-[11px] text-slate-500">Supports emojis &amp; multiline formatted text</span>
-                </div>
-                <textarea
-                  name="description"
-                  required
-                  rows={8}
-                  value={formData.description}
-                  onChange={handleFormChange}
-                  placeholder="Outline the workshop agenda, framework, exercises, learning objectives..."
-                  className="w-full min-h-[180px] p-3.5 rounded-xl border border-[#cbd5e1] text-sm focus:border-[#006398] focus:ring-2 focus:ring-[#006398]/20 outline-none leading-relaxed font-sans"
-                ></textarea>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-[#131b2e] mb-1">
-                    Date <span className="text-red-500">*</span>
+                    Workshop Title <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="text"
-                    name="date"
+                    name="title"
                     required
-                    placeholder="Saturday, May 24, 2025"
-                    value={formData.date}
+                    value={formData.title}
                     onChange={handleFormChange}
+                    placeholder="e.g. Design Thinking & Grand Challenges"
                     className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
                   />
                 </div>
 
+                {/* Parent Program Selection */}
                 <div>
                   <label className="block text-xs font-bold text-[#131b2e] mb-1">
-                    Start Time <span className="text-red-500">*</span>
+                    Parent Program <span className="text-red-500">*</span>
                   </label>
-                  <input
-                    type="text"
-                    name="startTime"
-                    required
-                    placeholder="09:30 AM"
-                    value={formData.startTime}
-                    onChange={handleFormChange}
-                    className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-[#131b2e] mb-1">
-                    End Time <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    name="endTime"
-                    required
-                    placeholder="12:30 PM"
-                    value={formData.endTime}
-                    onChange={handleFormChange}
-                    className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-bold text-[#131b2e] mb-1">
-                    Speaker Name <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    name="speakerName"
-                    required
-                    placeholder="Eng. Dimuthu Perera"
-                    value={formData.speakerName}
-                    onChange={handleFormChange}
-                    className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-[#131b2e] mb-1">Status</label>
                   <select
-                    name="status"
-                    value={formData.status}
+                    name="programId"
+                    required
+                    value={formData.programId}
                     onChange={handleFormChange}
                     className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none bg-white"
                   >
-                    <option value="Upcoming">Upcoming</option>
-                    <option value="Ongoing">Ongoing</option>
-                    <option value="Completed">Completed</option>
-                    <option value="Cancelled">Cancelled</option>
+                    {programs.map((p) => (
+                      <option key={p._id} value={p._id}>
+                        {p.title} ({p.badge || p.slug})
+                      </option>
+                    ))}
                   </select>
-                </div>
-              </div>
-
-              {/* Online vs Physical Switch */}
-              <div className="p-3.5 rounded-xl bg-[#faf8ff] border border-[#e2e8f0] space-y-3">
-                <div className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
-                    id="isOnline"
-                    name="isOnline"
-                    checked={formData.isOnline}
-                    onChange={handleFormChange}
-                    className="w-4 h-4 text-[#006398] rounded"
-                  />
-                  <label htmlFor="isOnline" className="text-xs font-bold text-[#131b2e] cursor-pointer">
-                    This is an Online Virtual Session (Google Meet / Zoom)
-                  </label>
+                  <span className="text-[11px] text-[#75777d] mt-0.5 block">
+                    Participants enrolled in this parent program will automatically have access.
+                  </span>
                 </div>
 
-                {formData.isOnline ? (
-                  <div>
-                    <label className="block text-[11px] font-bold text-[#131b2e] mb-1">
-                      Online Meeting Link
+                <div>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label className="block text-xs font-bold text-[#131b2e]">
+                      Workshop Description <span className="text-red-500">*</span>
                     </label>
-                    <input
-                      type="url"
-                      name="meetingLink"
-                      placeholder="https://meet.google.com/xyz-abc-def"
-                      value={formData.meetingLink}
-                      onChange={handleFormChange}
-                      className="w-full h-9 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
-                    />
+                    <span className="text-[11px] text-slate-500">Supports emojis &amp; multiline formatted text</span>
                   </div>
-                ) : (
+                  <textarea
+                    name="description"
+                    required
+                    rows={8}
+                    value={formData.description}
+                    onChange={handleFormChange}
+                    placeholder="Outline the workshop agenda, framework, exercises, learning objectives..."
+                    className="w-full min-h-[180px] p-3.5 rounded-xl border border-[#cbd5e1] text-sm focus:border-[#006398] focus:ring-2 focus:ring-[#006398]/20 outline-none leading-relaxed font-sans"
+                  ></textarea>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="block text-[11px] font-bold text-[#131b2e] mb-1">
-                      Physical Venue
+                    <label className="block text-xs font-bold text-[#131b2e] mb-1">
+                      Date <span className="text-[11px] font-normal text-slate-400">(Optional)</span>
                     </label>
                     <input
                       type="text"
-                      name="venue"
-                      placeholder="TRACE Expert City, Bay 05, Maradana"
-                      value={formData.venue}
+                      name="date"
+                      placeholder="e.g. Saturday, May 24, 2025"
+                      value={formData.date}
                       onChange={handleFormChange}
-                      className="w-full h-9 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                      className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
                     />
                   </div>
-                )}
-              </div>
 
-              <div>
-                <label className="block text-xs font-bold text-[#131b2e] mb-1">
-                  Topics Covered (Comma separated)
-                </label>
-                <input
-                  type="text"
-                  name="topicsCovered"
-                  placeholder="e.g. Empathy Maps, Journey Mapping, Root Cause"
-                  value={formData.topicsCovered}
-                  onChange={handleFormChange}
-                  className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
-                />
-              </div>
+                  <div>
+                    <label className="block text-xs font-bold text-[#131b2e] mb-1">
+                      Start Time <span className="text-[11px] font-normal text-slate-400">(Optional)</span>
+                    </label>
+                    <input
+                      type="text"
+                      name="startTime"
+                      placeholder="e.g. 09:30 AM"
+                      value={formData.startTime}
+                      onChange={handleFormChange}
+                      className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                    />
+                  </div>
 
-              {/* Cover Image Upload from Computer or URL */}
-              <div className="p-4 rounded-xl bg-[#faf8ff] border border-[#e2e8f0] space-y-3">
-                <div className="flex items-center justify-between">
-                  <label className="block text-xs font-bold text-[#131b2e]">
-                    Workshop Cover Image
-                  </label>
-                  <span className="text-[11px] text-slate-500">Upload file or enter URL</span>
+                  <div>
+                    <label className="block text-xs font-bold text-[#131b2e] mb-1">
+                      End Time <span className="text-[11px] font-normal text-slate-400">(Optional)</span>
+                    </label>
+                    <input
+                      type="text"
+                      name="endTime"
+                      placeholder="e.g. 12:30 PM"
+                      value={formData.endTime}
+                      onChange={handleFormChange}
+                      className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                    />
+                  </div>
                 </div>
 
-                {/* Image Preview if available - Full Flyer Preview */}
-                {formData.coverImage && (
-                  <div className="relative w-full rounded-xl overflow-hidden border border-slate-200 bg-white group shadow-inner flex items-center justify-center p-2 min-h-[200px]">
-                    <img
-                      src={formatImageUrl(formData.coverImage)}
-                      alt="Workshop Cover Preview"
-                      className="w-full h-auto max-h-96 object-contain rounded-lg"
-                      onError={handleImageError}
-                      loading="lazy" decoding="async"
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-bold text-[#131b2e] mb-1">
+                      Speaker Name <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      name="speakerName"
+                      required
+                      placeholder="Eng. Dimuthu Perera"
+                      value={formData.speakerName}
+                      onChange={handleFormChange}
+                      className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
                     />
-                    <span className="absolute bottom-2.5 left-3 text-[11px] font-bold text-white bg-black/60 px-2 py-0.5 rounded backdrop-blur-sm truncate max-w-[80%]">
-                      {formData.coverImage}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setFormData((prev) => ({ ...prev, coverImage: '' }))}
-                      className="absolute top-2.5 right-2.5 p-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg text-xs font-bold shadow-md transition-colors"
-                      title="Remove Image"
-                    >
-                      <X className="w-4 h-4" />
-                    </button>
                   </div>
-                )}
 
-                <div className="space-y-2">
-                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-                    {/* Upload Button */}
-                    <label className={`px-4 py-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition-all shadow-xs shrink-0 ${
-                      uploadingCover
+                  <div>
+                    <label className="block text-xs font-bold text-[#131b2e] mb-1">Status</label>
+                    <select
+                      name="status"
+                      value={formData.status}
+                      onChange={handleFormChange}
+                      className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none bg-white"
+                    >
+                      <option value="Upcoming">Upcoming</option>
+                      <option value="Ongoing">Ongoing</option>
+                      <option value="Completed">Completed</option>
+                      <option value="Cancelled">Cancelled</option>
+                    </select>
+                  </div>
+                </div>
+
+                {/* Online vs Physical Switch */}
+                <div className="p-3.5 rounded-xl bg-[#faf8ff] border border-[#e2e8f0] space-y-3">
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="checkbox"
+                      id="isOnline"
+                      name="isOnline"
+                      checked={formData.isOnline}
+                      onChange={handleFormChange}
+                      className="w-4 h-4 text-[#006398] rounded"
+                    />
+                    <label htmlFor="isOnline" className="text-xs font-bold text-[#131b2e] cursor-pointer">
+                      This is an Online Virtual Session (Google Meet / Zoom)
+                    </label>
+                  </div>
+
+                  {formData.isOnline ? (
+                    <div>
+                      <label className="block text-[11px] font-bold text-[#131b2e] mb-1">
+                        Online Meeting Link
+                      </label>
+                      <input
+                        type="url"
+                        name="meetingLink"
+                        placeholder="https://meet.google.com/xyz-abc-def"
+                        value={formData.meetingLink}
+                        onChange={handleFormChange}
+                        className="w-full h-9 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                      />
+                    </div>
+                  ) : (
+                    <div>
+                      <label className="block text-[11px] font-bold text-[#131b2e] mb-1">
+                        Physical Venue
+                      </label>
+                      <input
+                        type="text"
+                        name="venue"
+                        placeholder="TRACE Expert City, Bay 07, Maradana"
+                        value={formData.venue}
+                        onChange={handleFormChange}
+                        className="w-full h-9 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                      />
+                    </div>
+                  )}
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-[#131b2e] mb-1">
+                    Topics Covered (Comma separated)
+                  </label>
+                  <input
+                    type="text"
+                    name="topicsCovered"
+                    placeholder="e.g. Empathy Maps, Journey Mapping, Root Cause"
+                    value={formData.topicsCovered}
+                    onChange={handleFormChange}
+                    className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                  />
+                </div>
+
+                {/* Cover Image Upload from Computer or URL */}
+                <div className="p-4 rounded-xl bg-[#faf8ff] border border-[#e2e8f0] space-y-3">
+                  <div className="flex items-center justify-between">
+                    <label className="block text-xs font-bold text-[#131b2e]">
+                      Workshop Cover Image
+                    </label>
+                    <span className="text-[11px] text-slate-500">Upload file or enter URL</span>
+                  </div>
+
+                  {/* Image Preview if available - Full Flyer Preview */}
+                  {formData.coverImage && (
+                    <div className="relative w-full rounded-xl overflow-hidden border border-slate-200 bg-white group shadow-inner flex items-center justify-center p-2 min-h-[200px]">
+                      <img
+                        src={formatImageUrl(formData.coverImage)}
+                        alt="Workshop Cover Preview"
+                        className="w-full h-auto max-h-96 object-contain rounded-lg"
+                        onError={handleImageError}
+                        loading="lazy" decoding="async"
+                      />
+                      <span className="absolute bottom-2.5 left-3 text-[11px] font-bold text-white bg-black/60 px-2 py-0.5 rounded backdrop-blur-sm truncate max-w-[80%]">
+                        {formData.coverImage}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setFormData((prev) => ({ ...prev, coverImage: '' }))}
+                        className="absolute top-2.5 right-2.5 p-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg text-xs font-bold shadow-md transition-colors"
+                        title="Remove Image"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
+                  )}
+
+                  <div className="space-y-2">
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                      {/* Upload Button */}
+                      <label className={`px-4 py-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition-all shadow-xs shrink-0 ${uploadingCover
                         ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
                         : 'bg-[#006398] hover:bg-[#0284c7] text-white'
-                    }`}>
-                      {uploadingCover ? (
+                        }`}>
+                        {uploadingCover ? (
+                          <>
+                            <Loader2 className="w-4 h-4 animate-spin" />
+                            <span>Uploading from PC...</span>
+                          </>
+                        ) : (
+                          <>
+                            <Upload className="w-4 h-4" />
+                            <span>Upload from Computer</span>
+                          </>
+                        )}
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={handleCoverFileUpload}
+                          disabled={uploadingCover}
+                        />
+                      </label>
+
+                      <div className="flex-1 relative">
+                        <input
+                          type="text"
+                          name="coverImage"
+                          value={formData.coverImage}
+                          onChange={handleFormChange}
+                          placeholder="Or paste image URL (e.g. https://...)"
+                          className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none bg-white"
+                        />
+                      </div>
+                    </div>
+
+                    {uploadError && (
+                      <p className="text-red-500 text-xs font-semibold flex items-center gap-1.5 pt-1">
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                        <span>{uploadError}</span>
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between gap-3 pt-4 mt-6 border-t border-slate-200">
+                  {errorMsg ? (
+                    <div className="text-red-600 text-xs font-semibold flex items-center gap-1.5 truncate max-w-xs sm:max-w-md">
+                      <AlertCircle className="w-4 h-4 shrink-0" />
+                      <span className="truncate">{errorMsg}</span>
+                    </div>
+                  ) : (
+                    <div />
+                  )}
+                  <div className="flex items-center gap-2.5 shrink-0 ml-auto">
+                    <button
+                      type="button"
+                      onClick={() => setModalOpen(false)}
+                      className="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition-colors cursor-pointer"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={isSaving || uploadingCover}
+                      className="px-5 py-2 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm transition-all hover:shadow cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                    >
+                      {isSaving ? (
                         <>
-                          <Loader2 className="w-4 h-4 animate-spin" />
-                          <span>Uploading from PC...</span>
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                          <span>Saving...</span>
                         </>
                       ) : (
                         <>
-                          <Upload className="w-4 h-4" />
-                          <span>Upload from Computer</span>
+                          <Save className="w-3.5 h-3.5" />
+                          <span>{isEditing ? 'Update Workshop' : 'Create Workshop'}</span>
                         </>
                       )}
-                      <input
-                        type="file"
-                        accept="image/*"
-                        className="hidden"
-                        onChange={handleCoverFileUpload}
-                        disabled={uploadingCover}
-                      />
-                    </label>
-
-                    <div className="flex-1 relative">
-                      <input
-                        type="text"
-                        name="coverImage"
-                        value={formData.coverImage}
-                        onChange={handleFormChange}
-                        placeholder="Or paste image URL (e.g. https://...)"
-                        className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none bg-white"
-                      />
-                    </div>
+                    </button>
                   </div>
-
-                  {uploadError && (
-                    <p className="text-red-500 text-xs font-semibold flex items-center gap-1.5 pt-1">
-                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                      <span>{uploadError}</span>
-                    </p>
-                  )}
                 </div>
-              </div>
-
-              <div className="flex items-center justify-between gap-3 pt-4 mt-6 border-t border-slate-200">
-                {errorMsg ? (
-                  <div className="text-red-600 text-xs font-semibold flex items-center gap-1.5 truncate max-w-xs sm:max-w-md">
-                    <AlertCircle className="w-4 h-4 shrink-0" />
-                    <span className="truncate">{errorMsg}</span>
-                  </div>
-                ) : (
-                  <div />
-                )}
-                <div className="flex items-center gap-2.5 shrink-0 ml-auto">
-                  <button
-                    type="button"
-                    onClick={() => setModalOpen(false)}
-                    className="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition-colors cursor-pointer"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    disabled={isSaving || uploadingCover}
-                    className="px-5 py-2 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm transition-all hover:shadow cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
-                  >
-                    {isSaving ? (
-                      <>
-                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                        <span>Saving...</span>
-                      </>
-                    ) : (
-                      <>
-                        <Save className="w-3.5 h-3.5" />
-                        <span>{isEditing ? 'Update Workshop' : 'Create Workshop'}</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              </div>
-            </form>
+              </form>
+            </div>
           </div>
         </div>
-      </div>
-    )}
+      )}
     </div>
   );
 }
