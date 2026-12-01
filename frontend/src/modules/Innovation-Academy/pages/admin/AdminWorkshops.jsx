@@ -64,8 +64,8 @@ export default function AdminWorkshops() {
     setLoading(true);
     try {
       const [workRes, progRes] = await Promise.all([
-        workshopService.getWorkshops(),
-        programService.getPrograms(),
+        workshopService.getWorkshops({ _t: Date.now() }),
+        programService.getPrograms({ _t: Date.now() }),
       ]);
       if (workRes.success) setWorkshops(workRes.data);
       if (progRes.success) setPrograms(progRes.data);
@@ -140,17 +140,17 @@ export default function AdminWorkshops() {
   const openEditModal = (w) => {
     setIsEditing(true);
     setFormData({
-      id: w._id,
-      title: w.title,
-      programId: w.programId?._id || w.programId,
-      description: w.description,
+      id: w._id || w.id || w.slug || '',
+      title: w.title || '',
+      programId: w.programId?._id || w.programId || programs[0]?._id || '',
+      description: w.description || '',
       date: w.date || '',
       startTime: w.startTime || '',
       endTime: w.endTime || '',
-      venue: w.venue,
+      venue: w.venue || 'TRACE Expert City, Bay 05, Maradana',
       isOnline: Boolean(w.isOnline),
       meetingLink: w.meetingLink || '',
-      speakerName: w.speakerName,
+      speakerName: w.speakerName || '',
       speakerDescription: w.speakerDescription || '',
       topicsCovered: Array.isArray(w.topicsCovered)
         ? w.topicsCovered.join(', ')
@@ -176,17 +176,33 @@ export default function AdminWorkshops() {
   const handleSaveWorkshop = async (e) => {
     e.preventDefault();
     setErrorMsg('');
+
+    if (!formData.title?.trim() || !formData.programId || !formData.description?.trim() || !formData.speakerName?.trim()) {
+      const validationMsg = 'Please fill in Workshop Title, Parent Program, Description, and Speaker Name.';
+      setErrorMsg(validationMsg);
+      toast.error(validationMsg);
+      return;
+    }
+
     setIsSaving(true);
 
     try {
       if (isEditing) {
-        const res = await workshopService.updateWorkshop(formData.id, formData);
+        const targetId = formData.id || formData._id || formData.slug;
+        const res = await workshopService.updateWorkshop(targetId, formData);
         if (res.success) {
+          if (res.data) {
+            setWorkshops((prev) =>
+              prev.map((w) => ((w._id || w.id || w.slug) === targetId ? { ...w, ...res.data } : w))
+            );
+          }
           toast.success(`Workshop "${formData.title}" updated successfully!`);
           setModalOpen(false);
           await fetchData();
         } else {
-          toast.error(res.message || 'Failed to update workshop');
+          const msg = res.message || 'Failed to update workshop';
+          setErrorMsg(msg);
+          toast.error(msg);
         }
       } else {
         const res = await workshopService.createWorkshop(formData);
@@ -195,12 +211,16 @@ export default function AdminWorkshops() {
           setModalOpen(false);
           await fetchData();
         } else {
-          toast.error(res.message || 'Failed to create workshop');
+          const msg = res.message || 'Failed to create workshop';
+          setErrorMsg(msg);
+          toast.error(msg);
         }
       }
     } catch (err) {
       console.error('Failed to save workshop:', err);
-      toast.error(err.response?.data?.message || err.message || 'Failed to save workshop');
+      const msg = err.response?.data?.message || err.message || 'Failed to save workshop';
+      setErrorMsg(msg);
+      toast.error(msg);
     } finally {
       setIsSaving(false);
     }
@@ -411,7 +431,7 @@ export default function AdminWorkshops() {
                 </div>
               )}
 
-              <form onSubmit={handleSaveWorkshop} className="space-y-4">
+              <form noValidate onSubmit={handleSaveWorkshop} className="space-y-4">
                 <div>
                   <label className="block text-xs font-bold text-[#131b2e] mb-1">
                     Workshop Title <span className="text-red-500">*</span>
