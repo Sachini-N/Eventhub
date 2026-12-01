@@ -76,8 +76,8 @@ export const authService = {
 };
 
 export const programService = {
-  getPrograms: async () => {
-    const res = await api.get('/programs');
+  getPrograms: async (params = {}) => {
+    const res = await api.get('/programs', { params });
     return res.data;
   },
   getProgramBySlug: async (slug) => {

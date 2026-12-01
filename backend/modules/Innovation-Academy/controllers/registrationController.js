@@ -35,6 +35,13 @@ export const registerProgram = async (req, res, next) => {
         });
       }
 
+      if (program.enrollmentOpen === false) {
+        return res.status(403).json({
+          success: false,
+          message: `Registration is currently closed for ${program.title}.`,
+        });
+      }
+
       // Check for duplicate registration
       const existingRegistration = await ProgramRegistration.findOne({
         userId,
@@ -81,6 +88,13 @@ export const registerProgram = async (req, res, next) => {
     );
     if (!program) {
       return res.status(404).json({ success: false, message: 'Program not found' });
+    }
+
+    if (program.enrollmentOpen === false) {
+      return res.status(403).json({
+        success: false,
+        message: `Registration is currently closed for ${program.title}.`,
+      });
     }
 
     // Duplicate check

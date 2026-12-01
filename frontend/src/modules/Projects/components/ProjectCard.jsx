@@ -5,10 +5,7 @@ import { ArrowRight } from 'lucide-react';
 export function ProjectCard({ project }) {
   const cardContent = (
     <>
-      <div
-        className={`project-card-media ${project.imageFit === 'contain' ? 'is-contain' : ''}`}
-        style={project.imageBg ? { backgroundColor: project.imageBg } : undefined}
-      >
+      <div className="project-card-media">
         <img
           src={project.image}
           alt={project.name}

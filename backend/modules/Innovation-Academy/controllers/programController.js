@@ -33,8 +33,12 @@ export const getPrograms = async (req, res, next) => {
         registrationCount: rMap.get(String(prog._id)) || 0,
       }));
 
-      // High-performance Vercel Edge caching
-      res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+      // Allow immediate updates when cache-busted or authenticated; short edge cache otherwise
+      if (req.query._t || req.headers.authorization) {
+        res.setHeader('Cache-Control', 'no-store');
+      } else {
+        res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=10, must-revalidate');
+      }
       return res.json({ success: true, count: enriched.length, page, data: enriched });
     }
 
@@ -129,12 +133,12 @@ export const getProgramBySlug = async (req, res, next) => {
 };
 
 // Helper to normalize program payload
-const prepareProgramData = (body) => {
+const prepareProgramData = (body, isCreate = false) => {
   const data = { ...body };
   delete data._id;
   delete data.id;
 
-  if (data.title && !data.slug) {
+  if (data.title && !data.slug && isCreate) {
     data.slug = data.title
       .toLowerCase()
       .trim()
@@ -142,8 +146,14 @@ const prepareProgramData = (body) => {
       .replace(/(^-|-$)+/g, '');
   }
 
-  if (!data.programId) {
+  if (isCreate && !data.programId) {
     data.programId = data.slug || `prog-${Date.now()}`;
+  } else if (!isCreate && !data.programId) {
+    delete data.programId;
+  }
+
+  if (!isCreate && !data.slug) {
+    delete data.slug;
   }
 
   if (!data.shortDescription && data.description) {
@@ -167,7 +177,12 @@ const prepareProgramData = (body) => {
     }
   });
 
-  if (data.coordinatorName || data.coordinatorEmail) {
+  if (
+    data.coordinatorName !== undefined ||
+    data.coordinatorEmail !== undefined ||
+    data.coordinatorTitle !== undefined ||
+    data.coordinatorPhone !== undefined
+  ) {
     data.coordinator = {
       name: data.coordinatorName || data.coordinator?.name || 'Ms. Neranjana Rashmi',
       email: data.coordinatorEmail || data.coordinator?.email || 'projects@trace.lk',
@@ -175,6 +190,11 @@ const prepareProgramData = (body) => {
       phone: data.coordinatorPhone || data.coordinator?.phone || '+94 70 181 0494',
     };
   }
+
+  delete data.coordinatorName;
+  delete data.coordinatorEmail;
+  delete data.coordinatorTitle;
+  delete data.coordinatorPhone;
 
   return data;
 };
@@ -186,7 +206,7 @@ export const createProgram = async (req, res, next) => {
       await connectDB();
     }
 
-    const programData = prepareProgramData(req.body);
+    const programData = prepareProgramData(req.body, true);
 
     if (isDbConnected()) {
       const program = await Program.create(programData);
@@ -214,7 +234,7 @@ export const updateProgram = async (req, res, next) => {
     }
 
     const id = req.params.id || req.params.slug;
-    const updateData = prepareProgramData(req.body);
+    const updateData = prepareProgramData(req.body, false);
 
     if (isDbConnected()) {
       let program = null;

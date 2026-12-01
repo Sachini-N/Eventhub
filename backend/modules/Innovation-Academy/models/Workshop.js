@@ -35,15 +35,15 @@ const workshopSchema = new mongoose.Schema(
     },
     date: {
       type: String,
-      required: [true, 'Please provide workshop date'],
+      default: '',
     },
     startTime: {
       type: String,
-      required: [true, 'Please provide start time'],
+      default: '',
     },
     endTime: {
       type: String,
-      required: [true, 'Please provide end time'],
+      default: '',
     },
     venue: {
       type: String,

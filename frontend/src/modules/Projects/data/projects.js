@@ -1,11 +1,11 @@
-import expertCityImg from '../assets/expert-city.jpg';
-import angelXImg from '../assets/angel-x.jpg';
-import researchPlusImg from '../assets/research-plus.jpg';
+import expertCityImg from '../assets/expert-city.jpeg';
+import angelXImg from '../assets/angel-x.jpeg';
+import researchPlusImg from '../assets/research-plus.jpeg';
 import researchPlusVisionImg from '../assets/research-plus-vision.jpg';
-import breadCenterImg from '../assets/bread-center.jpg';
-import theoryToTradeImg from '../assets/theory-to-trade.jpg';
-import unicornsImg from '../assets/unicorns.jpg';
-import speakupImg from '../assets/speakup-sri-lanka.jpg';
+import breadCenterImg from '../assets/bread-center.jpeg';
+import theoryToTradeImg from '../assets/theory-to-trade.jpeg';
+import unicornsImg from '../assets/unicorns.jpeg';
+import speakupImg from '../assets/speakup-sri-lanka.jpeg';
 
 export const projects = [
   {

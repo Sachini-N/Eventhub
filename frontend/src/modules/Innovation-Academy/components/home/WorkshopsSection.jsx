@@ -185,11 +185,11 @@ export default function WorkshopsSection({ workshops = [] }) {
                         <Calendar className="w-3.5 h-3.5" />
                       </div>
                       <div className="min-w-0 flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                        <span className="font-bold text-slate-900">{w.date}</span>
+                        <span className="font-bold text-slate-900">{w.date || 'Date TBA'}</span>
                         {(w.startTime || w.endTime) && (
                           <span className="text-slate-500 text-[11px] font-medium flex items-center gap-1">
                             <Clock className="w-3 h-3 text-[#006398] shrink-0" />
-                            <span>{w.startTime}{w.endTime ? ` – ${w.endTime}` : ''}</span>
+                            <span>{[w.startTime, w.endTime].filter(Boolean).join(' – ')}</span>
                           </span>
                         )}
                       </div>
