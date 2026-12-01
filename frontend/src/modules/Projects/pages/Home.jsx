@@ -6,6 +6,7 @@ import { cachedFetchJson } from '../../../common/apiCache';
 
 export function Home() {
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('All');
   const [projectsList, setProjectsList] = useState(staticProjects);
 
   useEffect(() => {
@@ -28,11 +29,25 @@ export function Home() {
       .catch(() => {});
   }, []);
 
+  const categories = useMemo(() => {
+    const counts = new Map();
+    projectsList.forEach((project) => {
+      const cat = project.category?.trim();
+      if (cat) {
+        counts.set(cat, (counts.get(cat) || 0) + 1);
+      }
+    });
+    return Array.from(counts.entries()).map(([name, count]) => ({ name, count }));
+  }, [projectsList]);
+
   const filteredProjects = useMemo(() => {
     const normalizedQuery = searchQuery.trim().toLowerCase();
-    if (!normalizedQuery) return projectsList;
 
     return projectsList.filter((project) => {
+      const matchesCategory =
+        selectedCategory === 'All' || project.category === selectedCategory;
+      if (!matchesCategory) return false;
+
       if (!normalizedQuery) return true;
 
       return (
@@ -41,10 +56,11 @@ export function Home() {
         project.category.toLowerCase().includes(normalizedQuery)
       );
     });
-  }, [searchQuery, projectsList]);
+  }, [searchQuery, selectedCategory, projectsList]);
 
   const handleReset = () => {
     setSearchQuery('');
+    setSelectedCategory('All');
   };
 
   return (
@@ -52,6 +68,9 @@ export function Home() {
       <ProjectHeader
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
+        categories={categories}
+        selectedCategory={selectedCategory}
+        onCategoryChange={setSelectedCategory}
         totalCount={projectsList.length}
         filteredCount={filteredProjects.length}
       />

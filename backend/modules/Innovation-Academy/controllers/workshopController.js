@@ -31,8 +31,12 @@ export const getWorkshops = async (req, res, next) => {
         .limit(limit)
         .lean();
 
-      // High-performance Vercel Edge caching
-      res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+      // Allow immediate updates when cache-busted or authenticated; short edge cache otherwise
+      if (req.query._t || req.headers.authorization) {
+        res.setHeader('Cache-Control', 'no-store');
+      } else {
+        res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=10, must-revalidate');
+      }
       return res.json({ success: true, count: workshops.length, page, data: workshops });
     }
 
@@ -233,22 +237,84 @@ export const createWorkshop = async (req, res, next) => {
 // @desc    Update workshop (admin)
 export const updateWorkshop = async (req, res, next) => {
   try {
+    if (mongoose.connection.readyState !== 1) {
+      await connectDB();
+    }
+
     const id = req.params.id || req.params.slug;
     const updateData = { ...req.body };
     delete updateData._id;
     delete updateData.id;
+    delete updateData.__v;
+    delete updateData.createdAt;
+    delete updateData.updatedAt;
+
+    if (typeof updateData.topicsCovered === 'string') {
+      updateData.topicsCovered = updateData.topicsCovered
+        .split(/[\n,]+/)
+        .map((t) => t.trim())
+        .filter(Boolean);
+    }
+
+    if (typeof updateData.learningOutcomes === 'string') {
+      updateData.learningOutcomes = updateData.learningOutcomes
+        .split(/[\n,]+/)
+        .map((t) => t.trim())
+        .filter(Boolean);
+    }
+
+    if (updateData.capacity === '' || updateData.capacity === null || updateData.capacity === undefined) {
+      delete updateData.capacity;
+    } else {
+      const parsedCap = Number(updateData.capacity);
+      if (!Number.isNaN(parsedCap) && parsedCap > 0) {
+        updateData.capacity = parsedCap;
+      } else {
+        delete updateData.capacity;
+      }
+    }
+
+    if (updateData.isOnline !== undefined) {
+      updateData.isOnline = Boolean(updateData.isOnline);
+    }
+
+    ['date', 'startTime', 'endTime', 'coverImage', 'meetingLink', 'speakerDescription', 'additionalInstructions'].forEach(
+      (field) => {
+        if (updateData[field] === null || updateData[field] === undefined) {
+          updateData[field] = '';
+        }
+      }
+    );
 
     if (isDbConnected()) {
+      if (updateData.programId) {
+        let parentProgram = null;
+        if (mongoose.Types.ObjectId.isValid(updateData.programId)) {
+          parentProgram = await Program.findById(updateData.programId);
+        } else if (typeof updateData.programId === 'string') {
+          parentProgram = await Program.findOne({ slug: updateData.programId });
+        }
+        if (parentProgram) {
+          updateData.programId = parentProgram._id;
+          updateData.programSlug = parentProgram.slug;
+          updateData.programTitle = parentProgram.title;
+        } else {
+          delete updateData.programId;
+        }
+      } else {
+        delete updateData.programId;
+      }
+
       let updated = null;
       if (mongoose.Types.ObjectId.isValid(id)) {
         updated = await Workshop.findByIdAndUpdate(id, updateData, {
-          new: true,
+          returnDocument: 'after',
           runValidators: true,
         });
       }
       if (!updated) {
         updated = await Workshop.findOneAndUpdate({ slug: id }, updateData, {
-          new: true,
+          returnDocument: 'after',
           runValidators: true,
         });
       }
@@ -264,13 +330,26 @@ export const updateWorkshop = async (req, res, next) => {
       return res.status(404).json({ success: false, message: 'Workshop not found' });
     }
 
+    if (updateData.programId) {
+      const parentProgram = mockStore.programs.find(
+        (p) => p._id === updateData.programId || p.id === updateData.programId || p.slug === updateData.programId
+      );
+      if (parentProgram) {
+        updateData.programSlug = parentProgram.slug;
+        updateData.programTitle = parentProgram.title;
+      }
+    }
+
     mockStore.workshops[idx] = {
       ...mockStore.workshops[idx],
-      ...req.body,
+      ...updateData,
     };
 
     res.json({ success: true, data: mockStore.workshops[idx], message: 'Workshop updated successfully' });
   } catch (error) {
+    if (error.name === 'ValidationError' || error.name === 'CastError') {
+      return res.status(400).json({ success: false, message: error.message });
+    }
     next(error);
   }
 };
