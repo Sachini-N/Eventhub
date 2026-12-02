@@ -533,6 +533,9 @@ class MockStore {
 
     // 7. Notifications (Empty by default - real notifications only)
     this.notifications = [];
+
+    // 8. Facilitators (Managed via Admin Panel)
+    this.facilitators = [];
   }
 }
 

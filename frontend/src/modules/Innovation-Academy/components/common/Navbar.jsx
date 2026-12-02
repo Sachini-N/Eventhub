@@ -352,12 +352,22 @@ export default function Navbar() {
               )}
             </div>
 
-            <button
-              type="button"
-              className="text-[14px] font-semibold transition-colors cursor-pointer text-[#44474c] hover:text-[#006398]"
+            <Link
+              to="/facilitators"
+              onClick={() => {
+                setProgramsDropdownOpen(false);
+                setWorkshopsDropdownOpen(false);
+                setMobileMenuOpen(false);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className={`text-[14px] font-semibold transition-colors py-2 cursor-pointer ${
+                location.pathname.startsWith('/facilitators')
+                  ? 'text-[#006398]'
+                  : 'text-[#44474c] hover:text-[#006398]'
+              }`}
             >
               Facilitator
-            </button>
+            </Link>
 
             <button
               onClick={() => handleNavClick('/contact')}
@@ -761,8 +771,12 @@ export default function Navbar() {
 
           <button
             type="button"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block w-full text-left px-3 py-2 rounded-md text-base font-semibold transition-colors text-[#44474c] hover:bg-[#eaedff]"
+            onClick={() => handleNavClick('/facilitators')}
+            className={`block w-full text-left px-3 py-2 rounded-md text-base font-semibold transition-colors ${
+              location.pathname.startsWith('/facilitators')
+                ? 'bg-[#eaedff] text-[#006398]'
+                : 'text-[#44474c] hover:bg-[#eaedff]'
+            }`}
           >
             Facilitator
           </button>

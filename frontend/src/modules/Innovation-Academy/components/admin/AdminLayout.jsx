@@ -20,6 +20,7 @@ import {
   ExternalLink,
   Shield,
   Download,
+  Award,
 } from 'lucide-react';
 
 export default function AdminLayout() {
@@ -37,6 +38,7 @@ export default function AdminLayout() {
     { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
     { to: '/admin/programs', label: 'Programs', icon: School },
     { to: '/admin/workshops', label: 'Workshops', icon: FlaskConical },
+    { to: '/admin/facilitators', label: 'Facilitator Details', icon: Award },
     { to: '/admin/registrations', label: 'Program Registrations', icon: UserCheck },
     { to: '/admin/participants', label: 'Participants', icon: Users },
     { to: '/admin/contact-messages', label: 'Contact Messages', icon: Mail },

@@ -258,6 +258,25 @@ export const uploadService = {
   },
 };
 
+export const facilitatorService = {
+  getFacilitators: async (params = {}) => {
+    const res = await api.get('/facilitators', { params });
+    return res.data;
+  },
+  createFacilitator: async (data) => {
+    const res = await api.post('/facilitators', data);
+    return res.data;
+  },
+  updateFacilitator: async (id, data) => {
+    const res = await api.put(`/facilitators/${id}`, data);
+    return res.data;
+  },
+  deleteFacilitator: async (id) => {
+    const res = await api.delete(`/facilitators/${id}`);
+    return res.data;
+  },
+};
+
 /**
  * Extracts normalized facilitators array from either modern `facilitators`
  * or legacy `speakerName` / `speakerDescription` fields without double commas.
