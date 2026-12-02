@@ -4,7 +4,11 @@ import Navbar from '../components/common/Navbar';
 import Footer from '../components/common/Footer';
 import { useAuth } from '../context/AuthContext';
 import { toast } from '../context/ToastContext';
-import { programService, registrationService } from '../services/api';
+import {
+  programService,
+  registrationService,
+  formatFacilitatorNames,
+} from '../services/api';
 import { getDefaultProgramBySlug } from '../data/defaultPrograms';
 import { formatImageUrl, handleImageError } from '../utils/imageUrl';
 import {
@@ -439,8 +443,8 @@ export default function ProgramDetailPage() {
                               </span>
                             )}
                             <span className="flex items-center gap-1">
-                              <User className="w-3.5 h-3.5 text-[#006398]" />
-                              {w.speakerName}
+                              <User className="w-3.5 h-3.5 text-[#006398] shrink-0" />
+                              {formatFacilitatorNames(w) || w.speakerName}
                             </span>
                           </div>
                         </div>

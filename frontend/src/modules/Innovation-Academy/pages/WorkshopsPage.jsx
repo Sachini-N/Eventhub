@@ -2,7 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/common/Navbar';
 import Footer from '../components/common/Footer';
-import { workshopService, programService } from '../services/api';
+import {
+  workshopService,
+  programService,
+  getWorkshopFacilitators,
+} from '../services/api';
 import { formatImageUrl, handleImageError } from '../utils/imageUrl';
 import {
   Calendar,
@@ -90,7 +94,9 @@ export default function WorkshopsPage() {
     const query = searchQuery.toLowerCase().trim();
     const titleMatch = w.title?.toLowerCase().includes(query);
     const descMatch = w.description?.toLowerCase().includes(query);
-    const speakerMatch = w.speakerName?.toLowerCase().includes(query);
+    const speakerMatch =
+      w.speakerName?.toLowerCase().includes(query) ||
+      w.facilitators?.some((f) => f?.name?.toLowerCase().includes(query));
     const topicMatch = w.topicsCovered?.some((t) => t.toLowerCase().includes(query));
     const matchesSearch = !query || titleMatch || descMatch || speakerMatch || topicMatch;
 
@@ -370,20 +376,41 @@ export default function WorkshopsPage() {
                         </div>
 
                         {/* Facilitator / Speaker Row */}
-                        {w.speakerName && (
-                          <div className="flex items-center gap-2.5 text-slate-600">
-                            <div className="w-6 h-6 rounded-md bg-purple-50 text-purple-700 flex items-center justify-center shrink-0">
-                              <User className="w-3.5 h-3.5" />
+                        {(() => {
+                          const facilitators = getWorkshopFacilitators(w);
+                          if (facilitators.length === 0) return null;
+                          return (
+                            <div className="flex items-start gap-2.5 text-slate-600">
+                              <div className="w-6 h-6 rounded-md bg-purple-50 text-purple-700 flex items-center justify-center shrink-0 mt-0.5">
+                                <User className="w-3.5 h-3.5" />
+                              </div>
+                              <div className="min-w-0 leading-snug">
+                                {facilitators.length === 1 ? (
+                                  <>
+                                    <span className="text-slate-400 text-[11px] mr-1">Facilitator:</span>
+                                    <span className="font-semibold text-slate-800">{facilitators[0].name}</span>
+                                    {facilitators[0].designation && (
+                                      <span className="text-slate-400 text-[11px] ml-1">
+                                        ({facilitators[0].designation})
+                                      </span>
+                                    )}
+                                  </>
+                                ) : (
+                                  <>
+                                    <span className="text-slate-400 text-[11px] block mb-0.5">Facilitators:</span>
+                                    <div className="space-y-0.5">
+                                      {facilitators.map((fac, fIdx) => (
+                                        <div key={fIdx} className="font-semibold text-slate-800 text-xs">
+                                          {fac.name}
+                                        </div>
+                                      ))}
+                                    </div>
+                                  </>
+                                )}
+                              </div>
                             </div>
-                            <span className="truncate">
-                              <span className="text-slate-400 text-[11px] mr-1">Facilitator:</span>
-                              <span className="font-semibold text-slate-800">{w.speakerName}</span>
-                              {w.speakerDescription && (
-                                <span className="text-slate-400 text-[11px] ml-1">({w.speakerDescription})</span>
-                              )}
-                            </span>
-                          </div>
-                        )}
+                          );
+                        })()}
                       </div>
 
                       {/* Topics pills */}

@@ -258,5 +258,44 @@ export const uploadService = {
   },
 };
 
+/**
+ * Extracts normalized facilitators array from either modern `facilitators`
+ * or legacy `speakerName` / `speakerDescription` fields without double commas.
+ */
+export const getWorkshopFacilitators = (workshop) => {
+  if (Array.isArray(workshop?.facilitators) && workshop.facilitators.length > 0) {
+    const cleaned = workshop.facilitators
+      .filter((f) => f?.name?.trim())
+      .map((f, idx) => ({
+        name: f.name.trim().replace(/,+\s*$/, ''),
+        designation: (f.designation || '').trim(),
+        role: (f.role || (idx === 0 ? 'Session Lead' : 'Facilitator')).trim(),
+        avatar: f.avatar || '',
+      }))
+      .filter((f) => f.name.length > 0);
+    if (cleaned.length > 0) return cleaned;
+  }
+
+  if (workshop?.speakerName?.trim()) {
+    return workshop.speakerName
+      .split(',')
+      .map((n) => n.trim())
+      .filter(Boolean)
+      .map((name, idx) => ({
+        name,
+        designation: idx === 0 ? (workshop.speakerDescription || '').trim() : '',
+        role: idx === 0 ? 'Session Lead' : 'Facilitator',
+        avatar: idx === 0 ? workshop.speakerAvatar || '' : '',
+      }));
+  }
+
+  return [];
+};
+
+export const formatFacilitatorNames = (workshop) =>
+  getWorkshopFacilitators(workshop)
+    .map((f) => f.name)
+    .join(', ');
+
 export default api;
 

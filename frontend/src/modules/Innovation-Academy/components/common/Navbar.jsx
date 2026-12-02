@@ -136,8 +136,18 @@ export default function Navbar() {
     navigate(target);
   };
 
+  const isWorkshopRoute =
+    location.pathname.startsWith('/workshops') ||
+    location.pathname.includes('/workshops/') ||
+    location.pathname === '/participant/workshops';
+
+  const isProgramRoute =
+    (location.pathname.startsWith('/programs') && !isWorkshopRoute) ||
+    location.pathname === '/participant/programs';
+
   const handleProgramsClick = () => {
     setProgramsDropdownOpen(false);
+    setWorkshopsDropdownOpen(false);
     setMobileMenuOpen(false);
     if (location.pathname === '/programs') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -149,6 +159,7 @@ export default function Navbar() {
 
   const handleWorkshopsClick = () => {
     setWorkshopsDropdownOpen(false);
+    setProgramsDropdownOpen(false);
     setMobileMenuOpen(false);
     if (location.pathname === '/workshops') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -193,17 +204,22 @@ export default function Navbar() {
               onMouseLeave={() => isAuthenticated && setProgramsDropdownOpen(false)}
             >
               <div className="flex items-center gap-1">
-                <button
-                  onClick={handleProgramsClick}
+                <Link
+                  to="/programs"
+                  onClick={() => {
+                    setProgramsDropdownOpen(false);
+                    setWorkshopsDropdownOpen(false);
+                    setMobileMenuOpen(false);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
                   className={`text-[14px] font-semibold transition-colors py-2 cursor-pointer ${
-                    location.pathname.startsWith('/programs') ||
-                    location.pathname === '/participant/programs'
+                    isProgramRoute
                       ? 'text-[#006398]'
                       : 'text-[#44474c] hover:text-[#006398]'
                   }`}
                 >
                   Programs
-                </button>
+                </Link>
                 {isAuthenticated && (
                   <button
                     type="button"
@@ -224,34 +240,36 @@ export default function Navbar() {
               </div>
 
               {isAuthenticated && programsDropdownOpen && (
-                <div className="absolute top-full left-0 mt-1 w-60 rounded-2xl bg-white border border-[#e2e8f0] shadow-xl py-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
-                  <Link
-                    to="/programs"
-                    onClick={() => setProgramsDropdownOpen(false)}
-                    className="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-[#eaedff] hover:text-[#006398] transition-colors"
-                  >
-                    <div className="w-7 h-7 rounded-lg bg-[#eaedff] text-[#006398] flex items-center justify-center shrink-0">
-                      <BookOpen className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="font-bold text-[#0B192C]">All Programs</div>
-                      <div className="text-[10px] text-slate-500 font-normal">Explore Flagship Tracks</div>
-                    </div>
-                  </Link>
+                <div className="absolute top-full left-0 pt-1.5 z-50">
+                  <div className="w-60 rounded-2xl bg-white border border-[#e2e8f0] shadow-xl py-2 animate-in fade-in slide-in-from-top-1 duration-150">
+                    <Link
+                      to="/programs"
+                      onClick={() => setProgramsDropdownOpen(false)}
+                      className="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-[#eaedff] hover:text-[#006398] transition-colors"
+                    >
+                      <div className="w-7 h-7 rounded-lg bg-[#eaedff] text-[#006398] flex items-center justify-center shrink-0">
+                        <BookOpen className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <div className="font-bold text-[#0B192C]">All Programs</div>
+                        <div className="text-[10px] text-slate-500 font-normal">Explore Flagship Tracks</div>
+                      </div>
+                    </Link>
 
-                  <Link
-                    to="/participant/programs"
-                    onClick={() => setProgramsDropdownOpen(false)}
-                    className="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-[#eaedff] hover:text-[#006398] transition-colors border-t border-slate-100"
-                  >
-                    <div className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                      <GraduationCap className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="font-bold text-[#0B192C]">My Programs</div>
-                      <div className="text-[10px] text-emerald-700 font-medium">Registered Programs Only</div>
-                    </div>
-                  </Link>
+                    <Link
+                      to="/participant/programs"
+                      onClick={() => setProgramsDropdownOpen(false)}
+                      className="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-[#eaedff] hover:text-[#006398] transition-colors border-t border-slate-100"
+                    >
+                      <div className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                        <GraduationCap className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <div className="font-bold text-[#0B192C]">My Programs</div>
+                        <div className="text-[10px] text-emerald-700 font-medium">Registered Programs Only</div>
+                      </div>
+                    </Link>
+                  </div>
                 </div>
               )}
             </div>
@@ -264,17 +282,22 @@ export default function Navbar() {
               onMouseLeave={() => isAuthenticated && setWorkshopsDropdownOpen(false)}
             >
               <div className="flex items-center gap-1">
-                <button
-                  onClick={handleWorkshopsClick}
+                <Link
+                  to="/workshops"
+                  onClick={() => {
+                    setWorkshopsDropdownOpen(false);
+                    setProgramsDropdownOpen(false);
+                    setMobileMenuOpen(false);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
                   className={`text-[14px] font-semibold transition-colors py-2 cursor-pointer ${
-                    location.pathname.startsWith('/workshops') ||
-                    location.pathname === '/participant/workshops'
+                    isWorkshopRoute
                       ? 'text-[#006398]'
                       : 'text-[#44474c] hover:text-[#006398]'
                   }`}
                 >
                   Workshops
-                </button>
+                </Link>
                 {isAuthenticated && (
                   <button
                     type="button"
@@ -295,34 +318,36 @@ export default function Navbar() {
               </div>
 
               {isAuthenticated && workshopsDropdownOpen && (
-                <div className="absolute top-full left-0 mt-1 w-64 rounded-2xl bg-white border border-[#e2e8f0] shadow-xl py-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
-                  <Link
-                    to="/workshops"
-                    onClick={() => setWorkshopsDropdownOpen(false)}
-                    className="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-[#eaedff] hover:text-[#006398] transition-colors"
-                  >
-                    <div className="w-7 h-7 rounded-lg bg-[#eaedff] text-[#006398] flex items-center justify-center shrink-0">
-                      <Calendar className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="font-bold text-[#0B192C]">All Workshops</div>
-                      <div className="text-[10px] text-slate-500 font-normal">Full Workshop Catalog</div>
-                    </div>
-                  </Link>
+                <div className="absolute top-full left-0 pt-1.5 z-50">
+                  <div className="w-64 rounded-2xl bg-white border border-[#e2e8f0] shadow-xl py-2 animate-in fade-in slide-in-from-top-1 duration-150">
+                    <Link
+                      to="/workshops"
+                      onClick={() => setWorkshopsDropdownOpen(false)}
+                      className="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-[#eaedff] hover:text-[#006398] transition-colors"
+                    >
+                      <div className="w-7 h-7 rounded-lg bg-[#eaedff] text-[#006398] flex items-center justify-center shrink-0">
+                        <Calendar className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <div className="font-bold text-[#0B192C]">All Workshops</div>
+                        <div className="text-[10px] text-slate-500 font-normal">Full Workshop Catalog</div>
+                      </div>
+                    </Link>
 
-                  <Link
-                    to="/participant/workshops"
-                    onClick={() => setWorkshopsDropdownOpen(false)}
-                    className="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-[#eaedff] hover:text-[#006398] transition-colors border-t border-slate-100"
-                  >
-                    <div className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                      <Sparkles className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="font-bold text-[#0B192C]">My Workshops</div>
-                      <div className="text-[10px] text-emerald-700 font-medium">Registered Program Workshops</div>
-                    </div>
-                  </Link>
+                    <Link
+                      to="/participant/workshops"
+                      onClick={() => setWorkshopsDropdownOpen(false)}
+                      className="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-[#eaedff] hover:text-[#006398] transition-colors border-t border-slate-100"
+                    >
+                      <div className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                        <Sparkles className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <div className="font-bold text-[#0B192C]">My Workshops</div>
+                        <div className="text-[10px] text-emerald-700 font-medium">Registered Program Workshops</div>
+                      </div>
+                    </Link>
+                  </div>
                 </div>
               )}
             </div>
@@ -671,8 +696,7 @@ export default function Navbar() {
             <button
               onClick={handleProgramsClick}
               className={`block w-full text-left px-3 py-2 rounded-md text-base font-semibold transition-colors ${
-                location.pathname.startsWith('/programs') ||
-                location.pathname === '/participant/programs'
+                isProgramRoute
                   ? 'bg-[#eaedff] text-[#006398]'
                   : 'text-[#44474c] hover:bg-[#eaedff]'
               }`}
@@ -706,8 +730,7 @@ export default function Navbar() {
             <button
               onClick={handleWorkshopsClick}
               className={`block w-full text-left px-3 py-2 rounded-md text-base font-semibold transition-colors ${
-                location.pathname.startsWith('/workshops') ||
-                location.pathname === '/participant/workshops'
+                isWorkshopRoute
                   ? 'bg-[#eaedff] text-[#006398]'
                   : 'text-[#44474c] hover:bg-[#eaedff]'
               }`}

@@ -7,6 +7,59 @@ import { parsePagination } from '../../../common/pagination.js';
 
 const isDbConnected = () => mongoose.connection.readyState === 1;
 
+const parseTextList = (value) => {
+  if (Array.isArray(value)) {
+    return value.map((item) => String(item).trim()).filter(Boolean);
+  }
+  if (typeof value === 'string') {
+    return value
+      .split(/[\n,]+/)
+      .map((item) => item.trim())
+      .filter(Boolean);
+  }
+  return [];
+};
+
+const normalizeFacilitators = (rawFacilitators, fallbackName = '', fallbackDesignation = '', fallbackAvatar = '') => {
+  let list = rawFacilitators;
+  if (typeof rawFacilitators === 'string') {
+    try {
+      const parsed = JSON.parse(rawFacilitators);
+      list = Array.isArray(parsed) ? parsed : [];
+    } catch {
+      list = [];
+    }
+  }
+
+  const normalized = Array.isArray(list)
+    ? list
+        .map((item, idx) => ({
+          name: String(item?.name || '').trim().replace(/,+\s*$/, ''),
+          designation: String(item?.designation ?? item?.description ?? '').trim(),
+          role: String(item?.role || (idx === 0 ? 'Session Lead' : 'Facilitator')).trim() || 'Facilitator',
+          avatar: String(item?.avatar || '').trim(),
+        }))
+        .filter((item) => item.name.length > 0)
+    : [];
+
+  if (normalized.length === 0 && String(fallbackName || '').trim()) {
+    normalized.push({
+      name: String(fallbackName).trim().replace(/,+\s*$/, ''),
+      designation: String(fallbackDesignation || '').trim(),
+      role: 'Session Lead',
+      avatar: String(fallbackAvatar || '').trim(),
+    });
+  }
+
+  const primary = normalized[0] || { name: '', designation: '', avatar: '' };
+  return {
+    facilitators: normalized,
+    speakerName: normalized.map((f) => f.name).join(', '),
+    speakerDescription: primary.designation,
+    speakerAvatar: primary.avatar,
+  };
+};
+
 // @desc    Get all workshops
 export const getWorkshops = async (req, res, next) => {
   try {
@@ -122,6 +175,7 @@ export const createWorkshop = async (req, res, next) => {
       speakerName,
       speakerDescription,
       speakerAvatar,
+      facilitators,
       topicsCovered,
       learningOutcomes,
       additionalInstructions,
@@ -129,6 +183,13 @@ export const createWorkshop = async (req, res, next) => {
       capacity,
       coverImage,
     } = req.body;
+
+    const normalizedSpeaker = normalizeFacilitators(
+      facilitators,
+      speakerName,
+      speakerDescription,
+      speakerAvatar
+    );
 
     const slug = title
       .toLowerCase()
@@ -158,19 +219,12 @@ export const createWorkshop = async (req, res, next) => {
         venue: venue || 'TRACE Expert City, Bay 05, Maradana',
         isOnline: Boolean(isOnline),
         meetingLink: meetingLink || '',
-        speakerName,
-        speakerDescription: speakerDescription || '',
-        speakerAvatar: speakerAvatar || '',
-        topicsCovered: Array.isArray(topicsCovered)
-          ? topicsCovered
-          : typeof topicsCovered === 'string'
-          ? topicsCovered.split(',').map((t) => t.trim())
-          : [],
-        learningOutcomes: Array.isArray(learningOutcomes)
-          ? learningOutcomes
-          : typeof learningOutcomes === 'string'
-          ? learningOutcomes.split(',').map((t) => t.trim())
-          : [],
+        speakerName: normalizedSpeaker.speakerName,
+        speakerDescription: normalizedSpeaker.speakerDescription,
+        speakerAvatar: normalizedSpeaker.speakerAvatar,
+        facilitators: normalizedSpeaker.facilitators,
+        topicsCovered: parseTextList(topicsCovered),
+        learningOutcomes: parseTextList(learningOutcomes),
         additionalInstructions: additionalInstructions || '',
         status: status || 'Upcoming',
         capacity: capacity || 50,
@@ -204,19 +258,12 @@ export const createWorkshop = async (req, res, next) => {
       venue: venue || 'TRACE Expert City, Bay 05, Maradana',
       isOnline: Boolean(isOnline),
       meetingLink: meetingLink || '',
-      speakerName,
-      speakerDescription: speakerDescription || '',
-      speakerAvatar: speakerAvatar || '',
-      topicsCovered: Array.isArray(topicsCovered)
-        ? topicsCovered
-        : typeof topicsCovered === 'string'
-        ? topicsCovered.split(',').map((t) => t.trim())
-        : [],
-      learningOutcomes: Array.isArray(learningOutcomes)
-        ? learningOutcomes
-        : typeof learningOutcomes === 'string'
-        ? learningOutcomes.split(',').map((t) => t.trim())
-        : [],
+      speakerName: normalizedSpeaker.speakerName,
+      speakerDescription: normalizedSpeaker.speakerDescription,
+      speakerAvatar: normalizedSpeaker.speakerAvatar,
+      facilitators: normalizedSpeaker.facilitators,
+      topicsCovered: parseTextList(topicsCovered),
+      learningOutcomes: parseTextList(learningOutcomes),
       additionalInstructions: additionalInstructions || '',
       status: status || 'Upcoming',
       capacity: capacity || 50,
@@ -249,18 +296,30 @@ export const updateWorkshop = async (req, res, next) => {
     delete updateData.createdAt;
     delete updateData.updatedAt;
 
-    if (typeof updateData.topicsCovered === 'string') {
-      updateData.topicsCovered = updateData.topicsCovered
-        .split(/[\n,]+/)
-        .map((t) => t.trim())
-        .filter(Boolean);
+    if (updateData.topicsCovered !== undefined) {
+      updateData.topicsCovered = parseTextList(updateData.topicsCovered);
     }
 
-    if (typeof updateData.learningOutcomes === 'string') {
-      updateData.learningOutcomes = updateData.learningOutcomes
-        .split(/[\n,]+/)
-        .map((t) => t.trim())
-        .filter(Boolean);
+    if (updateData.learningOutcomes !== undefined) {
+      updateData.learningOutcomes = parseTextList(updateData.learningOutcomes);
+    }
+
+    if (
+      updateData.facilitators !== undefined ||
+      updateData.speakerName !== undefined ||
+      updateData.speakerDescription !== undefined ||
+      updateData.speakerAvatar !== undefined
+    ) {
+      const normalizedSpeaker = normalizeFacilitators(
+        updateData.facilitators,
+        updateData.speakerName,
+        updateData.speakerDescription,
+        updateData.speakerAvatar
+      );
+      updateData.facilitators = normalizedSpeaker.facilitators;
+      updateData.speakerName = normalizedSpeaker.speakerName;
+      updateData.speakerDescription = normalizedSpeaker.speakerDescription;
+      updateData.speakerAvatar = normalizedSpeaker.speakerAvatar;
     }
 
     if (updateData.capacity === '' || updateData.capacity === null || updateData.capacity === undefined) {
