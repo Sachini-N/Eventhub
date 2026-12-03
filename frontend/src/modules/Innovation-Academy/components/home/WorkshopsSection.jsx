@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Calendar, ArrowRight, Video, MapPin, Clock, User } from 'lucide-react';
 import { formatImageUrl, handleImageError } from '../../utils/imageUrl';
+import { getWorkshopFacilitators } from '../../services/api';
 
 export default function WorkshopsSection({ workshops = [] }) {
   const [selectedFilter, setSelectedFilter] = useState('all');
@@ -46,10 +47,10 @@ export default function WorkshopsSection({ workshops = [] }) {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div>
-            <span className="inline-block px-3.5 py-1 rounded-full bg-[#e8f1fd] text-xs font-extrabold uppercase tracking-wider text-[#006398] mb-3">
+            <span className="inline-block px-3.5 py-1.5 rounded-full bg-[#e8f1fd] text-[11px] font-extrabold uppercase tracking-wider text-[#006398] mb-3">
               WEEKLY ACTIVITY HUB
             </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0B192C] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0B192C] tracking-tight leading-[1.15]">
               Upcoming Innovation Workshops
             </h2>
           </div>
@@ -206,20 +207,41 @@ export default function WorkshopsSection({ workshops = [] }) {
                     </div>
 
                     {/* Facilitator / Speaker Row */}
-                    {w.speakerName && (
-                      <div className="flex items-center gap-2.5 text-slate-600">
-                        <div className="w-6 h-6 rounded-md bg-purple-50 text-purple-700 flex items-center justify-center shrink-0">
-                          <User className="w-3.5 h-3.5" />
+                    {(() => {
+                      const facilitators = getWorkshopFacilitators(w);
+                      if (facilitators.length === 0) return null;
+                      return (
+                        <div className="flex items-start gap-2.5 text-slate-600">
+                          <div className="w-6 h-6 rounded-md bg-purple-50 text-purple-700 flex items-center justify-center shrink-0 mt-0.5">
+                            <User className="w-3.5 h-3.5" />
+                          </div>
+                          <div className="min-w-0 leading-snug">
+                            {facilitators.length === 1 ? (
+                              <>
+                                <span className="text-slate-400 text-[11px] mr-1">Facilitator:</span>
+                                <span className="font-semibold text-slate-800">{facilitators[0].name}</span>
+                                {facilitators[0].designation && (
+                                  <span className="text-slate-400 text-[11px] ml-1">
+                                    ({facilitators[0].designation})
+                                  </span>
+                                )}
+                              </>
+                            ) : (
+                              <>
+                                <span className="text-slate-400 text-[11px] block mb-0.5">Facilitators:</span>
+                                <div className="space-y-0.5">
+                                  {facilitators.map((fac, fIdx) => (
+                                    <div key={fIdx} className="font-semibold text-slate-800 text-xs">
+                                      {fac.name}
+                                    </div>
+                                  ))}
+                                </div>
+                              </>
+                            )}
+                          </div>
                         </div>
-                        <span className="truncate">
-                          <span className="text-slate-400 text-[11px] mr-1">Facilitator:</span>
-                          <span className="font-semibold text-slate-800">{w.speakerName}</span>
-                          {w.speakerDescription && (
-                            <span className="text-slate-400 text-[11px] ml-1">({w.speakerDescription})</span>
-                          )}
-                        </span>
-                      </div>
-                    )}
+                      );
+                    })()}
                   </div>
                 </div>
 

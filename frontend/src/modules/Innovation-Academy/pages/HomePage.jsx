@@ -223,8 +223,8 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#faf8ff]">
-      {/* 1. Header / Navigation */}
-      <Navbar />
+      {/* 1. Header / Navigation (transparent over hero at top, frosted white on scroll) */}
+      <Navbar overlayHero />
 
       <main className="flex-1">
         {/* 2. Hero Section */}
@@ -246,21 +246,19 @@ export default function HomePage() {
 
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             {/* Centered Header Lockup */}
-            <div className="text-center max-w-2xl mx-auto">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#dbe7fb] shadow-2xs text-[11px] font-extrabold uppercase tracking-wider text-[#006398]">
+            <div className="text-center max-w-4xl mx-auto">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#dbe7fb] shadow-2xs text-[11px] font-extrabold uppercase tracking-wider text-[#006398]">
                 <GraduationCap className="w-3.5 h-3.5 text-[#006398] shrink-0" />
                 <span>ACADEMY SHOWCASE &amp; IMMERSION</span>
               </div>
 
-              <h2 className="mt-5 text-3xl sm:text-5xl font-extrabold text-[#0B192C] tracking-tight leading-[1.15]">
-                Welcome to <span className="text-[#006398]">TRACE Innovation Academy</span>{' '}
-                <br className="hidden sm:inline" />
-
+              <h2 className="mt-5 text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0B192C] tracking-tight leading-[1.15] lg:whitespace-nowrap">
+                Welcome to <span className="text-[#006398]">TRACE Innovation Academy</span>
               </h2>
 
-              <p className="mt-4 text-xs sm:text-base text-slate-600 leading-relaxed">
+              <p className="mt-4 max-w-2xl mx-auto text-sm sm:text-base text-slate-600 leading-relaxed">
                 Sri Lanka&apos;s leading hands-on frontier tech academy empowering innovators,
-                researchers through  venture acceleration and advanced
+                researchers through venture acceleration and advanced
                 fabrication masterclasses.
               </p>
             </div>

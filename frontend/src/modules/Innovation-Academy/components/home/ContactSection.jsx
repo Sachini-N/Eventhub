@@ -89,17 +89,17 @@ export default function ContactSection() {
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
               {/* Pill Badge */}
-              <span className="inline-block px-3.5 py-1 rounded-full bg-[#e0f2fe] text-[#006398] text-[11px] font-extrabold uppercase tracking-wider mb-3.5">
+              <span className="inline-block px-3.5 py-1.5 rounded-full bg-[#e0f2fe] text-[#006398] text-[11px] font-extrabold uppercase tracking-wider mb-3.5">
                 GET IN TOUCH
               </span>
 
               {/* Title */}
-              <h2 className="text-3xl sm:text-5xl font-extrabold text-[#0B192C] tracking-tight mb-3.5">
+              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0B192C] tracking-tight leading-[1.15] mb-3.5">
                 Let's Connect
               </h2>
 
               {/* Description */}
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-8 max-w-md">
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-8 max-w-md">
                 Have inquiries about admissions, curriculum tracks, or corporate sponsorship? Our
                 innovation secretariat is here to help.
               </p>

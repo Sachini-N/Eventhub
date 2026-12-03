@@ -5,6 +5,7 @@ import logger from '../../common/logger.js';
 import authRoutes from './routes/authRoutes.js';
 import programRoutes from './routes/programRoutes.js';
 import workshopRoutes from './routes/workshopRoutes.js';
+import facilitatorRoutes from './routes/facilitatorRoutes.js';
 import registrationRoutes from './routes/registrationRoutes.js';
 import visitRoutes from './routes/visitRoutes.js';
 import contactRoutes from './routes/contactRoutes.js';
@@ -81,6 +82,7 @@ const publicCache = (req, res, next) => {
 router.use('/auth', authRoutes);
 router.use('/programs', publicCache, programRoutes);
 router.use('/workshops', publicCache, workshopRoutes);
+router.use('/facilitators', publicCache, facilitatorRoutes);
 router.use('/registrations', registrationRoutes);
 router.use('/visits', visitRoutes);
 router.use('/contact', contactRoutes);

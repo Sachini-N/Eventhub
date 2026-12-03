@@ -14,6 +14,7 @@ const ProgramsPage = lazy(() => import('./pages/ProgramsPage'));
 const ProgramDetailPage = lazy(() => import('./pages/ProgramDetailPage'));
 const WorkshopsPage = lazy(() => import('./pages/WorkshopsPage'));
 const WorkshopDetailPage = lazy(() => import('./pages/WorkshopDetailPage'));
+const FacilitatorsPage = lazy(() => import('./pages/FacilitatorsPage'));
 const IndustryVisitsPage = lazy(() => import('./pages/IndustryVisitsPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const LoginPage = lazy(() => import('./pages/LoginPage'));
@@ -31,6 +32,7 @@ const AdminLayout = lazy(() => import('./components/admin/AdminLayout'));
 const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
 const AdminPrograms = lazy(() => import('./pages/admin/AdminPrograms'));
 const AdminWorkshops = lazy(() => import('./pages/admin/AdminWorkshops'));
+const AdminFacilitators = lazy(() => import('./pages/admin/AdminFacilitators'));
 const AdminRegistrations = lazy(() => import('./pages/admin/AdminRegistrations'));
 const AdminParticipants = lazy(() => import('./pages/admin/AdminParticipants'));
 const AdminContactMessages = lazy(() => import('./pages/admin/AdminContactMessages'));
@@ -94,6 +96,8 @@ export default function App() {
                 path="/programs/:programSlug/workshops/:workshopSlug"
                 element={<WorkshopDetailPage />}
               />
+              <Route path="/facilitators" element={<FacilitatorsPage />} />
+              <Route path="/facilitator" element={<Navigate to="/facilitators" replace />} />
               <Route path="/industry-visits" element={<IndustryVisitsPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/login" element={<LoginPage />} />
@@ -128,6 +132,7 @@ export default function App() {
                 <Route index element={<AdminDashboard />} />
                 <Route path="programs" element={<AdminPrograms />} />
                 <Route path="workshops" element={<AdminWorkshops />} />
+                <Route path="facilitators" element={<AdminFacilitators />} />
                 <Route path="registrations" element={<AdminRegistrations />} />
                 <Route path="participants" element={<AdminParticipants />} />
                 <Route path="visits" element={<Navigate to="/admin" replace />} />

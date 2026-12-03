@@ -1,5 +1,31 @@
 import mongoose from 'mongoose';
 
+const facilitatorSchema = new mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    designation: {
+      type: String,
+      default: '',
+      trim: true,
+    },
+    role: {
+      type: String,
+      default: 'Session Lead',
+      trim: true,
+    },
+    avatar: {
+      type: String,
+      default: '',
+      trim: true,
+    },
+  },
+  { _id: false }
+);
+
 const workshopSchema = new mongoose.Schema(
   {
     title: {
@@ -60,7 +86,8 @@ const workshopSchema = new mongoose.Schema(
     },
     speakerName: {
       type: String,
-      required: [true, 'Please provide speaker name'],
+      default: '',
+      trim: true,
     },
     speakerDescription: {
       type: String,
@@ -69,6 +96,10 @@ const workshopSchema = new mongoose.Schema(
     speakerAvatar: {
       type: String,
       default: '',
+    },
+    facilitators: {
+      type: [facilitatorSchema],
+      default: [],
     },
     topicsCovered: {
       type: [String],
