@@ -20,8 +20,9 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 
-export default function Navbar() {
+export default function Navbar({ overlayHero = false }) {
   const { user, isAuthenticated, isAdmin, logout, openLoginModal, openRegisterModal } = useAuth();
+  const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [programsDropdownOpen, setProgramsDropdownOpen] = useState(false);
@@ -136,6 +137,19 @@ export default function Navbar() {
     navigate(target);
   };
 
+  useEffect(() => {
+    if (!overlayHero) {
+      setScrolled(false);
+      return;
+    }
+    const handleScroll = () => setScrolled(window.scrollY > 40);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [overlayHero]);
+
+  const isTransparent = overlayHero && !scrolled && !mobileMenuOpen;
+
   const isWorkshopRoute =
     location.pathname.startsWith('/workshops') ||
     location.pathname.includes('/workshops/') ||
@@ -170,13 +184,21 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-2xs transition-all">
+    <header
+      className={`${
+        overlayHero ? 'fixed top-0 inset-x-0' : 'sticky top-0'
+      } z-50 transition-all duration-300 ${
+        isTransparent
+          ? 'bg-gradient-to-b from-[#071322]/75 via-[#071322]/35 to-transparent border-b border-transparent'
+          : 'bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-2xs'
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           {/* Logo Lockup */}
           <Link to="/" className="flex items-center group py-2">
             <img
-              src="/innovation-academy/trace-logo.png"
+              src={isTransparent ? '/innovation-academy/trace-logo-white.png' : '/innovation-academy/trace-logo.png'}
               alt="TRACE Innovation Academy - Powered by T2T"
               className="h-10 sm:h-12 w-auto object-contain transition-transform group-hover:scale-[1.02]"
               loading="lazy" decoding="async"
@@ -188,7 +210,11 @@ export default function Navbar() {
             <button
               onClick={() => handleNavClick('/')}
               className={`text-[14px] font-semibold transition-colors cursor-pointer ${
-                location.pathname === '/' && !location.hash
+                isTransparent
+                  ? location.pathname === '/' && !location.hash
+                    ? 'text-sky-300'
+                    : 'text-white/90 hover:text-sky-300'
+                  : location.pathname === '/' && !location.hash
                   ? 'text-[#006398]'
                   : 'text-[#131b2e] hover:text-[#006398]'
               }`}
@@ -213,7 +239,11 @@ export default function Navbar() {
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                   className={`text-[14px] font-semibold transition-colors py-2 cursor-pointer ${
-                    isProgramRoute
+                    isTransparent
+                      ? isProgramRoute
+                        ? 'text-sky-300'
+                        : 'text-white/90 hover:text-sky-300'
+                      : isProgramRoute
                       ? 'text-[#006398]'
                       : 'text-[#44474c] hover:text-[#006398]'
                   }`}
@@ -227,7 +257,9 @@ export default function Navbar() {
                       e.stopPropagation();
                       setProgramsDropdownOpen(!programsDropdownOpen);
                     }}
-                    className="p-1 -ml-0.5 text-slate-400 hover:text-[#006398] transition-colors cursor-pointer"
+                    className={`p-1 -ml-0.5 transition-colors cursor-pointer ${
+                      isTransparent ? 'text-white/70 hover:text-sky-300' : 'text-slate-400 hover:text-[#006398]'
+                    }`}
                     aria-label="Toggle programs menu"
                   >
                     <ChevronDown
@@ -291,7 +323,11 @@ export default function Navbar() {
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                   className={`text-[14px] font-semibold transition-colors py-2 cursor-pointer ${
-                    isWorkshopRoute
+                    isTransparent
+                      ? isWorkshopRoute
+                        ? 'text-sky-300'
+                        : 'text-white/90 hover:text-sky-300'
+                      : isWorkshopRoute
                       ? 'text-[#006398]'
                       : 'text-[#44474c] hover:text-[#006398]'
                   }`}
@@ -305,7 +341,9 @@ export default function Navbar() {
                       e.stopPropagation();
                       setWorkshopsDropdownOpen(!workshopsDropdownOpen);
                     }}
-                    className="p-1 -ml-0.5 text-slate-400 hover:text-[#006398] transition-colors cursor-pointer"
+                    className={`p-1 -ml-0.5 transition-colors cursor-pointer ${
+                      isTransparent ? 'text-white/70 hover:text-sky-300' : 'text-slate-400 hover:text-[#006398]'
+                    }`}
                     aria-label="Toggle workshops menu"
                   >
                     <ChevronDown
@@ -361,7 +399,11 @@ export default function Navbar() {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               className={`text-[14px] font-semibold transition-colors py-2 cursor-pointer ${
-                location.pathname.startsWith('/facilitators')
+                isTransparent
+                  ? location.pathname.startsWith('/facilitators')
+                    ? 'text-sky-300'
+                    : 'text-white/90 hover:text-sky-300'
+                  : location.pathname.startsWith('/facilitators')
                   ? 'text-[#006398]'
                   : 'text-[#44474c] hover:text-[#006398]'
               }`}
@@ -372,7 +414,11 @@ export default function Navbar() {
             <button
               onClick={() => handleNavClick('/contact')}
               className={`text-[14px] font-semibold transition-colors cursor-pointer ${
-                location.pathname === '/contact'
+                isTransparent
+                  ? location.pathname === '/contact'
+                    ? 'text-sky-300'
+                    : 'text-white/90 hover:text-sky-300'
+                  : location.pathname === '/contact'
                   ? 'text-[#006398]'
                   : 'text-[#44474c] hover:text-[#006398]'
               }`}
@@ -390,7 +436,11 @@ export default function Navbar() {
                   <button
                     type="button"
                     onClick={() => setNotificationsOpen(!notificationsOpen)}
-                    className="relative p-2 rounded-full border border-slate-200 hover:border-[#006398] bg-white hover:bg-slate-50 transition-all text-slate-600 hover:text-[#006398] cursor-pointer"
+                    className={`relative p-2 rounded-full border transition-all cursor-pointer ${
+                      isTransparent
+                        ? 'border-white/25 bg-white/15 hover:bg-white/25 text-white backdrop-blur-md'
+                        : 'border-slate-200 hover:border-[#006398] bg-white hover:bg-slate-50 text-slate-600 hover:text-[#006398]'
+                    }`}
                     aria-label="View notifications"
                     title="Notifications & Admin Replies"
                   >
@@ -639,7 +689,9 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={openLoginModal}
-                  className="px-4 py-2 text-sm font-semibold text-[#0B192C] hover:text-[#006398] transition-colors cursor-pointer"
+                  className={`px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
+                    isTransparent ? 'text-white/95 hover:text-sky-300' : 'text-[#0B192C] hover:text-[#006398]'
+                  }`}
                 >
                   Login
                 </button>
@@ -663,7 +715,11 @@ export default function Navbar() {
                   setMobileMenuOpen(false);
                   navigate('/participant/notifications');
                 }}
-                className="relative p-2 rounded-full border border-slate-200 hover:border-[#006398] bg-white text-slate-600 transition-colors cursor-pointer"
+                className={`relative p-2 rounded-full border transition-colors cursor-pointer ${
+                  isTransparent
+                    ? 'border-white/25 bg-white/15 text-white backdrop-blur-md'
+                    : 'border-slate-200 hover:border-[#006398] bg-white text-slate-600'
+                }`}
                 aria-label="View notifications"
                 title="Notifications"
               >
@@ -678,7 +734,9 @@ export default function Navbar() {
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2.5 rounded-xl text-[#131b2e] hover:bg-[#eaedff] transition-colors cursor-pointer"
+              className={`p-2.5 rounded-xl transition-colors cursor-pointer ${
+                isTransparent ? 'text-white hover:bg-white/15' : 'text-[#131b2e] hover:bg-[#eaedff]'
+              }`}
               aria-label="Toggle Navigation"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}

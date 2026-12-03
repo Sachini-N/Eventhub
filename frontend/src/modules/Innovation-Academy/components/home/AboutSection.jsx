@@ -36,7 +36,7 @@ export default function AboutSection() {
           {/* Right Column: About Details, Vision & Mission (6 cols) */}
           <div className="lg:col-span-6 flex flex-col gap-6 lg:pl-2">
             {/* Pill Tag Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e8f1fd] text-xs font-extrabold uppercase tracking-wider text-[#006398] w-fit shadow-2xs">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e8f1fd] text-[11px] font-extrabold uppercase tracking-wider text-[#006398] w-fit shadow-2xs">
               ABOUT TRACE SRI LANKA
             </div>
 

@@ -63,13 +63,13 @@ export default function ProgramsSection({ programs = [] }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
-          <span className="inline-block px-3.5 py-1 rounded-full bg-[#e8f1fd] text-xs font-extrabold uppercase tracking-wider text-[#006398] mb-3">
+          <span className="inline-block px-3.5 py-1.5 rounded-full bg-[#e8f1fd] text-[11px] font-extrabold uppercase tracking-wider text-[#006398] mb-3">
             STRUCTURED LEARNING PATHS
           </span>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0B192C] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0B192C] tracking-tight leading-[1.15]">
             Innovation Programs
           </h2>
-          <p className="text-xs sm:text-base text-slate-600 mt-2">
+          <p className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
             Directly aligned with Sri Lanka's growing and startup ecosystems.
           </p>
         </div>

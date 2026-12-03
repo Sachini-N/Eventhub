@@ -47,10 +47,10 @@ export default function WorkshopsSection({ workshops = [] }) {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div>
-            <span className="inline-block px-3.5 py-1 rounded-full bg-[#e8f1fd] text-xs font-extrabold uppercase tracking-wider text-[#006398] mb-3">
+            <span className="inline-block px-3.5 py-1.5 rounded-full bg-[#e8f1fd] text-[11px] font-extrabold uppercase tracking-wider text-[#006398] mb-3">
               WEEKLY ACTIVITY HUB
             </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0B192C] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0B192C] tracking-tight leading-[1.15]">
               Upcoming Innovation Workshops
             </h2>
           </div>

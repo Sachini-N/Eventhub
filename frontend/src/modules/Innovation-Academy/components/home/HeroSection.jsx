@@ -1,149 +1,57 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, ArrowRight } from 'lucide-react';
 
 export default function HeroSection() {
   return (
-    <div className="relative overflow-hidden border-b border-[#e2e8f0]">
-      {/* ========================================================
-          MOBILE HERO VIEW (< lg)
-          Text Directly Over High-Res Photo with Cinematic Contrast Scrim
-          ======================================================== */}
-      <section className="relative block lg:hidden min-h-[620px] sm:min-h-[660px] flex items-center justify-center bg-[#071322] overflow-hidden">
-        {/* Full Background Photo (Brighter and More Visible) */}
-        <div className="absolute inset-0 w-full h-full z-0 overflow-hidden">
-          <img
-            src="/innovation-academy/hero-innovation.jpg"
-            alt="TRACE Sri Lanka Innovation Academy"
-            className="w-full h-full object-cover object-center select-none brightness-105 contrast-[1.02]"
-            loading="eager"
-            decoding="async"
-          />
-        </div>
+    <section className="relative flex items-center justify-center min-h-[580px] sm:min-h-[650px] lg:min-h-[700px] xl:min-h-[760px] bg-[#071322] overflow-hidden border-b border-[#e2e8f0]">
+      {/* Full-Width Group Photo */}
+      <img
+        src="/innovation-academy/Untitled design (44).png"
+        alt="TRACE Sri Lanka Innovation Academy"
+        className="absolute inset-0 w-full h-full object-cover object-[center_28%] select-none z-0"
+        loading="eager"
+        decoding="async"
+      />
 
-        {/* Balanced Translucent Scrim (Shows Photo Vibrantly while Keeping Text Sharp) */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#071322]/65 via-[#0B192C]/38 to-[#071322]/78 z-10 pointer-events-none"></div>
+      {/* Balanced Contrast Scrims (Keeps group clear & centered text crisp) */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#071322]/75 via-[#071322]/45 to-[#071322]/85 z-10 pointer-events-none" />
+      <div
+        className="absolute inset-0 z-10 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(circle at center, rgba(7, 19, 34, 0.55) 0%, rgba(7, 19, 34, 0.15) 70%, rgba(7, 19, 34, 0.45) 100%)',
+        }}
+      />
 
-        {/* Foreground Content on Mobile */}
-        <div className="relative z-20 w-full max-w-xl mx-auto px-5 py-12 sm:py-16 flex flex-col items-start gap-5">
-          {/* Tag Pill */}
-          <div className="inline-flex max-w-full items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/75 border border-white/20 text-sky-200 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider backdrop-blur-md shadow-md">
-            <Sparkles className="w-3.5 h-3.5 text-sky-300 shrink-0" />
-            <span className="truncate">TRACE INNOVATION ACADEMY • POWERED BY T2T</span>
-          </div>
+      {/* Centered Hero Copy & Pill Buttons */}
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full relative z-20 pt-24 pb-16 sm:pb-20">
+        <div className="max-w-3xl mx-auto flex flex-col items-center text-center gap-5 sm:gap-6">
+          <h1 className="text-4xl sm:text-5xl lg:text-[56px] xl:text-[60px] font-black text-white leading-[1.16] tracking-normal drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]">
+            Inspiring Innovation <br />
+            Across Sri Lanka
+          </h1>
 
-          {/* Main Headline */}
-          <div className="space-y-2">
-            <h1 className="text-3xl sm:text-4xl font-black text-white leading-tight tracking-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
-              Inspiring Innovation <br />
-              <span className="text-[#38bdf8] drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">Across Sri Lanka</span>
-            </h1>
-
-          </div>
-
-          {/* Paragraph Description */}
-          <p className="text-xs sm:text-sm text-white font-medium leading-relaxed drop-shadow-[0_1px_5px_rgba(0,0,0,0.95)]">
+          <p className="text-base sm:text-lg text-slate-100 leading-relaxed tracking-[0.01em] max-w-2xl drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
             Empowering Creative Minds to Transform Innovative Ideas into Sustainable Business Models
             through hands-on prototyping, human-centered design, and high-growth incubation.
           </p>
 
-          {/* CTA Buttons */}
-          <div className="pt-2 w-full flex flex-col sm:flex-row gap-3">
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
             <a
               href="#showcase"
-              className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#006398] hover:bg-[#0284c7] text-white font-extrabold text-xs uppercase tracking-wider shadow-xl shadow-black/50 border border-sky-400/30 transition-all text-center"
+              className="px-8 py-4 rounded-full bg-[#006398] hover:bg-[#0284c7] text-white font-extrabold text-xs sm:text-[13px] uppercase tracking-wider shadow-lg shadow-black/40 transition-all hover:-translate-y-0.5"
             >
-              <span>EXPLORE INNOVATION</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              EXPLORE INNOVATION
             </a>
             <Link
               to="/programs"
-              className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md text-white font-extrabold text-xs uppercase tracking-wider shadow-xl shadow-black/40 border border-white/30 transition-all text-center"
+              className="px-8 py-4 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md text-white border border-white/35 font-extrabold text-xs sm:text-[13px] uppercase tracking-wider shadow-lg shadow-black/30 transition-all hover:-translate-y-0.5"
             >
-              <span>EXPLORE PROGRAMS</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              EXPLORE PROGRAMS
             </Link>
           </div>
-
-          {/* Bottom Atmosphere Pill */}
-          <div className="pt-2 flex items-center gap-2 text-[11px] font-bold text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>National Deep-Tech &amp; Startup Ecosystem Hub</span>
-          </div>
         </div>
-      </section>
-
-      {/* ========================================================
-          DESKTOP HERO VIEW (>= lg)
-          Split Screen with S-Curve Wave Mask
-          ======================================================== */}
-      <section className="hidden lg:flex relative min-h-[660px] xl:min-h-[720px] items-center bg-white">
-        {/* Right Side: Clean High-Tech Lab Photo */}
-        <div className="absolute top-0 right-0 w-[68%] h-full overflow-hidden z-0">
-          <img
-            src="/innovation-academy/hero-innovation.jpg"
-            alt="TRACE Sri Lanka Innovation Academy"
-            className="w-full h-full object-cover object-right select-none"
-            loading="eager"
-            decoding="async"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none"></div>
-        </div>
-
-        {/* Organic S-Curve Wave SVG Mask */}
-        <div className="absolute inset-0 w-full h-full pointer-events-none z-10">
-          <svg
-            className="w-full h-full"
-            viewBox="0 0 1000 600"
-            preserveAspectRatio="none"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M 0 0 L 425 0 C 410 130 445 240 480 330 C 515 420 550 510 585 600 L 0 600 Z"
-              fill="#ffffff"
-            />
-          </svg>
-        </div>
-
-        {/* Left Side Content */}
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 w-full relative z-20 py-24">
-          <div className="max-w-[460px] xl:max-w-[500px] flex flex-col items-start gap-5">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e8f1fd] border border-[#d0e2fc] text-[11px] font-extrabold uppercase tracking-wider text-[#006398] shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 text-[#006398]" />
-              <span>TRACE INNOVATION ACADEMY • POWERED BY T2T</span>
-            </div>
-
-            <div className="space-y-1.5">
-              <h1 className="text-4xl lg:text-[48px] font-extrabold text-[#0B192C] leading-[1.12] tracking-tight">
-                Inspiring Innovation <br />
-                <span className="text-[#006398]">Across Sri Lanka</span>
-              </h1>
-
-            </div>
-
-            <p className="text-base text-slate-600 leading-relaxed">
-              Empowering Creative Minds to Transform Innovative Ideas into Sustainable Business Models
-              through hands-on prototyping, human-centered design, and high-growth incubation.
-            </p>
-
-            <div className="pt-3 flex flex-wrap items-center gap-3">
-              <a
-                href="#showcase"
-                className="inline-block px-7 py-3 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white font-extrabold text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5"
-              >
-                EXPLORE INNOVATION
-              </a>
-              <Link
-                to="/programs"
-                className="inline-block px-7 py-3 rounded-lg bg-white hover:bg-[#e8f1fd] text-[#006398] border border-[#006398]/30 hover:border-[#006398] font-extrabold text-xs uppercase tracking-wider shadow-sm hover:shadow-md transition-all hover:-translate-y-0.5"
-              >
-                EXPLORE PROGRAMS
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }
