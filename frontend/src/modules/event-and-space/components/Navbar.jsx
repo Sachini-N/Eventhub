@@ -40,9 +40,16 @@ export default function Navbar({
   return (
     <header className={`navbar ${isTransparent ? 'navbar-transparent' : 'navbar-solid'} ${isScrolled ? 'navbar-scrolled' : ''}`}>
       <div className="nav-container">
-        <div className="brand" onClick={() => { scrollToHero(); closeMobile(); }} style={{ display: 'flex', alignItems: 'center', cursor: 'pointer' }}>
+        <a
+          href="https://tracesrilanka.lk/"
+          className="brand"
+          onClick={closeMobile}
+          aria-label="TRACE Sri Lanka Main Website"
+          title="Go to TRACE Sri Lanka Main Website"
+          style={{ display: 'flex', alignItems: 'center', cursor: 'pointer', textDecoration: 'none' }}
+        >
           <img src={traceLogo} alt="TRACE SPACES" className="trace-logo-img" loading="eager" decoding="async" />
-        </div>
+        </a>
 
         {/* Mobile Hamburger Button */}
         <button

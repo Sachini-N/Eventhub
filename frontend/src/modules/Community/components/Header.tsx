@@ -8,14 +8,9 @@ export const Header: React.FC = () => {
           {/* Left Side: Brand Logo & Title */}
           <div className="flex items-center gap-3.5">
             <a
-              href="/community"
-              onClick={(e) => {
-                e.preventDefault();
-                if (window.location.hash) {
-                  window.history.replaceState(null, '', '/community');
-                }
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
+              href="https://tracesrilanka.lk/"
+              aria-label="TRACE Sri Lanka Main Website"
+              title="Go to TRACE Sri Lanka Main Website"
               className="flex items-center gap-3 group no-underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 rounded-lg p-1"
             >
               <div className="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center shadow-md border border-white/20 group-hover:scale-105 transition-transform duration-200">

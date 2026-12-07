@@ -1,0 +1,59 @@
+import React from 'react';
+import { X } from 'lucide-react';
+import { MemberAvatar } from './Visuals';
+
+export function ModalShell({ open, onClose, title, children }) {
+  if (!open) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+    >
+      <div
+        className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 relative"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close modal"
+          className="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+        >
+          <X className="w-4 h-4" />
+        </button>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+export function MemberModal({ member, onClose }) {
+  return (
+    <ModalShell open={Boolean(member)} onClose={onClose} title={member?.name || 'Member Details'}>
+      {member && (
+        <div className="text-center space-y-3 pt-2">
+          <MemberAvatar
+            name={member.name}
+            image={member.image}
+            initials={member.initials}
+            size="lg"
+          />
+          <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#0284C7]">
+            {member.groupTitle}
+          </p>
+          <h3 className="text-xl font-bold text-[#0F1E36]">{member.name}</h3>
+          <p className="text-sm text-slate-600">{member.role}</p>
+          <p className="text-xs text-slate-500 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-100">
+            Serving on TRACE Expert City’s leadership and stewardship network to advance
+            Sri Lanka’s technology exports, research ecosystems, and startup growth.
+          </p>
+        </div>
+      )}
+    </ModalShell>
+  );
+}
+
