@@ -1,0 +1,208 @@
+/* ==========================================================================
+   TRACE — Complete Brand Design Tokens & Typography System
+   Technologically Re-Awakening Culture of Excellence
+   Overarching Brand Statement: "The future is you."
+   ========================================================================== */
+
+/* --- Local Font Declarations: Space Grotesk (Headlines & Display) --- */
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('../assets/fonts/Space_Grotesk/SpaceGrotesk-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('../assets/fonts/Space_Grotesk/SpaceGrotesk-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('../assets/fonts/Space_Grotesk/SpaceGrotesk-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('../assets/fonts/Space_Grotesk/SpaceGrotesk-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('../assets/fonts/Space_Grotesk/SpaceGrotesk-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- Local Font Declarations: Manrope (Body & UI) --- */
+@font-face {
+  font-family: 'Manrope';
+  src: url('../assets/fonts/Manrope/Manrope-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('../assets/fonts/Manrope/Manrope-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('../assets/fonts/Manrope/Manrope-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('../assets/fonts/Manrope/Manrope-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('../assets/fonts/Manrope/Manrope-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('../assets/fonts/Manrope/Manrope-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* === Core Brand Colors === */
+  --trace-iris: #5E48F5;          /* Primary Hero — Accelerators & Incubators */
+  --trace-royal: #1126BC;         /* Primary Anchor — Education & Talent */
+  --trace-electric: #1128F1;      /* Logo Gradient Peak */
+  --trace-violet: #8745FF;        /* Secondary — Industry & Biz Transformation */
+  --trace-violet-deep: #37217D;   /* Deep Violet Accent */
+  --trace-mango: #49A92C;         /* Pillar — Connector Hub */
+  --trace-aanamalu: #F1F76E;      /* Pillar — Design & Creativity Center */
+
+  /* === Full Tints & Shades === */
+  /* Iris Purple Scale */
+  --trace-iris-50: #F2F0FF;
+  --trace-iris-100: #DEE2FC;
+  --trace-iris-300: #9FA8F9;
+  --trace-iris-500: #5E48F5;
+  --trace-iris-700: #402BD0;
+  --trace-iris-900: #302684;
+
+  /* Royal Blue Scale */
+  --trace-royal-50: #EEF3FE;
+  --trace-royal-100: #DBE8FD;
+  --trace-royal-300: #97B8F9;
+  --trace-royal-500: #1727E7;
+  --trace-royal-700: #1126BC;
+  --trace-royal-900: #182B97;
+
+  /* Bright Violet Scale */
+  --trace-violet-50: #F5F2FE;
+  --trace-violet-100: #ECE8FD;
+  --trace-violet-300: #C3B2FA;
+  --trace-violet-500: #8745FF;
+  --trace-violet-700: #6C25DA;
+  --trace-violet-900: #37217D;
+
+  /* Raw Mango Scale */
+  --trace-mango-50: #F0FAE9;
+  --trace-mango-100: #E2F4D5;
+  --trace-mango-300: #A3DD83;
+  --trace-mango-500: #49A92C;
+  --trace-mango-700: #3F6C2A;
+  --trace-mango-900: #2D4923;
+
+  /* Aanamalu Scale */
+  --trace-aanamalu-50: #FDFEE8;
+  --trace-aanamalu-100: #F5FBCB;
+  --trace-aanamalu-300: #F2F782;
+  --trace-aanamalu-500: #F1F76E;
+  --trace-aanamalu-700: #957E2B;
+  --trace-aanamalu-900: #695222;
+
+  /* Neutrals */
+  --trace-ink: #0B0D1F;
+  --trace-slate-900: #161932;
+  --trace-slate-700: #383D5C;
+  --trace-slate-500: #666C89;
+  --trace-slate-300: #CBD0E2;
+  --trace-slate-200: #E4E7F2;
+  --trace-slate-100: #F4F5FA;
+  --trace-white: #FFFFFF;
+
+  /* === Signature Gradients === */
+  --trace-grad-primary: linear-gradient(135deg, #1126BC 0%, #5E48F5 55%, #8745FF 100%);
+  --trace-grad-logo: linear-gradient(180deg, #1128F1 0%, #182B97 100%);
+  --trace-grad-hologram: linear-gradient(135deg, #1128F1 0%, #5E48F5 45%, #8F9CFF 100%);
+  --trace-grad-spectrum: linear-gradient(90deg, #49A92C 0%, #5E48F5 25%, #1126BC 50%, #8745FF 75%, #F1F76E 100%);
+  --trace-grad-dark: linear-gradient(135deg, #0B0D1F 0%, #182B97 60%, #37217D 100%);
+
+  /* === Typography === */
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* === Radii & Elevation === */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+  --shadow-sm: 0 2px 8px rgba(17, 38, 188, 0.06);
+  --shadow-md: 0 8px 28px rgba(17, 38, 188, 0.10);
+  --shadow-lg: 0 18px 48px rgba(11, 13, 31, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--trace-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* 5-Pillar Spectrum Bar */
+.trace-spectrum-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: 5px;
+  width: 100%;
+  overflow: hidden;
+}
+.trace-spectrum-bar span:nth-child(1) { background: var(--trace-mango); }
+.trace-spectrum-bar span:nth-child(2) { background: var(--trace-iris); }
+.trace-spectrum-bar span:nth-child(3) { background: var(--trace-royal); }
+.trace-spectrum-bar span:nth-child(4) { background: var(--trace-violet); }
+.trace-spectrum-bar span:nth-child(5) { background: var(--trace-aanamalu); }
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "brand": {
+    "name": "TRACE",
+    "fullName": "Technologically Re-Awakening Culture of Excellence",
+    "statement": "The future is you.",
+    "secondaryStatements": [
+      "Tomorrow is a dream away.",
+      "A spark today, a new world tomorrow.",
+      "Ecosystem where innovation thrives."
+    ],
+    "registration": "TRACE (G A 2803)",
+    "address": "Bay 06, TRACE Expert City, Maradana Road, Colombo 10, Sri Lanka",
+    "website": "https://www.trace.lk",
+    "email": "connect@trace.lk"
+  },
+  "colors": {
+    "core": {
+      "irisPurple": {
+        "hex": "#5E48F5",
+        "rgb": "94, 72, 245",
+        "cmyk": "72, 68, 0, 0",
+        "role": "Primary Brand Hero / Accelerators & Incubators",
+        "tints": ["#F2F0FF", "#DEE2FC", "#9FA8F9"],
+        "shades": ["#402BD0", "#302684"]
+      },
+      "royalBlue": {
+        "hex": "#1126BC",
+        "rgb": "17, 38, 188",
+        "cmyk": "100, 89, 0, 2",
+        "role": "Primary Anchor / Education & Talent",
+        "tints": ["#EEF3FE", "#DBE8FD", "#97B8F9"],
+        "shades": ["#1727E7", "#182B97"]
+      },
+      "brightViolet": {
+        "hex": "#8745FF",
+        "rgb": "135, 69, 255",
+        "cmyk": "59, 68, 0, 0",
+        "role": "Secondary Accent / Industry & Business Transformation",
+        "tints": ["#F5F2FE", "#ECE8FD", "#C3B2FA"],
+        "shades": ["#6C25DA", "#37217D"]
+      },
+      "rawMango": {
+        "hex": "#49A92C",
+        "rgb": "73, 169, 44",
+        "cmyk": "74, 11, 100, 1",
+        "role": "Pillar Accent / Connector Hub",
+        "tints": ["#F0FAE9", "#E2F4D5", "#A3DD83"],
+        "shades": ["#3F6C2A", "#2D4923"]
+      },
+      "aanamalu": {
+        "hex": "#F1F76E",
+        "rgb": "241, 247, 110",
+        "cmyk": "8, 0, 72, 0",
+        "role": "High-Energy Highlight / Design & Creativity Center",
+        "tints": ["#FDFEE8", "#F5FBCB", "#F2F782"],
+        "shades": ["#957E2B", "#695222"]
+      }
+    },
+    "neutrals": {
+      "ink": "#0B0D1F",
+      "slate900": "#161932",
+      "slate700": "#383D5C",
+      "slate500": "#666C89",
+      "slate300": "#CBD0E2",
+      "slate100": "#F4F5FA",
+      "white": "#FFFFFF"
+    }
+  },
+  "typography": {
+    "display": {
+      "family": "Space Grotesk",
+      "weights": [300, 400, 500, 600, 700],
+      "usage": "Titles, headlines, display callouts, data KPIs, pillar headers"
+    },
+    "body": {
+      "family": "Manrope",
+      "weights": [300, 400, 500, 600, 700, 800],
+      "usage": "Body paragraphs, UI copy, tables, captions, official documents"
+    }
+  },
+  "pillars": [
+    {
+      "id": "connector-hub",
+      "name": "Connector Hub",
+      "tagline": "No one walks alone.",
+      "color": "#49A92C",
+      "surface": "#E2F4D5",
+      "icon": "assets/pillars/pillar-connector.png"
+    },
+    {
+      "id": "accelerators-incubators",
+      "name": "Accelerators & Incubators",
+      "tagline": "Innovation needs a space to thrive.",
+      "color": "#5E48F5",
+      "surface": "#DEE2FC",
+      "icon": "assets/pillars/pillar-accelerator.png"
+    },
+    {
+      "id": "education-talent",
+      "name": "Education & Talent",
+      "tagline": "Nurturing the next generation.",
+      "color": "#1126BC",
+      "surface": "#DBE8FD",
+      "icon": "assets/pillars/pillar-education.png"
+    },
+    {
+      "id": "industry-business",
+      "name": "Industry & Business Transformation",
+      "tagline": "Scaling impact through deep tech.",
+      "color": "#8745FF",
+      "surface": "#ECE8FD",
+      "icon": "assets/pillars/pillar-industry.png"
+    },
+    {
+      "id": "design-creativity",
+      "name": "Design & Creativity Center",
+      "tagline": "Move the world forward.",
+      "color": "#F1F76E",
+      "surface": "#FDFEE8",
+      "textOnSurface": "#695222",
+      "icon": "assets/pillars/pillar-design.png"
+    }
+  ]
+}
