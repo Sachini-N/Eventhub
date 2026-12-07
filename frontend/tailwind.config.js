@@ -3,6 +3,7 @@ export default {
   content: [
     './index.html',
     './src/App.jsx',
+    './src/modules/About-Us/**/*.{js,ts,jsx,tsx}',
     './src/modules/Community/**/*.{js,ts,jsx,tsx}',
     './src/modules/Innovation-Academy/**/*.{js,ts,jsx,tsx}',
   ],
