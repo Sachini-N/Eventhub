@@ -21,6 +21,9 @@ api.interceptors.request.use(
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
+    if (config.data instanceof FormData && config.headers) {
+      delete config.headers['Content-Type'];
+    }
     return config;
   },
   (error) => Promise.reject(error)
@@ -104,7 +107,7 @@ export const workshopService = {
     return res.data;
   },
   getWorkshopBySlug: async (slug) => {
-    const res = await api.get(`/workshops/${slug}`);
+    const res = await api.get(`/workshops/${slug}`, { params: { _t: Date.now() } });
     return res.data;
   },
   createWorkshop: async (data) => {
@@ -250,9 +253,7 @@ export const uploadService = {
     const formData = new FormData();
     formData.append('image', file);
     const res = await api.post('/upload', formData, {
-      headers: {
-        'Content-Type': 'multipart/form-data',
-      },
+      timeout: 120000,
     });
     return res.data;
   },

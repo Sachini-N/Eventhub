@@ -5,6 +5,7 @@ const CommunityApp = lazy(() => import('./modules/Community/App.tsx'));
 const AcademyApp = lazy(() => import('./modules/Innovation-Academy/App.jsx'));
 const ProjectsApp = lazy(() => import('./modules/Projects/App.jsx'));
 const AboutUsApp = lazy(() => import('./modules/About-Us/App.jsx'));
+const BlogPageApp = lazy(() => import('./modules/Blog-Page/App.jsx'));
 
 const getActiveModule = (pathname) => {
   const clean = (pathname || '/').toLowerCase();
@@ -19,6 +20,9 @@ const getActiveModule = (pathname) => {
   }
   if (clean === '/about' || clean.startsWith('/about/') || clean === '/about-us' || clean.startsWith('/about-us/')) {
     return 'about';
+  }
+  if (clean === '/blog' || clean.startsWith('/blog/')) {
+    return 'blog';
   }
   return 'events-spaces';
 };
@@ -51,6 +55,8 @@ export default function App() {
       document.title = 'Our Projects | TRACE Sri Lanka';
     } else if (activeModule === 'about') {
       document.title = 'About Us | TRACE Sri Lanka';
+    } else if (activeModule === 'blog') {
+      document.title = 'Blog & Latest News | TRACE Sri Lanka';
     } else {
       document.title = 'TRACE EventHub & Spaces Tracker - Discover Tech Events & Book Hub Facilities in Sri Lanka';
     }
@@ -89,6 +95,16 @@ export default function App() {
       <div className="tw-module about-us-app">
         <Suspense fallback={<ModuleLoader />}>
           <AboutUsApp />
+        </Suspense>
+      </div>
+    );
+  }
+
+  if (activeModule === 'blog') {
+    return (
+      <div className="tw-module blog-page-app">
+        <Suspense fallback={<ModuleLoader />}>
+          <BlogPageApp />
         </Suspense>
       </div>
     );

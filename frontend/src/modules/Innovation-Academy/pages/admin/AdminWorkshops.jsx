@@ -35,6 +35,7 @@ export default function AdminWorkshops() {
   const [deleteConfirmId, setDeleteConfirmId] = useState(null);
   const [uploadingCover, setUploadingCover] = useState(false);
   const [uploadingAvatarIdx, setUploadingAvatarIdx] = useState(null);
+  const [avatarUploadError, setAvatarUploadError] = useState({ idx: null, message: '' });
   const [uploadError, setUploadError] = useState('');
 
   const [formData, setFormData] = useState({
@@ -135,6 +136,7 @@ export default function AdminWorkshops() {
     });
     setErrorMsg('');
     setUploadError('');
+    setAvatarUploadError({ idx: null, message: '' });
     setModalOpen(true);
   };
 
@@ -182,6 +184,7 @@ export default function AdminWorkshops() {
     });
     setErrorMsg('');
     setUploadError('');
+    setAvatarUploadError({ idx: null, message: '' });
     setModalOpen(true);
   };
 
@@ -216,35 +219,113 @@ export default function AdminWorkshops() {
     }));
   };
 
+  const optimizeAvatarFile = (file) =>
+    new Promise((resolve) => {
+      if (!file || file.type === 'image/svg+xml' || file.type === 'image/gif') {
+        resolve({ file, dataUrl: null });
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 512;
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            if (width >= height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            resolve({ file, dataUrl: typeof reader.result === 'string' ? reader.result : null });
+            return;
+          }
+          ctx.drawImage(img, 0, 0, width, height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          canvas.toBlob(
+            (blob) => {
+              if (!blob) {
+                resolve({ file, dataUrl });
+                return;
+              }
+              const baseName = (file.name || 'facilitator').replace(/\.[^.]+$/, '');
+              const optimizedFile = new File([blob], `${baseName}.jpg`, { type: 'image/jpeg' });
+              resolve({ file: optimizedFile, dataUrl });
+            },
+            'image/jpeg',
+            0.85
+          );
+        };
+        img.onerror = () => resolve({ file, dataUrl: null });
+        img.src = reader.result;
+      };
+      reader.onerror = () => resolve({ file, dataUrl: null });
+      reader.readAsDataURL(file);
+    });
+
   const handleFacilitatorAvatarUpload = async (idx, e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+    const inputEl = e.target;
+    const rawFile = inputEl.files?.[0];
+    if (!rawFile) return;
 
-    if (!file.type.startsWith('image/')) {
-      toast.error('Please select a valid image file (PNG, JPG, WEBP)');
-      e.target.value = '';
-      return;
-    }
-
-    if (file.size > 10 * 1024 * 1024) {
-      toast.error('Image size exceeds 10MB limit.');
-      e.target.value = '';
+    const isImageExt = /\.(jpe?g|png|webp|gif|avif|bmp|svg|jfif|heic|heif)$/i.test(rawFile.name || '');
+    if (rawFile.type && !rawFile.type.startsWith('image/') && !isImageExt) {
+      const msg = 'Please select a valid image file (PNG, JPG, WEBP, etc.)';
+      setAvatarUploadError({ idx, message: msg });
+      toast.error(msg);
+      inputEl.value = '';
       return;
     }
 
     setUploadingAvatarIdx(idx);
+    setAvatarUploadError({ idx: null, message: '' });
+
+    let prepared = { file: rawFile, dataUrl: null };
     try {
-      const res = await uploadService.uploadImage(file);
+      prepared = await optimizeAvatarFile(rawFile);
+
+      if (prepared.file.size > 10 * 1024 * 1024) {
+        const msg = 'Image size exceeds 10MB limit.';
+        setAvatarUploadError({ idx, message: msg });
+        toast.error(msg);
+        return;
+      }
+
+      const res = await uploadService.uploadImage(prepared.file);
       if (res.success && res.url) {
         handleFacilitatorChange(idx, 'avatar', res.url);
+        toast.success(`Facilitator #${idx + 1} photo uploaded!`);
+      } else if (prepared.dataUrl && prepared.dataUrl.length <= 200000) {
+        handleFacilitatorChange(idx, 'avatar', prepared.dataUrl);
+        toast.success(`Facilitator #${idx + 1} photo ready!`);
       } else {
-        toast.error(res.message || 'Facilitator photo upload failed');
+        const msg = res.message || 'Facilitator photo upload failed';
+        setAvatarUploadError({ idx, message: msg });
+        toast.error(msg);
       }
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Failed to upload facilitator photo');
+      const status = err.response?.status;
+      if (status !== 401 && status !== 403 && prepared.dataUrl && prepared.dataUrl.length <= 200000) {
+        handleFacilitatorChange(idx, 'avatar', prepared.dataUrl);
+        toast.success(`Facilitator #${idx + 1} photo ready!`);
+      } else {
+        const msg = err.response?.data?.message || err.message || 'Failed to upload facilitator photo';
+        setAvatarUploadError({ idx, message: msg });
+        toast.error(msg);
+      }
     } finally {
       setUploadingAvatarIdx(null);
-      e.target.value = '';
+      inputEl.value = '';
     }
   };
 
@@ -709,49 +790,69 @@ export default function AdminWorkshops() {
                           />
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                          {fac.avatar && (
-                            <img
-                              src={formatImageUrl(fac.avatar)}
-                              alt={fac.name || 'Facilitator'}
-                              className="w-8 h-8 rounded-full object-cover border border-slate-200 shrink-0"
-                              onError={handleImageError}
-                            />
-                          )}
-                          <label
-                            className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer border transition-colors ${
-                              uploadingAvatarIdx === idx
-                                ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
-                                : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
-                            }`}
-                          >
-                            {uploadingAvatarIdx === idx ? (
-                              <>
-                                <Loader2 className="w-3 h-3 animate-spin" />
-                                <span>Uploading...</span>
-                              </>
-                            ) : (
-                              <>
-                                <Upload className="w-3 h-3 text-[#006398]" />
-                                <span>{fac.avatar ? 'Change Photo' : 'Photo (Optional)'}</span>
-                              </>
+                        <div className="space-y-2 pt-0.5">
+                          <div className="flex flex-wrap items-center gap-2">
+                            {fac.avatar && (
+                              <img
+                                key={fac.avatar}
+                                src={formatImageUrl(fac.avatar)}
+                                alt={fac.name || 'Facilitator'}
+                                className="w-10 h-10 rounded-full object-cover object-top border border-slate-200 shrink-0 bg-slate-100"
+                                onError={handleImageError}
+                              />
                             )}
-                            <input
-                              type="file"
-                              accept="image/*"
-                              className="hidden"
-                              onChange={(e) => handleFacilitatorAvatarUpload(idx, e)}
-                              disabled={uploadingAvatarIdx === idx}
-                            />
-                          </label>
-                          {fac.avatar && (
-                            <button
-                              type="button"
-                              onClick={() => handleFacilitatorChange(idx, 'avatar', '')}
-                              className="text-[11px] font-semibold text-red-600 hover:underline cursor-pointer"
+                            <label
+                              className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer border transition-colors shrink-0 ${
+                                uploadingAvatarIdx !== null
+                                  ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
+                                  : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
+                              }`}
                             >
-                              Remove
-                            </button>
+                              {uploadingAvatarIdx === idx ? (
+                                <>
+                                  <Loader2 className="w-3 h-3 animate-spin" />
+                                  <span>Uploading...</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Upload className="w-3 h-3 text-[#006398]" />
+                                  <span>{fac.avatar ? 'Change Photo' : 'Upload Photo'}</span>
+                                </>
+                              )}
+                              <input
+                                type="file"
+                                accept="image/*"
+                                className="hidden"
+                                onChange={(e) => handleFacilitatorAvatarUpload(idx, e)}
+                                disabled={uploadingAvatarIdx !== null}
+                              />
+                            </label>
+                            <input
+                              type="text"
+                              placeholder="Or paste photo URL (https://...)"
+                              value={fac.avatar}
+                              onChange={(e) => handleFacilitatorChange(idx, 'avatar', e.target.value)}
+                              className="flex-1 min-w-[160px] h-8 px-2.5 rounded-lg border border-[#cbd5e1] text-[11px] focus:border-[#006398] outline-none bg-white"
+                            />
+                            {fac.avatar && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  handleFacilitatorChange(idx, 'avatar', '');
+                                  setAvatarUploadError({ idx: null, message: '' });
+                                }}
+                                className="text-[11px] font-semibold text-red-600 hover:underline cursor-pointer shrink-0"
+                              >
+                                Remove
+                              </button>
+                            )}
+                          </div>
+
+                          {avatarUploadError.idx === idx && avatarUploadError.message && (
+                            <p className="text-red-600 text-[11px] font-semibold flex items-center gap-1.5">
+                              <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                              <span>{avatarUploadError.message}</span>
+                            </p>
                           )}
                         </div>
                       </div>

@@ -1,6 +1,18 @@
 const DEFAULT_FALLBACK_IMAGE =
   'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80';
 
+const getApiOrigin = () => {
+  const base = import.meta.env.VITE_API_BASE_URL;
+  if (base && (base.startsWith('http://') || base.startsWith('https://'))) {
+    try {
+      return new URL(base).origin;
+    } catch {
+      return '';
+    }
+  }
+  return '';
+};
+
 /**
  * Formats image URL to ensure compatibility across cloud CDN and backend
  */
@@ -23,14 +35,18 @@ export function formatImageUrl(url, width = 900) {
   }
 
   // Relative /uploads path: Route through /uploads/academy proxy (avoids colliding with EventHub /uploads)
-  if (url.startsWith('/uploads/academy')) {
-    return url;
-  }
-  if (url.startsWith('/uploads')) {
-    return url.replace(/^\/uploads/, '/uploads/academy');
+  const normalizedPath = url.startsWith('/uploads/academy')
+    ? url
+    : url.startsWith('/uploads')
+      ? url.replace(/^\/uploads/, '/uploads/academy')
+      : url;
+
+  if (normalizedPath.startsWith('/uploads/academy')) {
+    const origin = getApiOrigin();
+    return origin ? `${origin}${normalizedPath}` : normalizedPath;
   }
 
-  return url;
+  return normalizedPath;
 }
 
 /**
@@ -39,5 +55,6 @@ export function formatImageUrl(url, width = 900) {
  */
 export function handleImageError(e, fallbackUrl = '') {
   if (!e || !e.target) return;
+  e.target.onerror = null;
   e.target.src = fallbackUrl || DEFAULT_FALLBACK_IMAGE;
 }
