@@ -23,7 +23,6 @@ const BADGE_CLASSES = {
   emerald: 'bg-emerald-50 text-emerald-600 border-emerald-100',
   indigo: 'bg-indigo-50 text-indigo-600 border-indigo-100',
   'sky-soft': 'bg-sky-50 text-sky-600 border-sky-100',
-  'blue-dark': 'bg-[#0284C7] text-white border-[#0284C7]',
 };
 
 export default function PillarsSection() {
@@ -40,42 +39,16 @@ export default function PillarsSection() {
           </p>
         </div>
 
-        {/* 3 + 2 Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Uniform Centered 3 + 2 Card Grid */}
+        <div className="flex flex-wrap justify-center gap-6">
           {PILLARS_DATA.items.map((pillar) => {
             const Icon = ICON_MAP[pillar.visualType] || Rocket;
             const badgeClass = BADGE_CLASSES[pillar.accent] || BADGE_CLASSES.sky;
 
-            if (pillar.featured) {
-              return (
-                <article
-                  key={pillar.id}
-                  className="group md:col-span-2 bg-[#07182E] text-white rounded-2xl p-6 shadow-md border border-[#122847] flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5"
-                >
-                  <div>
-                    <div className="h-44 sm:h-48 rounded-xl overflow-hidden mb-5 bg-[#0F294A]">
-                      <PillarVisual image={pillar.image} title={pillar.title} />
-                    </div>
-                    <div
-                      className={`w-9 h-9 rounded-lg border flex items-center justify-center mb-4 ${badgeClass}`}
-                    >
-                      <Icon className="w-4 h-4" />
-                    </div>
-                    <h3 className="text-lg font-bold text-white mb-2">
-                      {pillar.title}
-                    </h3>
-                    <p className="text-sm text-slate-300 leading-relaxed max-w-2xl">
-                      {pillar.description}
-                    </p>
-                  </div>
-                </article>
-              );
-            }
-
             return (
               <article
                 key={pillar.id}
-                className="group bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex flex-col justify-between transition-all duration-200 hover:shadow-md hover:-translate-y-0.5"
+                className="group w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333333%-16px)] bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex flex-col justify-between transition-all duration-200 hover:shadow-md hover:-translate-y-0.5"
               >
                 <div>
                   <div className="h-40 rounded-xl overflow-hidden mb-5 bg-slate-100">
