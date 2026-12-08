@@ -11,6 +11,7 @@ const AdminRegistrationsTab = React.lazy(() => import('./admin/AdminRegistration
 const AdminUsersTab = React.lazy(() => import('./admin/AdminUsersTab'));
 const AdminVenuesTab = React.lazy(() => import('./admin/AdminVenuesTab'));
 const AdminInquiriesTab = React.lazy(() => import('./admin/AdminInquiriesTab'));
+const AdminBlogTab = React.lazy(() => import('./admin/AdminBlogTab'));
 const AdminUserModals = React.lazy(() => import('./admin/AdminUserModals'));
 
 export default function AdminDashboardPage({
@@ -1493,6 +1494,18 @@ export default function AdminDashboardPage({
               <i className={`fa-solid ${activeMenu === 'hero' ? 'fa-chevron-up' : 'fa-chevron-down'} nav-arrow`}></i>
             )}
           </button>
+
+          <button
+            className={`admin-nav-item ${activeMenu === 'blog' ? 'active' : ''}`}
+            onClick={() => setActiveMenu('blog')}
+            title="Blog & News Manager"
+          >
+            <i className="fa-solid fa-newspaper"></i>
+            {!sidebarHidden && <span>Blog Posts</span>}
+            {!sidebarHidden && (
+              <i className={`fa-solid ${activeMenu === 'blog' ? 'fa-chevron-up' : 'fa-chevron-down'} nav-arrow`}></i>
+            )}
+          </button>
         </nav>
 
         {/* Sidebar Footer */}
@@ -1526,6 +1539,10 @@ export default function AdminDashboardPage({
                 handleRemoveHeroPhoto={handleRemoveHeroPhoto}
                 heroMockupSlideIndex={heroMockupSlideIndex}
               />
+            </React.Suspense>
+          ) : activeMenu === 'blog' ? (
+            <React.Suspense fallback={<div style={{ padding: '2rem', color: '#64748b' }}>Loading blog manager...</div>}>
+              <AdminBlogTab token={token} showToast={showToast} />
             </React.Suspense>
           ) : activeMenu === 'registrations' ? (
             <React.Suspense fallback={<div style={{ padding: '2rem', color: '#64748b' }}>Loading registrations...</div>}>

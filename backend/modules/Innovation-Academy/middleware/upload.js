@@ -31,17 +31,16 @@ const storage = multer.diskStorage({
 });
 
 const fileFilter = (req, file, cb) => {
-  const allowedTypes = /jpeg|jpg|png|webp|svg|gif/;
+  const allowedTypes = /jpeg|jpg|png|webp|svg|gif|avif|jfif|bmp|heic|heif|tiff/;
   const extname = allowedTypes.test(
-    path.extname(file.originalname).toLowerCase()
+    path.extname(file.originalname || '').toLowerCase()
   );
-  const mimetype = allowedTypes.test(file.mimetype);
+  const mimetype = String(file.mimetype || '').toLowerCase();
 
-  if (extname && mimetype) {
+  if (mimetype.startsWith('image/') || extname) {
     return cb(null, true);
-  } else {
-    cb(new Error('Only image files (JPEG, JPG, PNG, WEBP, SVG) are allowed!'));
   }
+  cb(new Error('Only image files (JPEG, JPG, PNG, WEBP, SVG, AVIF) are allowed!'));
 };
 
 export const upload = multer({

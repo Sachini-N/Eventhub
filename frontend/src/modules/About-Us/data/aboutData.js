@@ -86,8 +86,8 @@ export const PILLARS_DATA = {
       title: 'Community Hub',
       description:
         "Opening doors and creating connections that matter—linking startups, industry leaders, partners, and TRACE ambassadors to build powerful synergies across Sri Lanka's growing tech ecosystem.",
-      accent: 'blue-dark',
-      featured: true,
+      accent: 'sky',
+      featured: false,
       showLearnMore: false,
       visualType: 'community',
       image: '/about-us/community-hub.png',

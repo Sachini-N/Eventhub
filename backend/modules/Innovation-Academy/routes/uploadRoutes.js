@@ -7,15 +7,38 @@ import logger from '../../../common/logger.js';
 
 const router = express.Router();
 
-// Cloudinary Configuration from environment variables
-const CLOUD_NAME = process.env.CLOUDINARY_CLOUD_NAME;
-const CLOUD_API_KEY = process.env.CLOUDINARY_API_KEY;
-const CLOUD_API_SECRET = process.env.CLOUDINARY_API_SECRET;
+const getCloudinaryConfig = () => ({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+});
 
-const isCloudinaryConfigured = () =>
-  Boolean(CLOUD_NAME && CLOUD_API_KEY && CLOUD_API_SECRET);
+const isCloudinaryConfigured = () => {
+  const { cloud_name, api_key, api_secret } = getCloudinaryConfig();
+  return Boolean(
+    cloud_name &&
+      cloud_name !== 'Root' &&
+      cloud_name !== 'eventhub' &&
+      api_key &&
+      api_secret
+  );
+};
 
-router.post('/', protect, upload.single('image'), async (req, res) => {
+const handleImageUpload = (req, res, next) => {
+  upload.single('image')(req, res, (err) => {
+    if (err) {
+      logger.error({ err: err.message }, '[Academy Multer Upload Error]');
+      const message =
+        err.code === 'LIMIT_FILE_SIZE'
+          ? 'Image too large. Maximum supported image size is 10MB.'
+          : err.message || 'Image upload error';
+      return res.status(400).json({ success: false, message });
+    }
+    return next();
+  });
+};
+
+router.post('/', protect, handleImageUpload, async (req, res) => {
   if (!req.file) {
     return res.status(400).json({
       success: false,
@@ -26,11 +49,7 @@ router.post('/', protect, upload.single('image'), async (req, res) => {
   // If Cloudinary is configured, upload to Cloudinary Cloud CDN
   if (isCloudinaryConfigured()) {
     try {
-      cloudinary.config({
-        cloud_name: CLOUD_NAME,
-        api_key: CLOUD_API_KEY,
-        api_secret: CLOUD_API_SECRET,
-      });
+      cloudinary.config(getCloudinaryConfig());
 
       const result = await cloudinary.uploader.upload(req.file.path, {
         folder: 'trace_innovation_academy',
@@ -54,6 +73,32 @@ router.post('/', protect, upload.single('image'), async (req, res) => {
       });
     } catch (cloudErr) {
       logger.warn({ err: cloudErr.message }, '[Cloudinary Upload Warning] Fallback to local storage');
+    }
+  }
+
+  // On ephemeral/serverless environments (Vercel/Render), local disk files are not persistent;
+  // inline small images as data URIs so they never 404 after restart/recycle.
+  if (process.env.VERCEL || process.env.RENDER) {
+    try {
+      const fileBuffer = fs.readFileSync(req.file.path);
+      if (fileBuffer.length <= 2 * 1024 * 1024) {
+        const mimeType = req.file.mimetype || 'image/jpeg';
+        const dataUrl = `data:${mimeType};base64,${fileBuffer.toString('base64')}`;
+        try {
+          if (fs.existsSync(req.file.path)) {
+            fs.unlinkSync(req.file.path);
+          }
+        } catch (cleanupErr) { }
+
+        return res.status(200).json({
+          success: true,
+          url: dataUrl,
+          filename: req.file.filename,
+          message: 'Image uploaded successfully',
+        });
+      }
+    } catch (readErr) {
+      logger.warn({ err: readErr.message }, '[Upload Fallback Warning] Could not inline file');
     }
   }
 

@@ -532,9 +532,10 @@ export default function WorkshopDetailPage() {
                       <div className="w-12 h-12 rounded-full bg-[#0B192C] text-white flex items-center justify-center font-bold text-base shrink-0 overflow-hidden border border-slate-200">
                         {fac.avatar ? (
                           <img
+                            key={fac.avatar}
                             src={formatImageUrl(fac.avatar)}
                             alt={fac.name}
-                            className="w-full h-full object-cover rounded-full"
+                            className="w-full h-full object-cover object-top rounded-full"
                             onError={handleImageError}
                             loading="lazy"
                             decoding="async"

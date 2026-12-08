@@ -23,11 +23,13 @@ const venueBookingRoutes = require("./modules/event-and-space/route/venueBooking
 const uploadRoutes = require("./modules/event-and-space/route/uploadRoutes");
 const chatRoutes = require("./modules/event-and-space/route/chatRoutes");
 const siteSettingRoutes = require("./modules/event-and-space/route/siteSettingRoutes");
+const blogRoutes = require("./modules/Blog-Page/route/blogRoutes");
 
 const { seedInitialEvents } = require("./modules/event-and-space/controllers/eventController");
 const { seedAdminUser } = require("./modules/event-and-space/controllers/authController");
 const { seedInitialVenues } = require("./modules/event-and-space/controllers/venueController");
 const { seedInitialVenueBookings } = require("./modules/event-and-space/controllers/venueBookingController");
+const { seedInitialBlogs } = require("./modules/Blog-Page/controllers/blogController");
 
 const helmet = require("helmet");
 const cors = require("cors");
@@ -128,7 +130,12 @@ const rateLimitCommonOptions = {
 
 const globalApiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 300,
+  max: 2000,
+  skip: (req) =>
+    Boolean(req.headers.authorization) ||
+    req.ip === "127.0.0.1" ||
+    req.ip === "::1" ||
+    req.ip === "::ffff:127.0.0.1",
   message: { success: false, message: "Too many requests from this IP, please try again later." },
   ...rateLimitCommonOptions,
 });
@@ -215,6 +222,7 @@ const connectDB = async () => {
         seedAdminUser(),
         seedInitialVenues(),
         seedInitialVenueBookings(),
+        seedInitialBlogs(),
         academyModule.seedAcademyIfNeeded ? academyModule.seedAcademyIfNeeded() : Promise.resolve(),
       ]);
     } catch (seedErr) {
@@ -286,6 +294,7 @@ app.use("/api/venue-bookings", venueBookingRoutes);
 app.use("/api/upload", uploadRoutes);
 app.use("/api/chat", chatRateLimiter, chatRoutes);
 app.use("/api/settings", siteSettingRoutes);
+app.use("/api/blogs", blogRoutes);
 
 // Return JSON 404 for unhandled /api requests (Prevents returning HTML to API callers)
 app.use((req, res, next) => {
@@ -306,10 +315,13 @@ const setUploadCorsHeaders = (req, res, next) => {
 };
 
 // Academy uploads static handler (shares uploads folder)
+const academyUploadsDir = process.env.VERCEL
+  ? path.join("/tmp", "uploads")
+  : path.join(__dirname, "uploads");
 app.use(
   "/uploads/academy",
   setUploadCorsHeaders,
-  express.static(path.join(__dirname, "uploads"), {
+  express.static(academyUploadsDir, {
     maxAge: "7d",
     etag: true,
   })
