@@ -387,11 +387,19 @@
 }
 
 .home-page .num sup {
-  font-size: 0.55em;
+  font-size: 0.45em;
   color: var(--royal);
   vertical-align: top;
-  margin-left: 2px;
+  margin-left: 3px;
   font-weight: 700;
+}
+
+.home-page .num-prefix {
+  font-size: 0.55em;
+  color: var(--royal);
+  font-weight: 700;
+  margin-right: 2px;
+  vertical-align: baseline;
 }
 
 .home-page .label {

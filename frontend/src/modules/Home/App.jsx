@@ -91,15 +91,15 @@ const STATS = [
     icon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
   },
   {
-    n: 15,
+    n: 16,
     suffix: '',
-    label: 'Locations Across Sri Lanka',
+    label: 'Locations',
     icon: 'M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
   },
   {
     n: 500,
     suffix: '+',
-    label: 'Research Plus',
+    label: 'Researchers',
     icon: 'M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M8 15h8',
   },
   {
@@ -108,14 +108,37 @@ const STATS = [
     label: 'Connected Universities',
     icon: 'M22 10l-10-5-10 5 10 5 10-5zM6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5',
   },
-];
-
-const PARTNERS = [
-  { name: 'Calcey', logo: '/community/coparate/Calcey.jfif' },
-  { name: 'Ceylbee', logo: '/community/coparate/ceylbee.png' },
-  { name: 'CodeGen', logo: '/community/coparate/CodeGen.avif' },
-  { name: 'Effective Solutions', logo: '/community/coparate/effective-solutions.png' },
-  { name: 'TRACE', logo: '/about-us/trace-logo.png' },
+  {
+    n: 40,
+    suffix: '+',
+    label: 'Investors',
+    icon: 'M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',
+  },
+  {
+    n: 15,
+    suffix: '+',
+    label: 'Annual Events',
+    icon: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
+  },
+  {
+    n: 120,
+    suffix: 'M USD',
+    label: 'Ecosystem Revenue',
+    icon: 'M3 3v18h18M7 16l4-4 4 4 5-6',
+  },
+  {
+    prefix: 'LKR ',
+    n: 150,
+    suffix: 'M+',
+    label: 'Direct Revenue to Government',
+    icon: 'M3 21h18M4 18h16M6 18v-7M10 18v-7M14 18v-7M18 18v-7M3 11l9-6 9 6',
+  },
+  {
+    n: 3,
+    suffix: 'Billion+',
+    label: 'Indirect Income to Government',
+    icon: 'M12 2a10 10 0 1 0 10 10H12V2zM20.5 7A10 10 0 0 0 15 2.5V8h5.5z',
+  },
 ];
 
 const SOCIAL_LINKS = [
@@ -198,7 +221,6 @@ export default function App() {
         <section className="hero">
           <div className="wrap">
             <div>
-              <div className="eyebrow rv">TRACE Sri Lanka</div>
               <h1 className="rv">
                 Sri Lanka’s Largest <em>Innovation</em> Ecosystem
               </h1>
@@ -220,13 +242,6 @@ export default function App() {
               <div className="photo">
                 <img src="/about-us/hero.jpeg" alt="TRACE Sri Lanka community" />
               </div>
-              <div className="badge">
-                <b>
-                  {STATS[1].n}
-                  {STATS[1].suffix}
-                </b>
-                <span>Startups in the ecosystem</span>
-              </div>
             </div>
           </div>
         </section>
@@ -234,7 +249,7 @@ export default function App() {
         <section className="stats" id="impact">
           <div className="wrap">
             <div className="head rv">
-              <h2>Our Impact in Numbers</h2>
+              <h2>TRACE Ecosystem in Numbers</h2>
               <p>
                 Building connections, empowering innovators and strengthening Sri Lanka’s technology
                 ecosystem.
@@ -247,25 +262,13 @@ export default function App() {
                     <path d={stat.icon} />
                   </svg>
                   <div className="num">
+                    {stat.prefix && <span className="num-prefix">{stat.prefix}</span>}
                     <span>{counts[idx].toLocaleString('en-US')}</span>
                     {stat.suffix && <sup>{stat.suffix}</sup>}
                   </div>
                   <div className="label">{stat.label}</div>
                 </div>
               ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="partners">
-          <div className="wrap">
-            <div className="pwrap">
-              <span>Trusted by &amp; working with</span>
-              <div className="plist">
-                {PARTNERS.map((partner) => (
-                  <img key={partner.name} src={partner.logo} alt={partner.name} loading="lazy" />
-                ))}
-              </div>
             </div>
           </div>
         </section>
