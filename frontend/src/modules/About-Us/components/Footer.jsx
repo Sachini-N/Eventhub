@@ -4,7 +4,7 @@ import { FOOTER_ABOUT_LINKS, FOOTER_CONTACT } from '../data/aboutData';
 
 export default function Footer() {
   return (
-    <footer
+    <footer id="contact"
       id="footer"
       className="bg-[#051120] border-t border-white/10 text-slate-300 pt-14 pb-8"
     >

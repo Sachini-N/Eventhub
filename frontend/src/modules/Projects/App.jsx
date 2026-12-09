@@ -1,23 +1,17 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate, Link } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Home } from './pages/Home';
 import { ProjectPage } from './pages/ProjectPage';
 import { Footer } from './components/Footer';
-import traceLogo from './assets/trace-logo.png';
+import { TraceNavbar } from '../Home/App';
 import './index.css';
 
 export function App() {
   return (
     <BrowserRouter>
       <div className="projects-app">
+        <TraceNavbar activeKey="projects" contactHref="#contact" />
         <div className="page-shell">
-          <div className="brand-corner-wrap">
-            <div className="container">
-              <Link to="/projects" className="brand-logo-link" aria-label="TRACE Sri Lanka Projects">
-                <img src={traceLogo} alt="TRACE Sri Lanka" className="brand-logo-img" loading="eager" decoding="async" />
-              </Link>
-            </div>
-          </div>
 
           <Routes>
             <Route path="/projects" element={<Home />} />

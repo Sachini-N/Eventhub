@@ -209,7 +209,7 @@ export default function Navbar({ overlayHero = false }) {
           <nav className="hidden lg:flex items-center gap-8">
             <button
               onClick={() => handleNavClick('/')}
-              className={`text-[14px] font-semibold transition-colors cursor-pointer ${
+              className={`text-[15px] font-semibold transition-colors cursor-pointer ${
                 isTransparent
                   ? location.pathname === '/' && !location.hash
                     ? 'text-sky-300'
@@ -238,7 +238,7 @@ export default function Navbar({ overlayHero = false }) {
                     setMobileMenuOpen(false);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className={`text-[14px] font-semibold transition-colors py-2 cursor-pointer ${
+                  className={`text-[15px] font-semibold transition-colors py-2 cursor-pointer ${
                     isTransparent
                       ? isProgramRoute
                         ? 'text-sky-300'
@@ -322,7 +322,7 @@ export default function Navbar({ overlayHero = false }) {
                     setMobileMenuOpen(false);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className={`text-[14px] font-semibold transition-colors py-2 cursor-pointer ${
+                  className={`text-[15px] font-semibold transition-colors py-2 cursor-pointer ${
                     isTransparent
                       ? isWorkshopRoute
                         ? 'text-sky-300'
@@ -398,7 +398,7 @@ export default function Navbar({ overlayHero = false }) {
                 setMobileMenuOpen(false);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className={`text-[14px] font-semibold transition-colors py-2 cursor-pointer ${
+              className={`text-[15px] font-semibold transition-colors py-2 cursor-pointer ${
                 isTransparent
                   ? location.pathname.startsWith('/facilitators')
                     ? 'text-sky-300'
@@ -413,7 +413,7 @@ export default function Navbar({ overlayHero = false }) {
 
             <button
               onClick={() => handleNavClick('/contact')}
-              className={`text-[14px] font-semibold transition-colors cursor-pointer ${
+              className={`text-[15px] font-semibold transition-colors cursor-pointer ${
                 isTransparent
                   ? location.pathname === '/contact'
                     ? 'text-sky-300'
