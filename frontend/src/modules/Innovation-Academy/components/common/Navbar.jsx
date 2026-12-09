@@ -27,6 +27,7 @@ export default function Navbar({ overlayHero = false }) {
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [programsDropdownOpen, setProgramsDropdownOpen] = useState(false);
   const [workshopsDropdownOpen, setWorkshopsDropdownOpen] = useState(false);
+  const [academyDropdownOpen, setAcademyDropdownOpen] = useState(false);
   const [notifications, setNotifications] = useState([]);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
 
@@ -193,227 +194,177 @@ export default function Navbar({ overlayHero = false }) {
           : 'bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-2xs'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
         <div className="flex items-center justify-between h-20">
           {/* Logo Lockup */}
-          <Link to="/" className="flex items-center group py-2">
+          <a href="/home" className="flex items-center group py-2 pl-1 shrink-0">
             <img
-              src={isTransparent ? '/innovation-academy/trace-logo-white.png' : '/innovation-academy/trace-logo.png'}
-              alt="TRACE Innovation Academy - Powered by T2T"
-              className="h-10 sm:h-12 w-auto object-contain transition-transform group-hover:scale-[1.02]"
+              src="/about-us/trace-logo.png"
+              alt="TRACE Sri Lanka"
+              className={`h-10 sm:h-11 w-auto object-contain transition-transform group-hover:scale-[1.02] ${
+                isTransparent ? 'brightness-0 invert' : ''
+              }`}
               loading="lazy" decoding="async"
             />
-          </Link>
+          </a>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-8">
-            <button
-              onClick={() => handleNavClick('/')}
-              className={`text-[15px] font-semibold transition-colors cursor-pointer ${
-                isTransparent
-                  ? location.pathname === '/' && !location.hash
-                    ? 'text-sky-300'
-                    : 'text-white/90 hover:text-sky-300'
-                  : location.pathname === '/' && !location.hash
-                  ? 'text-[#006398]'
-                  : 'text-[#131b2e] hover:text-[#006398]'
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-6">
+            <a
+              href="/home"
+              className={`text-[14px] xl:text-[15px] font-semibold transition-colors whitespace-nowrap ${
+                isTransparent ? 'text-white/90 hover:text-sky-300' : 'text-[#131b2e] hover:text-[#006398]'
               }`}
             >
               Home
-            </button>
-
-            {/* Programs Nav Item (Direct clickable link + Dropdown for sub-links) */}
-            <div
-              className="relative"
-              ref={programsRef}
-              onMouseEnter={() => isAuthenticated && setProgramsDropdownOpen(true)}
-              onMouseLeave={() => isAuthenticated && setProgramsDropdownOpen(false)}
-            >
-              <div className="flex items-center gap-1">
-                <Link
-                  to="/programs"
-                  onClick={() => {
-                    setProgramsDropdownOpen(false);
-                    setWorkshopsDropdownOpen(false);
-                    setMobileMenuOpen(false);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  className={`text-[15px] font-semibold transition-colors py-2 cursor-pointer ${
-                    isTransparent
-                      ? isProgramRoute
-                        ? 'text-sky-300'
-                        : 'text-white/90 hover:text-sky-300'
-                      : isProgramRoute
-                      ? 'text-[#006398]'
-                      : 'text-[#44474c] hover:text-[#006398]'
-                  }`}
-                >
-                  Programs
-                </Link>
-                {isAuthenticated && (
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setProgramsDropdownOpen(!programsDropdownOpen);
-                    }}
-                    className={`p-1 -ml-0.5 transition-colors cursor-pointer ${
-                      isTransparent ? 'text-white/70 hover:text-sky-300' : 'text-slate-400 hover:text-[#006398]'
-                    }`}
-                    aria-label="Toggle programs menu"
-                  >
-                    <ChevronDown
-                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                        programsDropdownOpen ? 'rotate-180 text-[#006398]' : ''
-                      }`}
-                    />
-                  </button>
-                )}
-              </div>
-
-              {isAuthenticated && programsDropdownOpen && (
-                <div className="absolute top-full left-0 pt-1.5 z-50">
-                  <div className="w-60 rounded-2xl bg-white border border-[#e2e8f0] shadow-xl py-2 animate-in fade-in slide-in-from-top-1 duration-150">
-                    <Link
-                      to="/programs"
-                      onClick={() => setProgramsDropdownOpen(false)}
-                      className="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-[#eaedff] hover:text-[#006398] transition-colors"
-                    >
-                      <div className="w-7 h-7 rounded-lg bg-[#eaedff] text-[#006398] flex items-center justify-center shrink-0">
-                        <BookOpen className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <div className="font-bold text-[#0B192C]">All Programs</div>
-                        <div className="text-[10px] text-slate-500 font-normal">Explore Flagship Tracks</div>
-                      </div>
-                    </Link>
-
-                    <Link
-                      to="/participant/programs"
-                      onClick={() => setProgramsDropdownOpen(false)}
-                      className="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-[#eaedff] hover:text-[#006398] transition-colors border-t border-slate-100"
-                    >
-                      <div className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                        <GraduationCap className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <div className="font-bold text-[#0B192C]">My Programs</div>
-                        <div className="text-[10px] text-emerald-700 font-medium">Registered Programs Only</div>
-                      </div>
-                    </Link>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Workshops Nav Item (Direct clickable link + Dropdown for sub-links) */}
-            <div
-              className="relative"
-              ref={workshopsRef}
-              onMouseEnter={() => isAuthenticated && setWorkshopsDropdownOpen(true)}
-              onMouseLeave={() => isAuthenticated && setWorkshopsDropdownOpen(false)}
-            >
-              <div className="flex items-center gap-1">
-                <Link
-                  to="/workshops"
-                  onClick={() => {
-                    setWorkshopsDropdownOpen(false);
-                    setProgramsDropdownOpen(false);
-                    setMobileMenuOpen(false);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  className={`text-[15px] font-semibold transition-colors py-2 cursor-pointer ${
-                    isTransparent
-                      ? isWorkshopRoute
-                        ? 'text-sky-300'
-                        : 'text-white/90 hover:text-sky-300'
-                      : isWorkshopRoute
-                      ? 'text-[#006398]'
-                      : 'text-[#44474c] hover:text-[#006398]'
-                  }`}
-                >
-                  Workshops
-                </Link>
-                {isAuthenticated && (
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setWorkshopsDropdownOpen(!workshopsDropdownOpen);
-                    }}
-                    className={`p-1 -ml-0.5 transition-colors cursor-pointer ${
-                      isTransparent ? 'text-white/70 hover:text-sky-300' : 'text-slate-400 hover:text-[#006398]'
-                    }`}
-                    aria-label="Toggle workshops menu"
-                  >
-                    <ChevronDown
-                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                        workshopsDropdownOpen ? 'rotate-180 text-[#006398]' : ''
-                      }`}
-                    />
-                  </button>
-                )}
-              </div>
-
-              {isAuthenticated && workshopsDropdownOpen && (
-                <div className="absolute top-full left-0 pt-1.5 z-50">
-                  <div className="w-64 rounded-2xl bg-white border border-[#e2e8f0] shadow-xl py-2 animate-in fade-in slide-in-from-top-1 duration-150">
-                    <Link
-                      to="/workshops"
-                      onClick={() => setWorkshopsDropdownOpen(false)}
-                      className="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-[#eaedff] hover:text-[#006398] transition-colors"
-                    >
-                      <div className="w-7 h-7 rounded-lg bg-[#eaedff] text-[#006398] flex items-center justify-center shrink-0">
-                        <Calendar className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <div className="font-bold text-[#0B192C]">All Workshops</div>
-                        <div className="text-[10px] text-slate-500 font-normal">Full Workshop Catalog</div>
-                      </div>
-                    </Link>
-
-                    <Link
-                      to="/participant/workshops"
-                      onClick={() => setWorkshopsDropdownOpen(false)}
-                      className="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-[#eaedff] hover:text-[#006398] transition-colors border-t border-slate-100"
-                    >
-                      <div className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                        <Sparkles className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <div className="font-bold text-[#0B192C]">My Workshops</div>
-                        <div className="text-[10px] text-emerald-700 font-medium">Registered Program Workshops</div>
-                      </div>
-                    </Link>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <Link
-              to="/facilitators"
-              onClick={() => {
-                setProgramsDropdownOpen(false);
-                setWorkshopsDropdownOpen(false);
-                setMobileMenuOpen(false);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className={`text-[15px] font-semibold transition-colors py-2 cursor-pointer ${
-                isTransparent
-                  ? location.pathname.startsWith('/facilitators')
-                    ? 'text-sky-300'
-                    : 'text-white/90 hover:text-sky-300'
-                  : location.pathname.startsWith('/facilitators')
-                  ? 'text-[#006398]'
-                  : 'text-[#44474c] hover:text-[#006398]'
+            </a>
+            <a
+              href="/about"
+              className={`text-[14px] xl:text-[15px] font-semibold transition-colors whitespace-nowrap ${
+                isTransparent ? 'text-white/90 hover:text-sky-300' : 'text-[#44474c] hover:text-[#006398]'
               }`}
             >
-              Facilitator
-            </Link>
+              About
+            </a>
+            <a
+              href="/projects"
+              className={`text-[14px] xl:text-[15px] font-semibold transition-colors whitespace-nowrap ${
+                isTransparent ? 'text-white/90 hover:text-sky-300' : 'text-[#44474c] hover:text-[#006398]'
+              }`}
+            >
+              Projects
+            </a>
 
+            {/* Innovation Academy Dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={() => setAcademyDropdownOpen(true)}
+              onMouseLeave={() => setAcademyDropdownOpen(false)}
+            >
+              <button
+                type="button"
+                onClick={() => handleNavClick('/')}
+                className={`text-[14px] xl:text-[15px] font-semibold transition-colors py-2 cursor-pointer inline-flex items-center gap-1 whitespace-nowrap ${
+                  isTransparent ? 'text-sky-300' : 'text-[#006398]'
+                }`}
+              >
+                <span>Innovation Academy</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                    academyDropdownOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              {academyDropdownOpen && (
+                <div className="absolute left-0 top-full pt-1.5 w-60 z-50">
+                  <div className="rounded-xl bg-white border border-slate-200 shadow-xl py-2 overflow-hidden">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAcademyDropdownOpen(false);
+                        handleNavClick('/');
+                      }}
+                      className="w-full text-left flex items-center gap-3 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-[#eaedff] hover:text-[#006398] transition-colors"
+                    >
+                      <GraduationCap className="w-4 h-4 text-[#006398] shrink-0" />
+                      <span>Academy Home</span>
+                    </button>
+                    <Link
+                      to="/programs"
+                      onClick={() => setAcademyDropdownOpen(false)}
+                      className="flex items-center gap-3 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-[#eaedff] hover:text-[#006398] transition-colors"
+                    >
+                      <BookOpen className="w-4 h-4 text-[#006398] shrink-0" />
+                      <span>Programs</span>
+                    </Link>
+                    {isAuthenticated && (
+                      <Link
+                        to="/participant/programs"
+                        onClick={() => setAcademyDropdownOpen(false)}
+                        className="flex items-center gap-3 px-4 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-50 transition-colors"
+                      >
+                        <CheckCircle2 className="w-4 h-4 shrink-0" />
+                        <span>My Programs</span>
+                      </Link>
+                    )}
+                    <Link
+                      to="/workshops"
+                      onClick={() => setAcademyDropdownOpen(false)}
+                      className="flex items-center gap-3 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-[#eaedff] hover:text-[#006398] transition-colors"
+                    >
+                      <Calendar className="w-4 h-4 text-[#006398] shrink-0" />
+                      <span>Workshops</span>
+                    </Link>
+                    {isAuthenticated && (
+                      <Link
+                        to="/participant/workshops"
+                        onClick={() => setAcademyDropdownOpen(false)}
+                        className="flex items-center gap-3 px-4 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-50 transition-colors"
+                      >
+                        <Sparkles className="w-4 h-4 shrink-0" />
+                        <span>My Workshops</span>
+                      </Link>
+                    )}
+                    <Link
+                      to="/facilitators"
+                      onClick={() => setAcademyDropdownOpen(false)}
+                      className="flex items-center gap-3 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-[#eaedff] hover:text-[#006398] transition-colors"
+                    >
+                      <User className="w-4 h-4 text-[#006398] shrink-0" />
+                      <span>Facilitator</span>
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAcademyDropdownOpen(false);
+                        handleNavClick('/contact');
+                      }}
+                      className="w-full text-left flex items-center gap-3 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-[#eaedff] hover:text-[#006398] transition-colors border-t border-slate-100 mt-1 pt-2"
+                    >
+                      <MessageSquare className="w-4 h-4 text-[#006398] shrink-0" />
+                      <span>Academy Contact</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <a
+              href="/events"
+              className={`text-[14px] xl:text-[15px] font-semibold transition-colors whitespace-nowrap ${
+                isTransparent ? 'text-white/90 hover:text-sky-300' : 'text-[#44474c] hover:text-[#006398]'
+              }`}
+            >
+              Events
+            </a>
+            <a
+              href="/spaces"
+              className={`text-[14px] xl:text-[15px] font-semibold transition-colors whitespace-nowrap ${
+                isTransparent ? 'text-white/90 hover:text-sky-300' : 'text-[#44474c] hover:text-[#006398]'
+              }`}
+            >
+              Spaces
+            </a>
+            <a
+              href="/community"
+              className={`text-[14px] xl:text-[15px] font-semibold transition-colors whitespace-nowrap ${
+                isTransparent ? 'text-white/90 hover:text-sky-300' : 'text-[#44474c] hover:text-[#006398]'
+              }`}
+            >
+              Community
+            </a>
+            <a
+              href="/blog"
+              className={`text-[14px] xl:text-[15px] font-semibold transition-colors whitespace-nowrap ${
+                isTransparent ? 'text-white/90 hover:text-sky-300' : 'text-[#44474c] hover:text-[#006398]'
+              }`}
+            >
+              Blog
+            </a>
             <button
               onClick={() => handleNavClick('/contact')}
-              className={`text-[15px] font-semibold transition-colors cursor-pointer ${
+              className={`text-[14px] xl:text-[15px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                 isTransparent
                   ? location.pathname === '/contact'
                     ? 'text-sky-300'
@@ -423,7 +374,7 @@ export default function Navbar({ overlayHero = false }) {
                   : 'text-[#44474c] hover:text-[#006398]'
               }`}
             >
-              Contact Us
+              Contact
             </button>
           </nav>
 

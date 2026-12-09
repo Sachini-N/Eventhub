@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import traceLogo from '../assets/trace-logo.png';
 
 export default function Navbar({
   activeTab,
@@ -16,6 +15,7 @@ export default function Navbar({
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [eventsDropdownOpen, setEventsDropdownOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -41,14 +41,14 @@ export default function Navbar({
     <header className={`navbar ${isTransparent ? 'navbar-transparent' : 'navbar-solid'} ${isScrolled ? 'navbar-scrolled' : ''}`}>
       <div className="nav-container">
         <a
-          href="https://tracesrilanka.lk/"
+          href="/home"
           className="brand"
           onClick={closeMobile}
-          aria-label="TRACE Sri Lanka Main Website"
-          title="Go to TRACE Sri Lanka Main Website"
+          aria-label="TRACE Sri Lanka Home"
+          title="Go to TRACE Sri Lanka Home"
           style={{ display: 'flex', alignItems: 'center', cursor: 'pointer', textDecoration: 'none' }}
         >
-          <img src={traceLogo} alt="TRACE SPACES" className="trace-logo-img" loading="eager" decoding="async" />
+          <img src="/about-us/trace-logo.png" alt="TRACE Sri Lanka" className="trace-logo-img" loading="eager" decoding="async" />
         </a>
 
         {/* Mobile Hamburger Button */}
@@ -63,12 +63,80 @@ export default function Navbar({
 
         {/* Desktop Navigation Links */}
         <nav className={`nav-links ${mobileMenuOpen ? 'mobile-open' : ''}`}>
-          <button
-            className={`nav-link ${activeTab === 'home' ? 'active' : ''}`}
-            onClick={() => { scrollToHero(); closeMobile(); }}
-          >
+          <a href="/home" className="nav-link" onClick={closeMobile}>
             Home
-          </button>
+          </a>
+          <a href="/about" className="nav-link" onClick={closeMobile}>
+            About
+          </a>
+          <a href="/projects" className="nav-link" onClick={closeMobile}>
+            Projects
+          </a>
+          <a href="/innovation-academy" className="nav-link" onClick={closeMobile}>
+            Innovation Academy
+          </a>
+          <div
+            className="nav-dropdown"
+            onMouseEnter={() => setEventsDropdownOpen(true)}
+            onMouseLeave={() => setEventsDropdownOpen(false)}
+          >
+            <button
+              type="button"
+              className={`nav-link nav-dropdown-trigger ${['home', 'upcoming', 'past', 'my-events', 'calendar'].includes(activeTab) ? 'active' : ''}`}
+              onClick={() => { scrollToHero(); setEventsDropdownOpen(false); closeMobile(); }}
+            >
+              <span>Events</span>
+              <i className={`fa-solid fa-chevron-down nav-dropdown-caret ${eventsDropdownOpen ? 'open' : ''}`} />
+            </button>
+            {eventsDropdownOpen && (
+              <div className="nav-dropdown-menu">
+                <button
+                  type="button"
+                  className={`nav-dropdown-item ${activeTab === 'home' ? 'active' : ''}`}
+                  onClick={() => { scrollToHero(); setEventsDropdownOpen(false); closeMobile(); }}
+                >
+                  All Events
+                </button>
+                <button
+                  type="button"
+                  className={`nav-dropdown-item ${activeTab === 'upcoming' ? 'active' : ''}`}
+                  onClick={() => { scrollToEvents('upcoming'); setEventsDropdownOpen(false); closeMobile(); }}
+                >
+                  Upcoming Events
+                </button>
+                <button
+                  type="button"
+                  className={`nav-dropdown-item ${activeTab === 'past' ? 'active' : ''}`}
+                  onClick={() => { scrollToEvents('past'); setEventsDropdownOpen(false); closeMobile(); }}
+                >
+                  Past Events
+                </button>
+                {currentUser && !(currentUser?.isAdmin || currentUser?.role === 'admin' || currentUser?.role === 'super_admin' || currentUser?.role === 'branch_admin' || currentUser?.email === 'admin@trace.lk') && (
+                  <>
+                    <button
+                      type="button"
+                      className={`nav-dropdown-item ${activeTab === 'my-events' ? 'active' : ''}`}
+                      onClick={() => { openMyRegistrationsModal(); setEventsDropdownOpen(false); closeMobile(); }}
+                    >
+                      My Events
+                    </button>
+                    <button
+                      type="button"
+                      className={`nav-dropdown-item ${activeTab === 'calendar' ? 'active' : ''}`}
+                      onClick={() => {
+                        setActiveTab('calendar');
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                        setEventsDropdownOpen(false);
+                        closeMobile();
+                      }}
+                    >
+                      Calendar
+                    </button>
+                  </>
+                )}
+              </div>
+            )}
+          </div>
           <button
             className={`nav-link ${activeTab === 'venues-page' ? 'active' : ''}`}
             onClick={() => {
@@ -79,38 +147,15 @@ export default function Navbar({
           >
             Spaces
           </button>
-          <button
-            className={`nav-link ${activeTab === 'upcoming' ? 'active' : ''}`}
-            onClick={() => { scrollToEvents('upcoming'); closeMobile(); }}
-          >
-            Upcoming Events
-          </button>
-          <button
-            className={`nav-link ${activeTab === 'past' ? 'active' : ''}`}
-            onClick={() => { scrollToEvents('past'); closeMobile(); }}
-          >
-            Past Events
-          </button>
-          {currentUser && !(currentUser?.isAdmin || currentUser?.role === 'admin' || currentUser?.role === 'super_admin' || currentUser?.role === 'branch_admin' || currentUser?.email === 'admin@trace.lk') && (
-            <>
-              <button
-                className={`nav-link ${activeTab === 'my-events' ? 'active' : ''}`}
-                onClick={() => { openMyRegistrationsModal(); closeMobile(); }}
-              >
-                My Events
-              </button>
-              <button
-                className={`nav-link ${activeTab === 'calendar' ? 'active' : ''}`}
-                onClick={() => {
-                  setActiveTab('calendar');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                  closeMobile();
-                }}
-              >
-                Calendar
-              </button>
-            </>
-          )}
+          <a href="/community" className="nav-link" onClick={closeMobile}>
+            Community
+          </a>
+          <a href="/blog" className="nav-link" onClick={closeMobile}>
+            Blog
+          </a>
+          <a href="#contact" className="nav-link" onClick={closeMobile}>
+            Contact
+          </a>
 
           {!currentUser ? (
             <div className="nav-auth-group">

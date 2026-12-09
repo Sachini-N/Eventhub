@@ -11,7 +11,7 @@ export default function Footer({ setActiveTab }) {
   };
 
   return (
-    <footer className="footer">
+    <footer id="contact" className="footer">
       <div className="footer-container">
         {/* Brand & Summary Column */}
         <div className="footer-brand">

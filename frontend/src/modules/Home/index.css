@@ -44,7 +44,7 @@
   background: #E5E9FF;
   position: sticky;
   top: env(safe-area-inset-top, 0px);
-  z-index: 50;
+  z-index: 1001;
   width: 100%;
   border-bottom: 1px solid #d5dbf8;
   font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
