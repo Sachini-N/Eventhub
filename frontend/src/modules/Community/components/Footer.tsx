@@ -16,7 +16,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   return (
-    <footer className="w-full bg-[#0B192C] text-slate-300 pt-16 pb-10 border-t border-[#1E293B]">
+    <footer id="contact" className="w-full bg-[#0B192C] text-slate-300 pt-16 pb-10 border-t border-[#1E293B]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-[#1E293B]">
           {/* Column 1: TRACE Sri Lanka logo, description & circular social icons */}

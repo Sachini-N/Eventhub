@@ -10,7 +10,7 @@ html,
 body,
 .tw-module,
 .tw-module * {
-  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 html,
@@ -29,7 +29,7 @@ body {
   border-width: 0;
   border-style: solid;
   border-color: #e5e7eb;
-  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 :where(.tw-module) button,

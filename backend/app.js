@@ -337,9 +337,13 @@ app.use(
   })
 );
 
-// If an image in /uploads is not found, return 404 JSON instead of index.html
+// If an image in /uploads is not found locally, fall back to hosted uploads in local dev; otherwise return 404 JSON
 app.use("/uploads", (req, res) => {
-  res.status(404).json({ success: false, message: "Upload file not found" });
+  const isLocalHost = req.hostname === "localhost" || req.hostname === "127.0.0.1";
+  if (isLocalHost && !process.env.RENDER && !process.env.VERCEL) {
+    return res.redirect(302, `https://eventhub-kyn9.onrender.com${req.originalUrl}`);
+  }
+  return res.status(404).json({ success: false, message: "Upload file not found" });
 });
 
 // Serve static public files with 1-day browser caching

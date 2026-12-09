@@ -57,7 +57,7 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-family: 'Inter', sans-serif;
   letter-spacing: -0.025em;
   margin: 0;
   color: var(--text-primary);
@@ -1175,7 +1175,7 @@ img {
 }
 
 .audience-num {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 1.65rem;
   font-weight: 800;
   line-height: 1;
@@ -1458,7 +1458,7 @@ img {
 }
 
 .footer-logo-tagline {
-  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.12em;
