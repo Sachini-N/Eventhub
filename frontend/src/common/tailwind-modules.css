@@ -10,7 +10,18 @@ html,
 body,
 .tw-module,
 .tw-module * {
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.tw-module h1,
+.tw-module h2,
+.tw-module h3,
+.tw-module h4,
+.tw-module h5,
+.tw-module h6,
+.tw-module .font-display,
+.tw-module .font-heading {
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 html,

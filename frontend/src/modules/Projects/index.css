@@ -1,28 +1,28 @@
 .projects-app {
 & {
-  --bg-page: #f4f7fb;
-  --bg-surface: #ffffff;
-  --bg-subtle: #eff6ff;
-  --bg-sky-subtle: #e0f2fe;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --border-light: #e2e8f0;
-  --border-hover: #93c5fd;
+  --bg-page: #F4F5FA;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F2F0FF;
+  --bg-sky-subtle: #DEE2FC;
+  --text-primary: #0B0D1F;
+  --text-secondary: #383D5C;
+  --text-muted: #666C89;
+  --border-light: #E4E7F2;
+  --border-hover: #9FA8F9;
 
-  /* Blue & White Corporate Theme */
-  --trace-blue: #1d4ed8;
-  --trace-blue-bright: #2563eb;
-  --trace-blue-dark: #1e3a8a;
-  --trace-sky: #0284c7;
-  --trace-sky-bright: #0ea5e9;
-  --trace-gradient: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
-  --trace-gradient-soft: linear-gradient(135deg, rgba(29, 78, 216, 0.08) 0%, rgba(2, 132, 199, 0.08) 100%);
-  --trace-hero-dark: linear-gradient(135deg, #0b1630 0%, #10254f 52%, #133b6e 100%);
+  /* Official TRACE Brand Theme (Iris Purple & Royal Blue) */
+  --trace-blue: #1126BC;
+  --trace-blue-bright: #5E48F5;
+  --trace-blue-dark: #182B97;
+  --trace-sky: #8745FF;
+  --trace-sky-bright: #5E48F5;
+  --trace-gradient: linear-gradient(135deg, #1126BC 0%, #5E48F5 55%, #8745FF 100%);
+  --trace-gradient-soft: linear-gradient(135deg, rgba(17, 38, 188, 0.08) 0%, rgba(94, 72, 245, 0.08) 100%);
+  --trace-hero-dark: linear-gradient(135deg, #0B0D1F 0%, #182B97 60%, #37217D 100%);
 
-  --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
-  --shadow-card-hover: 0 20px 36px -8px rgba(29, 78, 216, 0.14), 0 8px 16px -4px rgba(2, 132, 199, 0.09);
-  --shadow-banner: 0 24px 48px -12px rgba(11, 22, 48, 0.24);
+  --shadow-card: 0 4px 20px -2px rgba(11, 13, 31, 0.05), 0 2px 6px -1px rgba(11, 13, 31, 0.03);
+  --shadow-card-hover: 0 20px 36px -8px rgba(94, 72, 245, 0.16), 0 8px 16px -4px rgba(17, 38, 188, 0.1);
+  --shadow-banner: 0 24px 48px -12px rgba(11, 13, 31, 0.24);
 
   --radius-sm: 10px;
   --radius-md: 16px;
@@ -42,7 +42,7 @@
 
 & {
   margin: 0;
-  font-family: 'Inter', 'Noto Sans Sinhala', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Manrope', 'Noto Sans Sinhala', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   color: var(--text-primary);
   background-color: var(--bg-page);
   background-image:
@@ -57,7 +57,7 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   letter-spacing: -0.025em;
   margin: 0;
   color: var(--text-primary);

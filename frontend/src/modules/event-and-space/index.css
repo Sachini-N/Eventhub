@@ -1,31 +1,31 @@
 /* TRACE Event Hub - Modern Clean Light Theme CSS matching exact reference design */
 
 :root {
-  --bg-main: #f8fafc;
-  --bg-surface: #ffffff;
-  --bg-subtle: #f1f5f9;
-  --bg-subtle-accent: #eef2ff;
+  --bg-main: #F4F5FA;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F2F0FF;
+  --bg-subtle-accent: #DEE2FC;
 
-  --primary-blue: #5d4df6;
-  --primary-blue-hover: #4b36e3;
-  --primary-navy: #1e1b4b;
+  --primary-blue: #5E48F5;
+  --primary-blue-hover: #402BD0;
+  --primary-navy: #0B0D1F;
 
-  --teal-accent: #6355f6;
-  --teal-hover: #4f46e5;
+  --teal-accent: #8745FF;
+  --teal-hover: #6C25DA;
 
-  --trace-violet: #5d4df6;
-  --trace-violet-hover: #4b36e3;
-  --trace-violet-light: #eef2ff;
-  --trace-indigo-dark: #1e1b4b;
-  --trace-gradient: linear-gradient(135deg, #5d4df6 0%, #4338ca 100%);
+  --trace-violet: #5E48F5;
+  --trace-violet-hover: #402BD0;
+  --trace-violet-light: #F2F0FF;
+  --trace-indigo-dark: #182B97;
+  --trace-gradient: linear-gradient(135deg, #1126BC 0%, #5E48F5 55%, #8745FF 100%);
 
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
+  --text-primary: #0B0D1F;
+  --text-secondary: #383D5C;
+  --text-muted: #666C89;
   --text-dim: #94a3b8;
 
-  --border-light: #eaecf0;
-  --border-medium: #cbd5e1;
+  --border-light: #E4E7F2;
+  --border-medium: #CBD0E2;
 
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -43,7 +43,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 body {
