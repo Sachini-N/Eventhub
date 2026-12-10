@@ -125,6 +125,52 @@
   display: none;
 }
 
+.trace-header .trace-nav-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+  flex-shrink: 0;
+}
+
+.trace-header .trace-nav-header-actions button {
+  padding: 9px 14px;
+  border: 1px solid var(--trace-iris-100);
+  border-radius: 10px;
+  background: var(--trace-white);
+  color: var(--trace-iris-700);
+  font: 600 14px/1.4 var(--font-display);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.trace-header .trace-nav-header-actions button:hover {
+  background: var(--trace-iris-50);
+  border-color: var(--trace-iris-300);
+}
+
+.trace-header .trace-nav-header-actions .trace-nav-primary-action {
+  background: var(--primary-blue, var(--trace-iris));
+  border-color: var(--primary-blue, var(--trace-iris));
+  color: var(--trace-white);
+}
+
+.trace-header .trace-nav-header-actions .trace-nav-primary-action:hover {
+  background: var(--primary-blue-hover, var(--trace-iris-700));
+  border-color: var(--primary-blue-hover, var(--trace-iris-700));
+}
+
+.trace-header[data-over-hero] .trace-nav-header-actions button:not(.trace-nav-primary-action) {
+  background: rgb(255 255 255 / 12%);
+  border-color: rgb(255 255 255 / 55%);
+  color: var(--trace-white);
+}
+
+.trace-header[data-over-hero] .trace-nav-header-actions button:not(.trace-nav-primary-action):hover {
+  background: rgb(255 255 255 / 24%);
+}
+
 .trace-header .logo img {
   width: var(--trace-navbar-logo-width);
   height: auto;
@@ -894,6 +940,10 @@
   .trace-header nav ul {
     gap: 18px;
   }
+  .trace-header[data-header-actions] .nav {
+    gap: 12px;
+    padding-inline: 20px;
+  }
   .home-page .grid {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -923,6 +973,21 @@
   }
   .trace-header .burger {
     display: block;
+  }
+  .trace-header[data-header-actions] .nav {
+    gap: 8px;
+    padding-inline: 16px;
+  }
+  .trace-header[data-header-actions] .logo img {
+    width: min(var(--trace-navbar-logo-width), 24vw);
+  }
+  .trace-header[data-header-actions] .burger {
+    order: 1;
+    flex-shrink: 0;
+  }
+  .trace-header .trace-nav-header-actions button {
+    padding-inline: 10px;
+    font-size: 12px;
   }
   .trace-header .desktop-only-contact {
     display: none;

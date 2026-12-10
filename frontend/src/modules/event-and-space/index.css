@@ -577,7 +577,7 @@ body:has(> #root > .app-root) {
 }
 
 .btn-hero-primary {
-  background: var(--trace-iris);
+  background: var(--primary-blue);
   color: var(--trace-white);
   font-weight: 600;
   font-size: 0.95rem;
@@ -590,7 +590,7 @@ body:has(> #root > .app-root) {
 }
 
 .btn-hero-primary:hover {
-  background: var(--trace-iris-700);
+  background: var(--primary-blue-hover);
   transform: translateY(-1px);
   box-shadow: var(--shadow-lg);
 }

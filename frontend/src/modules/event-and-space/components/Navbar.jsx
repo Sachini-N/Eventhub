@@ -54,19 +54,21 @@ export default function Navbar({
       { label: 'Profile', onClick: () => goToTab('profile') },
       { label: 'Log Out', onClick: logout },
     );
-  } else {
-    actions.push(
-      { label: 'Log In', onClick: openLoginModal },
-      { label: 'Sign Up', onClick: openSignupModal },
-    );
   }
+
+  const headerActions = currentUser ? [] : [
+    { label: 'Log In', onClick: openLoginModal },
+    { label: 'Sign Up', onClick: openSignupModal, primary: true },
+  ];
 
   return (
     <TraceNavbar
       activeKey={activeTab === 'venues-page' ? 'spaces' : 'events'}
       fixed
       overlayHero={activeTab === 'home'}
+      showContact={false}
       actions={actions}
+      headerActions={headerActions}
       onNavigate={handleNavigate}
     />
   );

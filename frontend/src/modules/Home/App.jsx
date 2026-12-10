@@ -18,7 +18,15 @@ const NAV_LINKS = [
   { key: 'blog', label: 'Blog', href: '/blog' },
 ];
 
-export function TraceNavbar({ activeKey = 'home', fixed = false, overlayHero = false, actions = [], onNavigate }) {
+export function TraceNavbar({
+  activeKey = 'home',
+  fixed = false,
+  overlayHero = false,
+  showContact = true,
+  actions = [],
+  headerActions = [],
+  onNavigate,
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const actionsRef = useRef(null);
@@ -43,6 +51,7 @@ export function TraceNavbar({ activeKey = 'home', fixed = false, overlayHero = f
     <header
       className={`trace-header${fixed ? ' trace-header-fixed' : ''}`}
       data-over-hero={overHero ? '' : undefined}
+      data-header-actions={headerActions.length > 0 ? '' : undefined}
       id="top"
     >
       <div className="nav nav-wrap">
@@ -116,20 +125,37 @@ export function TraceNavbar({ activeKey = 'home', fixed = false, overlayHero = f
                 </li>
               );
             })}
-            <li className="mobile-only-contact">
-              <a
-                href={HOME_CONTACT_HREF}
-                className="nav-contact-btn"
-                onClick={closeMenus}
-              >
-                Contact
-              </a>
-            </li>
+            {showContact && (
+              <li className="mobile-only-contact">
+                <a href={HOME_CONTACT_HREF} className="nav-contact-btn" onClick={closeMenus}>
+                  Contact
+                </a>
+              </li>
+            )}
           </ul>
         </nav>
-        <a href={HOME_CONTACT_HREF} className="nav-contact-btn desktop-only-contact" onClick={closeMenus}>
-          Contact
-        </a>
+        {showContact && (
+          <a href={HOME_CONTACT_HREF} className="nav-contact-btn desktop-only-contact" onClick={closeMenus}>
+            Contact
+          </a>
+        )}
+        {headerActions.length > 0 && (
+          <div className="trace-nav-header-actions" role="group" aria-label="Account">
+            {headerActions.map(({ label, onClick, primary }) => (
+              <button
+                key={label}
+                type="button"
+                className={primary ? 'trace-nav-primary-action' : undefined}
+                onClick={() => {
+                  closeMenus();
+                  onClick();
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     </header>
   );
