@@ -42,15 +42,12 @@ export default function WorkshopsSection({ workshops = [] }) {
   });
 
   return (
-    <section id="workshops" className="py-14 sm:py-20 bg-white border-b border-[#e2e8f0]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="workshops" className="academy-workshops" aria-labelledby="academy-workshops-title">
+      <div className="academy-section-inner">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div>
-            <span className="inline-block px-3.5 py-1.5 rounded-full bg-[#e8f1fd] text-[11px] font-extrabold uppercase tracking-wider text-[#006398] mb-3">
-              WEEKLY ACTIVITY HUB
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0B192C] tracking-tight leading-[1.15]">
+            <h2 id="academy-workshops-title" className="academy-section-title">
               Upcoming Innovation Workshops
             </h2>
           </div>
@@ -58,10 +55,10 @@ export default function WorkshopsSection({ workshops = [] }) {
           <div className="flex items-center">
             <Link
               to="/workshops"
-              className="text-xs font-bold text-[#006398] hover:text-[#0284c7] inline-flex items-center gap-1 transition-colors group"
+              className="academy-button academy-button--solid"
             >
-              <span>Explore All {workshops.length} Workshops Catalog</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+              <span>Explore all workshops</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -69,12 +66,10 @@ export default function WorkshopsSection({ workshops = [] }) {
         {/* Filter Tabs - Swipeable on mobile */}
         <div className="flex items-center gap-2 mb-8 overflow-x-auto pb-2 scrollbar-none sm:flex-wrap">
           <button
+            type="button"
+            aria-pressed={selectedFilter === 'all'}
             onClick={() => setSelectedFilter('all')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0 ${
-              selectedFilter === 'all'
-                ? 'bg-[#006398] text-white shadow-sm'
-                : 'bg-[#faf8ff] text-slate-600 border border-slate-200 hover:border-[#006398]'
-            }`}
+            className="academy-workshop-filter px-4 py-2 rounded-xl text-xs font-semibold transition-colors shrink-0"
           >
             All Workshops ({workshops.length})
           </button>
@@ -88,12 +83,10 @@ export default function WorkshopsSection({ workshops = [] }) {
             return (
               <button
                 key={tab.slug}
+                type="button"
+                aria-pressed={selectedFilter === tab.slug}
                 onClick={() => setSelectedFilter(tab.slug)}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0 ${
-                  selectedFilter === tab.slug
-                    ? 'bg-[#006398] text-white shadow-sm'
-                    : 'bg-[#faf8ff] text-slate-600 border border-slate-200 hover:border-[#006398]'
-                }`}
+                className="academy-workshop-filter px-4 py-2 rounded-xl text-xs font-semibold transition-colors shrink-0"
               >
                 {tab.title} ({count})
               </button>
@@ -114,14 +107,14 @@ export default function WorkshopsSection({ workshops = [] }) {
             return (
               <div
                 key={w._id || idx}
-                className="rounded-2xl bg-[#faf8ff] border border-slate-200/80 p-5 sm:p-6 flex flex-col justify-between hover:shadow-lg hover:border-[#cbd5e1] transition-all duration-200 group overflow-hidden"
+                className="academy-workshop-card rounded-2xl border p-5 sm:p-6 flex flex-col justify-between hover:shadow-lg transition-shadow duration-200 group overflow-hidden"
               >
                 <div>
                   {/* Cover Image if uploaded - Flush edge-to-edge complete flyer */}
                   {w.coverImage && (
                     <Link
                       to={`/programs/${pSlug}/workshops/${w.slug || w._id}`}
-                      className="block -mt-5 -mx-5 sm:-mt-6 sm:-mx-6 mb-4 overflow-hidden rounded-t-2xl border-b border-slate-100 bg-white"
+                      className="block -mt-5 -mx-5 sm:-mt-6 sm:-mx-6 mb-4 overflow-hidden rounded-t-2xl border-b border-trace-line bg-white"
                     >
                       <img
                         src={formatImageUrl(w.coverImage)}
@@ -137,7 +130,7 @@ export default function WorkshopsSection({ workshops = [] }) {
                   {/* Header: Parent Program Badge & Status */}
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <span
-                      className="inline-flex items-center px-2.5 py-1 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-blue-100/70 text-[#00476e] border border-blue-200/60 max-w-[190px] truncate"
+                      className="inline-flex items-center px-2.5 py-1 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-trace-iris-light/70 text-trace-royal-dark border border-trace-iris-light/60 max-w-[190px] truncate"
                       title={pTitle}
                     >
                       {pTitle}
@@ -155,7 +148,7 @@ export default function WorkshopsSection({ workshops = [] }) {
                           {w.venue ? w.venue.split(',')[0].trim() : 'Bay 05'}
                         </span>
                       )}
-                      <span className="inline-flex items-center px-2 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-white border border-slate-200 text-slate-600 whitespace-nowrap">
+                      <span className="inline-flex items-center px-2 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-white border border-trace-line text-trace-copy whitespace-nowrap">
                         {w.badgeExtra || w.status || 'Upcoming'}
                       </span>
                     </div>
@@ -164,32 +157,32 @@ export default function WorkshopsSection({ workshops = [] }) {
                   {/* Workshop Title */}
                   <Link
                     to={`/programs/${pSlug}/workshops/${w.slug || w._id}`}
-                    className="block group-hover:text-[#006398] transition-colors"
+                    className="block group-hover:text-trace-royal transition-colors"
                   >
-                    <h3 className="text-base sm:text-lg font-bold text-[#0B192C] leading-snug line-clamp-2 mt-1">
+                    <h3 className="text-base sm:text-lg font-bold text-trace-ink leading-snug line-clamp-2 mt-1">
                       {w.title}
                     </h3>
                   </Link>
 
                   {/* Description */}
                   {w.description && (
-                    <p className="text-xs text-slate-500 leading-relaxed mt-2 line-clamp-2 whitespace-pre-line">
+                    <p className="text-xs text-trace-muted leading-relaxed mt-2 line-clamp-2 whitespace-pre-line">
                       {w.description}
                     </p>
                   )}
 
                   {/* Structured Details: Date, Time, Venue, Facilitator */}
-                  <div className="mt-4 pt-3.5 border-t border-slate-200/80 space-y-2 text-xs">
+                  <div className="mt-4 pt-3.5 border-t border-trace-line/80 space-y-2 text-xs">
                     {/* Date & Time Row */}
-                    <div className="flex items-center gap-2.5 text-slate-700">
-                      <div className="w-6 h-6 rounded-md bg-blue-50 text-[#006398] flex items-center justify-center shrink-0">
+                    <div className="flex items-center gap-2.5 text-trace-copy">
+                      <div className="w-6 h-6 rounded-md bg-trace-iris-tint text-trace-royal flex items-center justify-center shrink-0">
                         <Calendar className="w-3.5 h-3.5" />
                       </div>
                       <div className="min-w-0 flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                        <span className="font-bold text-slate-900">{w.date || 'Date TBA'}</span>
+                        <span className="font-bold text-trace-ink">{w.date || 'Date TBA'}</span>
                         {(w.startTime || w.endTime) && (
-                          <span className="text-slate-500 text-[11px] font-medium flex items-center gap-1">
-                            <Clock className="w-3 h-3 text-[#006398] shrink-0" />
+                          <span className="text-trace-muted text-[11px] font-medium flex items-center gap-1">
+                            <Clock className="w-3 h-3 text-trace-royal shrink-0" />
                             <span>{[w.startTime, w.endTime].filter(Boolean).join(' – ')}</span>
                           </span>
                         )}
@@ -197,11 +190,11 @@ export default function WorkshopsSection({ workshops = [] }) {
                     </div>
 
                     {/* Venue / Location Row */}
-                    <div className="flex items-center gap-2.5 text-slate-600">
+                    <div className="flex items-center gap-2.5 text-trace-copy">
                       <div className="w-6 h-6 rounded-md bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
                         <MapPin className="w-3.5 h-3.5" />
                       </div>
-                      <span className="truncate font-medium text-slate-700">
+                      <span className="truncate font-medium text-trace-copy">
                         {w.venue || 'TRACE Expert City, Bay 05, Maradana'}
                       </span>
                     </div>
@@ -211,7 +204,7 @@ export default function WorkshopsSection({ workshops = [] }) {
                       const facilitators = getWorkshopFacilitators(w);
                       if (facilitators.length === 0) return null;
                       return (
-                        <div className="flex items-start gap-2.5 text-slate-600">
+                        <div className="flex items-start gap-2.5 text-trace-copy">
                           <div className="w-6 h-6 rounded-md bg-purple-50 text-purple-700 flex items-center justify-center shrink-0 mt-0.5">
                             <User className="w-3.5 h-3.5" />
                           </div>
@@ -219,7 +212,7 @@ export default function WorkshopsSection({ workshops = [] }) {
                             {facilitators.length === 1 ? (
                               <>
                                 <span className="text-slate-400 text-[11px] mr-1">Facilitator:</span>
-                                <span className="font-semibold text-slate-800">{facilitators[0].name}</span>
+                                <span className="font-semibold text-trace-copy">{facilitators[0].name}</span>
                                 {facilitators[0].designation && (
                                   <span className="text-slate-400 text-[11px] ml-1">
                                     ({facilitators[0].designation})
@@ -231,7 +224,7 @@ export default function WorkshopsSection({ workshops = [] }) {
                                 <span className="text-slate-400 text-[11px] block mb-0.5">Facilitators:</span>
                                 <div className="space-y-0.5">
                                   {facilitators.map((fac, fIdx) => (
-                                    <div key={fIdx} className="font-semibold text-slate-800 text-xs">
+                                    <div key={fIdx} className="font-semibold text-trace-copy text-xs">
                                       {fac.name}
                                     </div>
                                   ))}
@@ -246,7 +239,7 @@ export default function WorkshopsSection({ workshops = [] }) {
                 </div>
 
                 {/* Bottom Footer: Capacity Badge & Details Button */}
-                <div className="mt-4 pt-3.5 border-t border-slate-200/80 flex items-center justify-between gap-3">
+                <div className="mt-4 pt-3.5 border-t border-trace-line/80 flex items-center justify-between gap-3">
                   <div>
                     {w.capacity ? (
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200/70">
@@ -262,7 +255,7 @@ export default function WorkshopsSection({ workshops = [] }) {
 
                   <Link
                     to={`/programs/${pSlug}/workshops/${w.slug || w._id}`}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white text-xs font-bold transition-all shadow-sm hover:shadow shrink-0"
+                    className="academy-button academy-button--solid shrink-0"
                   >
                     <span>Details</span>
                     <ArrowRight className="w-3.5 h-3.5" />

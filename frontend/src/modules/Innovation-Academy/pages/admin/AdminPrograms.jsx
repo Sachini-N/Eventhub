@@ -302,7 +302,7 @@ export default function AdminPrograms() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <div className="w-8 h-8 border-4 border-[#006398] border-t-transparent rounded-full animate-spin"></div>
+        <div className="w-8 h-8 border-4 border-trace-royal border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -312,8 +312,8 @@ export default function AdminPrograms() {
       {/* Header with Title & Create Button */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-[#0B192C]">Program Management</h2>
-          <p className="text-xs sm:text-sm text-[#44474c] mt-1">
+          <h2 className="text-2xl font-bold text-trace-ink">Program Management</h2>
+          <p className="text-xs sm:text-sm text-trace-copy mt-1">
             Configure TRACE Innovation Academy curricula, cohorts, capacities, and active tracks.
           </p>
         </div>
@@ -321,7 +321,7 @@ export default function AdminPrograms() {
         <button
           type="button"
           onClick={handleCreateClick}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#006398] hover:bg-[#0284c7] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all hover:shadow-md cursor-pointer shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-trace-iris hover:bg-trace-iris-hover text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all hover:shadow-md cursor-pointer shrink-0"
         >
           <Plus className="w-4 h-4 stroke-[2.5]" />
           <span>Create Program</span>
@@ -333,12 +333,12 @@ export default function AdminPrograms() {
         {programs.map((prog, idx) => (
           <div
             key={prog._id || idx}
-            className="bg-white rounded-2xl border border-[#e2e8f0] p-6 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow overflow-hidden"
+            className="bg-white rounded-2xl border border-trace-line p-6 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow overflow-hidden"
           >
             <div>
               {/* Program Cover Image Preview */}
               {prog.coverImage && (
-                <div className="w-full h-44 -mt-6 -mx-6 mb-4 overflow-hidden bg-slate-100 border-b border-slate-100">
+                <div className="w-full h-44 -mt-6 -mx-6 mb-4 overflow-hidden bg-trace-surface border-b border-trace-line">
                   <img
                     src={formatImageUrl(prog.coverImage)}
                     alt={prog.title}
@@ -351,7 +351,7 @@ export default function AdminPrograms() {
               )}
 
               <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#eaedff] text-[#006398]">
+                <span className="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-trace-iris-light text-trace-royal">
                   {prog.badge || `PROGRAM 0${idx + 1}`}
                 </span>
                 <div className="flex items-center gap-1.5">
@@ -363,7 +363,7 @@ export default function AdminPrograms() {
                     className={`px-2.5 py-0.5 rounded text-[11px] font-bold inline-flex items-center gap-1 transition-colors cursor-pointer disabled:opacity-50 ${
                       prog.enrollmentOpen === false
                         ? 'bg-rose-100 text-rose-800 hover:bg-rose-200'
-                        : 'bg-sky-100 text-[#006398] hover:bg-sky-200'
+                        : 'bg-trace-iris-light text-trace-royal hover:bg-trace-iris-light'
                     }`}
                   >
                     {prog.enrollmentOpen === false ? (
@@ -381,7 +381,7 @@ export default function AdminPrograms() {
                         ? 'bg-emerald-100 text-emerald-800'
                         : prog.status === 'Upcoming'
                         ? 'bg-amber-100 text-amber-800'
-                        : 'bg-slate-100 text-slate-800'
+                        : 'bg-trace-surface text-trace-copy'
                     }`}
                   >
                     {prog.status}
@@ -389,48 +389,48 @@ export default function AdminPrograms() {
                 </div>
               </div>
 
-              <h3 className="text-xl font-bold text-[#0B192C]">{prog.title}</h3>
-              <p className="text-xs text-[#44474c] mt-2 leading-relaxed">
+              <h3 className="text-xl font-bold text-trace-ink">{prog.title}</h3>
+              <p className="text-xs text-trace-copy mt-2 leading-relaxed">
                 {prog.shortDescription || prog.description}
               </p>
 
-              <div className="grid grid-cols-2 gap-3 my-4 p-3.5 rounded-xl bg-[#faf8ff] border border-[#e2e8f0] text-xs">
+              <div className="grid grid-cols-2 gap-3 my-4 p-3.5 rounded-xl bg-trace-iris-tint border border-trace-line text-xs">
                 <div>
-                  <span className="text-[#75777d] block text-[11px]">Duration:</span>
-                  <span className="font-bold text-[#131b2e]">{prog.duration}</span>
+                  <span className="text-trace-muted block text-[11px]">Duration:</span>
+                  <span className="font-bold text-trace-ink">{prog.duration}</span>
                 </div>
                 <div>
-                  <span className="text-[#75777d] block text-[11px]">Programme Fee:</span>
-                  <span className="font-bold text-[#006398] truncate block" title={prog.fee}>
+                  <span className="text-trace-muted block text-[11px]">Programme Fee:</span>
+                  <span className="font-bold text-trace-royal truncate block" title={prog.fee}>
                     {prog.fee || (prog.slug === 'program-01' ? 'LKR 15,000 / mo' : 'LKR 5k + 15k / mo')}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[#75777d] block text-[11px]">Active Cohort:</span>
-                  <span className="font-bold text-[#006398]">{prog.cohort || 'Cohort Active'}</span>
+                  <span className="text-trace-muted block text-[11px]">Active Cohort:</span>
+                  <span className="font-bold text-trace-royal">{prog.cohort || 'Cohort Active'}</span>
                 </div>
                 <div>
-                  <span className="text-[#75777d] block text-[11px]">Enrolled Participants:</span>
+                  <span className="text-trace-muted block text-[11px]">Enrolled Participants:</span>
                   <span className="font-bold text-emerald-700">
                     {prog.registrationCount || 0} Registered
                   </span>
                 </div>
                 <div>
-                  <span className="text-[#75777d] block text-[11px]">Linked Workshops:</span>
-                  <span className="font-bold text-[#131b2e]">{prog.workshopCount || 0} Sessions</span>
+                  <span className="text-trace-muted block text-[11px]">Linked Workshops:</span>
+                  <span className="font-bold text-trace-ink">{prog.workshopCount || 0} Sessions</span>
                 </div>
               </div>
 
               {/* Highlights preview */}
               {Array.isArray(prog.highlights) && prog.highlights.length > 0 && (
                 <div className="mb-4">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1.5">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-trace-muted block mb-1.5">
                     Curriculum Highlights:
                   </span>
-                  <ul className="space-y-1 text-xs text-slate-700">
+                  <ul className="space-y-1 text-xs text-trace-copy">
                     {prog.highlights.slice(0, 3).map((h, hIdx) => (
                       <li key={hIdx} className="flex items-center gap-1.5 truncate">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#006398] shrink-0"></span>
+                        <span className="w-1.5 h-1.5 rounded-full bg-trace-iris shrink-0"></span>
                         <span className="truncate">{h}</span>
                       </li>
                     ))}
@@ -444,14 +444,14 @@ export default function AdminPrograms() {
               )}
             </div>
 
-            <div className="pt-4 border-t border-[#e2e8f0] flex flex-wrap items-center justify-between gap-3">
+            <div className="pt-4 border-t border-trace-line flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <span className="text-xs text-[#75777d] font-mono">/{prog.slug}</span>
+                <span className="text-xs text-trace-muted font-mono">/{prog.slug}</span>
                 <Link
                   to={`/programs/${prog.slug}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-1 text-slate-400 hover:text-[#006398] transition-colors"
+                  className="p-1 text-slate-400 hover:text-trace-royal transition-colors"
                   title="View Public Page"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -470,7 +470,7 @@ export default function AdminPrograms() {
                 <button
                   type="button"
                   onClick={() => handleEditClick(prog)}
-                  className="px-4 py-2 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors shadow-xs cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-trace-iris hover:bg-trace-iris-hover text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors shadow-xs cursor-pointer"
                 >
                   <Edit className="w-3.5 h-3.5" />
                   <span>Edit Program</span>
@@ -490,17 +490,17 @@ export default function AdminPrograms() {
                 <AlertCircle className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="font-bold text-slate-900">Delete Program?</h3>
-                <p className="text-xs text-slate-500">
+                <h3 className="font-bold text-trace-ink">Delete Program?</h3>
+                <p className="text-xs text-trace-muted">
                   This action will permanently delete this program along with its associated workshops and registrations.
                 </p>
               </div>
             </div>
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+            <div className="flex items-center justify-end gap-3 pt-4 border-t border-trace-line">
               <button
                 type="button"
                 onClick={() => setDeleteConfirmId(null)}
-                className="px-4 py-2 rounded-lg bg-slate-100 text-xs font-bold text-slate-700 hover:bg-slate-200"
+                className="px-4 py-2 rounded-lg bg-trace-surface text-xs font-bold text-trace-copy hover:bg-trace-line"
               >
                 Cancel
               </button>
@@ -522,22 +522,22 @@ export default function AdminPrograms() {
           <form
             noValidate
             onSubmit={handleSaveProgram}
-            className="bg-white rounded-2xl shadow-2xl max-w-3xl w-full flex flex-col max-h-[88vh] overflow-hidden border border-slate-200 relative my-auto sm:my-0"
+            className="bg-white rounded-2xl shadow-2xl max-w-3xl w-full flex flex-col max-h-[88vh] overflow-hidden border border-trace-line relative my-auto sm:my-0"
           >
             {/* Modal Header (Fixed at top, never cut off) */}
-            <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4 bg-white shrink-0 z-10">
+            <div className="flex items-center justify-between border-b border-trace-line px-6 py-4 bg-white shrink-0 z-10">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-[#eaedff] flex items-center justify-center text-[#006398]">
+                <div className="w-8 h-8 rounded-lg bg-trace-iris-light flex items-center justify-center text-trace-royal">
                   <School className="w-4 h-4" />
                 </div>
-                <h3 className="text-lg font-bold text-[#0B192C]">
+                <h3 className="text-lg font-bold text-trace-ink">
                   {isEditing ? `Edit Program: ${formData.title}` : 'Create New Program'}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-800 hover:bg-slate-100 transition-colors"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-trace-copy hover:bg-trace-surface transition-colors"
                 aria-label="Close dialog"
               >
                 <X className="w-5 h-5" />
@@ -555,7 +555,7 @@ export default function AdminPrograms() {
                 {/* Title & Slug */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-[#131b2e] mb-1">
+                    <label className="block text-xs font-bold text-trace-ink mb-1">
                       Program Title <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -565,12 +565,12 @@ export default function AdminPrograms() {
                       value={formData.title}
                       onChange={handleTitleChange}
                       placeholder="e.g. AI & Robotics Innovation Incubator"
-                      className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                      className="w-full h-10 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#131b2e] mb-1">
+                    <label className="block text-xs font-bold text-trace-ink mb-1">
                       URL Slug <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -580,7 +580,7 @@ export default function AdminPrograms() {
                       value={formData.slug}
                       onChange={handleFormChange}
                       placeholder="e.g. ai-robotics-incubator"
-                      className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none font-mono text-[11px]"
+                      className="w-full h-10 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none font-mono text-[11px]"
                     />
                   </div>
                 </div>
@@ -588,60 +588,60 @@ export default function AdminPrograms() {
                 {/* Badge, Duration, Cohort & Status */}
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-[#131b2e] mb-1">Badge / Tag</label>
+                    <label className="block text-xs font-bold text-trace-ink mb-1">Badge / Tag</label>
                     <input
                       type="text"
                       name="badge"
                       value={formData.badge}
                       onChange={handleFormChange}
                       placeholder="e.g. PROGRAM 03"
-                      className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                      className="w-full h-10 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#131b2e] mb-1">Duration</label>
+                    <label className="block text-xs font-bold text-trace-ink mb-1">Duration</label>
                     <input
                       type="text"
                       name="duration"
                       value={formData.duration}
                       onChange={handleFormChange}
                       placeholder="e.g. 1 Month or 3 Months"
-                      className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                      className="w-full h-10 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#131b2e] mb-1">Programme Fee</label>
+                    <label className="block text-xs font-bold text-trace-ink mb-1">Programme Fee</label>
                     <input
                       type="text"
                       name="fee"
                       value={formData.fee}
                       onChange={handleFormChange}
                       placeholder="e.g. LKR 15,000 per month"
-                      className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                      className="w-full h-10 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#131b2e] mb-1">Active Cohort</label>
+                    <label className="block text-xs font-bold text-trace-ink mb-1">Active Cohort</label>
                     <input
                       type="text"
                       name="cohort"
                       value={formData.cohort}
                       onChange={handleFormChange}
                       placeholder="e.g. Cohort 01 (2025/Q3)"
-                      className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                      className="w-full h-10 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#131b2e] mb-1">Status</label>
+                    <label className="block text-xs font-bold text-trace-ink mb-1">Status</label>
                     <select
                       name="status"
                       value={formData.status}
                       onChange={handleFormChange}
-                      className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none bg-white"
+                      className="w-full h-10 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none bg-white"
                     >
                       <option value="Active">Active</option>
                       <option value="Upcoming">Upcoming</option>
@@ -652,7 +652,7 @@ export default function AdminPrograms() {
 
                 {/* Short Summary */}
                 <div>
-                  <label className="block text-xs font-bold text-[#131b2e] mb-1">
+                  <label className="block text-xs font-bold text-trace-ink mb-1">
                     Short Summary / Subtitle <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -662,17 +662,17 @@ export default function AdminPrograms() {
                     value={formData.shortDescription}
                     onChange={handleFormChange}
                     placeholder="Brief 1-2 sentence overview for cards and catalogs..."
-                    className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                    className="w-full h-10 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none"
                   />
                 </div>
 
                 {/* Full Description */}
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="block text-xs font-bold text-[#131b2e]">
+                    <label className="block text-xs font-bold text-trace-ink">
                       Full Curriculum Description <span className="text-red-500">*</span>
                     </label>
-                    <span className="text-[11px] text-slate-500">Supports emojis &amp; multiline formatted text</span>
+                    <span className="text-[11px] text-trace-muted">Supports emojis &amp; multiline formatted text</span>
                   </div>
                   <textarea
                     name="description"
@@ -681,13 +681,13 @@ export default function AdminPrograms() {
                     value={formData.description}
                     onChange={handleFormChange}
                     placeholder="Comprehensive description of the program track, academic structure, and value proposition..."
-                    className="w-full min-h-[180px] p-3.5 rounded-xl border border-[#cbd5e1] text-sm focus:border-[#006398] focus:ring-2 focus:ring-[#006398]/20 outline-none leading-relaxed font-sans"
+                    className="w-full min-h-[180px] p-3.5 rounded-xl border border-trace-border text-sm focus:border-trace-royal focus:ring-2 focus:ring-trace-royal/20 outline-none leading-relaxed font-sans"
                   ></textarea>
                 </div>
 
                 {/* Curriculum Highlights */}
                 <div>
-                  <label className="block text-xs font-bold text-[#131b2e] mb-1">
+                  <label className="block text-xs font-bold text-trace-ink mb-1">
                     Curriculum Highlights (One per line or comma separated)
                   </label>
                   <textarea
@@ -696,7 +696,7 @@ export default function AdminPrograms() {
                     value={formData.highlights}
                     onChange={handleFormChange}
                     placeholder={`Design Thinking for Deep-Tech Innovation\n12 Steps from Ideation to Launch\nRapid Prototyping & Maker Space Lab Testing\nVenture Pitch Deck Architecture`}
-                    className="w-full p-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none font-mono text-[11px]"
+                    className="w-full p-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none font-mono text-[11px]"
                   ></textarea>
                   <span className="text-[11px] text-slate-400">
                     These appear with bullet checkmarks on the homepage and program details page.
@@ -706,7 +706,7 @@ export default function AdminPrograms() {
                 {/* Objectives & Target Audience */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-[#131b2e] mb-1">
+                    <label className="block text-xs font-bold text-trace-ink mb-1">
                       Program Objectives (One per line)
                     </label>
                     <textarea
@@ -715,12 +715,12 @@ export default function AdminPrograms() {
                       value={formData.objectives}
                       onChange={handleFormChange}
                       placeholder={`Master user empathy research\nSynthesize real-world problems\nExecute rapid prototype sprints`}
-                      className="w-full p-2.5 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                      className="w-full p-2.5 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none"
                     ></textarea>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#131b2e] mb-1">
+                    <label className="block text-xs font-bold text-trace-ink mb-1">
                       Target Audience (One per line)
                     </label>
                     <textarea
@@ -729,7 +729,7 @@ export default function AdminPrograms() {
                       value={formData.targetAudience}
                       onChange={handleFormChange}
                       placeholder={`Engineering & Computer Science Students\nEarly-Stage Deep Tech Founders\nCorporate R&D Innovation Teams`}
-                      className="w-full p-2.5 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                      className="w-full p-2.5 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none"
                     ></textarea>
                   </div>
                 </div>
@@ -737,7 +737,7 @@ export default function AdminPrograms() {
                 {/* Coordinator & Cover Image */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-[#131b2e] mb-1">
+                    <label className="block text-xs font-bold text-trace-ink mb-1">
                       Coordinator Name
                     </label>
                     <input
@@ -745,12 +745,12 @@ export default function AdminPrograms() {
                       name="coordinatorName"
                       value={formData.coordinatorName}
                       onChange={handleFormChange}
-                      className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                      className="w-full h-10 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#131b2e] mb-1">
+                    <label className="block text-xs font-bold text-trace-ink mb-1">
                       Coordinator Email
                     </label>
                     <input
@@ -758,12 +758,12 @@ export default function AdminPrograms() {
                       name="coordinatorEmail"
                       value={formData.coordinatorEmail}
                       onChange={handleFormChange}
-                      className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                      className="w-full h-10 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#131b2e] mb-1">
+                    <label className="block text-xs font-bold text-trace-ink mb-1">
                       Coordinator Phone
                     </label>
                     <input
@@ -771,24 +771,24 @@ export default function AdminPrograms() {
                       name="coordinatorPhone"
                       value={formData.coordinatorPhone}
                       onChange={handleFormChange}
-                      className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                      className="w-full h-10 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none"
                     />
                   </div>
                 </div>
 
                 {/* Registration Open / Close Tab */}
-                <div className="p-4 rounded-xl bg-[#faf8ff] border border-[#e2e8f0] space-y-2.5">
+                <div className="p-4 rounded-xl bg-trace-iris-tint border border-trace-line space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <label className="block text-xs font-bold text-[#131b2e]">
+                    <label className="block text-xs font-bold text-trace-ink">
                       Program Registration Status
                     </label>
-                    <span className="text-[11px] text-slate-500">
+                    <span className="text-[11px] text-trace-muted">
                       {formData.enrollmentOpen !== false
                         ? 'Participants can enroll online'
                         : 'Online enrollment is closed'}
                     </span>
                   </div>
-                  <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-200/70">
+                  <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-trace-line/70">
                     <button
                       type="button"
                       onClick={() =>
@@ -797,7 +797,7 @@ export default function AdminPrograms() {
                       className={`h-9 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                         formData.enrollmentOpen !== false
                           ? 'bg-white text-emerald-700 shadow-xs border border-emerald-200'
-                          : 'text-slate-600 hover:text-[#131b2e]'
+                          : 'text-trace-copy hover:text-trace-ink'
                       }`}
                     >
                       <CheckCircle2 className="w-3.5 h-3.5" />
@@ -811,7 +811,7 @@ export default function AdminPrograms() {
                       className={`h-9 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                         formData.enrollmentOpen === false
                           ? 'bg-white text-rose-700 shadow-xs border border-rose-200'
-                          : 'text-slate-600 hover:text-[#131b2e]'
+                          : 'text-trace-copy hover:text-trace-ink'
                       }`}
                     >
                       <Lock className="w-3.5 h-3.5" />
@@ -820,17 +820,17 @@ export default function AdminPrograms() {
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl bg-[#faf8ff] border border-[#e2e8f0] space-y-3">
+                <div className="p-4 rounded-xl bg-trace-iris-tint border border-trace-line space-y-3">
                   <div className="flex items-center justify-between">
-                    <label className="block text-xs font-bold text-[#131b2e]">
+                    <label className="block text-xs font-bold text-trace-ink">
                       Program Cover Image
                     </label>
-                    <span className="text-[11px] text-slate-500">Upload file or enter URL</span>
+                    <span className="text-[11px] text-trace-muted">Upload file or enter URL</span>
                   </div>
 
                   {/* Image Preview if available */}
                   {formData.coverImage && (
-                    <div className="relative w-full h-44 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 group shadow-inner">
+                    <div className="relative w-full h-44 rounded-xl overflow-hidden border border-trace-line bg-trace-surface group shadow-inner">
                       <img
                         src={formatImageUrl(formData.coverImage)}
                         alt="Program Cover Preview"
@@ -858,8 +858,8 @@ export default function AdminPrograms() {
                       {/* Upload Button */}
                       <label className={`px-4 py-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition-all shadow-xs shrink-0 ${
                         uploadingCover
-                          ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
-                          : 'bg-[#006398] hover:bg-[#0284c7] text-white'
+                          ? 'bg-trace-line text-trace-muted cursor-not-allowed'
+                          : 'bg-trace-iris hover:bg-trace-iris-hover text-white'
                       }`}>
                         {uploadingCover ? (
                           <>
@@ -888,7 +888,7 @@ export default function AdminPrograms() {
                           value={formData.coverImage}
                           onChange={handleFormChange}
                           placeholder="Or paste image URL (e.g. https://...)"
-                          className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none bg-white"
+                          className="w-full h-10 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none bg-white"
                         />
                       </div>
                     </div>
@@ -904,7 +904,7 @@ export default function AdminPrograms() {
             </div>
 
             {/* Modal Sticky Footer */}
-            <div className="px-6 py-4 border-t border-[#e2e8f0] bg-slate-50 flex items-center justify-between gap-3 shrink-0">
+            <div className="px-6 py-4 border-t border-trace-line bg-trace-surface flex items-center justify-between gap-3 shrink-0">
               {saveError ? (
                 <div className="text-red-600 text-xs font-semibold flex items-center gap-1.5 truncate max-w-xs sm:max-w-md">
                   <AlertCircle className="w-4 h-4 shrink-0" />
@@ -917,14 +917,14 @@ export default function AdminPrograms() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-4 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-700 transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-white border border-trace-border hover:bg-trace-surface text-xs font-bold text-trace-copy transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSaving || uploadingCover}
-                  className="px-5 py-2 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm transition-all hover:shadow cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="px-5 py-2 rounded-lg bg-trace-iris hover:bg-trace-iris-hover text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm transition-all hover:shadow cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {isSaving ? (
                     <>

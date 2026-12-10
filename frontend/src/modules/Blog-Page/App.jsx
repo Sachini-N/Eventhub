@@ -82,21 +82,21 @@ export default function App() {
   const hasMore = visibleCount < filteredBlogs.length;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900">
+    <div className="min-h-screen flex flex-col bg-trace-surface text-trace-ink">
       <Navbar />
 
       <main className="flex-1">
         {/* Top Page Title & Featured Card */}
-        <section className="bg-gradient-to-b from-[#EFF5FC] via-[#F5F9FE] to-[#F8FAFC] pt-10 sm:pt-14 pb-8">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <section className="bg-gradient-to-b from-[#EFF5FC] via-[#F5F9FE] to-[#F8FAFC] pt-[var(--trace-navbar-offset)] pb-8">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 space-y-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0F1E36] tracking-tight">
+                <h1 className="text-3xl sm:text-4xl font-bold text-[#0F1E36] tracking-tight">
                   Latest News
                 </h1>
               </div>
               {loading && (
-                <span className="text-xs font-medium text-slate-400">
+                <span className="text-xs font-medium text-trace-muted">
                   Syncing latest articles...
                 </span>
               )}
@@ -130,8 +130,8 @@ export default function App() {
                       onClick={() => setActiveCategory(category)}
                       className={`px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold transition-all ${
                         isActive
-                          ? 'bg-[#0B4F71] text-white shadow-sm'
-                          : 'bg-white text-slate-600 border border-slate-200 hover:border-sky-300 hover:text-[#0B4F71]'
+                          ? 'bg-trace-iris text-white shadow-sm'
+                          : 'bg-white text-trace-copy border border-trace-line hover:border-trace-iris-soft hover:text-trace-royal'
                       }`}
                     >
                       {category}
@@ -149,14 +149,14 @@ export default function App() {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search articles..."
                   aria-label="Search articles"
-                  className="w-full pl-10 pr-9 py-2 rounded-full bg-white border border-slate-200 text-xs sm:text-[13px] text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-[#0284C7] focus:ring-2 focus:ring-sky-100 transition-all"
+                  className="w-full pl-10 pr-9 py-2 rounded-full bg-white border border-trace-line text-xs sm:text-[13px] text-trace-copy placeholder:text-slate-400 focus:outline-none focus:border-trace-iris-hover focus:ring-2 focus:ring-trace-iris-light transition-all"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
                     aria-label="Clear search"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-trace-copy"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -176,9 +176,9 @@ export default function App() {
                 ))}
               </div>
             ) : (
-              <div className="bg-white rounded-2xl border border-slate-200/80 p-12 text-center space-y-3">
-                <p className="text-base font-bold text-[#0F1E36]">No matching articles found</p>
-                <p className="text-xs sm:text-sm text-slate-500">
+              <div className="bg-white rounded-2xl border border-trace-line/80 p-12 text-center space-y-3">
+                <p className="text-base font-bold text-trace-ink">No matching articles found</p>
+                <p className="text-xs sm:text-sm text-trace-muted">
                   Try clearing your search term or switching back to All categories.
                 </p>
                 <button
@@ -187,7 +187,7 @@ export default function App() {
                     setActiveCategory('All');
                     setSearchQuery('');
                   }}
-                  className="inline-flex items-center px-4 py-2 rounded-full bg-[#0B4F71] text-white text-xs font-semibold hover:bg-[#093d58] transition-colors"
+                  className="inline-flex items-center px-4 py-2 rounded-full bg-trace-iris text-white text-xs font-semibold hover:bg-trace-royal-dark transition-colors"
                 >
                   Reset Filters
                 </button>
@@ -200,9 +200,9 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setVisibleCount((prev) => prev + LOAD_MORE_STEP)}
-                  className="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 hover:border-slate-300 text-xs sm:text-[13px] font-semibold px-6 py-2.5 rounded-full shadow-sm transition-all"
+                  className="inline-flex items-center gap-2 bg-white hover:bg-trace-surface text-trace-copy border border-trace-line hover:border-trace-border text-xs sm:text-[13px] font-semibold px-6 py-2.5 rounded-full shadow-sm transition-all"
                 >
-                  <ChevronDown className="w-4 h-4 text-slate-500" />
+                  <ChevronDown className="w-4 h-4 text-trace-muted" />
                   Load More Articles
                 </button>
               </div>

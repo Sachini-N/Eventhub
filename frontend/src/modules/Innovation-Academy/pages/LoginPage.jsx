@@ -1,3 +1,4 @@
+import traceLogo from '../../../../../TRACE_Complete_Branding/assets/logos/svg/trace-logo-gradient.svg';
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import Navbar from '../components/common/Navbar';
@@ -195,25 +196,25 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#faf8ff]">
+    <div className="min-h-screen flex flex-col bg-trace-iris-tint">
       <Navbar />
 
       <main className="flex-1 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-md w-full">
           {/* Card */}
-          <div className="bg-white rounded-2xl border border-[#cbd5e1] p-8 shadow-xl">
+          <div className="bg-white rounded-2xl border border-trace-border p-8 shadow-xl">
             {mode === 'login' ? (
               /* ================= LOGIN FORM ================= */
               <div>
                 <div className="text-center mb-8">
                   <img
-                    src="/innovation-academy/trace-logo.png"
+                    src={traceLogo}
                     alt="TRACE Innovation Academy"
-                    className="h-11 w-auto object-contain mx-auto mb-3"
+                    className="w-24 h-auto object-contain mx-auto mb-3"
                     loading="lazy" decoding="async"
                   />
-                  <h1 className="text-2xl font-extrabold text-[#0B192C]">Welcome Back</h1>
-                  <p className="text-xs text-[#44474c] mt-1">
+                  <h1 className="text-2xl font-extrabold text-trace-ink">Welcome Back</h1>
+                  <p className="text-xs text-trace-copy mt-1">
                     Access your TRACE Sri Lanka participant or administrator portal
                   </p>
                 </div>
@@ -227,7 +228,7 @@ export default function LoginPage() {
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#131b2e] mb-1.5">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-trace-ink mb-1.5">
                       Email Address
                     </label>
                     <div className="relative">
@@ -238,13 +239,13 @@ export default function LoginPage() {
                         placeholder="name@domain.lk"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full h-11 pl-10 pr-3.5 rounded-lg border border-[#cbd5e1] focus:border-[#006398] focus:ring-1 focus:ring-[#006398] text-sm outline-none"
+                        className="w-full h-11 pl-10 pr-3.5 rounded-lg border border-trace-border focus:border-trace-royal focus:ring-1 focus:ring-trace-royal text-sm outline-none"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#131b2e] mb-1.5">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-trace-ink mb-1.5">
                       Password
                     </label>
                     <div className="relative">
@@ -255,12 +256,12 @@ export default function LoginPage() {
                         placeholder="••••••••"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        className="w-full h-11 pl-10 pr-10 rounded-lg border border-[#cbd5e1] focus:border-[#006398] focus:ring-1 focus:ring-[#006398] text-sm outline-none"
+                        className="w-full h-11 pl-10 pr-10 rounded-lg border border-trace-border focus:border-trace-royal focus:ring-1 focus:ring-trace-royal text-sm outline-none"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-trace-copy cursor-pointer"
                         title={showPassword ? 'Hide password' : 'Show password'}
                       >
                         {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -275,7 +276,7 @@ export default function LoginPage() {
                           setForgotStep(1);
                           setMode('forgot');
                         }}
-                        className="text-xs font-semibold text-[#006398] hover:text-[#0284c7] hover:underline cursor-pointer"
+                        className="text-xs font-semibold text-trace-royal hover:text-trace-iris-hover hover:underline cursor-pointer"
                       >
                         Forgot Password?
                       </button>
@@ -285,15 +286,15 @@ export default function LoginPage() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full h-11 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-[#006398]/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2 mt-2 cursor-pointer"
+                    className="w-full h-11 rounded-lg bg-trace-iris hover:bg-trace-iris-hover text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-trace-royal/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2 mt-2 cursor-pointer"
                   >
                     {loading ? <span>Signing In...</span> : <span>Sign In to Account</span>}
                   </button>
                 </form>
 
-                <div className="mt-6 pt-6 border-t border-[#e2e8f0] text-center text-xs text-[#44474c]">
+                <div className="mt-6 pt-6 border-t border-trace-line text-center text-xs text-trace-copy">
                   Don't have an account yet?{' '}
-                  <Link to="/register" className="font-bold text-[#006398] hover:underline">
+                  <Link to="/register" className="font-bold text-trace-royal hover:underline">
                     Create Account
                   </Link>
                 </div>
@@ -302,10 +303,10 @@ export default function LoginPage() {
               /* ================= FORGOT PASSWORD FORM (4-Step Sequential) ================= */
               <div>
                 <div className="text-center mb-6">
-                  <div className="w-12 h-12 rounded-2xl bg-[#eaedff] text-[#006398] flex items-center justify-center mx-auto mb-3 shadow-sm border border-[#cbd5e1]/40">
+                  <div className="w-12 h-12 rounded-2xl bg-trace-iris-light text-trace-royal flex items-center justify-center mx-auto mb-3 shadow-sm border border-trace-border/40">
                     <KeyRound className="w-6 h-6" />
                   </div>
-                  <h2 className="text-2xl font-extrabold text-[#0B192C]">
+                  <h2 className="text-2xl font-extrabold text-trace-ink">
                     {forgotStep === 1
                       ? 'Reset Password'
                       : forgotStep === 2
@@ -314,7 +315,7 @@ export default function LoginPage() {
                           ? 'Create New Password'
                           : 'Password Updated!'}
                   </h2>
-                  <p className="text-xs text-[#44474c] mt-1 max-w-xs mx-auto">
+                  <p className="text-xs text-trace-copy mt-1 max-w-xs mx-auto">
                     {forgotStep === 1
                       ? 'Enter your registered email to receive a 6-digit verification code'
                       : forgotStep === 2
@@ -335,7 +336,7 @@ export default function LoginPage() {
                           <Link
                             to="/register"
                             state={{ email: forgotEmail }}
-                            className="font-bold underline text-[#006398] hover:text-[#0284c7]"
+                            className="font-bold underline text-trace-royal hover:text-trace-iris-hover"
                           >
                             Create an account with this email &rarr;
                           </Link>
@@ -349,7 +350,7 @@ export default function LoginPage() {
                 {forgotStep === 1 && (
                   <form onSubmit={handleRequestResetCode} className="space-y-4">
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-[#131b2e] mb-1.5">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-trace-ink mb-1.5">
                         Registered Email Address
                       </label>
                       <div className="relative">
@@ -360,7 +361,7 @@ export default function LoginPage() {
                           placeholder="name@domain.lk"
                           value={forgotEmail}
                           onChange={(e) => setForgotEmail(e.target.value)}
-                          className="w-full h-11 pl-10 pr-3.5 rounded-lg border border-[#cbd5e1] focus:border-[#006398] focus:ring-1 focus:ring-[#006398] text-sm outline-none"
+                          className="w-full h-11 pl-10 pr-3.5 rounded-lg border border-trace-border focus:border-trace-royal focus:ring-1 focus:ring-trace-royal text-sm outline-none"
                           autoFocus
                         />
                       </div>
@@ -369,7 +370,7 @@ export default function LoginPage() {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="w-full h-11 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-[#006398]/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2 mt-2 cursor-pointer"
+                      className="w-full h-11 rounded-lg bg-trace-iris hover:bg-trace-iris-hover text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-trace-royal/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2 mt-2 cursor-pointer"
                     >
                       {loading ? (
                         <>
@@ -386,7 +387,7 @@ export default function LoginPage() {
                 {/* STEP 2: Enter 6-digit Code ONLY & Click Verify Code */}
                 {forgotStep === 2 && (
                   <form onSubmit={handleVerifyCode} className="space-y-4">
-                    <div className="p-3 rounded-xl bg-blue-50/70 border border-blue-100 text-xs text-[#006398] flex items-start gap-2">
+                    <div className="p-3 rounded-xl bg-trace-iris-tint/70 border border-trace-iris-light text-xs text-trace-royal flex items-start gap-2">
                       <Mail className="w-4 h-4 shrink-0 mt-0.5" />
                       <span>
                         A 6-digit verification code has been dispatched to <strong>{forgotEmail}</strong>. Please check your inbox or spam folder.
@@ -395,14 +396,14 @@ export default function LoginPage() {
 
                     <div>
                       <div className="flex items-center justify-between mb-1.5">
-                        <label className="block text-xs font-bold uppercase tracking-wider text-[#131b2e]">
+                        <label className="block text-xs font-bold uppercase tracking-wider text-trace-ink">
                           6-Digit Verification Code
                         </label>
                         <button
                           type="button"
                           onClick={handleResendCode}
                           disabled={resendCooldown > 0 || loading}
-                          className="text-xs font-semibold text-[#006398] hover:underline disabled:opacity-50 disabled:no-underline cursor-pointer"
+                          className="text-xs font-semibold text-trace-royal hover:underline disabled:opacity-50 disabled:no-underline cursor-pointer"
                         >
                           {resendCooldown > 0 ? `Resend in ${resendCooldown}s` : 'Resend Code'}
                         </button>
@@ -416,7 +417,7 @@ export default function LoginPage() {
                           placeholder="• • • • • •"
                           value={forgotCode}
                           onChange={(e) => setForgotCode(e.target.value.replace(/[^0-9]/g, ''))}
-                          className="w-full h-12 pl-10 pr-3.5 rounded-lg border border-[#cbd5e1] focus:border-[#006398] focus:ring-1 focus:ring-[#006398] text-center font-mono text-lg tracking-[0.5em] font-bold outline-none"
+                          className="w-full h-12 pl-10 pr-3.5 rounded-lg border border-trace-border focus:border-trace-royal focus:ring-1 focus:ring-trace-royal text-center font-mono text-lg tracking-[0.5em] font-bold outline-none"
                           autoFocus
                         />
                       </div>
@@ -425,7 +426,7 @@ export default function LoginPage() {
                     <button
                       type="submit"
                       disabled={loading || forgotCode.trim().length !== 6}
-                      className="w-full h-11 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-[#006398]/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2 mt-2 cursor-pointer"
+                      className="w-full h-11 rounded-lg bg-trace-iris hover:bg-trace-iris-hover text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-trace-royal/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2 mt-2 cursor-pointer"
                     >
                       {loading ? (
                         <>
@@ -448,7 +449,7 @@ export default function LoginPage() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-[#131b2e] mb-1.5">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-trace-ink mb-1.5">
                         New Password
                       </label>
                       <div className="relative">
@@ -459,13 +460,13 @@ export default function LoginPage() {
                           placeholder="Minimum 6 characters"
                           value={forgotNewPassword}
                           onChange={(e) => setForgotNewPassword(e.target.value)}
-                          className="w-full h-11 pl-10 pr-10 rounded-lg border border-[#cbd5e1] focus:border-[#006398] focus:ring-1 focus:ring-[#006398] text-sm outline-none"
+                          className="w-full h-11 pl-10 pr-10 rounded-lg border border-trace-border focus:border-trace-royal focus:ring-1 focus:ring-trace-royal text-sm outline-none"
                           autoFocus
                         />
                         <button
                           type="button"
                           onClick={() => setShowForgotPass(!showForgotPass)}
-                          className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                          className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-trace-copy cursor-pointer"
                           title={showForgotPass ? 'Hide password' : 'Show password'}
                         >
                           {showForgotPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -474,7 +475,7 @@ export default function LoginPage() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-[#131b2e] mb-1.5">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-trace-ink mb-1.5">
                         Confirm New Password
                       </label>
                       <div className="relative">
@@ -485,12 +486,12 @@ export default function LoginPage() {
                           placeholder="Re-enter new password"
                           value={forgotConfirmPassword}
                           onChange={(e) => setForgotConfirmPassword(e.target.value)}
-                          className="w-full h-11 pl-10 pr-10 rounded-lg border border-[#cbd5e1] focus:border-[#006398] focus:ring-1 focus:ring-[#006398] text-sm outline-none"
+                          className="w-full h-11 pl-10 pr-10 rounded-lg border border-trace-border focus:border-trace-royal focus:ring-1 focus:ring-trace-royal text-sm outline-none"
                         />
                         <button
                           type="button"
                           onClick={() => setShowForgotConfirm(!showForgotConfirm)}
-                          className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                          className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-trace-copy cursor-pointer"
                           title={showForgotConfirm ? 'Hide password' : 'Show password'}
                         >
                           {showForgotConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -501,7 +502,7 @@ export default function LoginPage() {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="w-full h-11 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-[#006398]/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2 mt-2 cursor-pointer"
+                      className="w-full h-11 rounded-lg bg-trace-iris hover:bg-trace-iris-hover text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-trace-royal/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2 mt-2 cursor-pointer"
                     >
                       {loading ? (
                         <>
@@ -522,15 +523,15 @@ export default function LoginPage() {
                       <CheckCircle2 className="w-8 h-8" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-bold text-[#0B192C]">Password Changed Successfully</h3>
-                      <p className="text-xs text-slate-600 mt-1">
+                      <h3 className="text-lg font-bold text-trace-ink">Password Changed Successfully</h3>
+                      <p className="text-xs text-trace-copy mt-1">
                         Your password has been securely reset. You can now log in to your account with your new credentials.
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={handleFinishReset}
-                      className="w-full h-11 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-[#006398]/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full h-11 rounded-lg bg-trace-iris hover:bg-trace-iris-hover text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-trace-royal/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <span>Sign In With New Password</span>
                     </button>
@@ -538,14 +539,14 @@ export default function LoginPage() {
                 )}
 
                 {/* Back to Login link */}
-                <div className="mt-6 pt-4 border-t border-[#e2e8f0] text-center">
+                <div className="mt-6 pt-4 border-t border-trace-line text-center">
                   <button
                     type="button"
                     onClick={() => {
                       setError('');
                       setMode('login');
                     }}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#006398] hover:underline cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-trace-royal hover:underline cursor-pointer"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     <span>Back to Sign In</span>

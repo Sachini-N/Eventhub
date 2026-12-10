@@ -249,8 +249,8 @@ export default function NotificationsPage() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center py-24">
-        <div className="w-10 h-10 border-4 border-[#006398] border-t-transparent rounded-full animate-spin"></div>
-        <p className="text-xs font-semibold text-slate-500 mt-4">Loading notifications &amp; secretariat messages...</p>
+        <div className="w-10 h-10 border-4 border-trace-royal border-t-transparent rounded-full animate-spin"></div>
+        <p className="text-xs font-semibold text-trace-muted mt-4">Loading notifications &amp; secretariat messages...</p>
       </div>
     );
   }
@@ -262,7 +262,7 @@ export default function NotificationsPage() {
       case 'warning':
         return <AlertTriangle className="w-5 h-5 text-amber-600" />;
       default:
-        return <Info className="w-5 h-5 text-[#006398]" />;
+        return <Info className="w-5 h-5 text-trace-royal" />;
     }
   };
 
@@ -295,9 +295,9 @@ export default function NotificationsPage() {
   return (
     <div className="max-w-5xl mx-auto space-y-6">
       {/* Page Header */}
-      <div className="pb-6 border-b border-slate-200">
+      <div className="pb-6 border-b border-trace-line">
         <div className="flex items-center gap-2 mb-1.5">
-          <span className="px-3 py-0.5 rounded-full bg-[#e0f2fe] text-[#006398] text-[11px] font-extrabold uppercase tracking-wider">
+          <span className="px-3 py-0.5 rounded-full bg-trace-iris-light text-trace-royal text-[11px] font-extrabold uppercase tracking-wider">
             COMMUNICATION DESK
           </span>
           {unreadNotifsCount > 0 && (
@@ -307,10 +307,10 @@ export default function NotificationsPage() {
             </span>
           )}
         </div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B192C] tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-trace-ink tracking-tight">
           Notifications &amp; Replies
         </h1>
-        <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-2xl">
+        <p className="text-xs sm:text-sm text-trace-muted mt-1 max-w-2xl">
           View official replies from TRACE Secretariat to your contact inquiries and track live cohort announcements.
         </p>
       </div>
@@ -318,13 +318,13 @@ export default function NotificationsPage() {
       {/* Notifications List Section */}
       <div className="space-y-4">
         <div className="flex items-center justify-between pb-1">
-          <p className="text-xs text-slate-500 font-medium">
+          <p className="text-xs text-trace-muted font-medium">
             Showing active system alerts, workshop reminders, and secretariat replies.
           </p>
           {unreadNotifsCount > 0 && (
             <button
               onClick={handleMarkAllNotificationsRead}
-              className="text-xs font-bold text-[#006398] hover:underline cursor-pointer"
+              className="text-xs font-bold text-trace-royal hover:underline cursor-pointer"
             >
               Mark all as read
             </button>
@@ -338,20 +338,20 @@ export default function NotificationsPage() {
                 key={n._id || n.id}
                 className={`p-5 rounded-2xl border transition-all flex items-start justify-between gap-4 ${
                   n.read
-                    ? 'bg-white border-slate-200/80 shadow-xs'
-                    : 'bg-[#faf8ff] border-[#006398]/30 shadow-xs ring-1 ring-[#006398]/10'
+                    ? 'bg-white border-trace-line/80 shadow-xs'
+                    : 'bg-trace-iris-tint border-trace-royal/30 shadow-xs ring-1 ring-trace-royal/10'
                 }`}
               >
                 <div className="flex items-start gap-3.5">
                   <div className="mt-0.5">{getNotificationIcon(n.type)}</div>
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <h3 className="text-sm font-bold text-[#0B192C]">{n.title}</h3>
+                      <h3 className="text-sm font-bold text-trace-ink">{n.title}</h3>
                       {!n.read && (
-                        <span className="w-2 h-2 rounded-full bg-[#006398]"></span>
+                        <span className="w-2 h-2 rounded-full bg-trace-iris"></span>
                       )}
                     </div>
-                    <p className="text-xs text-slate-600 leading-relaxed max-w-2xl">{n.message}</p>
+                    <p className="text-xs text-trace-copy leading-relaxed max-w-2xl">{n.message}</p>
                     <span className="text-[10px] text-slate-400 block pt-1">
                       {new Date(n.createdAt).toLocaleString()}
                     </span>
@@ -362,7 +362,7 @@ export default function NotificationsPage() {
                   <button
                     type="button"
                     onClick={() => handleOpenNotificationThread(n)}
-                    className="px-3.5 py-1.5 rounded-xl bg-[#006398] hover:bg-[#00476e] text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-xl bg-trace-iris hover:bg-trace-royal-dark text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
                   >
                     <span>View</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -370,7 +370,7 @@ export default function NotificationsPage() {
                   {!n.read && (
                     <button
                       onClick={() => handleMarkNotificationRead(n._id || n.id)}
-                      className="text-[11px] font-semibold text-slate-500 hover:text-[#006398] px-2 py-1 cursor-pointer transition-colors"
+                      className="text-[11px] font-semibold text-trace-muted hover:text-trace-royal px-2 py-1 cursor-pointer transition-colors"
                     >
                       Mark Read
                     </button>
@@ -380,12 +380,12 @@ export default function NotificationsPage() {
             ))}
           </div>
         ) : (
-          <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center shadow-xs">
-            <div className="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 mx-auto flex items-center justify-center mb-3">
+          <div className="bg-white rounded-2xl border border-trace-line p-12 text-center shadow-xs">
+            <div className="w-12 h-12 rounded-2xl bg-trace-surface text-slate-400 mx-auto flex items-center justify-center mb-3">
               <Bell className="w-6 h-6" />
             </div>
-            <h3 className="text-base font-bold text-[#0B192C]">No Notifications Yet</h3>
-            <p className="text-xs text-slate-500 mt-1">
+            <h3 className="text-base font-bold text-trace-ink">No Notifications Yet</h3>
+            <p className="text-xs text-trace-muted mt-1">
               You're all caught up! When secretariat replies or workshop dates are scheduled, they will appear here.
             </p>
           </div>
@@ -395,20 +395,20 @@ export default function NotificationsPage() {
       {/* INTERACTIVE CONVERSATION & REPLY MODAL BOX */}
       {selectedThread && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-150">
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-150">
+          <div className="bg-white rounded-3xl border border-trace-line shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-150">
             {/* Modal Header */}
-            <div className="px-6 py-4 bg-[#faf8ff] border-b border-slate-100 flex items-center justify-between shrink-0">
+            <div className="px-6 py-4 bg-trace-iris-tint border-b border-trace-line flex items-center justify-between shrink-0">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#006398] to-[#0284c7] text-white flex items-center justify-center shadow-xs">
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-trace-royal to-trace-iris-hover text-white flex items-center justify-center shadow-xs">
                   <Shield className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm sm:text-base font-extrabold text-[#0B192C] leading-snug line-clamp-1">
+                  <h3 className="text-sm sm:text-base font-extrabold text-trace-ink leading-snug line-clamp-1">
                     {selectedThread.subject || 'TRACE Secretariat Conversation'}
                   </h3>
                   <div className="flex items-center gap-2 mt-0.5">
                     {selectedThread.programOfInterest && (
-                      <span className="text-[10px] font-bold text-[#006398] bg-[#e0f2fe] px-2 py-0.5 rounded">
+                      <span className="text-[10px] font-bold text-trace-royal bg-trace-iris-light px-2 py-0.5 rounded">
                         {selectedThread.programOfInterest}
                       </span>
                     )}
@@ -420,7 +420,7 @@ export default function NotificationsPage() {
               </div>
               <button
                 onClick={() => setSelectedThread(null)}
-                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+                className="p-1.5 rounded-xl text-slate-400 hover:text-trace-copy hover:bg-trace-surface transition-colors cursor-pointer"
                 title="Close dialog"
               >
                 <X className="w-5 h-5" />
@@ -428,7 +428,7 @@ export default function NotificationsPage() {
             </div>
 
             {/* Scrollable Conversation Thread */}
-            <div className="flex-1 p-5 sm:p-6 overflow-y-auto space-y-4 bg-slate-50/50">
+            <div className="flex-1 p-5 sm:p-6 overflow-y-auto space-y-4 bg-trace-surface/50">
               {getThreadConversation(selectedThread).map((chat, idx) => {
                 const isAdmin = chat.sender === 'admin';
                 return (
@@ -442,7 +442,7 @@ export default function NotificationsPage() {
                     <div
                       className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 shadow-xs text-xs font-bold ${
                         isAdmin
-                          ? 'bg-[#006398] text-white ring-2 ring-[#e0f2fe]'
+                          ? 'bg-trace-iris text-white ring-2 ring-trace-iris-light'
                           : 'bg-slate-700 text-white'
                       }`}
                     >
@@ -453,15 +453,15 @@ export default function NotificationsPage() {
                     <div
                       className={`max-w-[80%] rounded-2xl p-4 shadow-xs text-xs sm:text-sm leading-relaxed ${
                         isAdmin
-                          ? 'bg-white border-2 border-emerald-200/90 text-slate-800 rounded-tl-none'
-                          : 'bg-[#006398] text-white rounded-tr-none'
+                          ? 'bg-white border-2 border-emerald-200/90 text-trace-copy rounded-tl-none'
+                          : 'bg-trace-iris text-white rounded-tr-none'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-3 mb-1.5 pb-1 border-b border-black/5">
-                        <span className={`font-bold text-[11px] ${isAdmin ? 'text-[#006398]' : 'text-blue-100'}`}>
+                        <span className={`font-bold text-[11px] ${isAdmin ? 'text-trace-royal' : 'text-trace-iris-light'}`}>
                           {isAdmin ? 'TRACE Secretariat' : (chat.senderName || 'You')}
                         </span>
-                        <span className={`text-[10px] ${isAdmin ? 'text-slate-400' : 'text-blue-200'}`}>
+                        <span className={`text-[10px] ${isAdmin ? 'text-slate-400' : 'text-trace-iris-light'}`}>
                           {new Date(chat.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </span>
                       </div>
@@ -474,10 +474,10 @@ export default function NotificationsPage() {
             </div>
 
             {/* Interactive Reply Input Box at Bottom */}
-            <div className="p-4 sm:p-5 bg-white border-t border-slate-200 shrink-0">
+            <div className="p-4 sm:p-5 bg-white border-t border-trace-line shrink-0">
               <form onSubmit={handleSendReply} className="space-y-3">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
-                  <CornerDownRight className="w-4 h-4 text-[#006398]" />
+                <div className="flex items-center gap-1.5 text-xs font-bold text-trace-copy">
+                  <CornerDownRight className="w-4 h-4 text-trace-royal" />
                   <span>Send a reply to TRACE Secretariat:</span>
                 </div>
                 <div className="relative">
@@ -486,12 +486,12 @@ export default function NotificationsPage() {
                     value={replyInput}
                     onChange={(e) => setReplyInput(e.target.value)}
                     placeholder="Type your response or follow-up question here..."
-                    className="w-full p-3.5 pr-28 rounded-2xl border border-slate-200 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#006398] focus:border-transparent resize-none bg-slate-50/50"
+                    className="w-full p-3.5 pr-28 rounded-2xl border border-trace-line text-xs sm:text-sm text-trace-copy focus:outline-none focus:ring-2 focus:ring-trace-royal focus:border-transparent resize-none bg-trace-surface/50"
                   ></textarea>
                   <button
                     type="submit"
                     disabled={sendingReply || !replyInput.trim()}
-                    className="absolute right-3 bottom-3.5 px-4 py-2 rounded-xl bg-[#006398] hover:bg-[#00476e] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="absolute right-3 bottom-3.5 px-4 py-2 rounded-xl bg-trace-iris hover:bg-trace-royal-dark text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {sendingReply ? (
                       <>

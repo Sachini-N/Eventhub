@@ -8,10 +8,10 @@ export default function ProtectedRoute({ children, adminOnly = false }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#faf8ff]">
+      <div className="min-h-screen flex items-center justify-center bg-trace-iris-tint">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-10 h-10 border-4 border-[#006398] border-t-transparent rounded-full animate-spin"></div>
-          <span className="text-sm font-semibold text-[#44474c]">Verifying TRACE Session...</span>
+          <div className="w-10 h-10 border-4 border-trace-royal border-t-transparent rounded-full animate-spin"></div>
+          <span className="text-sm font-semibold text-trace-copy">Verifying TRACE Session...</span>
         </div>
       </div>
     );

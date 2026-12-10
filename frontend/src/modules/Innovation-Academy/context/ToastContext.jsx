@@ -61,24 +61,24 @@ export function ToastProvider({ children }) {
         className="fixed top-5 right-5 sm:right-6 z-[99999] flex flex-col gap-2.5 pointer-events-none max-w-sm sm:max-w-md w-[calc(100%-2.5rem)]"
       >
         {toasts.map((t) => {
-          let icon = <Info className="w-5 h-5 text-blue-600 shrink-0" />;
-          let bgClass = 'bg-white border-blue-200 text-slate-800';
-          let accentBarClass = 'bg-blue-600';
+          let icon = <Info className="w-5 h-5 text-trace-iris shrink-0" />;
+          let bgClass = 'bg-white border-trace-iris-light text-trace-copy';
+          let accentBarClass = 'bg-trace-iris';
           let badgeText = 'Notice';
 
           if (t.type === 'success') {
             icon = <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />;
-            bgClass = 'bg-white border-emerald-200 text-slate-800';
+            bgClass = 'bg-white border-emerald-200 text-trace-copy';
             accentBarClass = 'bg-emerald-600';
             badgeText = 'Success';
           } else if (t.type === 'error') {
             icon = <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />;
-            bgClass = 'bg-white border-rose-200 text-slate-800';
+            bgClass = 'bg-white border-rose-200 text-trace-copy';
             accentBarClass = 'bg-rose-600';
             badgeText = 'Error';
           } else if (t.type === 'warning') {
             icon = <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />;
-            bgClass = 'bg-white border-amber-200 text-slate-800';
+            bgClass = 'bg-white border-amber-200 text-trace-copy';
             accentBarClass = 'bg-amber-500';
             badgeText = 'Attention';
           }
@@ -100,7 +100,7 @@ export function ToastProvider({ children }) {
                       {badgeText}
                     </span>
                   </div>
-                  <p className="text-xs sm:text-sm font-semibold text-slate-800 leading-snug break-words mt-0.5">
+                  <p className="text-xs sm:text-sm font-semibold text-trace-copy leading-snug break-words mt-0.5">
                     {t.message}
                   </p>
                 </div>
@@ -108,7 +108,7 @@ export function ToastProvider({ children }) {
 
               <button
                 onClick={() => removeToast(t.id)}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors shrink-0"
+                className="p-1 rounded-lg text-slate-400 hover:text-trace-copy hover:bg-trace-surface transition-colors shrink-0"
                 aria-label="Close notification"
               >
                 <X className="w-4 h-4" />
@@ -116,7 +116,7 @@ export function ToastProvider({ children }) {
 
               {/* Progress Bar Animation */}
               {t.duration > 0 && (
-                <div className="absolute bottom-0 left-0 right-0 h-1 bg-slate-100">
+                <div className="absolute bottom-0 left-0 right-0 h-1 bg-trace-surface">
                   <div
                     className={`h-full ${accentBarClass}`}
                     style={{

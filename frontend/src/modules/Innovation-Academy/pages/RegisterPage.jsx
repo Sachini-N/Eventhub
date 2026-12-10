@@ -1,3 +1,4 @@
+import traceLogo from '../../../../../TRACE_Complete_Branding/assets/logos/svg/trace-logo-gradient.svg';
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Navbar from '../components/common/Navbar';
@@ -66,21 +67,21 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#faf8ff]">
+    <div className="min-h-screen flex flex-col bg-trace-iris-tint">
       <Navbar />
 
       <main className="flex-1 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-md w-full">
-          <div className="bg-white rounded-2xl border border-[#cbd5e1] p-8 shadow-xl">
+          <div className="bg-white rounded-2xl border border-trace-border p-8 shadow-xl">
             <div className="text-center mb-8">
               <img
-                src="/innovation-academy/trace-logo.png"
+                src={traceLogo}
                 alt="TRACE Innovation Academy"
-                className="h-11 w-auto object-contain mx-auto mb-3"
+                className="w-24 h-auto object-contain mx-auto mb-3"
                 loading="lazy" decoding="async"
               />
-              <h1 className="text-2xl font-extrabold text-[#0B192C]">Create TRACE Account</h1>
-              <p className="text-xs text-[#44474c] mt-1">
+              <h1 className="text-2xl font-extrabold text-trace-ink">Create TRACE Account</h1>
+              <p className="text-xs text-trace-copy mt-1">
                 Join Sri Lanka’s flagship deep-tech innovation and incubation network
               </p>
             </div>
@@ -94,7 +95,7 @@ export default function RegisterPage() {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#131b2e] mb-1.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-trace-ink mb-1.5">
                   Full Name <span className="text-red-500">*</span>
                 </label>
                 <div className="relative">
@@ -106,13 +107,13 @@ export default function RegisterPage() {
                     placeholder="e.g. Nimna Jayawardena"
                     value={formData.name}
                     onChange={handleChange}
-                    className="w-full h-11 pl-10 pr-3.5 rounded-lg border border-[#cbd5e1] focus:border-[#006398] text-sm outline-none"
+                    className="w-full h-11 pl-10 pr-3.5 rounded-lg border border-trace-border focus:border-trace-royal text-sm outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#131b2e] mb-1.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-trace-ink mb-1.5">
                   Email Address <span className="text-red-500">*</span>
                 </label>
                 <div className="relative">
@@ -124,14 +125,14 @@ export default function RegisterPage() {
                     placeholder="nimna@heliostech.lk"
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full h-11 pl-10 pr-3.5 rounded-lg border border-[#cbd5e1] focus:border-[#006398] text-sm outline-none"
+                    className="w-full h-11 pl-10 pr-3.5 rounded-lg border border-trace-border focus:border-trace-royal text-sm outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#131b2e] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-trace-ink mb-1.5">
                     Phone Number
                   </label>
                   <div className="relative">
@@ -142,13 +143,13 @@ export default function RegisterPage() {
                       placeholder="+94 71..."
                       value={formData.phone}
                       onChange={handleChange}
-                      className="w-full h-11 pl-9 pr-2.5 rounded-lg border border-[#cbd5e1] focus:border-[#006398] text-sm outline-none"
+                      className="w-full h-11 pl-9 pr-2.5 rounded-lg border border-trace-border focus:border-trace-royal text-sm outline-none"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#131b2e] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-trace-ink mb-1.5">
                     Organization
                   </label>
                   <div className="relative">
@@ -159,7 +160,7 @@ export default function RegisterPage() {
                       placeholder="University / Co"
                       value={formData.organization}
                       onChange={handleChange}
-                      className="w-full h-11 pl-9 pr-2.5 rounded-lg border border-[#cbd5e1] focus:border-[#006398] text-sm outline-none"
+                      className="w-full h-11 pl-9 pr-2.5 rounded-lg border border-trace-border focus:border-trace-royal text-sm outline-none"
                     />
                   </div>
                 </div>
@@ -167,7 +168,7 @@ export default function RegisterPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#131b2e] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-trace-ink mb-1.5">
                     Password <span className="text-red-500">*</span>
                   </label>
                   <div className="relative">
@@ -179,13 +180,13 @@ export default function RegisterPage() {
                       placeholder="••••••••"
                       value={formData.password}
                       onChange={handleChange}
-                      className="w-full h-11 pl-9 pr-2.5 rounded-lg border border-[#cbd5e1] focus:border-[#006398] text-sm outline-none"
+                      className="w-full h-11 pl-9 pr-2.5 rounded-lg border border-trace-border focus:border-trace-royal text-sm outline-none"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#131b2e] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-trace-ink mb-1.5">
                     Confirm Password <span className="text-red-500">*</span>
                   </label>
                   <div className="relative">
@@ -197,7 +198,7 @@ export default function RegisterPage() {
                       placeholder="••••••••"
                       value={formData.confirmPassword}
                       onChange={handleChange}
-                      className="w-full h-11 pl-9 pr-2.5 rounded-lg border border-[#cbd5e1] focus:border-[#006398] text-sm outline-none"
+                      className="w-full h-11 pl-9 pr-2.5 rounded-lg border border-trace-border focus:border-trace-royal text-sm outline-none"
                     />
                   </div>
                 </div>
@@ -206,15 +207,15 @@ export default function RegisterPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full h-11 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-[#006398]/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2 mt-4"
+                className="w-full h-11 rounded-lg bg-trace-iris hover:bg-trace-iris-hover text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-trace-royal/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2 mt-4"
               >
                 {loading ? <span>Creating Account...</span> : <span>Register Account</span>}
               </button>
             </form>
 
-            <div className="mt-6 text-center text-xs text-[#44474c]">
+            <div className="mt-6 text-center text-xs text-trace-copy">
               Already registered?{' '}
-              <Link to="/login" className="font-bold text-[#006398] hover:underline">
+              <Link to="/login" className="font-bold text-trace-royal hover:underline">
                 Sign In
               </Link>
             </div>

@@ -179,7 +179,7 @@ export default function AdminFacilitators() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <div className="w-8 h-8 border-4 border-[#006398] border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-trace-royal border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -189,17 +189,17 @@ export default function AdminFacilitators() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#0B192C] tracking-tight">
+          <h1 className="text-2xl font-extrabold text-trace-ink tracking-tight">
             Facilitator Details
           </h1>
-          <p className="text-xs sm:text-sm text-[#44474c]">
+          <p className="text-xs sm:text-sm text-trace-copy">
             Manage academy mentors, facilitators, and speaker profiles shown on the public Facilitators page.
           </p>
         </div>
         <button
           type="button"
           onClick={openCreateModal}
-          className="px-4 py-2.5 rounded-xl bg-[#006398] hover:bg-[#0284c7] text-white font-bold text-xs uppercase tracking-wider flex items-center gap-2 shadow-sm transition-all self-start cursor-pointer"
+          className="px-4 py-2.5 rounded-xl bg-trace-iris hover:bg-trace-iris-hover text-white font-bold text-xs uppercase tracking-wider flex items-center gap-2 shadow-sm transition-all self-start cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Add Facilitator</span>
@@ -216,12 +216,12 @@ export default function AdminFacilitators() {
             return (
               <div
                 key={facId}
-                className="rounded-2xl bg-white border border-[#e2e8f0] p-5 shadow-xs flex flex-col justify-between gap-4"
+                className="rounded-2xl bg-white border border-trace-line p-5 shadow-xs flex flex-col justify-between gap-4"
               >
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-16 h-16 rounded-xl bg-[#0B192C] text-white flex items-center justify-center shrink-0 overflow-hidden border border-slate-200">
+                      <div className="w-16 h-16 rounded-xl bg-trace-ink text-white flex items-center justify-center shrink-0 overflow-hidden border border-trace-line">
                         {fac.avatar ? (
                           <img
                             src={formatImageUrl(fac.avatar)}
@@ -235,12 +235,12 @@ export default function AdminFacilitators() {
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-1">
-                          <h3 className="text-sm font-bold text-[#0B192C] truncate">{fac.name}</h3>
+                          <h3 className="text-sm font-bold text-trace-ink truncate">{fac.name}</h3>
                           {fac.verified !== false && (
-                            <BadgeCheck className="w-4 h-4 text-[#0284c7] shrink-0" />
+                            <BadgeCheck className="w-4 h-4 text-trace-iris-hover shrink-0" />
                           )}
                         </div>
-                        <p className="text-xs text-slate-500 truncate">
+                        <p className="text-xs text-trace-muted truncate">
                           {fac.designation || 'No designation added'}
                         </p>
                       </div>
@@ -253,7 +253,7 @@ export default function AdminFacilitators() {
                         href={fac.linkedinUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#E0F2FE] text-[#006398] font-semibold hover:underline"
+                        className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-trace-iris-light text-trace-royal font-semibold hover:underline"
                       >
                         <Linkedin className="w-3 h-3" />
                         <span>LinkedIn</span>
@@ -262,7 +262,7 @@ export default function AdminFacilitators() {
                   )}
 
                   {fac.bio && (
-                    <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">{fac.bio}</p>
+                    <p className="text-xs text-trace-copy leading-relaxed line-clamp-3">{fac.bio}</p>
                   )}
 
                   {expertiseList.length > 0 && (
@@ -270,7 +270,7 @@ export default function AdminFacilitators() {
                       {expertiseList.map((tag, idx) => (
                         <span
                           key={idx}
-                          className="px-2 py-0.5 rounded-full bg-[#E0F2FE]/80 text-[#006398] text-[10px] font-semibold"
+                          className="px-2 py-0.5 rounded-full bg-trace-iris-light/80 text-trace-royal text-[10px] font-semibold"
                         >
                           {tag}
                         </span>
@@ -279,11 +279,11 @@ export default function AdminFacilitators() {
                   )}
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+                <div className="pt-3 border-t border-trace-line flex items-center justify-end gap-2">
                   <button
                     type="button"
                     onClick={() => openEditModal(fac)}
-                    className="px-3 py-1.5 rounded-lg bg-[#f2f3ff] hover:bg-[#eaedff] text-[#006398] text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors"
+                    className="px-3 py-1.5 rounded-lg bg-trace-iris-tint hover:bg-trace-iris-light text-trace-royal text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors"
                   >
                     <Edit className="w-3.5 h-3.5" />
                     <span>Edit</span>
@@ -302,18 +302,18 @@ export default function AdminFacilitators() {
           })}
         </div>
       ) : (
-        <div className="rounded-2xl bg-white border border-[#e2e8f0] p-12 text-center shadow-xs">
-          <div className="w-12 h-12 rounded-2xl bg-[#E0F2FE] text-[#006398] flex items-center justify-center mx-auto mb-3">
+        <div className="rounded-2xl bg-white border border-trace-line p-12 text-center shadow-xs">
+          <div className="w-12 h-12 rounded-2xl bg-trace-iris-light text-trace-royal flex items-center justify-center mx-auto mb-3">
             <User className="w-6 h-6" />
           </div>
-          <h3 className="text-base font-bold text-[#0B192C]">No Facilitators Added Yet</h3>
-          <p className="text-xs text-slate-500 mt-1 mb-4">
+          <h3 className="text-base font-bold text-trace-ink">No Facilitators Added Yet</h3>
+          <p className="text-xs text-trace-muted mt-1 mb-4">
             Add facilitator profiles here to display them on the public Meet Our Facilitators page.
           </p>
           <button
             type="button"
             onClick={openCreateModal}
-            className="px-4 py-2 rounded-xl bg-[#006398] hover:bg-[#0284c7] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-trace-iris hover:bg-trace-iris-hover text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Add First Facilitator</span>
@@ -324,14 +324,14 @@ export default function AdminFacilitators() {
       {/* Delete Confirmation Modal */}
       {deleteConfirmId && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl border border-[#e2e8f0] max-w-md w-full p-6 shadow-2xl space-y-4">
+          <div className="bg-white rounded-2xl border border-trace-line max-w-md w-full p-6 shadow-2xl space-y-4">
             <div className="flex items-start gap-3">
               <div className="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0">
                 <AlertCircle className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-[#0B192C]">Remove Facilitator</h3>
-                <p className="text-xs text-slate-600 mt-1">
+                <h3 className="text-base font-bold text-trace-ink">Remove Facilitator</h3>
+                <p className="text-xs text-trace-copy mt-1">
                   Are you sure you want to remove this facilitator from the public directory?
                 </p>
               </div>
@@ -340,7 +340,7 @@ export default function AdminFacilitators() {
               <button
                 type="button"
                 onClick={() => setDeleteConfirmId(null)}
-                className="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-trace-surface hover:bg-trace-line text-xs font-bold text-trace-copy cursor-pointer"
               >
                 Cancel
               </button>
@@ -359,8 +359,8 @@ export default function AdminFacilitators() {
       {/* Create / Edit Modal */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-2xl border border-[#cbd5e1] max-w-2xl w-full shadow-2xl overflow-hidden my-6">
-            <div className="px-6 py-4 bg-[#0e1c2f] text-white flex items-center justify-between">
+          <div className="bg-white rounded-2xl border border-trace-border max-w-2xl w-full shadow-2xl overflow-hidden my-6">
+            <div className="px-6 py-4 bg-trace-ink text-white flex items-center justify-between">
               <h2 className="text-base font-bold">
                 {isEditing ? 'Edit Facilitator Details' : 'Add New Facilitator'}
               </h2>
@@ -376,7 +376,7 @@ export default function AdminFacilitators() {
             <form onSubmit={handleSave} className="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="block text-xs font-bold text-[#131b2e] mb-1">
+                  <label className="block text-xs font-bold text-trace-ink mb-1">
                     Full Name <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -386,12 +386,12 @@ export default function AdminFacilitators() {
                     placeholder="e.g. Dr. Kanishka Perera"
                     value={formData.name}
                     onChange={handleFormChange}
-                    className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                    className="w-full h-10 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#131b2e] mb-1">
+                  <label className="block text-xs font-bold text-trace-ink mb-1">
                     Designation &amp; Organization
                   </label>
                   <input
@@ -400,26 +400,26 @@ export default function AdminFacilitators() {
                     placeholder="e.g. Head of AI Systems @ TRACE Studio"
                     value={formData.designation}
                     onChange={handleFormChange}
-                    className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                    className="w-full h-10 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#131b2e] mb-1">Bio / Overview</label>
+                <label className="block text-xs font-bold text-trace-ink mb-1">Bio / Overview</label>
                 <textarea
                   name="bio"
                   rows={3}
                   placeholder="Short background, industry leadership experience, and mentoring focus..."
                   value={formData.bio}
                   onChange={handleFormChange}
-                  className="w-full p-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none leading-relaxed"
+                  className="w-full p-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none leading-relaxed"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="block text-xs font-bold text-[#131b2e] mb-1">
+                  <label className="block text-xs font-bold text-trace-ink mb-1">
                     Expertise Tags (Comma separated)
                   </label>
                   <input
@@ -428,12 +428,12 @@ export default function AdminFacilitators() {
                     placeholder="e.g. Design Thinking, Venture Building, AI Systems"
                     value={formData.expertise}
                     onChange={handleFormChange}
-                    className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                    className="w-full h-10 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#131b2e] mb-1">
+                  <label className="block text-xs font-bold text-trace-ink mb-1">
                     LinkedIn URL (Optional)
                   </label>
                   <input
@@ -442,21 +442,21 @@ export default function AdminFacilitators() {
                     placeholder="https://www.linkedin.com/in/..."
                     value={formData.linkedinUrl}
                     onChange={handleFormChange}
-                    className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                    className="w-full h-10 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none"
                   />
                 </div>
               </div>
 
               {/* Photo Upload + Preview */}
-              <div className="p-4 rounded-xl bg-[#faf8ff] border border-[#e2e8f0] space-y-3">
+              <div className="p-4 rounded-xl bg-trace-iris-tint border border-trace-line space-y-3">
                 <div className="flex items-center justify-between">
-                  <label className="block text-xs font-bold text-[#131b2e]">Profile Photo</label>
-                  <span className="text-[11px] text-slate-500">Upload from PC or enter URL</span>
+                  <label className="block text-xs font-bold text-trace-ink">Profile Photo</label>
+                  <span className="text-[11px] text-trace-muted">Upload from PC or enter URL</span>
                 </div>
 
                 <div className="flex flex-col sm:flex-row sm:items-center gap-3">
                   {formData.avatar && (
-                    <div className="relative w-16 h-16 rounded-xl overflow-hidden border border-slate-200 shrink-0 bg-white">
+                    <div className="relative w-16 h-16 rounded-xl overflow-hidden border border-trace-line shrink-0 bg-white">
                       <img
                         src={formatImageUrl(formData.avatar)}
                         alt="Avatar preview"
@@ -469,8 +469,8 @@ export default function AdminFacilitators() {
                   <label
                     className={`px-4 py-2 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors shrink-0 ${
                       uploadingAvatar
-                        ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
-                        : 'bg-[#006398] hover:bg-[#0284c7] text-white'
+                        ? 'bg-trace-line text-trace-muted cursor-not-allowed'
+                        : 'bg-trace-iris hover:bg-trace-iris-hover text-white'
                     }`}
                   >
                     {uploadingAvatar ? (
@@ -499,7 +499,7 @@ export default function AdminFacilitators() {
                     value={formData.avatar}
                     onChange={handleFormChange}
                     placeholder="Or paste photo URL (e.g. https://...)"
-                    className="flex-1 h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none bg-white"
+                    className="flex-1 h-10 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none bg-white"
                   />
 
                   {formData.avatar && (
@@ -515,30 +515,30 @@ export default function AdminFacilitators() {
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-                <label className="inline-flex items-center gap-2 text-xs font-bold text-[#131b2e] cursor-pointer">
+                <label className="inline-flex items-center gap-2 text-xs font-bold text-trace-ink cursor-pointer">
                   <input
                     type="checkbox"
                     name="verified"
                     checked={formData.verified}
                     onChange={handleFormChange}
-                    className="w-4 h-4 text-[#006398] rounded"
+                    className="w-4 h-4 text-trace-royal rounded"
                   />
                   <span>Show Verified Badge</span>
                 </label>
 
                 <div className="flex items-center gap-2">
-                  <label className="text-xs font-bold text-[#131b2e]">Order:</label>
+                  <label className="text-xs font-bold text-trace-ink">Order:</label>
                   <input
                     type="number"
                     name="order"
                     value={formData.order}
                     onChange={handleFormChange}
-                    className="w-20 h-9 px-2.5 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                    className="w-20 h-9 px-2.5 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none"
                   />
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-3 pt-4 border-t border-slate-200">
+              <div className="flex items-center justify-between gap-3 pt-4 border-t border-trace-line">
                 {errorMsg ? (
                   <div className="text-red-600 text-xs font-semibold flex items-center gap-1.5">
                     <AlertCircle className="w-4 h-4 shrink-0" />
@@ -552,14 +552,14 @@ export default function AdminFacilitators() {
                   <button
                     type="button"
                     onClick={() => setModalOpen(false)}
-                    className="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 cursor-pointer"
+                    className="px-4 py-2 rounded-lg bg-trace-surface hover:bg-trace-line text-xs font-bold text-trace-copy cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={isSaving || uploadingAvatar}
-                    className="px-5 py-2 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm cursor-pointer disabled:opacity-60"
+                    className="px-5 py-2 rounded-lg bg-trace-iris hover:bg-trace-iris-hover text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm cursor-pointer disabled:opacity-60"
                   >
                     {isSaving ? (
                       <>

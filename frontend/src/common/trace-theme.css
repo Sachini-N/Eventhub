@@ -1,0 +1,69 @@
+:root {
+  --trace-navbar-height: 76px;
+  --trace-navbar-logo-width: 96px;
+  --trace-navbar-offset: calc(var(--trace-navbar-height) + 1px + env(safe-area-inset-top, 0px));
+}
+
+[data-trace-pillar="community"] {
+  --pillar-color: var(--trace-mango);
+  --pillar-surface: var(--trace-mango-100);
+}
+
+[data-trace-pillar="accelerators"] {
+  --pillar-color: var(--trace-iris);
+  --pillar-surface: var(--trace-iris-100);
+}
+
+[data-trace-pillar="education"] {
+  --pillar-color: var(--trace-royal);
+  --pillar-surface: var(--trace-royal-100);
+}
+
+[data-trace-pillar="industry"] {
+  --pillar-color: var(--trace-violet);
+  --pillar-surface: var(--trace-violet-100);
+}
+
+[data-trace-pillar="design"] {
+  --pillar-color: var(--trace-aanamalu-700);
+  --pillar-surface: var(--trace-aanamalu-50);
+}
+
+[data-trace-pillar="public-policy"] {
+  --pillar-color: #f76b13;
+  --pillar-surface: #fff1e8;
+}
+
+.trace-pillar-card[data-trace-pillar] {
+  border-top: 4px solid var(--pillar-color);
+}
+
+.trace-pillar-badge {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--pillar-surface);
+}
+
+.trace-pillar-badge img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+[data-trace-pillar="public-policy"] .trace-pillar-badge img {
+  clip-path: circle(27%);
+  transform: scale(2);
+}
+.trace-photo-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    rgb(0 0 0 / 62%) 0%,
+    rgb(0 0 0 / 58%) 52%,
+    rgb(0 0 0 / 48%) 100%);
+}

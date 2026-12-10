@@ -206,10 +206,10 @@ export const SERIES_CATEGORIES = [
     badgeText: 'MIDWEEK BOOST',
     badgeClass: 'cat-badge-midweek',
     icon: 'fa-solid fa-guitar',
-    accentColor: '#0d9488',
-    gradient: 'linear-gradient(135deg, #0d9488 0%, #115e59 100%)',
-    bgLight: '#f0fdfa',
-    borderLight: '#99f6e4',
+    accentColor: 'var(--trace-mango-700)',
+    gradient: 'linear-gradient(135deg, var(--trace-mango-700), var(--trace-mango-900))',
+    bgLight: 'var(--trace-mango-50)',
+    borderLight: 'var(--trace-mango-100)',
     defaultCover: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=75',
     match: (evt) => {
       const title = (evt?.title || '').toLowerCase();
@@ -226,10 +226,10 @@ export const SERIES_CATEGORIES = [
     badgeText: 'GUEST TALK',
     badgeClass: 'cat-badge-talk',
     icon: 'fa-solid fa-microphone-lines',
-    accentColor: '#4f46e5',
-    gradient: 'linear-gradient(135deg, #4f46e5 0%, #312e81 100%)',
-    bgLight: '#eef2ff',
-    borderLight: '#c7d2fe',
+    accentColor: 'var(--trace-royal)',
+    gradient: 'linear-gradient(135deg, var(--trace-royal), var(--trace-royal-900))',
+    bgLight: 'var(--trace-royal-50)',
+    borderLight: 'var(--trace-royal-100)',
     defaultCover: 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=800&q=75',
     match: (evt) => {
       const title = (evt?.title || '').toLowerCase();
@@ -251,10 +251,10 @@ export const SERIES_CATEGORIES = [
     badgeText: 'THE SHED',
     badgeClass: 'cat-badge-shed',
     icon: 'fa-solid fa-leaf',
-    accentColor: '#7c3aed',
-    gradient: 'linear-gradient(135deg, #7c3aed 0%, #4c1d95 100%)',
-    bgLight: '#f5f3ff',
-    borderLight: '#ddd6fe',
+    accentColor: 'var(--trace-violet-700)',
+    gradient: 'linear-gradient(135deg, var(--trace-violet-700), var(--trace-violet-900))',
+    bgLight: 'var(--trace-violet-50)',
+    borderLight: 'var(--trace-violet-100)',
     defaultCover: 'https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?auto=format&fit=crop&w=800&q=75',
     match: (evt) => {
       const title = (evt?.title || '').toLowerCase();
@@ -274,10 +274,10 @@ export const SERIES_CATEGORIES = [
     badgeText: 'REBOOT.HEALTH',
     badgeClass: 'cat-badge-reboot',
     icon: 'fa-solid fa-heart-pulse',
-    accentColor: '#059669',
-    gradient: 'linear-gradient(135deg, #059669 0%, #064e3b 100%)',
-    bgLight: '#ecfdf5',
-    borderLight: '#a7f3d0',
+    accentColor: 'var(--trace-iris-700)',
+    gradient: 'linear-gradient(135deg, var(--trace-iris-700), var(--trace-iris-900))',
+    bgLight: 'var(--trace-iris-50)',
+    borderLight: 'var(--trace-iris-100)',
     defaultCover: '/uploads/reboot-health-cover.jpg',
     match: (evt) => {
       const title = (evt?.title || '').toLowerCase();

@@ -15,6 +15,9 @@ export default function App() {
   useEffect(() => {
     const prevScrollBehavior = document.documentElement.style.scrollBehavior;
     document.documentElement.style.scrollBehavior = 'smooth';
+    if (window.location.hash === '#pillars') {
+      document.getElementById('pillars')?.scrollIntoView({ behavior: 'instant' });
+    }
     return () => {
       document.documentElement.style.scrollBehavior = prevScrollBehavior;
     };
@@ -28,7 +31,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900">
+    <div className="min-h-screen flex flex-col bg-white text-trace-ink">
       <Navbar />
 
       <main className="flex-1">

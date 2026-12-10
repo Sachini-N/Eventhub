@@ -1,3 +1,10 @@
+const traceColor = (name) => ({ opacityValue }) => {
+  const color = `var(--trace-${name})`;
+  return opacityValue === undefined
+    ? color
+    : `color-mix(in srgb, ${color} calc(${opacityValue} * 100%), transparent)`;
+};
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -15,6 +22,27 @@ export default {
   theme: {
     extend: {
       colors: {
+        trace: {
+          ink: traceColor('ink'),
+          surface: traceColor('slate-100'),
+          line: traceColor('slate-200'),
+          border: traceColor('slate-300'),
+          copy: traceColor('slate-700'),
+          muted: 'var(--trace-slate-500)',
+          iris: traceColor('iris'),
+          'iris-hover': traceColor('iris-700'),
+          'iris-tint': traceColor('iris-50'),
+          'iris-light': traceColor('iris-100'),
+          'iris-soft': traceColor('iris-300'),
+          royal: traceColor('royal'),
+          'royal-dark': traceColor('royal-900'),
+          'royal-tint': 'var(--trace-royal-50)',
+          'royal-light': traceColor('royal-100'),
+          'royal-soft': traceColor('royal-300'),
+          'dark-surface': traceColor('slate-900'),
+          aanamalu: 'var(--trace-aanamalu)',
+          'aanamalu-hover': 'var(--trace-aanamalu-300)',
+        },
         navy: {
           900: '#102D48',
           800: '#163B5C',
@@ -65,9 +93,9 @@ export default {
         background: '#faf8ff',
       },
       fontFamily: {
-        sans: ['Manrope', 'Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
-        display: ['Space Grotesk', 'Manrope', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
-        heading: ['Space Grotesk', 'Manrope', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        sans: 'var(--font-body)',
+        display: 'var(--font-display)',
+        heading: 'var(--font-display)',
       },
       boxShadow: {
         card: '0 1px 3px 0 rgba(16, 45, 72, 0.06), 0 1px 2px -1px rgba(16, 45, 72, 0.04)',

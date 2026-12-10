@@ -159,8 +159,8 @@ export default function PastEventDetailsPage({
   if (loadingEvent) {
     return (
       <div className="past-event-details-page" style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: '1rem', padding: '4rem 1rem' }}>
-        <i className="fa-solid fa-spinner fa-spin" style={{ fontSize: '2.5rem', color: '#5d4df6' }}></i>
-        <p style={{ color: '#64748b', fontWeight: '600' }}>Loading past event details...</p>
+        <i className="fa-solid fa-spinner fa-spin" style={{ fontSize: '2.5rem', color: 'var(--trace-iris)' }}></i>
+        <p style={{ color: 'var(--trace-slate-500)', fontWeight: '600' }}>Loading past event details...</p>
       </div>
     );
   }
@@ -168,9 +168,9 @@ export default function PastEventDetailsPage({
   if (!activeEvent) {
     return (
       <div className="past-event-details-page" style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: '1rem', padding: '4rem 1rem', textAlign: 'center' }}>
-        <i className="fa-regular fa-calendar-xmark" style={{ fontSize: '3rem', color: '#94a3b8' }}></i>
-        <h2 style={{ fontSize: '1.5rem', color: '#0f172a', margin: '0.5rem 0' }}>Past Event Not Found</h2>
-        <p style={{ color: '#64748b', maxWidth: '400px', marginBottom: '1rem' }}>The requested past event could not be found in the system archives.</p>
+        <i className="fa-regular fa-calendar-xmark" style={{ fontSize: '3rem', color: 'var(--trace-slate-500)' }}></i>
+        <h2 style={{ fontSize: '1.5rem', color: 'var(--trace-ink)', margin: '0.5rem 0' }}>Past Event Not Found</h2>
+        <p style={{ color: 'var(--trace-slate-500)', maxWidth: '400px', marginBottom: '1rem' }}>The requested past event could not be found in the system archives.</p>
         <button className="btn-back-link" onClick={onBack}>
           <i className="fa-solid fa-arrow-left"></i> Back to Past Events
         </button>
@@ -319,9 +319,9 @@ export default function PastEventDetailsPage({
                 title="Click to view location pin on Google Maps"
                 style={{ textDecoration: 'none', color: 'inherit', cursor: 'pointer' }}
               >
-                <i className="fa-solid fa-location-dot" style={{ color: '#2563eb' }}></i>
-                <span style={{ textDecoration: 'underline', color: '#2563eb', fontWeight: '600' }}>{pastEvent.location || 'TRACE Expert City'}</span>
-                <i className="fa-solid fa-arrow-up-right-from-square" style={{ fontSize: '0.68rem', color: '#2563eb', marginLeft: '2px' }}></i>
+                <i className="fa-solid fa-location-dot" style={{ color: 'var(--trace-royal)' }}></i>
+                <span style={{ textDecoration: 'underline', color: 'var(--trace-royal)', fontWeight: '600' }}>{pastEvent.location || 'TRACE Expert City'}</span>
+                <i className="fa-solid fa-arrow-up-right-from-square" style={{ fontSize: '0.68rem', color: 'var(--trace-royal)', marginLeft: '2px' }}></i>
               </a>
 
               <div className="past-meta-pill">
@@ -376,16 +376,16 @@ export default function PastEventDetailsPage({
                   <img
                     src={pastEvent.speaker.avatar || 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80'}
                     alt={pastEvent.speaker.name}
-                    style={{ width: '70px', height: '70px', borderRadius: '50%', objectFit: 'cover', border: '2px solid #2563eb' }}
+                    style={{ width: '70px', height: '70px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--trace-royal)' }}
                     loading="lazy" decoding="async" width={70} height={70}
                   />
                   <div>
-                    <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>{pastEvent.speaker.name}</h3>
-                    <span style={{ fontSize: '0.85rem', color: '#2563eb', fontWeight: 700, display: 'block', margin: '2px 0 4px 0' }}>
+                    <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--trace-ink)', margin: 0 }}>{pastEvent.speaker.name}</h3>
+                    <span style={{ fontSize: '0.85rem', color: 'var(--trace-royal)', fontWeight: 700, display: 'block', margin: '2px 0 4px 0' }}>
                       {pastEvent.speaker.role || 'Guest Keynote Speaker'}
                     </span>
                     {pastEvent.speaker.bio && (
-                      <p style={{ fontSize: '0.88rem', color: '#475569', margin: 0, lineHeight: 1.5 }}>{pastEvent.speaker.bio}</p>
+                      <p style={{ fontSize: '0.88rem', color: 'var(--trace-slate-700)', margin: 0, lineHeight: 1.5 }}>{pastEvent.speaker.bio}</p>
                     )}
                   </div>
                 </div>
@@ -443,9 +443,9 @@ export default function PastEventDetailsPage({
               <div className="past-content-card">
                 <h2 className="past-card-heading" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <span>
-                    <i className="fa-solid fa-images" style={{ color: '#2563eb' }}></i> Event Gallery & Moments
+                    <i className="fa-solid fa-images" style={{ color: 'var(--trace-royal)' }}></i> Event Gallery & Moments
                   </span>
-                  <span style={{ fontSize: '0.8rem', color: '#64748b', fontWeight: '700', background: '#f1f5f9', padding: '4px 12px', borderRadius: '14px' }}>
+                  <span style={{ fontSize: '0.8rem', color: 'var(--trace-slate-500)', fontWeight: '700', background: 'var(--trace-slate-100)', padding: '4px 12px', borderRadius: '14px' }}>
                     {galleryList.length} Photos
                   </span>
                 </h2>
@@ -515,7 +515,7 @@ export default function PastEventDetailsPage({
                         className="stat-value"
                         title="Click to view location pin on Google Maps"
                         style={{
-                          color: '#2563eb',
+                          color: 'var(--trace-royal)',
                           textDecoration: 'underline',
                           fontWeight: '600',
                           cursor: 'pointer',
@@ -542,7 +542,7 @@ export default function PastEventDetailsPage({
                   className="btn-share-icon"
                   onClick={() => handleSocialShare('facebook')}
                   title="Share on Facebook"
-                  style={{ color: '#1877f2', borderColor: '#bfdbfe', background: '#eff6ff' }}
+                  style={{ color: '#1877f2', borderColor: 'var(--trace-royal-100)', background: 'var(--trace-royal-50)' }}
                 >
                   <i className="fa-brands fa-facebook" style={{ fontSize: '0.95rem' }}></i>
                   <span>Facebook</span>
@@ -569,7 +569,7 @@ export default function PastEventDetailsPage({
                   className="btn-share-icon"
                   onClick={() => handleSocialShare('linkedin')}
                   title="Share on LinkedIn"
-                  style={{ color: '#0a66c2', borderColor: '#c7d2fe', background: '#eef2ff' }}
+                  style={{ color: '#0a66c2', borderColor: 'var(--trace-iris-100)', background: 'var(--trace-iris-50)' }}
                 >
                   <i className="fa-brands fa-linkedin" style={{ fontSize: '0.95rem' }}></i>
                   <span>LinkedIn</span>
@@ -582,9 +582,9 @@ export default function PastEventDetailsPage({
               <div className="past-sidebar-card past-gallery-sidebar-card">
                 <h3 className="sidebar-card-title" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.15rem' }}>
                   <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <i className="fa-solid fa-images" style={{ color: '#2563eb' }}></i> Event Gallery & Moments
+                    <i className="fa-solid fa-images" style={{ color: 'var(--trace-royal)' }}></i> Event Gallery & Moments
                   </span>
-                  <span style={{ fontSize: '0.74rem', color: '#64748b', fontWeight: '700', background: '#f1f5f9', padding: '3px 9px', borderRadius: '12px' }}>
+                  <span style={{ fontSize: '0.74rem', color: 'var(--trace-slate-500)', fontWeight: '700', background: 'var(--trace-slate-100)', padding: '3px 9px', borderRadius: '12px' }}>
                     {galleryList.length} Photos
                   </span>
                 </h3>

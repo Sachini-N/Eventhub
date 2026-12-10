@@ -176,12 +176,12 @@ export default function ProgramDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#faf8ff]">
+      <div className="min-h-screen flex flex-col bg-trace-iris-tint">
         <Navbar />
         <div className="flex-1 flex items-center justify-center">
           <div className="flex flex-col items-center gap-3">
-            <div className="w-10 h-10 border-4 border-[#006398] border-t-transparent rounded-full animate-spin"></div>
-            <span className="text-sm font-semibold text-[#44474c]">Loading Program Syllabus...</span>
+            <div className="w-10 h-10 border-4 border-trace-royal border-t-transparent rounded-full animate-spin"></div>
+            <span className="text-sm font-semibold text-trace-copy">Loading Program Syllabus...</span>
           </div>
         </div>
         <Footer />
@@ -191,18 +191,18 @@ export default function ProgramDetailPage() {
 
   if (error || !program) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#faf8ff]">
+      <div className="min-h-screen flex flex-col bg-trace-iris-tint">
         <Navbar />
         <div className="flex-1 flex items-center justify-center p-6 text-center">
-          <div className="max-w-md bg-white p-8 rounded-2xl border border-[#e2e8f0] shadow-md">
+          <div className="max-w-md bg-white p-8 rounded-2xl border border-trace-line shadow-md">
             <ShieldAlert className="w-12 h-12 text-[#ba1a1a] mx-auto mb-3" />
-            <h2 className="text-2xl font-bold text-[#0B192C]">Program Not Found</h2>
-            <p className="text-sm text-[#44474c] mt-2 mb-6">
+            <h2 className="text-2xl font-bold text-trace-ink">Program Not Found</h2>
+            <p className="text-sm text-trace-copy mt-2 mb-6">
               The requested TRACE curriculum could not be located.
             </p>
             <Link
               to="/programs"
-              className="px-6 py-2.5 rounded-lg bg-[#006398] text-white font-bold text-sm"
+              className="px-6 py-2.5 rounded-lg bg-trace-iris text-white font-bold text-sm"
             >
               Back to Catalog
             </Link>
@@ -216,7 +216,7 @@ export default function ProgramDetailPage() {
   const isProg1 = program.slug === 'program-01';
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#faf8ff]">
+    <div className="min-h-screen flex flex-col bg-trace-iris-tint">
       <Navbar />
 
       <main className="flex-1">
@@ -234,16 +234,16 @@ export default function ProgramDetailPage() {
           className={`py-16 text-white ${program.coverImage
               ? 'bg-cover bg-center'
               : isProg1
-                ? 'bg-gradient-to-r from-[#006398] via-[#00476e] to-[#0B192C]'
-                : 'bg-gradient-to-r from-[#0B192C] via-[#0e1c2f] to-[#00174b]'
+                ? 'bg-gradient-to-r from-trace-royal via-trace-royal-dark to-trace-ink'
+                : 'bg-gradient-to-r from-trace-ink via-trace-ink to-trace-royal-dark'
             } relative overflow-hidden`}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="flex items-center gap-2 mb-4">
-              <Link to="/programs" className="text-xs font-semibold text-[#cce5ff] hover:underline">
+              <Link to="/programs" className="text-xs font-semibold text-trace-royal-light hover:underline">
                 Programs
               </Link>
-              <span className="text-xs text-[#cce5ff]">/</span>
+              <span className="text-xs text-trace-royal-light">/</span>
               <span className="text-xs font-bold text-white uppercase tracking-wider truncate max-w-[200px] sm:max-w-none">
                 {program.title || 'Overview'}
               </span>
@@ -253,25 +253,25 @@ export default function ProgramDetailPage() {
               <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
                 {program.title}
               </h1>
-              <p className="text-base sm:text-lg text-[#cce5ff] max-w-2xl leading-relaxed">
+              <p className="text-base sm:text-lg text-trace-royal-light max-w-2xl leading-relaxed">
                 {program.shortDescription || program.description}
               </p>
 
-              <div className="flex flex-wrap items-center gap-6 pt-2 text-xs sm:text-sm text-[#bac7e1]">
+              <div className="flex flex-wrap items-center gap-6 pt-2 text-xs sm:text-sm text-trace-border">
                 <div className="flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-[#5bb8fe]" />
+                  <Clock className="w-4 h-4 text-trace-royal-soft" />
                   <span>Duration: <strong className="text-white">{program.slug === 'program-01' ? '1 Month' : program.slug === 'program-02' ? '3 Months' : (program.duration || '1 Month')}</strong></span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-[#5bb8fe]" />
+                  <Sparkles className="w-4 h-4 text-trace-royal-soft" />
                   <span>Programme Fee: <strong className="text-white">{program.fee || (program.slug === 'program-01' ? 'LKR 15,000 / month' : 'LKR 5,000 Reg + LKR 15,000 / month')}</strong></span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-[#5bb8fe]" />
+                  <MapPin className="w-4 h-4 text-trace-royal-soft" />
                   <span>Location: <strong className="text-white">TRACE Expert City, Bay 07</strong></span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Award className="w-4 h-4 text-[#5bb8fe]" />
+                  <Award className="w-4 h-4 text-trace-royal-soft" />
                   <span>Certification: <strong className="text-white">TRACE Sri Lanka</strong></span>
                 </div>
               </div>
@@ -285,37 +285,37 @@ export default function ProgramDetailPage() {
             {/* Left Content (7 cols) */}
             <div className="lg:col-span-7 space-y-12">
               {/* 1. Program Overview */}
-              <section className="bg-white p-7 sm:p-9 rounded-2xl border border-[#e2e8f0] shadow-sm">
+              <section className="bg-white p-7 sm:p-9 rounded-2xl border border-trace-line shadow-sm">
                 <div className="flex items-center gap-2 mb-4">
-                  <span className="w-3 h-3 rounded-full bg-[#006398]"></span>
-                  <h2 className="text-2xl font-bold text-[#0B192C]">1. Program Overview</h2>
+                  <span className="w-3 h-3 rounded-full bg-trace-iris"></span>
+                  <h2 className="text-2xl font-bold text-trace-ink">1. Program Overview</h2>
                 </div>
-                <p className="text-sm sm:text-base text-[#44474c] leading-relaxed whitespace-pre-line">
+                <p className="text-sm sm:text-base text-trace-copy leading-relaxed whitespace-pre-line">
                   {program.description}
                 </p>
 
                 {/* Coordinator Lockup */}
                 {program.coordinator && (
-                  <div className="mt-6 p-4 rounded-xl bg-[#f2f3ff] border border-[#dae2fd] flex items-center justify-between gap-4">
+                  <div className="mt-6 p-4 rounded-xl bg-trace-iris-tint border border-trace-iris-light flex items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full bg-[#006398] text-white flex items-center justify-center font-bold">
+                      <div className="w-10 h-10 rounded-full bg-trace-iris text-white flex items-center justify-center font-bold">
                         <User className="w-5 h-5" />
                       </div>
                       <div>
-                        <span className="text-xs text-[#75777d] uppercase font-bold tracking-wider block">
+                        <span className="text-xs text-trace-muted uppercase font-bold tracking-wider block">
                           Program Coordinator
                         </span>
-                        <span className="text-sm font-bold text-[#0B192C]">
+                        <span className="text-sm font-bold text-trace-ink">
                           {program.coordinator.name}
                         </span>
-                        <span className="text-xs text-[#44474c] block">
+                        <span className="text-xs text-trace-copy block">
                           {program.coordinator.title}
                         </span>
                       </div>
                     </div>
                     <a
                       href={`mailto:${program.coordinator.email}`}
-                      className="text-xs font-semibold text-[#006398] hover:underline"
+                      className="text-xs font-semibold text-trace-royal hover:underline"
                     >
                       {program.coordinator.email}
                     </a>
@@ -324,45 +324,45 @@ export default function ProgramDetailPage() {
               </section>
 
               {/* 2. Program Activities */}
-              <section className="bg-white p-7 sm:p-9 rounded-2xl border border-[#e2e8f0] shadow-sm">
+              <section className="bg-white p-7 sm:p-9 rounded-2xl border border-trace-line shadow-sm">
                 <div className="flex items-center gap-2 mb-4">
-                  <span className="w-3 h-3 rounded-full bg-[#006398]"></span>
-                  <h2 className="text-2xl font-bold text-[#0B192C]">2. Program Activities &amp; Sprints</h2>
+                  <span className="w-3 h-3 rounded-full bg-trace-iris"></span>
+                  <h2 className="text-2xl font-bold text-trace-ink">2. Program Activities &amp; Sprints</h2>
                 </div>
                 <div className="space-y-3">
                   {program.activities?.map((act, i) => (
                     <div
                       key={i}
-                      className="p-4 rounded-xl bg-[#faf8ff] border-l-4 border-[#006398] border-t border-r border-b border-[#e2e8f0] flex items-center justify-between gap-4"
+                      className="p-4 rounded-xl bg-trace-iris-tint border-l-4 border-trace-royal border-t border-r border-b border-trace-line flex items-center justify-between gap-4"
                     >
                       <div className="flex items-center gap-3">
-                        <span className="text-xs uppercase font-extrabold text-[#006398] tracking-wider">
+                        <span className="text-xs uppercase font-extrabold text-trace-royal tracking-wider">
                           Module {i + 1}
                         </span>
-                        <span className="text-sm font-bold text-[#0B192C]">{act}</span>
+                        <span className="text-sm font-bold text-trace-ink">{act}</span>
                       </div>
-                      <span className="text-xs text-[#75777d]">Bay 07 Studio</span>
+                      <span className="text-xs text-trace-muted">Bay 07 Studio</span>
                     </div>
                   ))}
                 </div>
               </section>
 
               {/* 3. Program Information (Audience, Benefits, Outcomes) */}
-              <section className="bg-white p-7 sm:p-9 rounded-2xl border border-[#e2e8f0] shadow-sm">
+              <section className="bg-white p-7 sm:p-9 rounded-2xl border border-trace-line shadow-sm">
                 <div className="flex items-center gap-2 mb-6">
-                  <span className="w-3 h-3 rounded-full bg-[#006398]"></span>
-                  <h2 className="text-2xl font-bold text-[#0B192C]">3. Target Audience &amp; Benefits</h2>
+                  <span className="w-3 h-3 rounded-full bg-trace-iris"></span>
+                  <h2 className="text-2xl font-bold text-trace-ink">3. Target Audience &amp; Benefits</h2>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                   <div>
-                    <h3 className="text-sm uppercase font-extrabold tracking-wider text-[#006398] mb-3">
+                    <h3 className="text-sm uppercase font-extrabold tracking-wider text-trace-royal mb-3">
                       Who Should Join:
                     </h3>
-                    <ul className="space-y-2 text-xs sm:text-sm text-[#44474c]">
+                    <ul className="space-y-2 text-xs sm:text-sm text-trace-copy">
                       {program.targetAudience?.map((aud, i) => (
                         <li key={i} className="flex items-start gap-2">
-                          <Check className="w-4 h-4 text-[#006398] shrink-0 mt-0.5" />
+                          <Check className="w-4 h-4 text-trace-royal shrink-0 mt-0.5" />
                           <span>{aud}</span>
                         </li>
                       ))}
@@ -370,13 +370,13 @@ export default function ProgramDetailPage() {
                   </div>
 
                   <div>
-                    <h3 className="text-sm uppercase font-extrabold tracking-wider text-[#006398] mb-3">
+                    <h3 className="text-sm uppercase font-extrabold tracking-wider text-trace-royal mb-3">
                       Program Benefits:
                     </h3>
-                    <ul className="space-y-2 text-xs sm:text-sm text-[#44474c]">
+                    <ul className="space-y-2 text-xs sm:text-sm text-trace-copy">
                       {program.benefits?.map((ben, i) => (
                         <li key={i} className="flex items-start gap-2">
-                          <Check className="w-4 h-4 text-[#006398] shrink-0 mt-0.5" />
+                          <Check className="w-4 h-4 text-trace-royal shrink-0 mt-0.5" />
                           <span>{ben}</span>
                         </li>
                       ))}
@@ -386,20 +386,20 @@ export default function ProgramDetailPage() {
               </section>
 
               {/* 4. Workshops belonging to THIS program */}
-              <section className="bg-white p-7 sm:p-9 rounded-2xl border border-[#e2e8f0] shadow-sm">
+              <section className="bg-white p-7 sm:p-9 rounded-2xl border border-trace-line shadow-sm">
                 <div className="flex items-center justify-between mb-6">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="w-3 h-3 rounded-full bg-[#006398]"></span>
-                      <h2 className="text-2xl font-bold text-[#0B192C]">
+                      <span className="w-3 h-3 rounded-full bg-trace-iris"></span>
+                      <h2 className="text-2xl font-bold text-trace-ink">
                         4. Workshops Under {program.title}
                       </h2>
                     </div>
-                    <p className="text-xs text-[#44474c] mt-1">
+                    <p className="text-xs text-trace-copy mt-1">
                       Participants enrolled in this program automatically gain access to all sessions below.
                     </p>
                   </div>
-                  <span className="text-xs font-bold px-2.5 py-1 rounded bg-[#eaedff] text-[#006398]">
+                  <span className="text-xs font-bold px-2.5 py-1 rounded bg-trace-iris-light text-trace-royal">
                     {program.workshops?.length || 0} Sessions
                   </span>
                 </div>
@@ -409,10 +409,10 @@ export default function ProgramDetailPage() {
                     program.workshops.map((w, idx) => (
                       <div
                         key={w._id || idx}
-                        className="p-5 rounded-xl bg-[#faf8ff] border border-[#e2e8f0] hover:border-[#006398] transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                        className="p-5 rounded-xl bg-trace-iris-tint border border-trace-line hover:border-trace-royal transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                       >
                         {w.coverImage && (
-                          <div className="w-full sm:w-28 h-20 rounded-lg overflow-hidden bg-slate-100 shrink-0 border border-slate-200">
+                          <div className="w-full sm:w-28 h-20 rounded-lg overflow-hidden bg-trace-surface shrink-0 border border-trace-line">
                             <img
                               src={formatImageUrl(w.coverImage)}
                               alt={w.title}
@@ -425,25 +425,25 @@ export default function ProgramDetailPage() {
                         )}
                         <div className="space-y-1.5 flex-1">
                           <div className="flex items-center gap-2">
-                            <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#eaedff] text-[#006398]">
+                            <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-trace-iris-light text-trace-royal">
                               Session 0{idx + 1}
                             </span>
-                            <span className="text-xs text-[#75777d]">({w.status})</span>
+                            <span className="text-xs text-trace-muted">({w.status})</span>
                           </div>
-                          <h3 className="text-base font-bold text-[#0B192C]">{w.title}</h3>
-                          <div className="flex flex-wrap items-center gap-4 text-xs text-[#44474c]">
+                          <h3 className="text-base font-bold text-trace-ink">{w.title}</h3>
+                          <div className="flex flex-wrap items-center gap-4 text-xs text-trace-copy">
                             <span className="flex items-center gap-1">
-                              <Calendar className="w-3.5 h-3.5 text-[#006398]" />
+                              <Calendar className="w-3.5 h-3.5 text-trace-royal" />
                               {w.date || 'Date TBA'}
                             </span>
                             {(w.startTime || w.endTime) && (
                               <span className="flex items-center gap-1">
-                                <Clock className="w-3.5 h-3.5 text-[#006398]" />
+                                <Clock className="w-3.5 h-3.5 text-trace-royal" />
                                 {[w.startTime, w.endTime].filter(Boolean).join(' – ')}
                               </span>
                             )}
                             <span className="flex items-center gap-1">
-                              <User className="w-3.5 h-3.5 text-[#006398] shrink-0" />
+                              <User className="w-3.5 h-3.5 text-trace-royal shrink-0" />
                               {formatFacilitatorNames(w) || w.speakerName}
                             </span>
                           </div>
@@ -451,14 +451,14 @@ export default function ProgramDetailPage() {
 
                         <Link
                           to={`/programs/${program.slug}/workshops/${w.slug}`}
-                          className="py-2 px-4 rounded-lg bg-white border border-[#cbd5e1] hover:border-[#006398] hover:bg-[#006398] hover:text-white text-xs font-bold uppercase tracking-wider text-center transition-all shrink-0 self-start sm:self-auto"
+                          className="py-2 px-4 rounded-lg bg-white border border-trace-border hover:border-trace-royal hover:bg-trace-iris hover:text-white text-xs font-bold uppercase tracking-wider text-center transition-all shrink-0 self-start sm:self-auto"
                         >
                           View Details
                         </Link>
                       </div>
                     ))
                   ) : (
-                    <div className="text-center py-8 text-xs text-[#75777d]">
+                    <div className="text-center py-8 text-xs text-trace-muted">
                       No workshops scheduled yet for this program.
                     </div>
                   )}
@@ -468,36 +468,36 @@ export default function ProgramDetailPage() {
 
             {/* Right Column: Program Registration Form (5 cols) */}
             <div className="lg:col-span-5" id="register">
-              <div className="sticky top-28 rounded-3xl bg-white border border-[#cbd5e1] p-7 sm:p-9 shadow-xl">
+              <div className="sticky top-28 rounded-3xl bg-white border border-trace-border p-7 sm:p-9 shadow-xl">
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="w-11 h-11 rounded-xl bg-[#006398] text-white flex items-center justify-center font-bold shadow-md shadow-[#006398]/20 shrink-0">
+                  <div className="w-11 h-11 rounded-xl bg-trace-iris text-white flex items-center justify-center font-bold shadow-md shadow-trace-royal/20 shrink-0">
                     <Send className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-2xl font-black text-[#0B192C] tracking-tight">Join Program</h3>
-                    <span className="text-xs uppercase tracking-wider font-extrabold text-[#006398]">
+                    <h3 className="text-2xl font-black text-trace-ink tracking-tight">Join Program</h3>
+                    <span className="text-xs uppercase tracking-wider font-extrabold text-trace-royal">
                       {program.badge || 'PROGRAM REGISTRATION'}
                     </span>
                   </div>
                 </div>
 
-                <p className="text-sm text-slate-600 mb-5 leading-relaxed">
+                <p className="text-sm text-trace-copy mb-5 leading-relaxed">
                   Register once for <strong>{program.title}</strong>. You will automatically receive
                   access to all its workshops, mentorship, and Bay 05 facilities.
                 </p>
 
                 {/* Fee & Duration Pill */}
-                <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#f0f6ff] to-[#e6f1fe] border border-[#bfdbfe] mb-6 space-y-2 shadow-xs">
+                <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-trace-royal-tint to-[#e6f1fe] border border-[#bfdbfe] mb-6 space-y-2 shadow-xs">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-[11px] font-black uppercase tracking-wider text-[#004e78] flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-[#006398]" />
+                    <span className="text-[11px] font-black uppercase tracking-wider text-trace-royal-dark flex items-center gap-1.5">
+                      <Sparkles className="w-3.5 h-3.5 text-trace-royal" />
                       Programme Fee
                     </span>
-                    <span className="px-2.5 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-[#006398] text-white shadow-xs">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-trace-iris text-white shadow-xs">
                       {program.slug === 'program-01' ? '1 Month' : program.slug === 'program-02' ? '3 Months' : (program.duration || '1 Month')}
                     </span>
                   </div>
-                  <div className="text-lg sm:text-2xl font-black text-[#006398] tracking-tight">
+                  <div className="text-lg sm:text-2xl font-black text-trace-royal tracking-tight">
                     {program.fee || (program.slug === 'program-01' ? 'LKR 15,000 per month' : 'LKR 5,000 Registration Fee + LKR 15,000 per month')}
                   </div>
                 </div>
@@ -535,7 +535,7 @@ export default function ProgramDetailPage() {
                     </p>
                     <Link
                       to="/participant"
-                      className="mt-3 block w-full py-2.5 text-center bg-[#006398] hover:bg-[#0284c7] text-white font-bold rounded-lg text-xs uppercase tracking-wider"
+                      className="mt-3 block w-full py-2.5 text-center bg-trace-iris hover:bg-trace-iris-hover text-white font-bold rounded-lg text-xs uppercase tracking-wider"
                     >
                       Open Participant Dashboard
                     </Link>
@@ -561,7 +561,7 @@ export default function ProgramDetailPage() {
                     </p>
                     <Link
                       to="/programs"
-                      className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-lg bg-[#0B192C] hover:bg-[#1e293b] text-white font-bold text-xs uppercase tracking-wider transition-colors"
+                      className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-lg bg-trace-ink hover:bg-trace-dark-surface text-white font-bold text-xs uppercase tracking-wider transition-colors"
                     >
                       <span>Browse All Programs</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -570,26 +570,26 @@ export default function ProgramDetailPage() {
                 ) : (
                   <>
                 {!isAuthenticated && (
-                  <div className="mb-6 p-4 rounded-xl bg-[#f2f3ff] border border-[#dae2fd] text-xs sm:text-sm text-[#00476e]">
-                    <div className="flex items-center gap-2 font-extrabold mb-1.5 text-sm text-[#0B192C]">
-                      <Lock className="w-4 h-4 text-[#006398]" />
+                  <div className="mb-6 p-4 rounded-xl bg-trace-iris-tint border border-trace-iris-light text-xs sm:text-sm text-trace-royal-dark">
+                    <div className="flex items-center gap-2 font-extrabold mb-1.5 text-sm text-trace-ink">
+                      <Lock className="w-4 h-4 text-trace-royal" />
                       <span>Account Required</span>
                     </div>
-                    <span className="text-xs text-slate-600 leading-relaxed block mb-3">
+                    <span className="text-xs text-trace-copy leading-relaxed block mb-3">
                       Please log in or register your account to enroll in this program.
                     </span>
                     <div className="grid grid-cols-2 gap-3">
                       <button
                         type="button"
                         onClick={openLoginModal}
-                        className="py-2.5 text-center bg-[#0B192C] hover:bg-[#1e293b] text-white font-bold rounded-lg text-xs transition-colors cursor-pointer shadow-xs"
+                        className="py-2.5 text-center bg-trace-ink hover:bg-trace-dark-surface text-white font-bold rounded-lg text-xs transition-colors cursor-pointer shadow-xs"
                       >
                         Login
                       </button>
                       <button
                         type="button"
                         onClick={openRegisterModal}
-                        className="py-2.5 text-center bg-[#006398] hover:bg-[#0284c7] text-white font-bold rounded-lg text-xs transition-colors cursor-pointer shadow-xs"
+                        className="py-2.5 text-center bg-trace-iris hover:bg-trace-iris-hover text-white font-bold rounded-lg text-xs transition-colors cursor-pointer shadow-xs"
                       >
                         Register
                       </button>
@@ -599,7 +599,7 @@ export default function ProgramDetailPage() {
 
                 <form onSubmit={handleRegisterSubmit} className="space-y-4">
                   <div>
-                    <label className="block text-xs font-extrabold uppercase tracking-wider text-[#131b2e] mb-1.5">
+                    <label className="block text-xs font-extrabold uppercase tracking-wider text-trace-ink mb-1.5">
                       Full Name *
                     </label>
                     <input
@@ -609,12 +609,12 @@ export default function ProgramDetailPage() {
                       placeholder="e.g. Kavindu Senanayake"
                       value={regForm.fullName}
                       onChange={handleRegChange}
-                      className="w-full h-11 sm:h-12 px-4 rounded-xl border border-slate-300 text-sm focus:border-[#006398] focus:ring-2 focus:ring-[#006398]/20 outline-none transition-all"
+                      className="w-full h-11 sm:h-12 px-4 rounded-xl border border-trace-border text-sm focus:border-trace-royal focus:ring-2 focus:ring-trace-royal/20 outline-none transition-all"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-extrabold uppercase tracking-wider text-[#131b2e] mb-1.5">
+                    <label className="block text-xs font-extrabold uppercase tracking-wider text-trace-ink mb-1.5">
                       Email Address *
                     </label>
                     <input
@@ -624,12 +624,12 @@ export default function ProgramDetailPage() {
                       placeholder="kavindu@domain.lk"
                       value={regForm.email}
                       onChange={handleRegChange}
-                      className="w-full h-11 sm:h-12 px-4 rounded-xl border border-slate-300 text-sm focus:border-[#006398] focus:ring-2 focus:ring-[#006398]/20 outline-none transition-all"
+                      className="w-full h-11 sm:h-12 px-4 rounded-xl border border-trace-border text-sm focus:border-trace-royal focus:ring-2 focus:ring-trace-royal/20 outline-none transition-all"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-extrabold uppercase tracking-wider text-[#131b2e] mb-1.5">
+                    <label className="block text-xs font-extrabold uppercase tracking-wider text-trace-ink mb-1.5">
                       Phone Number *
                     </label>
                     <input
@@ -639,12 +639,12 @@ export default function ProgramDetailPage() {
                       placeholder="+94 77 123 4567"
                       value={regForm.phoneNumber}
                       onChange={handleRegChange}
-                      className="w-full h-11 sm:h-12 px-4 rounded-xl border border-slate-300 text-sm focus:border-[#006398] focus:ring-2 focus:ring-[#006398]/20 outline-none transition-all"
+                      className="w-full h-11 sm:h-12 px-4 rounded-xl border border-trace-border text-sm focus:border-trace-royal focus:ring-2 focus:ring-trace-royal/20 outline-none transition-all"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-extrabold uppercase tracking-wider text-[#131b2e] mb-1.5">
+                    <label className="block text-xs font-extrabold uppercase tracking-wider text-trace-ink mb-1.5">
                       Organization / University
                     </label>
                     <input
@@ -653,12 +653,12 @@ export default function ProgramDetailPage() {
                       placeholder="e.g. University of Moratuwa"
                       value={regForm.organization}
                       onChange={handleRegChange}
-                      className="w-full h-11 sm:h-12 px-4 rounded-xl border border-slate-300 text-sm focus:border-[#006398] focus:ring-2 focus:ring-[#006398]/20 outline-none transition-all"
+                      className="w-full h-11 sm:h-12 px-4 rounded-xl border border-trace-border text-sm focus:border-trace-royal focus:ring-2 focus:ring-trace-royal/20 outline-none transition-all"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-extrabold uppercase tracking-wider text-[#131b2e] mb-1.5">
+                    <label className="block text-xs font-extrabold uppercase tracking-wider text-trace-ink mb-1.5">
                       Additional Information / Aspirations
                     </label>
                     <textarea
@@ -667,14 +667,14 @@ export default function ProgramDetailPage() {
                       placeholder="Share your prototype ideas or motivation..."
                       value={regForm.additionalInformation}
                       onChange={handleRegChange}
-                      className="w-full p-3.5 rounded-xl border border-slate-300 text-sm focus:border-[#006398] focus:ring-2 focus:ring-[#006398]/20 outline-none transition-all"
+                      className="w-full p-3.5 rounded-xl border border-trace-border text-sm focus:border-trace-royal focus:ring-2 focus:ring-trace-royal/20 outline-none transition-all"
                     ></textarea>
                   </div>
 
                   <button
                     type="submit"
                     disabled={submittingReg || isEnrolled}
-                    className="w-full h-12 sm:h-13 rounded-xl bg-[#006398] hover:bg-[#0284c7] text-white font-extrabold text-sm uppercase tracking-wider transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-md hover:shadow-lg cursor-pointer mt-2"
+                    className="w-full h-12 sm:h-13 rounded-xl bg-trace-iris hover:bg-trace-iris-hover text-white font-extrabold text-sm uppercase tracking-wider transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-md hover:shadow-lg cursor-pointer mt-2"
                   >
                     {submittingReg ? (
                       <span>Processing Application...</span>

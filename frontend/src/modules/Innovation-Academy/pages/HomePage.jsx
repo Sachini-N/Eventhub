@@ -1,7 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import {
-  GraduationCap,
   Play,
   Pause,
   Volume2,
@@ -19,6 +18,7 @@ import ProgramsSection from '../components/home/ProgramsSection';
 import WorkshopsSection from '../components/home/WorkshopsSection';
 import { programService, workshopService } from '../services/api';
 import { toast } from '../context/ToastContext';
+import './home.css';
 
 const academyShowcaseVideo =
   'https://res.cloudinary.com/ogymjek8/video/upload/v1796109606/Innovation_academy.mp4';
@@ -222,7 +222,7 @@ export default function HomePage() {
   }, [location.hash, loading]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#faf8ff]">
+    <div className="academy-home min-h-screen flex flex-col">
       {/* 1. Header / Navigation (transparent over hero at top, frosted white on scroll) */}
       <Navbar overlayHero />
 
@@ -233,30 +233,17 @@ export default function HomePage() {
         {/* 3. Academy Showcase & Immersion Video Section */}
         <section
           id="showcase"
-          className="relative py-14 sm:py-20 lg:py-24 bg-gradient-to-b from-[#f8faff] via-[#f3f6ff] to-[#faf8ff] border-b border-[#e2e8f0] overflow-hidden"
+          className="academy-showcase"
+          aria-labelledby="academy-showcase-title"
         >
-          {/* Soft ambient glow matching showcase design */}
-          <div
-            className="absolute -top-24 right-0 w-[520px] h-[520px] rounded-full pointer-events-none opacity-60 blur-3xl"
-            style={{
-              background:
-                'radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, rgba(99, 102, 241, 0.08) 45%, transparent 72%)',
-            }}
-          />
-
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            {/* Centered Header Lockup */}
-            <div className="text-center max-w-4xl mx-auto">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#dbe7fb] shadow-2xs text-[11px] font-extrabold uppercase tracking-wider text-[#006398]">
-                <GraduationCap className="w-3.5 h-3.5 text-[#006398] shrink-0" />
-                <span>ACADEMY SHOWCASE &amp; IMMERSION</span>
-              </div>
-
-              <h2 className="mt-5 text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0B192C] tracking-tight leading-[1.15] lg:whitespace-nowrap">
-                Welcome to <span className="text-[#006398]">TRACE Innovation Academy</span>
+          <div className="academy-showcase__inner">
+            <div>
+              <p className="academy-section-eyebrow">Academy showcase</p>
+              <h2 id="academy-showcase-title" className="academy-section-title">
+                Welcome to <span>TRACE Innovation Academy</span>
               </h2>
 
-              <p className="mt-4 max-w-2xl mx-auto text-sm sm:text-base text-slate-600 leading-relaxed">
+              <p className="academy-section-description">
                 Sri Lanka&apos;s leading hands-on frontier tech academy empowering innovators,
                 researchers through venture acceleration and advanced
                 fabrication masterclasses.
@@ -267,11 +254,12 @@ export default function HomePage() {
             <div
               ref={playerContainerRef}
               onClick={togglePlay}
-              className="mt-8 sm:mt-10 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_24px_60px_-15px_rgba(11,25,44,0.28)] border border-slate-200/80 bg-[#071322] aspect-video group cursor-pointer select-none"
+              className="academy-showcase__player relative rounded-2xl sm:rounded-3xl overflow-hidden aspect-video group cursor-pointer select-none"
             >
               <video
                 ref={videoRef}
                 src={`${academyShowcaseVideo}#t=6`}
+                poster="/innovation-academy/hero-innovation.jpg"
                 autoPlay
                 muted
                 loop
@@ -327,7 +315,7 @@ export default function HomePage() {
                     onClick={handleBookmark}
                     aria-label="Bookmark showcase"
                     className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full backdrop-blur-md border flex items-center justify-center transition-colors cursor-pointer ${bookmarked
-                      ? 'bg-[#006398] border-sky-300/60 text-white'
+                      ? 'bg-trace-royal border-trace-royal-soft/60 text-white'
                       : 'bg-slate-900/55 hover:bg-slate-900/80 border-white/20 text-white'
                       }`}
                   >
@@ -348,7 +336,7 @@ export default function HomePage() {
                     type="button"
                     onClick={toggleMute}
                     aria-label="Unmute showcase video"
-                    className="px-3 py-1.5 rounded-full bg-slate-900/70 hover:bg-[#006398] backdrop-blur-md border border-white/20 text-white text-[11px] font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="px-3 py-1.5 rounded-full bg-slate-900/70 hover:bg-trace-royal backdrop-blur-md border border-white/20 text-white text-[11px] font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <VolumeX className="w-3.5 h-3.5" />
                     <span>Tap for Sound</span>
@@ -364,7 +352,7 @@ export default function HomePage() {
                   togglePlay();
                 }}
                 aria-label={isPlaying ? 'Pause video' : 'Play video'}
-                className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#006398] hover:bg-[#0284c7] text-white flex items-center justify-center shadow-2xl shadow-black/50 ring-4 ring-white/25 transition-all duration-200 hover:scale-105 cursor-pointer ${isPlaying ? 'opacity-0 group-hover:opacity-100 scale-95' : 'opacity-100 scale-100'
+                className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-trace-royal hover:bg-trace-royal-dark text-white flex items-center justify-center shadow-2xl shadow-black/50 ring-4 ring-white/25 transition-all duration-200 hover:scale-105 cursor-pointer ${isPlaying ? 'opacity-0 group-hover:opacity-100 scale-95' : 'opacity-100 scale-100'
                   }`}
               >
                 {isPlaying ? (
@@ -391,7 +379,7 @@ export default function HomePage() {
                 <div className="relative flex items-center group/seek">
                   <div className="w-full h-1.5 bg-white/25 rounded-full overflow-hidden pointer-events-none">
                     <div
-                      className="h-full bg-[#38bdf8] rounded-full transition-[width] duration-100"
+                      className="h-full bg-trace-royal-soft rounded-full transition-[width] duration-100"
                       style={{ width: `${progressPercent}%` }}
                     />
                   </div>
@@ -406,7 +394,7 @@ export default function HomePage() {
                     className="absolute inset-0 w-full h-4 -top-1 opacity-0 cursor-pointer"
                   />
                   <div
-                    className="w-3.5 h-3.5 rounded-full bg-white shadow-md border-2 border-[#006398] absolute top-1/2 -translate-y-1/2 -translate-x-1/2 pointer-events-none transition-[left] duration-100"
+                    className="w-3.5 h-3.5 rounded-full bg-white shadow-md border-2 border-trace-royal absolute top-1/2 -translate-y-1/2 -translate-x-1/2 pointer-events-none transition-[left] duration-100"
                     style={{ left: `${progressPercent}%` }}
                   />
                 </div>
@@ -421,7 +409,7 @@ export default function HomePage() {
                         togglePlay();
                       }}
                       aria-label={isPlaying ? 'Pause' : 'Play'}
-                      className="p-1 hover:text-[#38bdf8] transition-colors cursor-pointer"
+                      className="p-1 hover:text-trace-royal-soft transition-colors cursor-pointer"
                     >
                       {isPlaying ? (
                         <Pause className="w-4 h-4 fill-current" />
@@ -434,7 +422,7 @@ export default function HomePage() {
                       type="button"
                       onClick={toggleMute}
                       aria-label={isMuted ? 'Unmute' : 'Mute'}
-                      className="p-1 hover:text-[#38bdf8] transition-colors cursor-pointer"
+                      className="p-1 hover:text-trace-royal-soft transition-colors cursor-pointer"
                     >
                       {isMuted ? (
                         <VolumeX className="w-4 h-4 text-rose-400" />
@@ -456,7 +444,7 @@ export default function HomePage() {
                         setShowSubtitles((prev) => !prev);
                       }}
                       className={`px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider border transition-colors cursor-pointer ${showSubtitles
-                        ? 'bg-[#006398] border-sky-400/50 text-white'
+                        ? 'bg-trace-royal border-trace-royal-soft/50 text-white'
                         : 'bg-white/10 border-white/20 text-white/80 hover:bg-white/20'
                         }`}
                     >
@@ -468,7 +456,7 @@ export default function HomePage() {
                       onClick={cyclePlaybackRate}
                       title={`Playback speed (${playbackRate}x)`}
                       aria-label="Change playback speed"
-                      className="p-1 hover:text-[#38bdf8] transition-colors flex items-center gap-1 cursor-pointer"
+                      className="p-1 hover:text-trace-royal-soft transition-colors flex items-center gap-1 cursor-pointer"
                     >
                       <Settings className="w-4 h-4" />
                       {playbackRate !== 1 && (
@@ -480,7 +468,7 @@ export default function HomePage() {
                       type="button"
                       onClick={toggleFullscreen}
                       aria-label={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
-                      className="p-1 hover:text-[#38bdf8] transition-colors cursor-pointer"
+                      className="p-1 hover:text-trace-royal-soft transition-colors cursor-pointer"
                     >
                       {isFullscreen ? (
                         <Minimize className="w-4 h-4" />

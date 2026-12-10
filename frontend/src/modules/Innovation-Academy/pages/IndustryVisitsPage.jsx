@@ -116,29 +116,29 @@ export default function IndustryVisitsPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#faf8ff]">
+    <div className="min-h-screen flex flex-col bg-trace-iris-tint">
       <Navbar />
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="bg-gradient-to-r from-[#0B192C] via-[#0e1c2f] to-[#00174b] text-white py-16 relative overflow-hidden">
-          <div className="absolute right-0 top-0 translate-x-12 -translate-y-12 w-96 h-96 bg-[#006398]/20 rounded-full blur-3xl pointer-events-none"></div>
+        <section className="bg-gradient-to-r from-trace-ink via-trace-ink to-trace-royal-dark text-white py-16 relative overflow-hidden">
+          <div className="absolute right-0 top-0 translate-x-12 -translate-y-12 w-96 h-96 bg-trace-iris/20 rounded-full blur-3xl pointer-events-none"></div>
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-bold uppercase tracking-widest text-[#5bb8fe] mb-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-bold uppercase tracking-widest text-trace-royal-soft mb-4">
                 <Building2 className="w-3.5 h-3.5" />
                 <span>TRACE EXPERT CITY TOURS &amp; DELEGATIONS</span>
               </div>
               <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
                 Campus Industry Visits
               </h1>
-              <p className="text-sm sm:text-base text-[#bac7e1] mt-3 leading-relaxed">
+              <p className="text-sm sm:text-base text-trace-border mt-3 leading-relaxed">
                 Experience Sri Lanka’s premier high-tech business cluster. We welcome university
                 faculties, engineering schools, international delegations, and corporate innovation teams
                 to explore Bay 05 maker spaces, deep-tech labs, and venture incubation floors.
               </p>
-              <div className="mt-4 p-3 rounded-xl bg-white/5 border border-white/10 text-xs text-[#cce5ff] inline-block">
+              <div className="mt-4 p-3 rounded-xl bg-white/5 border border-white/10 text-xs text-trace-royal-light inline-block">
                 ℹ️ Industry visit registration is completely independent and does not require enrollment
                 in either TRACE academic program.
               </div>
@@ -152,50 +152,50 @@ export default function IndustryVisitsPage() {
             {/* Left: What to Expect & Highlights (5 cols) */}
             <div className="lg:col-span-5 space-y-8">
               <div>
-                <span className="text-xs uppercase font-extrabold tracking-wider text-[#006398] block mb-1">
+                <span className="text-xs uppercase font-extrabold tracking-wider text-trace-royal block mb-1">
                   Institutional Immersion
                 </span>
-                <h2 className="text-2xl font-bold text-[#0B192C]">
+                <h2 className="text-2xl font-bold text-trace-ink">
                   What Your Delegation Will Experience
                 </h2>
-                <p className="text-xs sm:text-sm text-[#44474c] mt-2 leading-relaxed">
+                <p className="text-xs sm:text-sm text-trace-copy mt-2 leading-relaxed">
                   Every tour is hosted by TRACE architects and founders, showcasing how a 15-acre
                   historic British warehouse was repurposed into Sri Lanka's leading deep-tech ecosystem.
                 </p>
               </div>
 
               <div className="space-y-4">
-                <div className="p-4 rounded-xl bg-white border border-[#e2e8f0] shadow-xs flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-lg bg-[#eaedff] text-[#006398] flex items-center justify-center shrink-0">
+                <div className="p-4 rounded-xl bg-white border border-trace-line shadow-xs flex items-start gap-3.5">
+                  <div className="w-9 h-9 rounded-lg bg-trace-iris-light text-trace-royal flex items-center justify-center shrink-0">
                     <Compass className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-[#0B192C]">Bay 05 Maker Space Walkthrough</h3>
-                    <p className="text-xs text-[#44474c] mt-0.5 leading-relaxed">
+                    <h3 className="text-sm font-bold text-trace-ink">Bay 05 Maker Space Walkthrough</h3>
+                    <p className="text-xs text-trace-copy mt-0.5 leading-relaxed">
                       View live SLA 3D printing, CNC milling, and hardware prototyping benches.
                     </p>
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl bg-white border border-[#e2e8f0] shadow-xs flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-lg bg-[#eaedff] text-[#006398] flex items-center justify-center shrink-0">
+                <div className="p-4 rounded-xl bg-white border border-trace-line shadow-xs flex items-start gap-3.5">
+                  <div className="w-9 h-9 rounded-lg bg-trace-iris-light text-trace-royal flex items-center justify-center shrink-0">
                     <Sparkles className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-[#0B192C]">Startup Founder Roundtables</h3>
-                    <p className="text-xs text-[#44474c] mt-0.5 leading-relaxed">
+                    <h3 className="text-sm font-bold text-trace-ink">Startup Founder Roundtables</h3>
+                    <p className="text-xs text-trace-copy mt-0.5 leading-relaxed">
                       Hear firsthand journeys from deep-tech entrepreneurs solving national challenges.
                     </p>
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl bg-white border border-[#e2e8f0] shadow-xs flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-lg bg-[#eaedff] text-[#006398] flex items-center justify-center shrink-0">
+                <div className="p-4 rounded-xl bg-white border border-trace-line shadow-xs flex items-start gap-3.5">
+                  <div className="w-9 h-9 rounded-lg bg-trace-iris-light text-trace-royal flex items-center justify-center shrink-0">
                     <FileCheck className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-[#0B192C]">Keynote on High-Value Tech</h3>
-                    <p className="text-xs text-[#44474c] mt-0.5 leading-relaxed">
+                    <h3 className="text-sm font-bold text-trace-ink">Keynote on High-Value Tech</h3>
+                    <p className="text-xs text-trace-copy mt-0.5 leading-relaxed">
                       Engage in structured Q&amp;A sessions in TRACE Auditorium A on engineering careers.
                     </p>
                   </div>
@@ -203,11 +203,11 @@ export default function IndustryVisitsPage() {
               </div>
 
               {/* Guidelines Box */}
-              <div className="p-5 rounded-2xl bg-[#eaedff]/60 border border-[#dae2fd]">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-[#00476e] mb-2">
+              <div className="p-5 rounded-2xl bg-trace-iris-light/60 border border-trace-iris-light">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-trace-royal-dark mb-2">
                   Visit Guidelines
                 </h4>
-                <ul className="text-xs text-[#44474c] space-y-1.5">
+                <ul className="text-xs text-trace-copy space-y-1.5">
                   <li>• Applications must be submitted at least 7 days prior to proposed visit date.</li>
                   <li>• Group sizes typically range from 15 to 60 participants.</li>
                   <li>• Bus parking available inside TRACE Expert City grounds.</li>
@@ -218,12 +218,12 @@ export default function IndustryVisitsPage() {
 
             {/* Right: Visit Registration Form (7 cols) */}
             <div className="lg:col-span-7">
-              <div className="bg-white rounded-2xl border border-[#cbd5e1] p-7 sm:p-9 shadow-md">
+              <div className="bg-white rounded-2xl border border-trace-border p-7 sm:p-9 shadow-md">
                 <div className="mb-6">
-                  <h2 className="text-2xl font-bold text-[#0B192C]">
+                  <h2 className="text-2xl font-bold text-trace-ink">
                     Industry Visit Application
                   </h2>
-                  <p className="text-xs text-[#44474c] mt-1">
+                  <p className="text-xs text-trace-copy mt-1">
                     Please provide your organization and delegation details for Secretariat review.
                   </p>
                 </div>
@@ -258,7 +258,7 @@ export default function IndustryVisitsPage() {
                   {/* Organization Name & Type */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-[#131b2e] mb-1.5">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-trace-ink mb-1.5">
                         Organization Name <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -268,19 +268,19 @@ export default function IndustryVisitsPage() {
                         placeholder="e.g. University of Moratuwa IEEE"
                         value={formData.organizationName}
                         onChange={handleTextChange}
-                        className="w-full h-11 px-3.5 rounded-lg border border-[#cbd5e1] focus:border-[#006398] focus:ring-1 focus:ring-[#006398] text-sm outline-none"
+                        className="w-full h-11 px-3.5 rounded-lg border border-trace-border focus:border-trace-royal focus:ring-1 focus:ring-trace-royal text-sm outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-[#131b2e] mb-1.5">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-trace-ink mb-1.5">
                         Organization Type <span className="text-red-500">*</span>
                       </label>
                       <select
                         name="organizationType"
                         value={formData.organizationType}
                         onChange={handleTextChange}
-                        className="w-full h-11 px-3.5 rounded-lg border border-[#cbd5e1] focus:border-[#006398] focus:ring-1 focus:ring-[#006398] text-sm outline-none bg-white"
+                        className="w-full h-11 px-3.5 rounded-lg border border-trace-border focus:border-trace-royal focus:ring-1 focus:ring-trace-royal text-sm outline-none bg-white"
                       >
                         <option value="University / Faculty">University / Faculty</option>
                         <option value="School / College">School / College</option>
@@ -297,7 +297,7 @@ export default function IndustryVisitsPage() {
                   {/* Contact Person, Email, Phone */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-[#131b2e] mb-1.5">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-trace-ink mb-1.5">
                         Contact Person <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -307,12 +307,12 @@ export default function IndustryVisitsPage() {
                         placeholder="Full Name"
                         value={formData.contactPerson}
                         onChange={handleTextChange}
-                        className="w-full h-11 px-3.5 rounded-lg border border-[#cbd5e1] focus:border-[#006398] text-sm outline-none"
+                        className="w-full h-11 px-3.5 rounded-lg border border-trace-border focus:border-trace-royal text-sm outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-[#131b2e] mb-1.5">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-trace-ink mb-1.5">
                         Email Address <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -322,12 +322,12 @@ export default function IndustryVisitsPage() {
                         placeholder="contact@domain.lk"
                         value={formData.email}
                         onChange={handleTextChange}
-                        className="w-full h-11 px-3.5 rounded-lg border border-[#cbd5e1] focus:border-[#006398] text-sm outline-none"
+                        className="w-full h-11 px-3.5 rounded-lg border border-trace-border focus:border-trace-royal text-sm outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-[#131b2e] mb-1.5">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-trace-ink mb-1.5">
                         Phone Number <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -337,7 +337,7 @@ export default function IndustryVisitsPage() {
                         placeholder="+94 77 123 4567"
                         value={formData.phone}
                         onChange={handleTextChange}
-                        className="w-full h-11 px-3.5 rounded-lg border border-[#cbd5e1] focus:border-[#006398] text-sm outline-none"
+                        className="w-full h-11 px-3.5 rounded-lg border border-trace-border focus:border-trace-royal text-sm outline-none"
                       />
                     </div>
                   </div>
@@ -345,7 +345,7 @@ export default function IndustryVisitsPage() {
                   {/* Participant Count & Age Group */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-[#131b2e] mb-1.5">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-trace-ink mb-1.5">
                         Number of Participants <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -356,19 +356,19 @@ export default function IndustryVisitsPage() {
                         required
                         value={formData.numberOfParticipants}
                         onChange={handleTextChange}
-                        className="w-full h-11 px-3.5 rounded-lg border border-[#cbd5e1] focus:border-[#006398] text-sm outline-none"
+                        className="w-full h-11 px-3.5 rounded-lg border border-trace-border focus:border-trace-royal text-sm outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-[#131b2e] mb-1.5">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-trace-ink mb-1.5">
                         Participant Age Group <span className="text-red-500">*</span>
                       </label>
                       <select
                         name="participantAgeGroup"
                         value={formData.participantAgeGroup}
                         onChange={handleTextChange}
-                        className="w-full h-11 px-3.5 rounded-lg border border-[#cbd5e1] focus:border-[#006398] text-sm outline-none bg-white"
+                        className="w-full h-11 px-3.5 rounded-lg border border-trace-border focus:border-trace-royal text-sm outline-none bg-white"
                       >
                         <option value="School Students (14-18)">School Students (14-18)</option>
                         <option value="Undergraduates (19-24)">Undergraduates (19-24)</option>
@@ -383,7 +383,7 @@ export default function IndustryVisitsPage() {
                   {/* Preferred Date & Preferred Time */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-[#131b2e] mb-1.5">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-trace-ink mb-1.5">
                         Preferred Visit Date <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -392,19 +392,19 @@ export default function IndustryVisitsPage() {
                         required
                         value={formData.preferredVisitDate}
                         onChange={handleTextChange}
-                        className="w-full h-11 px-3.5 rounded-lg border border-[#cbd5e1] focus:border-[#006398] text-sm outline-none"
+                        className="w-full h-11 px-3.5 rounded-lg border border-trace-border focus:border-trace-royal text-sm outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-[#131b2e] mb-1.5">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-trace-ink mb-1.5">
                         Preferred Time Slot <span className="text-red-500">*</span>
                       </label>
                       <select
                         name="preferredTime"
                         value={formData.preferredTime}
                         onChange={handleTextChange}
-                        className="w-full h-11 px-3.5 rounded-lg border border-[#cbd5e1] focus:border-[#006398] text-sm outline-none bg-white"
+                        className="w-full h-11 px-3.5 rounded-lg border border-trace-border focus:border-trace-royal text-sm outline-none bg-white"
                       >
                         <option value="09:30 AM - 12:30 PM">Morning: 09:30 AM – 12:30 PM</option>
                         <option value="01:30 PM - 04:30 PM">Afternoon: 01:30 PM – 04:30 PM</option>
@@ -415,7 +415,7 @@ export default function IndustryVisitsPage() {
 
                   {/* Visit Purpose */}
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#131b2e] mb-1.5">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-trace-ink mb-1.5">
                       Visit Purpose &amp; Academic Objectives <span className="text-red-500">*</span>
                     </label>
                     <textarea
@@ -425,13 +425,13 @@ export default function IndustryVisitsPage() {
                       placeholder="Explain the background of the delegation and what you wish to learn..."
                       value={formData.visitPurpose}
                       onChange={handleTextChange}
-                      className="w-full p-3 rounded-lg border border-[#cbd5e1] focus:border-[#006398] text-sm outline-none"
+                      className="w-full p-3 rounded-lg border border-trace-border focus:border-trace-royal text-sm outline-none"
                     ></textarea>
                   </div>
 
                   {/* Areas of Interest */}
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#131b2e] mb-2">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-trace-ink mb-2">
                       Areas of Interest (Select all that apply)
                     </label>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -444,12 +444,12 @@ export default function IndustryVisitsPage() {
                             onClick={() => handleAreaToggle(area)}
                             className={`p-2.5 rounded-lg text-xs font-medium border text-left transition-all flex items-center justify-between ${
                               checked
-                                ? 'bg-[#eaedff] border-[#006398] text-[#006398]'
-                                : 'bg-white border-[#e2e8f0] text-[#44474c] hover:bg-[#faf8ff]'
+                                ? 'bg-trace-iris-light border-trace-royal text-trace-royal'
+                                : 'bg-white border-trace-line text-trace-copy hover:bg-trace-iris-tint'
                             }`}
                           >
                             <span>{area}</span>
-                            {checked && <CheckCircle2 className="w-4 h-4 text-[#006398]" />}
+                            {checked && <CheckCircle2 className="w-4 h-4 text-trace-royal" />}
                           </button>
                         );
                       })}
@@ -458,7 +458,7 @@ export default function IndustryVisitsPage() {
 
                   {/* Additional Requirements */}
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#131b2e] mb-1.5">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-trace-ink mb-1.5">
                       Additional Requirements / Logistics
                     </label>
                     <textarea
@@ -467,14 +467,14 @@ export default function IndustryVisitsPage() {
                       placeholder="e.g. Bus parking requested, dietary requirements, specific technology focus..."
                       value={formData.additionalRequirements}
                       onChange={handleTextChange}
-                      className="w-full p-3 rounded-lg border border-[#cbd5e1] focus:border-[#006398] text-sm outline-none"
+                      className="w-full p-3 rounded-lg border border-trace-border focus:border-trace-royal text-sm outline-none"
                     ></textarea>
                   </div>
 
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full h-12 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-[#006398]/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2 mt-4"
+                    className="w-full h-12 rounded-lg bg-trace-iris hover:bg-trace-iris-hover text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-trace-royal/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2 mt-4"
                   >
                     {loading ? (
                       <span>Transmitting Application...</span>

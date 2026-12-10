@@ -117,8 +117,8 @@ export default function RegistrationModal({
                 width: '60px',
                 height: '60px',
                 borderRadius: '50%',
-                background: 'linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%)',
-                color: '#5d4df6',
+                background: 'linear-gradient(135deg, var(--trace-iris-50) 0%, var(--trace-iris-100) 100%)',
+                color: 'var(--trace-iris)',
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -129,10 +129,10 @@ export default function RegistrationModal({
               <i className="fa-solid fa-user-lock"></i>
             </div>
 
-            <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', margin: '0 0 0.4rem 0' }}>
+            <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--trace-ink)', margin: '0 0 0.4rem 0' }}>
               Account Required to Register
             </h3>
-            <p style={{ fontSize: '0.88rem', color: '#64748b', lineHeight: 1.5, margin: '0 0 1.5rem 0' }}>
+            <p style={{ fontSize: '0.88rem', color: 'var(--trace-slate-500)', lineHeight: 1.5, margin: '0 0 1.5rem 0' }}>
               You must create an account or log in to secure your spot and generate your ticket pass for <strong>{event.title}</strong>.
             </p>
 

@@ -1,4 +1,5 @@
-import { defineConfig, loadEnv } from 'vite';
+import { fileURLToPath } from 'node:url';
+import { defineConfig, loadEnv, searchForWorkspaceRoot } from 'vite';
 import react from '@vitejs/plugin-react';
 
 // Unified TRACE Projects Frontend (Events, Spaces, Community, Innovation Academy, Projects)
@@ -42,6 +43,12 @@ export default defineConfig(({ mode }) => {
     server: {
       host: '0.0.0.0',
       port: 4000,
+      fs: {
+        allow: [
+          searchForWorkspaceRoot(process.cwd()),
+          fileURLToPath(new URL('../TRACE_Complete_Branding/', import.meta.url)),
+        ],
+      },
       proxy: {
         '/api': {
           target: backendTarget,

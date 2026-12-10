@@ -132,15 +132,15 @@ export default function AdminRegistrations() {
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-[#0B192C]">Program Registrations</h2>
-          <p className="text-xs sm:text-sm text-[#44474c] mt-1">
+          <h2 className="text-2xl font-bold text-trace-ink">Program Registrations</h2>
+          <p className="text-xs sm:text-sm text-trace-copy mt-1">
             Review admissions and approve access to program workshops and Bay 05 facilities.
           </p>
         </div>
 
         <button
           onClick={handleExportCSV}
-          className="px-4 py-2 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-colors shadow-sm self-start sm:self-auto"
+          className="px-4 py-2 rounded-lg bg-trace-iris hover:bg-trace-iris-hover text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-colors shadow-sm self-start sm:self-auto"
         >
           <Download className="w-4 h-4" />
           <span>Export Roster (CSV)</span>
@@ -148,7 +148,7 @@ export default function AdminRegistrations() {
       </div>
 
       {/* Filter and Search Ribbon */}
-      <div className="p-4 bg-white rounded-2xl border border-[#e2e8f0] shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div className="p-4 bg-white rounded-2xl border border-trace-line shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
         <div className="relative w-full sm:w-80">
           <Search className="w-4 h-4 text-[#94a3b8] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
@@ -156,7 +156,7 @@ export default function AdminRegistrations() {
             placeholder="Search candidate, email, ref number..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full h-10 pl-9 pr-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+            className="w-full h-10 pl-9 pr-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none"
           />
         </div>
 
@@ -164,7 +164,7 @@ export default function AdminRegistrations() {
           <select
             value={selectedProgram}
             onChange={(e) => setSelectedProgram(e.target.value)}
-            className="w-full sm:w-auto h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none bg-white font-semibold text-[#131b2e]"
+            className="w-full sm:w-auto h-10 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none bg-white font-semibold text-trace-ink"
           >
             <option value="all">All Programs</option>
             <option value="program-01">Program 01: Innovation Masterclass</option>
@@ -174,7 +174,7 @@ export default function AdminRegistrations() {
           <select
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
-            className="w-full sm:w-auto h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none bg-white font-semibold text-[#131b2e]"
+            className="w-full sm:w-auto h-10 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none bg-white font-semibold text-trace-ink"
           >
             <option value="all">All Statuses</option>
             <option value="Approved">Approved</option>
@@ -186,11 +186,11 @@ export default function AdminRegistrations() {
       </div>
 
       {/* Registrations Table */}
-      <div className="bg-white rounded-2xl border border-[#e2e8f0] shadow-sm overflow-hidden">
+      <div className="bg-white rounded-2xl border border-trace-line shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="bg-[#f2f3ff] text-[#44474c] font-bold uppercase tracking-wider border-b border-[#e2e8f0]">
+              <tr className="bg-trace-iris-tint text-trace-copy font-bold uppercase tracking-wider border-b border-trace-line">
                 <th className="py-3.5 px-4">Candidate Profile</th>
                 <th className="py-3.5 px-4">Program Track</th>
                 <th className="py-3.5 px-3">Reference No</th>
@@ -199,37 +199,37 @@ export default function AdminRegistrations() {
                 <th className="py-3.5 px-4 text-right">Admissions Triage</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#f2f3ff] text-[#131b2e]">
+            <tbody className="divide-y divide-trace-iris-tint text-trace-ink">
               {filteredRegistrations.length > 0 ? (
                 filteredRegistrations.map((r) => (
-                  <tr key={r._id} className="hover:bg-[#faf8ff] transition-colors">
+                  <tr key={r._id} className="hover:bg-trace-iris-tint transition-colors">
                     <td className="py-3.5 px-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-[#006398] text-white flex items-center justify-center font-bold text-xs shrink-0">
+                        <div className="w-8 h-8 rounded-full bg-trace-iris text-white flex items-center justify-center font-bold text-xs shrink-0">
                           {r.fullName?.charAt(0) || 'U'}
                         </div>
                         <div>
-                          <span className="font-bold text-[#0B192C] block">{r.fullName}</span>
-                          <span className="text-[11px] text-[#75777d]">{r.email}</span>
+                          <span className="font-bold text-trace-ink block">{r.fullName}</span>
+                          <span className="text-[11px] text-trace-muted">{r.email}</span>
                           {r.phoneNumber && (
-                            <span className="text-[10px] text-[#75777d] block">{r.phoneNumber}</span>
+                            <span className="text-[10px] text-trace-muted block">{r.phoneNumber}</span>
                           )}
                         </div>
                       </div>
                     </td>
 
                     <td className="py-3.5 px-4">
-                      <span className="font-semibold text-[#006398] block">{r.programTitle}</span>
-                      <span className="text-[10px] text-[#75777d] uppercase tracking-wider font-bold">
+                      <span className="font-semibold text-trace-royal block">{r.programTitle}</span>
+                      <span className="text-[10px] text-trace-muted uppercase tracking-wider font-bold">
                         {r.programSlug?.toUpperCase()}
                       </span>
                     </td>
 
-                    <td className="py-3.5 px-3 font-mono font-bold text-[11px] text-[#131b2e]">
+                    <td className="py-3.5 px-3 font-mono font-bold text-[11px] text-trace-ink">
                       {r.referenceNumber}
                     </td>
 
-                    <td className="py-3.5 px-3 text-[#44474c]">
+                    <td className="py-3.5 px-3 text-trace-copy">
                       {r.organization || 'Independent'}
                     </td>
 
@@ -292,7 +292,7 @@ export default function AdminRegistrations() {
                             </button>
                             <button
                               onClick={() => setDeleteConfirmId(null)}
-                              className="px-2 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-[11px] transition-colors cursor-pointer"
+                              className="px-2 py-1 rounded-lg bg-trace-line hover:bg-slate-300 text-trace-copy font-bold text-[11px] transition-colors cursor-pointer"
                             >
                               Cancel
                             </button>
@@ -312,7 +312,7 @@ export default function AdminRegistrations() {
                 ))
               ) : (
                 <tr>
-                  <td colSpan="6" className="py-10 text-center text-xs text-[#75777d]">
+                  <td colSpan="6" className="py-10 text-center text-xs text-trace-muted">
                     No program registrations matching criteria.
                   </td>
                 </tr>

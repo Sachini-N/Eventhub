@@ -21,11 +21,11 @@ export default function FeaturedCard({ blog, onSelect }) {
           onSelect(blog);
         }
       }}
-      className="group bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden cursor-pointer"
+      className="group !bg-white rounded-2xl border border-trace-line/80 shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden cursor-pointer"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
         {/* Left Image */}
-        <div className="lg:col-span-7 relative bg-slate-100 min-h-[240px] sm:min-h-[300px] lg:min-h-[360px] overflow-hidden">
+        <div className="lg:col-span-7 relative bg-trace-surface min-h-[240px] sm:min-h-[300px] lg:min-h-[360px] overflow-hidden">
           <img
             src={coverImage}
             alt={blog.title}
@@ -49,15 +49,15 @@ export default function FeaturedCard({ blog, onSelect }) {
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#0B4F71] text-white">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-trace-iris text-white">
                   Featured
                 </span>
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 text-[#0284C7] border border-sky-100">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-trace-iris-tint text-trace-iris-hover border border-trace-iris-light">
                   {formatBlogCategory(blog.category)}
                 </span>
               </div>
 
-              <div className="flex items-center gap-2 text-xs text-slate-500">
+              <div className="flex items-center gap-2 text-xs text-trace-muted">
                 <span className="inline-flex items-center gap-1">
                   <Calendar className="w-3.5 h-3.5 text-slate-400" />
                   {formattedDate}
@@ -71,23 +71,23 @@ export default function FeaturedCard({ blog, onSelect }) {
               </div>
             </div>
 
-            <h2 className="text-xl sm:text-2xl font-bold text-[#0F1E36] leading-snug tracking-tight group-hover:text-[#0B4F71] transition-colors">
+            <h2 className="text-xl sm:text-2xl font-bold text-trace-ink leading-snug tracking-tight group-hover:text-trace-royal transition-colors">
               {blog.title}
             </h2>
 
-            <p className="text-sm text-slate-600 leading-relaxed line-clamp-4">
+            <p className="text-sm text-trace-copy leading-relaxed line-clamp-4">
               {blog.description}
             </p>
           </div>
 
-          <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-[#0284C7] group-hover:text-[#0B4F71] transition-colors">
+          <div className="pt-4 border-t border-trace-line flex flex-wrap items-center justify-between gap-3">
+            <span className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-trace-iris-hover group-hover:text-trace-royal transition-colors">
               Read More
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
             </span>
 
             {blog.location && (
-              <span className="inline-flex items-center gap-1 text-[11px] text-slate-500">
+              <span className="inline-flex items-center gap-1 text-[11px] text-trace-muted">
                 <MapPin className="w-3.5 h-3.5 text-slate-400" />
                 {blog.location}
               </span>

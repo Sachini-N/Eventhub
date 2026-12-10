@@ -96,7 +96,7 @@ export default function AdminParticipants() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <div className="w-8 h-8 border-4 border-[#006398] border-t-transparent rounded-full animate-spin"></div>
+        <div className="w-8 h-8 border-4 border-trace-royal border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -105,15 +105,15 @@ export default function AdminParticipants() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-[#0B192C]">Users &amp; Innovators Roster</h2>
-          <p className="text-xs sm:text-sm text-[#44474c] mt-1">
+          <h2 className="text-2xl font-bold text-trace-ink">Users &amp; Innovators Roster</h2>
+          <p className="text-xs sm:text-sm text-trace-copy mt-1">
             Registered students, founders, engineers, and administrators inside the TRACE Sri Lanka network.
           </p>
         </div>
       </div>
 
       {/* Search */}
-      <div className="p-4 bg-white rounded-2xl border border-[#e2e8f0] shadow-sm flex items-center justify-between">
+      <div className="p-4 bg-white rounded-2xl border border-trace-line shadow-sm flex items-center justify-between">
         <div className="relative w-full sm:w-80">
           <Search className="w-4 h-4 text-[#94a3b8] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
@@ -121,10 +121,10 @@ export default function AdminParticipants() {
             placeholder="Search by name, email, university, or role..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full h-10 pl-9 pr-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+            className="w-full h-10 pl-9 pr-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none"
           />
         </div>
-        <span className="text-xs font-bold text-[#75777d]">
+        <span className="text-xs font-bold text-trace-muted">
           Total Accounts: {participants.length}
         </span>
       </div>
@@ -140,7 +140,7 @@ export default function AdminParticipants() {
             <div
               key={userId}
               className={`bg-white rounded-2xl border p-5 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow ${
-                isAdmin ? 'border-purple-200 ring-1 ring-purple-100' : 'border-[#e2e8f0]'
+                isAdmin ? 'border-purple-200 ring-1 ring-purple-100' : 'border-trace-line'
               }`}
             >
               <div className="space-y-3">
@@ -149,14 +149,14 @@ export default function AdminParticipants() {
                   <div className="flex items-center gap-3 min-w-0">
                     <div
                       className={`w-10 h-10 rounded-full text-white flex items-center justify-center font-bold text-sm shrink-0 ${
-                        isAdmin ? 'bg-purple-700' : 'bg-[#006398]'
+                        isAdmin ? 'bg-purple-700' : 'bg-trace-iris'
                       }`}
                     >
                       {p.name?.charAt(0)?.toUpperCase() || 'U'}
                     </div>
                     <div className="min-w-0">
-                      <h3 className="text-sm font-bold text-[#0B192C] truncate">{p.name}</h3>
-                      <span className="text-[11px] text-[#75777d] truncate block">{p.email}</span>
+                      <h3 className="text-sm font-bold text-trace-ink truncate">{p.name}</h3>
+                      <span className="text-[11px] text-trace-muted truncate block">{p.email}</span>
                     </div>
                   </div>
 
@@ -166,22 +166,22 @@ export default function AdminParticipants() {
                       Admin
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 shrink-0">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-trace-iris-tint text-trace-iris-hover border border-trace-iris-light shrink-0">
                       Participant
                     </span>
                   )}
                 </div>
 
-                <div className="space-y-1.5 text-xs text-[#44474c] pt-2 border-t border-[#e2e8f0]">
+                <div className="space-y-1.5 text-xs text-trace-copy pt-2 border-t border-trace-line">
                   {p.organization && (
                     <div className="flex items-center gap-2">
-                      <Building className="w-3.5 h-3.5 text-[#006398] shrink-0" />
+                      <Building className="w-3.5 h-3.5 text-trace-royal shrink-0" />
                       <span className="truncate">{p.organization}</span>
                     </div>
                   )}
                   {p.phone && (
                     <div className="flex items-center gap-2">
-                      <Phone className="w-3.5 h-3.5 text-[#006398] shrink-0" />
+                      <Phone className="w-3.5 h-3.5 text-trace-royal shrink-0" />
                       <span>{p.phone}</span>
                     </div>
                   )}
@@ -189,14 +189,14 @@ export default function AdminParticipants() {
 
                 {/* Enrolled programs list */}
                 <div className="pt-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#75777d] block mb-1">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-trace-muted block mb-1">
                     Enrolled Tracks ({p.enrolledCount || 0}):
                   </span>
                   <div className="flex flex-wrap gap-1">
                     {p.registrations?.map((r, i) => (
                       <span
                         key={i}
-                        className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#eaedff] text-[#006398]"
+                        className="px-2 py-0.5 rounded text-[10px] font-bold bg-trace-iris-light text-trace-royal"
                       >
                         {r.programTitle?.includes('Masterclass')
                           ? 'Masterclass'
@@ -204,14 +204,14 @@ export default function AdminParticipants() {
                       </span>
                     ))}
                     {(!p.registrations || p.registrations.length === 0) && (
-                      <span className="text-[11px] text-[#75777d] italic">None enrolled yet</span>
+                      <span className="text-[11px] text-trace-muted italic">None enrolled yet</span>
                     )}
                   </div>
                 </div>
               </div>
 
               {/* Bottom Actions Row */}
-              <div className="mt-4 pt-3 border-t border-[#e2e8f0] flex items-center justify-between text-[11px] text-[#75777d]">
+              <div className="mt-4 pt-3 border-t border-trace-line flex items-center justify-between text-[11px] text-trace-muted">
                 <span>Joined: {new Date(p.createdAt).toLocaleDateString()}</span>
 
                 <div className="flex items-center gap-2">
@@ -223,10 +223,10 @@ export default function AdminParticipants() {
                       type="button"
                       disabled={roleLoadingId === userId}
                       onClick={() => handleRoleChange(userId, 'participant')}
-                      className="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 flex items-center gap-1 transition-colors cursor-pointer disabled:opacity-50"
+                      className="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-trace-surface hover:bg-trace-line text-trace-copy border border-trace-border flex items-center gap-1 transition-colors cursor-pointer disabled:opacity-50"
                       title="Revoke Admin access (set as participant)"
                     >
-                      <UserCheck className="w-3 h-3 text-slate-600" />
+                      <UserCheck className="w-3 h-3 text-trace-copy" />
                       <span>Revoke Admin</span>
                     </button>
                   ) : (
@@ -234,10 +234,10 @@ export default function AdminParticipants() {
                       type="button"
                       disabled={roleLoadingId === userId}
                       onClick={() => handleRoleChange(userId, 'admin')}
-                      className="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#eaedff] hover:bg-[#dae2fd] text-[#006398] border border-[#006398]/30 flex items-center gap-1 transition-colors cursor-pointer disabled:opacity-50 shadow-sm"
+                      className="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-trace-iris-light hover:bg-trace-iris-light text-trace-royal border border-trace-royal/30 flex items-center gap-1 transition-colors cursor-pointer disabled:opacity-50 shadow-sm"
                       title="Grant Administrator privileges to this user"
                     >
-                      <ShieldCheck className="w-3 h-3 text-[#006398]" />
+                      <ShieldCheck className="w-3 h-3 text-trace-royal" />
                       <span>Give Admin</span>
                     </button>
                   )}
@@ -254,7 +254,7 @@ export default function AdminParticipants() {
                         </button>
                         <button
                           onClick={() => setDeleteConfirmId(null)}
-                          className="px-2 py-0.5 rounded bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-[10px] transition-colors cursor-pointer"
+                          className="px-2 py-0.5 rounded bg-trace-line hover:bg-slate-300 text-trace-copy font-bold text-[10px] transition-colors cursor-pointer"
                         >
                           Cancel
                         </button>

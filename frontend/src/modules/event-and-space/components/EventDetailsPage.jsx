@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { cachedFetchJson } from '../../../common/apiCache';
-import traceLogo from '../assets/trace-logo.png';
+import traceLogo from '../../../../../TRACE_Complete_Branding/assets/logos/svg/trace-logo-gradient.svg';
 import Footer from './Footer';
 import FormattedText from './FormattedText';
 
@@ -148,8 +148,8 @@ export default function EventDetailsPage({
   if (loadingEvent) {
     return (
       <div className="event-details-page" style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: '1rem', padding: '4rem 1rem' }}>
-        <i className="fa-solid fa-spinner fa-spin" style={{ fontSize: '2.5rem', color: '#5d4df6' }}></i>
-        <p style={{ color: '#64748b', fontWeight: '600' }}>Loading event details...</p>
+        <i className="fa-solid fa-spinner fa-spin" style={{ fontSize: '2.5rem', color: 'var(--trace-iris)' }}></i>
+        <p style={{ color: 'var(--trace-slate-500)', fontWeight: '600' }}>Loading event details...</p>
       </div>
     );
   }
@@ -157,9 +157,9 @@ export default function EventDetailsPage({
   if (!event) {
     return (
       <div className="event-details-page" style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: '1rem', padding: '4rem 1rem', textAlign: 'center' }}>
-        <i className="fa-regular fa-calendar-xmark" style={{ fontSize: '3rem', color: '#94a3b8' }}></i>
-        <h2 style={{ fontSize: '1.5rem', color: '#0f172a', margin: '0.5rem 0' }}>Event Not Found</h2>
-        <p style={{ color: '#64748b', maxWidth: '400px', marginBottom: '1rem' }}>The event you are looking for does not exist or may have been removed.</p>
+        <i className="fa-regular fa-calendar-xmark" style={{ fontSize: '3rem', color: 'var(--trace-slate-500)' }}></i>
+        <h2 style={{ fontSize: '1.5rem', color: 'var(--trace-ink)', margin: '0.5rem 0' }}>Event Not Found</h2>
+        <p style={{ color: 'var(--trace-slate-500)', maxWidth: '400px', marginBottom: '1rem' }}>The event you are looking for does not exist or may have been removed.</p>
         <button className="btn btn-primary" onClick={onBack}>
           <i className="fa-solid fa-arrow-left"></i> Back to Events
         </button>
@@ -362,7 +362,7 @@ export default function EventDetailsPage({
       <header className="details-header">
         <div className="details-header-container">
           <div className="brand-logo" style={{ display: 'flex', alignItems: 'center' }}>
-            <img src={traceLogo} alt="TRACE SPACES" className="trace-logo-img" loading="lazy" decoding="async" />
+            <img src={traceLogo} alt="TRACE Sri Lanka" className="trace-logo-img" loading="lazy" decoding="async" />
           </div>
           <button className="btn-back-link" onClick={onBack}>
             <i className="fa-solid fa-arrow-left"></i> Back to Events
@@ -406,9 +406,9 @@ export default function EventDetailsPage({
                       title="Click to open location on Google Maps"
                       style={{ color: 'inherit', textDecoration: 'none', cursor: 'pointer' }}
                     >
-                      <i className="fa-solid fa-location-dot" style={{ color: '#5d4df6' }}></i>
-                      <span style={{ textDecoration: 'underline', color: '#5d4df6', fontWeight: '600' }}>{event.location || 'TRACE Expert City'}</span>
-                      <i className="fa-solid fa-arrow-up-right-from-square" style={{ fontSize: '0.68rem', color: '#5d4df6', marginLeft: '2px' }}></i>
+                      <i className="fa-solid fa-location-dot" style={{ color: 'var(--trace-iris)' }}></i>
+                      <span style={{ textDecoration: 'underline', color: 'var(--trace-iris)', fontWeight: '600' }}>{event.location || 'TRACE Expert City'}</span>
+                      <i className="fa-solid fa-arrow-up-right-from-square" style={{ fontSize: '0.68rem', color: 'var(--trace-iris)', marginLeft: '2px' }}></i>
                     </a>
                   </div>
                 </div>
@@ -523,9 +523,9 @@ export default function EventDetailsPage({
                       </div>
                       <div className="meta-text">
                         <span className="meta-label" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                          LOCATION <i className="fa-solid fa-arrow-up-right-from-square" style={{ fontSize: '0.68rem', color: '#2563eb' }}></i>
+                          LOCATION <i className="fa-solid fa-arrow-up-right-from-square" style={{ fontSize: '0.68rem', color: 'var(--trace-royal)' }}></i>
                         </span>
-                        <span className="meta-value" style={{ color: '#2563eb', fontWeight: '700' }}>
+                        <span className="meta-value" style={{ color: 'var(--trace-royal)', fontWeight: '700' }}>
                           {event.location || 'TRACE Expert City'}
                         </span>
                       </div>
@@ -579,7 +579,7 @@ export default function EventDetailsPage({
                   {/* YouTube Video Preview / Keynote Recording */}
                   {event.videoUrl && getYouTubeEmbedUrl(event.videoUrl) && (
                     <div className="details-highlights-box" style={{ marginTop: '1.5rem' }}>
-                      <h3 style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#0f172a' }}>
+                      <h3 style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--trace-ink)' }}>
                         <i className="fa-brands fa-youtube" style={{ color: '#ef4444', fontSize: '1.25rem' }}></i> Event Video Recording & Media
                       </h3>
                       <div style={{ position: 'relative', width: '100%', paddingBottom: '56.25%', height: 0, borderRadius: '12px', overflow: 'hidden', marginTop: '0.85rem', boxShadow: '0 4px 16px rgba(0,0,0,0.06)' }}>
@@ -621,8 +621,8 @@ export default function EventDetailsPage({
                           width: '56px',
                           height: '56px',
                           borderRadius: '50%',
-                          background: 'linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%)',
-                          color: '#5d4df6',
+                          background: 'linear-gradient(135deg, var(--trace-iris-50) 0%, var(--trace-iris-100) 100%)',
+                          color: 'var(--trace-iris)',
                           display: 'inline-flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -659,14 +659,14 @@ export default function EventDetailsPage({
 
                       <div
                         style={{
-                          background: '#f8fafc',
-                          border: '1px solid #e2e8f0',
+                          background: 'var(--trace-slate-100)',
+                          border: '1px solid var(--trace-slate-200)',
                           borderRadius: '12px',
                           padding: '0.9rem',
                           textAlign: 'left',
                           marginBottom: '1.5rem',
                           fontSize: '0.82rem',
-                          color: '#475569',
+                          color: 'var(--trace-slate-700)',
                           display: 'flex',
                           flexDirection: 'column',
                           gap: '6px',
@@ -698,7 +698,7 @@ export default function EventDetailsPage({
                             fontSize: '0.95rem',
                             fontWeight: 800,
                             borderRadius: '12px',
-                            background: 'linear-gradient(135deg, #5d4df6 0%, #4338ca 100%)',
+                            background: 'linear-gradient(135deg, var(--trace-iris) 0%, var(--trace-iris-700) 100%)',
                             color: '#ffffff',
                             border: 'none',
                             cursor: 'pointer',
@@ -706,7 +706,7 @@ export default function EventDetailsPage({
                             alignItems: 'center',
                             justifyContent: 'center',
                             gap: '8px',
-                            boxShadow: '0 4px 14px rgba(93, 77, 246, 0.35)',
+                            boxShadow: '0 4px 14px color-mix(in srgb, var(--trace-iris) 35%, transparent)',
                           }}
                         >
                           <i className="fa-solid fa-user-plus"></i> Create Account to Register
@@ -723,9 +723,9 @@ export default function EventDetailsPage({
                             fontSize: '0.9rem',
                             fontWeight: 700,
                             borderRadius: '12px',
-                            background: '#f8fafc',
-                            color: '#334155',
-                            border: '1px solid #cbd5e1',
+                            background: 'var(--trace-slate-100)',
+                            color: 'var(--trace-slate-700)',
+                            border: '1px solid var(--trace-slate-300)',
                             cursor: 'pointer',
                           }}
                         >
@@ -845,7 +845,7 @@ export default function EventDetailsPage({
       </main>
 
       {/* Master TRACE Event Hub Footer */}
-      <Footer setActiveTab={onBack} />
+      <Footer />
     </div>
   );
 }

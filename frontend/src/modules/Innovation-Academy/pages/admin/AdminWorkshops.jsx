@@ -417,7 +417,7 @@ export default function AdminWorkshops() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <div className="w-8 h-8 border-4 border-[#006398] border-t-transparent rounded-full animate-spin"></div>
+        <div className="w-8 h-8 border-4 border-trace-royal border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -436,8 +436,8 @@ export default function AdminWorkshops() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-[#0B192C]">Workshop Management</h2>
-          <p className="text-xs sm:text-sm text-[#44474c] mt-1">
+          <h2 className="text-2xl font-bold text-trace-ink">Workshop Management</h2>
+          <p className="text-xs sm:text-sm text-trace-copy mt-1">
             Workshops are organized under their respective parent programs. Participants enrolled in a
             program gain automatic admission to all its sessions.
           </p>
@@ -445,7 +445,7 @@ export default function AdminWorkshops() {
 
         <button
           onClick={openCreateModal}
-          className="px-4 py-2.5 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 transition-colors shadow-sm self-start sm:self-auto"
+          className="px-4 py-2.5 rounded-lg bg-trace-iris hover:bg-trace-iris-hover text-white font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 transition-colors shadow-sm self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>Create Workshop</span>
@@ -456,14 +456,14 @@ export default function AdminWorkshops() {
       <div className="space-y-10">
         {workshopsByProgram.map(({ program, items }) => (
           <div key={program._id} className="space-y-4">
-            <div className="flex items-center justify-between pb-2 border-b-2 border-[#006398]/30">
+            <div className="flex items-center justify-between pb-2 border-b-2 border-trace-royal/30">
               <div className="flex items-center gap-3">
-                <span className="px-2.5 py-1 rounded bg-[#006398] text-white text-[10px] font-extrabold uppercase tracking-widest">
+                <span className="px-2.5 py-1 rounded bg-trace-iris text-white text-[10px] font-extrabold uppercase tracking-widest">
                   {program.badge || program.slug?.toUpperCase()}
                 </span>
-                <h3 className="text-lg font-bold text-[#0B192C]">{program.title}</h3>
+                <h3 className="text-lg font-bold text-trace-ink">{program.title}</h3>
               </div>
-              <span className="text-xs font-bold text-[#75777d]">
+              <span className="text-xs font-bold text-trace-muted">
                 {items.length} Active Sessions
               </span>
             </div>
@@ -473,11 +473,11 @@ export default function AdminWorkshops() {
                 {items.map((w) => (
                   <div
                     key={w._id}
-                    className="bg-white rounded-2xl border border-[#e2e8f0] p-5 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow group overflow-hidden"
+                    className="bg-white rounded-2xl border border-trace-line p-5 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow group overflow-hidden"
                   >
                     <div>
                       {w.coverImage && (
-                        <div className="w-full -mt-1 mb-3 rounded-xl overflow-hidden bg-white border border-slate-100 flex items-center justify-center p-1">
+                        <div className="w-full -mt-1 mb-3 rounded-xl overflow-hidden bg-white border border-trace-line flex items-center justify-center p-1">
                           <img
                             src={formatImageUrl(w.coverImage)}
                             alt={w.title}
@@ -494,28 +494,28 @@ export default function AdminWorkshops() {
                             className={`px-2 py-0.5 rounded text-[10px] font-bold ${w.status === 'Ongoing'
                               ? 'bg-amber-100 text-amber-800'
                               : w.status === 'Completed'
-                                ? 'bg-slate-100 text-slate-700'
+                                ? 'bg-trace-surface text-trace-copy'
                                 : 'bg-emerald-100 text-emerald-800'
                               }`}
                           >
                             {w.status}
                           </span>
-                          <span className="text-xs font-semibold text-[#75777d]">
+                          <span className="text-xs font-semibold text-trace-muted">
                             {w.isOnline ? 'Virtual Google Meet' : 'Bay 07 Physical'}
                           </span>
                         </div>
 
-                        <h4 className="text-base font-bold text-[#0B192C] leading-snug line-clamp-2">
+                        <h4 className="text-base font-bold text-trace-ink leading-snug line-clamp-2">
                           {w.title}
                         </h4>
 
-                        <div className="pt-2 text-xs text-[#44474c] space-y-1">
+                        <div className="pt-2 text-xs text-trace-copy space-y-1">
                           <div className="flex items-center gap-2">
-                            <Calendar className="w-3.5 h-3.5 text-[#006398]" />
+                            <Calendar className="w-3.5 h-3.5 text-trace-royal" />
                             <span>{w.date || 'Date TBA'}</span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <Clock className="w-3.5 h-3.5 text-[#006398]" />
+                            <Clock className="w-3.5 h-3.5 text-trace-royal" />
                             <span>
                               {w.startTime || w.endTime
                                 ? [w.startTime, w.endTime].filter(Boolean).join(' – ')
@@ -523,17 +523,17 @@ export default function AdminWorkshops() {
                             </span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <User className="w-3.5 h-3.5 text-[#006398]" />
+                            <User className="w-3.5 h-3.5 text-trace-royal" />
                             <span className="truncate">{w.speakerName}</span>
                           </div>
                         </div>
                       </div>
                     </div>
 
-                    <div className="mt-5 pt-3 border-t border-[#e2e8f0] flex items-center justify-between gap-2">
+                    <div className="mt-5 pt-3 border-t border-trace-line flex items-center justify-between gap-2">
                       <button
                         onClick={() => openEditModal(w)}
-                        className="flex-1 py-1.5 px-3 rounded-lg bg-[#f2f3ff] hover:bg-[#eaedff] text-[#006398] font-bold text-xs transition-colors flex items-center justify-center gap-1"
+                        className="flex-1 py-1.5 px-3 rounded-lg bg-trace-iris-tint hover:bg-trace-iris-light text-trace-royal font-bold text-xs transition-colors flex items-center justify-center gap-1"
                       >
                         <Edit className="w-3.5 h-3.5" />
                         <span>Edit</span>
@@ -549,7 +549,7 @@ export default function AdminWorkshops() {
                           </button>
                           <button
                             onClick={() => setDeleteConfirmId(null)}
-                            className="px-2 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
+                            className="px-2 py-1 rounded-lg bg-trace-line hover:bg-slate-300 text-trace-copy text-xs font-bold transition-colors cursor-pointer"
                           >
                             Cancel
                           </button>
@@ -557,7 +557,7 @@ export default function AdminWorkshops() {
                       ) : (
                         <button
                           onClick={() => setDeleteConfirmId(w._id || w.id || w.slug)}
-                          className="p-2 rounded-lg text-[#75777d] hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+                          className="p-2 rounded-lg text-trace-muted hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
                           title="Delete Workshop"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -568,7 +568,7 @@ export default function AdminWorkshops() {
                 ))}
               </div>
             ) : (
-              <div className="p-8 text-center bg-white rounded-2xl border border-dashed border-[#cbd5e1] text-xs text-[#75777d]">
+              <div className="p-8 text-center bg-white rounded-2xl border border-dashed border-trace-border text-xs text-trace-muted">
                 No workshops added to this program yet. Click "Create Workshop" to add one.
               </div>
             )}
@@ -581,14 +581,14 @@ export default function AdminWorkshops() {
         <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
           <div className="relative bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-150">
             {/* Modal Header (Fixed at top of modal, never cut off) */}
-            <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4 bg-white shrink-0 z-10">
-              <h3 className="text-lg font-bold text-[#0B192C]">
+            <div className="flex items-center justify-between border-b border-trace-line px-6 py-4 bg-white shrink-0 z-10">
+              <h3 className="text-lg font-bold text-trace-ink">
                 {isEditing ? 'Edit Workshop Details' : 'Create New Workshop'}
               </h3>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-800 hover:bg-slate-100 transition-colors"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-trace-copy hover:bg-trace-surface transition-colors"
                 aria-label="Close dialog"
               >
                 <X className="w-5 h-5" />
@@ -606,7 +606,7 @@ export default function AdminWorkshops() {
 
               <form noValidate onSubmit={handleSaveWorkshop} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#131b2e] mb-1">
+                  <label className="block text-xs font-bold text-trace-ink mb-1">
                     Workshop Title <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -616,13 +616,13 @@ export default function AdminWorkshops() {
                     value={formData.title}
                     onChange={handleFormChange}
                     placeholder="e.g. Design Thinking & Grand Challenges"
-                    className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                    className="w-full h-10 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none"
                   />
                 </div>
 
                 {/* Parent Program Selection */}
                 <div>
-                  <label className="block text-xs font-bold text-[#131b2e] mb-1">
+                  <label className="block text-xs font-bold text-trace-ink mb-1">
                     Parent Program <span className="text-red-500">*</span>
                   </label>
                   <select
@@ -630,7 +630,7 @@ export default function AdminWorkshops() {
                     required
                     value={formData.programId}
                     onChange={handleFormChange}
-                    className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none bg-white"
+                    className="w-full h-10 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none bg-white"
                   >
                     {programs.map((p) => (
                       <option key={p._id} value={p._id}>
@@ -638,17 +638,17 @@ export default function AdminWorkshops() {
                       </option>
                     ))}
                   </select>
-                  <span className="text-[11px] text-[#75777d] mt-0.5 block">
+                  <span className="text-[11px] text-trace-muted mt-0.5 block">
                     Participants enrolled in this parent program will automatically have access.
                   </span>
                 </div>
 
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="block text-xs font-bold text-[#131b2e]">
+                    <label className="block text-xs font-bold text-trace-ink">
                       Workshop Description <span className="text-red-500">*</span>
                     </label>
-                    <span className="text-[11px] text-slate-500">Supports emojis &amp; multiline formatted text</span>
+                    <span className="text-[11px] text-trace-muted">Supports emojis &amp; multiline formatted text</span>
                   </div>
                   <textarea
                     name="description"
@@ -657,13 +657,13 @@ export default function AdminWorkshops() {
                     value={formData.description}
                     onChange={handleFormChange}
                     placeholder="Outline the workshop agenda, framework, exercises, learning objectives..."
-                    className="w-full min-h-[180px] p-3.5 rounded-xl border border-[#cbd5e1] text-sm focus:border-[#006398] focus:ring-2 focus:ring-[#006398]/20 outline-none leading-relaxed font-sans"
+                    className="w-full min-h-[180px] p-3.5 rounded-xl border border-trace-border text-sm focus:border-trace-royal focus:ring-2 focus:ring-trace-royal/20 outline-none leading-relaxed font-sans"
                   ></textarea>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-[#131b2e] mb-1">
+                    <label className="block text-xs font-bold text-trace-ink mb-1">
                       Date <span className="text-[11px] font-normal text-slate-400">(Optional)</span>
                     </label>
                     <input
@@ -672,12 +672,12 @@ export default function AdminWorkshops() {
                       placeholder="e.g. Saturday, May 24, 2025"
                       value={formData.date}
                       onChange={handleFormChange}
-                      className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                      className="w-full h-10 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#131b2e] mb-1">
+                    <label className="block text-xs font-bold text-trace-ink mb-1">
                       Start Time <span className="text-[11px] font-normal text-slate-400">(Optional)</span>
                     </label>
                     <input
@@ -686,12 +686,12 @@ export default function AdminWorkshops() {
                       placeholder="e.g. 09:30 AM"
                       value={formData.startTime}
                       onChange={handleFormChange}
-                      className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                      className="w-full h-10 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#131b2e] mb-1">
+                    <label className="block text-xs font-bold text-trace-ink mb-1">
                       End Time <span className="text-[11px] font-normal text-slate-400">(Optional)</span>
                     </label>
                     <input
@@ -700,26 +700,26 @@ export default function AdminWorkshops() {
                       placeholder="e.g. 12:30 PM"
                       value={formData.endTime}
                       onChange={handleFormChange}
-                      className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                      className="w-full h-10 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none"
                     />
                   </div>
                 </div>
 
                 {/* Dynamic Multiple Facilitators */}
-                <div className="p-4 rounded-xl bg-[#faf8ff] border border-[#e2e8f0] space-y-3">
+                <div className="p-4 rounded-xl bg-trace-iris-tint border border-trace-line space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <div>
-                      <label className="block text-xs font-bold text-[#131b2e]">
+                      <label className="block text-xs font-bold text-trace-ink">
                         Workshop Facilitators <span className="text-red-500">*</span>
                       </label>
-                      <span className="text-[11px] text-slate-500">
+                      <span className="text-[11px] text-trace-muted">
                         Add one or more facilitators with their designation &amp; optional photo
                       </span>
                     </div>
                     <button
                       type="button"
                       onClick={handleAddFacilitator}
-                      className="px-3 py-1.5 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white text-[11px] font-bold flex items-center gap-1 shadow-xs transition-colors cursor-pointer shrink-0"
+                      className="px-3 py-1.5 rounded-lg bg-trace-iris hover:bg-trace-iris-hover text-white text-[11px] font-bold flex items-center gap-1 shadow-xs transition-colors cursor-pointer shrink-0"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Add Facilitator</span>
@@ -730,10 +730,10 @@ export default function AdminWorkshops() {
                     {formData.facilitators.map((fac, idx) => (
                       <div
                         key={idx}
-                        className="p-3 rounded-xl bg-white border border-slate-200/90 space-y-2.5 relative"
+                        className="p-3 rounded-xl bg-white border border-trace-line/90 space-y-2.5 relative"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#006398]">
+                          <span className="text-[11px] font-extrabold uppercase tracking-wider text-trace-royal">
                             Facilitator #{idx + 1}
                           </span>
                           {formData.facilitators.length > 1 && (
@@ -750,7 +750,7 @@ export default function AdminWorkshops() {
 
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                           <div className="sm:col-span-2">
-                            <label className="block text-[11px] font-bold text-[#131b2e] mb-1">
+                            <label className="block text-[11px] font-bold text-trace-ink mb-1">
                               Name <span className="text-red-500">*</span>
                             </label>
                             <input
@@ -759,12 +759,12 @@ export default function AdminWorkshops() {
                               placeholder="e.g. Mr. Heminda Jayaweera"
                               value={fac.name}
                               onChange={(e) => handleFacilitatorChange(idx, 'name', e.target.value)}
-                              className="w-full h-9 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                              className="w-full h-9 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none"
                             />
                           </div>
 
                           <div>
-                            <label className="block text-[11px] font-bold text-[#131b2e] mb-1">
+                            <label className="block text-[11px] font-bold text-trace-ink mb-1">
                               Role Badge
                             </label>
                             <input
@@ -772,13 +772,13 @@ export default function AdminWorkshops() {
                               placeholder="Session Lead"
                               value={fac.role}
                               onChange={(e) => handleFacilitatorChange(idx, 'role', e.target.value)}
-                              className="w-full h-9 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                              className="w-full h-9 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none"
                             />
                           </div>
                         </div>
 
                         <div>
-                          <label className="block text-[11px] font-bold text-[#131b2e] mb-1">
+                          <label className="block text-[11px] font-bold text-trace-ink mb-1">
                             Designation / Title
                           </label>
                           <input
@@ -786,7 +786,7 @@ export default function AdminWorkshops() {
                             placeholder="e.g. Senior Architect & Industry Innovation Lead at TRACE Studio"
                             value={fac.designation}
                             onChange={(e) => handleFacilitatorChange(idx, 'designation', e.target.value)}
-                            className="w-full h-9 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                            className="w-full h-9 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none"
                           />
                         </div>
 
@@ -797,15 +797,15 @@ export default function AdminWorkshops() {
                                 key={fac.avatar}
                                 src={formatImageUrl(fac.avatar)}
                                 alt={fac.name || 'Facilitator'}
-                                className="w-10 h-10 rounded-full object-cover object-top border border-slate-200 shrink-0 bg-slate-100"
+                                className="w-10 h-10 rounded-full object-cover object-top border border-trace-line shrink-0 bg-trace-surface"
                                 onError={handleImageError}
                               />
                             )}
                             <label
                               className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer border transition-colors shrink-0 ${
                                 uploadingAvatarIdx !== null
-                                  ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
-                                  : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
+                                  ? 'bg-trace-surface text-slate-400 border-trace-line cursor-not-allowed'
+                                  : 'bg-trace-surface hover:bg-trace-surface text-trace-copy border-trace-line'
                               }`}
                             >
                               {uploadingAvatarIdx === idx ? (
@@ -815,7 +815,7 @@ export default function AdminWorkshops() {
                                 </>
                               ) : (
                                 <>
-                                  <Upload className="w-3 h-3 text-[#006398]" />
+                                  <Upload className="w-3 h-3 text-trace-royal" />
                                   <span>{fac.avatar ? 'Change Photo' : 'Upload Photo'}</span>
                                 </>
                               )}
@@ -832,7 +832,7 @@ export default function AdminWorkshops() {
                               placeholder="Or paste photo URL (https://...)"
                               value={fac.avatar}
                               onChange={(e) => handleFacilitatorChange(idx, 'avatar', e.target.value)}
-                              className="flex-1 min-w-[160px] h-8 px-2.5 rounded-lg border border-[#cbd5e1] text-[11px] focus:border-[#006398] outline-none bg-white"
+                              className="flex-1 min-w-[160px] h-8 px-2.5 rounded-lg border border-trace-border text-[11px] focus:border-trace-royal outline-none bg-white"
                             />
                             {fac.avatar && (
                               <button
@@ -863,12 +863,12 @@ export default function AdminWorkshops() {
                 {/* Status & Capacity */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-[#131b2e] mb-1">Status</label>
+                    <label className="block text-xs font-bold text-trace-ink mb-1">Status</label>
                     <select
                       name="status"
                       value={formData.status}
                       onChange={handleFormChange}
-                      className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none bg-white"
+                      className="w-full h-10 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none bg-white"
                     >
                       <option value="Upcoming">Upcoming</option>
                       <option value="Ongoing">Ongoing</option>
@@ -878,7 +878,7 @@ export default function AdminWorkshops() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#131b2e] mb-1">
+                    <label className="block text-xs font-bold text-trace-ink mb-1">
                       Capacity (Seats)
                     </label>
                     <input
@@ -888,13 +888,13 @@ export default function AdminWorkshops() {
                       placeholder="45"
                       value={formData.capacity}
                       onChange={handleFormChange}
-                      className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                      className="w-full h-10 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none"
                     />
                   </div>
                 </div>
 
                 {/* Online vs Physical Switch */}
-                <div className="p-3.5 rounded-xl bg-[#faf8ff] border border-[#e2e8f0] space-y-3">
+                <div className="p-3.5 rounded-xl bg-trace-iris-tint border border-trace-line space-y-3">
                   <div className="flex items-center gap-2">
                     <input
                       type="checkbox"
@@ -902,16 +902,16 @@ export default function AdminWorkshops() {
                       name="isOnline"
                       checked={formData.isOnline}
                       onChange={handleFormChange}
-                      className="w-4 h-4 text-[#006398] rounded"
+                      className="w-4 h-4 text-trace-royal rounded"
                     />
-                    <label htmlFor="isOnline" className="text-xs font-bold text-[#131b2e] cursor-pointer">
+                    <label htmlFor="isOnline" className="text-xs font-bold text-trace-ink cursor-pointer">
                       This is an Online Virtual Session (Google Meet / Zoom)
                     </label>
                   </div>
 
                   {formData.isOnline ? (
                     <div>
-                      <label className="block text-[11px] font-bold text-[#131b2e] mb-1">
+                      <label className="block text-[11px] font-bold text-trace-ink mb-1">
                         Online Meeting Link
                       </label>
                       <input
@@ -920,12 +920,12 @@ export default function AdminWorkshops() {
                         placeholder="https://meet.google.com/xyz-abc-def"
                         value={formData.meetingLink}
                         onChange={handleFormChange}
-                        className="w-full h-9 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                        className="w-full h-9 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none"
                       />
                     </div>
                   ) : (
                     <div>
-                      <label className="block text-[11px] font-bold text-[#131b2e] mb-1">
+                      <label className="block text-[11px] font-bold text-trace-ink mb-1">
                         Physical Venue
                       </label>
                       <input
@@ -934,14 +934,14 @@ export default function AdminWorkshops() {
                         placeholder="TRACE Expert City, Bay 07, Maradana"
                         value={formData.venue}
                         onChange={handleFormChange}
-                        className="w-full h-9 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                        className="w-full h-9 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none"
                       />
                     </div>
                   )}
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#131b2e] mb-1">
+                  <label className="block text-xs font-bold text-trace-ink mb-1">
                     Topics Covered (Comma separated)
                   </label>
                   <input
@@ -950,12 +950,12 @@ export default function AdminWorkshops() {
                     placeholder="e.g. Empathy Maps, Journey Mapping, Root Cause"
                     value={formData.topicsCovered}
                     onChange={handleFormChange}
-                    className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                    className="w-full h-10 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#131b2e] mb-1">
+                  <label className="block text-xs font-bold text-trace-ink mb-1">
                     Key Learning Outcomes (Comma separated)
                   </label>
                   <textarea
@@ -964,12 +964,12 @@ export default function AdminWorkshops() {
                     placeholder="e.g. Formulate architectural blueprints, Practical design thinking skills"
                     value={formData.learningOutcomes}
                     onChange={handleFormChange}
-                    className="w-full p-2.5 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                    className="w-full p-2.5 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#131b2e] mb-1">
+                  <label className="block text-xs font-bold text-trace-ink mb-1">
                     Additional Instructions <span className="text-[11px] font-normal text-slate-400">(Optional)</span>
                   </label>
                   <input
@@ -978,22 +978,22 @@ export default function AdminWorkshops() {
                     placeholder="e.g. Bring your laptop and charger"
                     value={formData.additionalInstructions}
                     onChange={handleFormChange}
-                    className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none"
+                    className="w-full h-10 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none"
                   />
                 </div>
 
                 {/* Cover Image Upload from Computer or URL */}
-                <div className="p-4 rounded-xl bg-[#faf8ff] border border-[#e2e8f0] space-y-3">
+                <div className="p-4 rounded-xl bg-trace-iris-tint border border-trace-line space-y-3">
                   <div className="flex items-center justify-between">
-                    <label className="block text-xs font-bold text-[#131b2e]">
+                    <label className="block text-xs font-bold text-trace-ink">
                       Workshop Cover Image
                     </label>
-                    <span className="text-[11px] text-slate-500">Upload file or enter URL</span>
+                    <span className="text-[11px] text-trace-muted">Upload file or enter URL</span>
                   </div>
 
                   {/* Image Preview if available - Full Flyer Preview */}
                   {formData.coverImage && (
-                    <div className="relative w-full rounded-xl overflow-hidden border border-slate-200 bg-white group shadow-inner flex items-center justify-center p-2 min-h-[200px]">
+                    <div className="relative w-full rounded-xl overflow-hidden border border-trace-line bg-white group shadow-inner flex items-center justify-center p-2 min-h-[200px]">
                       <img
                         src={formatImageUrl(formData.coverImage)}
                         alt="Workshop Cover Preview"
@@ -1019,8 +1019,8 @@ export default function AdminWorkshops() {
                     <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
                       {/* Upload Button */}
                       <label className={`px-4 py-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition-all shadow-xs shrink-0 ${uploadingCover
-                        ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
-                        : 'bg-[#006398] hover:bg-[#0284c7] text-white'
+                        ? 'bg-trace-line text-trace-muted cursor-not-allowed'
+                        : 'bg-trace-iris hover:bg-trace-iris-hover text-white'
                         }`}>
                         {uploadingCover ? (
                           <>
@@ -1049,7 +1049,7 @@ export default function AdminWorkshops() {
                           value={formData.coverImage}
                           onChange={handleFormChange}
                           placeholder="Or paste image URL (e.g. https://...)"
-                          className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] text-xs focus:border-[#006398] outline-none bg-white"
+                          className="w-full h-10 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none bg-white"
                         />
                       </div>
                     </div>
@@ -1063,7 +1063,7 @@ export default function AdminWorkshops() {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-3 pt-4 mt-6 border-t border-slate-200">
+                <div className="flex items-center justify-between gap-3 pt-4 mt-6 border-t border-trace-line">
                   {errorMsg ? (
                     <div className="text-red-600 text-xs font-semibold flex items-center gap-1.5 truncate max-w-xs sm:max-w-md">
                       <AlertCircle className="w-4 h-4 shrink-0" />
@@ -1076,14 +1076,14 @@ export default function AdminWorkshops() {
                     <button
                       type="button"
                       onClick={() => setModalOpen(false)}
-                      className="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition-colors cursor-pointer"
+                      className="px-4 py-2 rounded-lg bg-trace-surface hover:bg-trace-line text-xs font-bold text-trace-copy transition-colors cursor-pointer"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
                       disabled={isSaving || uploadingCover || uploadingAvatarIdx !== null}
-                      className="px-5 py-2 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm transition-all hover:shadow cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="px-5 py-2 rounded-lg bg-trace-iris hover:bg-trace-iris-hover text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm transition-all hover:shadow cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       {isSaving ? (
                         <>

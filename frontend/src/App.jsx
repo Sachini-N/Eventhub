@@ -32,7 +32,7 @@ const getActiveModule = (pathname) => {
 };
 
 const ModuleLoader = () => (
-  <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#006398', fontWeight: 600 }}>
+  <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--trace-royal)', fontFamily: 'var(--font-display)', fontWeight: 600 }}>
     Loading TRACE platform...
   </div>
 );

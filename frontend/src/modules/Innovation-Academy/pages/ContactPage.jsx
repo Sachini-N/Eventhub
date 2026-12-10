@@ -9,7 +9,7 @@ export default function ContactPage() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f4f8fc]">
+    <div className="min-h-screen flex flex-col bg-trace-royal-tint">
       <Navbar />
       <main className="flex-1 flex flex-col justify-center">
         <ContactSection />

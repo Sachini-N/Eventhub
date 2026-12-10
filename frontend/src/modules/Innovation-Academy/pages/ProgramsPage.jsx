@@ -38,20 +38,20 @@ export default function ProgramsPage() {
   const displayPrograms = programs && programs.length > 0 ? programs : DEFAULT_PROGRAMS;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#faf8ff]">
+    <div className="min-h-screen flex flex-col bg-trace-iris-tint">
       <Navbar />
 
       <main className="flex-1 py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="px-3 py-1 rounded-full bg-[#eaedff] text-xs font-bold uppercase tracking-wider text-[#006398] mb-3 inline-block">
+            <span className="px-3 py-1 rounded-full bg-trace-iris-light text-xs font-bold uppercase tracking-wider text-trace-royal mb-3 inline-block">
               TRACE ACADEMIC CATALOG
             </span>
-            <h1 className="text-4xl sm:text-5xl font-extrabold text-[#0B192C] tracking-tight">
+            <h1 className="text-4xl sm:text-5xl font-extrabold text-trace-ink tracking-tight">
               Our Programs
             </h1>
-            <p className="text-base text-[#44474c] mt-3">
+            <p className="text-base text-trace-copy mt-3">
               Explore our structured learning tracks engineered in partnership with top industry leaders,
               fostering design thinking and startup creation.
             </p>
@@ -92,7 +92,7 @@ export default function ProgramsPage() {
               return (
                 <div
                   key={prog._id || idx}
-                  className="rounded-2xl bg-white border border-[#e2e8f0] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden"
+                  className="rounded-2xl bg-white border border-trace-line shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden"
                 >
                   <div
                     className="p-7 text-white bg-cover bg-center relative overflow-hidden"
@@ -102,12 +102,12 @@ export default function ProgramsPage() {
                           backgroundImage: `linear-gradient(to right, rgba(0, 30, 60, 0.75), rgba(0, 15, 40, 0.88)), url(${formatImageUrl(prog.coverImage)})`,
                         }
                         : isProg1
-                          ? { background: 'linear-gradient(to right, #006398, #00476e)' }
+                          ? { background: 'var(--trace-grad-dark)' }
                           : { background: 'linear-gradient(to right, #0B192C, #0e1c2f)' }
                     }
                   >
                     <div className="flex items-center justify-end mb-4">
-                      <span className="px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs text-[#cce5ff] font-bold">
+                      <span className="px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs text-trace-royal-light font-bold">
                         {programDuration}
                       </span>
                     </div>
@@ -115,14 +115,14 @@ export default function ProgramsPage() {
                     <div className="flex items-center gap-4">
                       <div className="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white">
                         {isProg1 ? (
-                          <Brain className="w-7 h-7 text-[#5bb8fe]" />
+                          <Brain className="w-7 h-7 text-trace-royal-soft" />
                         ) : (
-                          <Rocket className="w-7 h-7 text-[#5bb8fe]" />
+                          <Rocket className="w-7 h-7 text-trace-royal-soft" />
                         )}
                       </div>
                       <div>
                         <h2 className="text-2xl font-bold text-white">{prog.title}</h2>
-                        <span className="text-xs text-[#cce5ff] block mt-1">
+                        <span className="text-xs text-trace-royal-light block mt-1">
                           TRACE Expert City • Bay 07
                         </span>
                       </div>
@@ -131,18 +131,18 @@ export default function ProgramsPage() {
 
                   <div className="p-7 flex-1 flex flex-col justify-between gap-6">
                     <div className="space-y-6">
-                      <p className="text-sm text-[#44474c] leading-relaxed">
+                      <p className="text-sm text-trace-copy leading-relaxed">
                         {prog.description}
                       </p>
 
                       <div className="space-y-2">
-                        <span className="text-xs uppercase font-extrabold tracking-wider text-[#006398] block mb-2">
+                        <span className="text-xs uppercase font-extrabold tracking-wider text-trace-royal block mb-2">
                           Core Focus Areas:
                         </span>
-                        <ul className="space-y-2 text-xs sm:text-sm text-[#131b2e]">
+                        <ul className="space-y-2 text-xs sm:text-sm text-trace-ink">
                           {programHighlights.map((h, hIdx) => (
                             <li key={hIdx} className="flex items-start gap-2.5">
-                              <CheckCircle2 className="w-4 h-4 text-[#006398] shrink-0 mt-0.5" />
+                              <CheckCircle2 className="w-4 h-4 text-trace-royal shrink-0 mt-0.5" />
                               <span>{h}</span>
                             </li>
                           ))}
@@ -150,27 +150,27 @@ export default function ProgramsPage() {
                       </div>
 
                       {/* Programme Investment & Duration (Clean, Modern Minimalist Design) */}
-                      <div className="pt-4 border-t border-slate-100 flex items-end justify-between gap-3">
+                      <div className="pt-4 border-t border-trace-line flex items-end justify-between gap-3">
                         <div>
                           <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
                             Programme Fee
                           </span>
                           {isProg1 ? (
                             <div className="flex items-baseline gap-1.5">
-                              <span className="text-2xl font-black text-[#0B192C] tracking-tight">
+                              <span className="text-2xl font-black text-trace-ink tracking-tight">
                                 LKR 15,000
                               </span>
-                              <span className="text-xs font-semibold text-slate-500">/ month</span>
+                              <span className="text-xs font-semibold text-trace-muted">/ month</span>
                             </div>
                           ) : (
                             <div>
                               <div className="flex items-baseline gap-1.5">
-                                <span className="text-2xl font-black text-[#0B192C] tracking-tight">
+                                <span className="text-2xl font-black text-trace-ink tracking-tight">
                                   LKR 15,000
                                 </span>
-                                <span className="text-xs font-semibold text-slate-500">/ month</span>
+                                <span className="text-xs font-semibold text-trace-muted">/ month</span>
                               </div>
-                              <span className="text-[11px] font-medium text-slate-500 block mt-0.5">
+                              <span className="text-[11px] font-medium text-trace-muted block mt-0.5">
                                 + LKR 5,000 one-time registration
                               </span>
                             </div>
@@ -178,17 +178,17 @@ export default function ProgramsPage() {
                         </div>
 
                         <div className="text-right shrink-0">
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold text-slate-700 bg-slate-100 border border-slate-200/60">
-                            <Clock className="w-3.5 h-3.5 text-[#006398]" />
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold text-trace-copy bg-trace-surface border border-trace-line/60">
+                            <Clock className="w-3.5 h-3.5 text-trace-royal" />
                             <span>{programDuration}</span>
                           </span>
                         </div>
                       </div>
                     </div>
 
-                    <div className="pt-6 border-t border-[#e2e8f0] flex flex-col gap-3">
-                      <div className="flex items-center justify-between text-xs text-[#44474c]">
-                        <span className="flex items-center gap-1 font-semibold text-[#006398]">
+                    <div className="pt-6 border-t border-trace-line flex flex-col gap-3">
+                      <div className="flex items-center justify-between text-xs text-trace-copy">
+                        <span className="flex items-center gap-1 font-semibold text-trace-royal">
                           <Award className="w-4 h-4" />
                           {isProg1 ? 'TRACE Certification' : 'Venture Endorsement'}
                         </span>
@@ -208,7 +208,7 @@ export default function ProgramsPage() {
                       <div className="grid grid-cols-2 gap-3 pt-2">
                         <Link
                           to={`/programs/${progSlug}`}
-                          className="py-3 px-4 rounded-lg border border-[#cbd5e1] hover:border-[#006398] hover:bg-[#f2f3ff] text-[#0B192C] font-bold text-xs uppercase tracking-wide text-center transition-colors"
+                          className="py-3 px-4 rounded-lg border border-trace-border hover:border-trace-royal hover:bg-trace-iris-tint text-trace-ink font-bold text-xs uppercase tracking-wide text-center transition-colors"
                         >
                           View Curriculum
                         </Link>
@@ -216,7 +216,7 @@ export default function ProgramsPage() {
                           <button
                             type="button"
                             disabled
-                            className="py-3 px-4 rounded-lg bg-slate-200 text-slate-600 font-bold text-xs uppercase tracking-wide text-center flex items-center justify-center gap-1.5 cursor-not-allowed"
+                            className="py-3 px-4 rounded-lg bg-trace-line text-trace-copy font-bold text-xs uppercase tracking-wide text-center flex items-center justify-center gap-1.5 cursor-not-allowed"
                           >
                             <Lock className="w-4 h-4" />
                             <span>Registration Closed</span>
@@ -224,7 +224,7 @@ export default function ProgramsPage() {
                         ) : (
                           <Link
                             to={`/programs/${progSlug}#register`}
-                            className="py-3 px-4 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white font-bold text-xs uppercase tracking-wide text-center transition-colors flex items-center justify-center gap-1.5 shadow-sm"
+                            className="py-3 px-4 rounded-lg bg-trace-iris hover:bg-trace-iris-hover text-white font-bold text-xs uppercase tracking-wide text-center transition-colors flex items-center justify-center gap-1.5 shadow-sm"
                           >
                             <span>Enroll Now</span>
                             <ArrowRight className="w-4 h-4" />

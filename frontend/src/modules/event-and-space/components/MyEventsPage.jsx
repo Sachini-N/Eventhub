@@ -225,7 +225,7 @@ export default function MyEventsPage({
         {/* Unauthenticated State */}
         {!currentUser && (
           <div className="empty-state" style={{ padding: '3rem 1.5rem' }}>
-            <i className="fa-solid fa-lock" style={{ fontSize: '2.5rem', color: '#64748b', marginBottom: '1rem' }}></i>
+            <i className="fa-solid fa-lock" style={{ fontSize: '2.5rem', color: 'var(--trace-slate-500)', marginBottom: '1rem' }}></i>
             <h3>Log In Required</h3>
             <p>Please log in to view and manage your registered event passes.</p>
             <button className="btn btn-primary" style={{ marginTop: '1rem' }} onClick={openLoginModal}>

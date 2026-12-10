@@ -1,3 +1,4 @@
+import traceLogo from '../../../../../../TRACE_Complete_Branding/assets/logos/svg/trace-logo-gradient.svg';
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
@@ -291,11 +292,11 @@ export default function AuthModal() {
       />
 
       {/* Modal Dialog Card */}
-      <div className="relative w-full max-w-md bg-white rounded-2xl border border-[#cbd5e1] p-6 sm:p-8 shadow-2xl z-10 my-auto animate-in fade-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-md bg-white rounded-2xl border border-trace-border p-6 sm:p-8 shadow-2xl z-10 my-auto animate-in fade-in zoom-in-95 duration-200">
         {/* Close Button */}
         <button
           onClick={closeAuthModal}
-          className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
+          className="absolute top-4 right-4 p-2 text-slate-400 hover:text-trace-copy hover:bg-trace-surface rounded-xl transition-colors cursor-pointer"
           title="Close dialog (Esc)"
           aria-label="Close dialog"
         >
@@ -309,13 +310,13 @@ export default function AuthModal() {
           <div>
             <div className="text-center mb-6">
               <img
-                src="/innovation-academy/trace-logo.png"
+                src={traceLogo}
                 alt="TRACE Innovation Academy"
-                className="h-10 w-auto object-contain mx-auto mb-3"
+                className="w-24 h-auto object-contain mx-auto mb-3"
                 loading="lazy" decoding="async"
               />
-              <h2 className="text-2xl font-extrabold text-[#0B192C]">Welcome Back</h2>
-              <p className="text-xs text-[#44474c] mt-1">
+              <h2 className="text-2xl font-extrabold text-trace-ink">Welcome Back</h2>
+              <p className="text-xs text-trace-copy mt-1">
                 Access your TRACE Sri Lanka participant or administrator portal
               </p>
             </div>
@@ -333,7 +334,7 @@ export default function AuthModal() {
                           setRegData((prev) => ({ ...prev, email: loginEmail }));
                           setAuthModalMode('register');
                         }}
-                        className="font-bold underline text-[#006398] hover:text-[#0284c7] cursor-pointer"
+                        className="font-bold underline text-trace-royal hover:text-trace-iris-hover cursor-pointer"
                       >
                         Create an account with this email &rarr;
                       </button>
@@ -345,7 +346,7 @@ export default function AuthModal() {
 
             <form onSubmit={handleLoginSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#131b2e] mb-1.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-trace-ink mb-1.5">
                   Email Address
                 </label>
                 <div className="relative">
@@ -356,13 +357,13 @@ export default function AuthModal() {
                     placeholder="name@domain.lk"
                     value={loginEmail}
                     onChange={(e) => setLoginEmail(e.target.value)}
-                    className="w-full h-11 pl-10 pr-3.5 rounded-lg border border-[#cbd5e1] focus:border-[#006398] focus:ring-1 focus:ring-[#006398] text-sm outline-none bg-white"
+                    className="w-full h-11 pl-10 pr-3.5 rounded-lg border border-trace-border focus:border-trace-royal focus:ring-1 focus:ring-trace-royal text-sm outline-none bg-white"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#131b2e] mb-1.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-trace-ink mb-1.5">
                   Password
                 </label>
                 <div className="relative">
@@ -373,12 +374,12 @@ export default function AuthModal() {
                     placeholder="••••••••"
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
-                    className="w-full h-11 pl-10 pr-10 rounded-lg border border-[#cbd5e1] focus:border-[#006398] focus:ring-1 focus:ring-[#006398] text-sm outline-none bg-white"
+                    className="w-full h-11 pl-10 pr-10 rounded-lg border border-trace-border focus:border-trace-royal focus:ring-1 focus:ring-trace-royal text-sm outline-none bg-white"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-trace-copy cursor-pointer"
                     title={showPassword ? 'Hide password' : 'Show password'}
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -392,7 +393,7 @@ export default function AuthModal() {
                       setForgotStep(1);
                       setAuthModalMode('forgot');
                     }}
-                    className="text-xs font-semibold text-[#006398] hover:text-[#0284c7] hover:underline cursor-pointer"
+                    className="text-xs font-semibold text-trace-royal hover:text-trace-iris-hover hover:underline cursor-pointer"
                   >
                     Forgot Password?
                   </button>
@@ -402,18 +403,18 @@ export default function AuthModal() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full h-11 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-[#006398]/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2 mt-2 cursor-pointer"
+                className="w-full h-11 rounded-lg bg-trace-iris hover:bg-trace-iris-hover text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-trace-royal/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2 mt-2 cursor-pointer"
               >
                 {loading ? <span>Signing In...</span> : <span>Sign In to Account</span>}
               </button>
             </form>
 
-            <div className="mt-6 pt-5 border-t border-[#e2e8f0] text-center text-xs text-[#44474c]">
+            <div className="mt-6 pt-5 border-t border-trace-line text-center text-xs text-trace-copy">
               Don't have an account yet?{' '}
               <button
                 type="button"
                 onClick={() => setAuthModalMode('register')}
-                className="font-bold text-[#006398] hover:underline cursor-pointer"
+                className="font-bold text-trace-royal hover:underline cursor-pointer"
               >
                 Create Account
               </button>
@@ -425,10 +426,10 @@ export default function AuthModal() {
              ======================================================== */
           <div>
             <div className="text-center mb-6">
-              <div className="w-12 h-12 rounded-2xl bg-[#eaedff] text-[#006398] flex items-center justify-center mx-auto mb-3 shadow-sm border border-[#cbd5e1]/40">
+              <div className="w-12 h-12 rounded-2xl bg-trace-iris-light text-trace-royal flex items-center justify-center mx-auto mb-3 shadow-sm border border-trace-border/40">
                 <KeyRound className="w-6 h-6" />
               </div>
-              <h2 className="text-2xl font-extrabold text-[#0B192C]">
+              <h2 className="text-2xl font-extrabold text-trace-ink">
                 {forgotStep === 1
                   ? 'Reset Password'
                   : forgotStep === 2
@@ -437,7 +438,7 @@ export default function AuthModal() {
                   ? 'Create New Password'
                   : 'Password Updated!'}
               </h2>
-              <p className="text-xs text-[#44474c] mt-1 max-w-xs mx-auto">
+              <p className="text-xs text-trace-copy mt-1 max-w-xs mx-auto">
                 {forgotStep === 1
                   ? 'Enter your registered email to receive a 6-digit verification code'
                   : forgotStep === 2
@@ -461,7 +462,7 @@ export default function AuthModal() {
                           setRegData((prev) => ({ ...prev, email: forgotEmail }));
                           setAuthModalMode('register');
                         }}
-                        className="font-bold underline text-[#006398] hover:text-[#0284c7] cursor-pointer"
+                        className="font-bold underline text-trace-royal hover:text-trace-iris-hover cursor-pointer"
                       >
                         Create an account with this email &rarr;
                       </button>
@@ -475,7 +476,7 @@ export default function AuthModal() {
             {forgotStep === 1 && (
               <form onSubmit={handleRequestResetCode} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#131b2e] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-trace-ink mb-1.5">
                     Registered Email Address
                   </label>
                   <div className="relative">
@@ -486,7 +487,7 @@ export default function AuthModal() {
                       placeholder="name@domain.lk"
                       value={forgotEmail}
                       onChange={(e) => setForgotEmail(e.target.value)}
-                      className="w-full h-11 pl-10 pr-3.5 rounded-lg border border-[#cbd5e1] focus:border-[#006398] focus:ring-1 focus:ring-[#006398] text-sm outline-none bg-white"
+                      className="w-full h-11 pl-10 pr-3.5 rounded-lg border border-trace-border focus:border-trace-royal focus:ring-1 focus:ring-trace-royal text-sm outline-none bg-white"
                       autoFocus
                     />
                   </div>
@@ -495,7 +496,7 @@ export default function AuthModal() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full h-11 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-[#006398]/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2 mt-2 cursor-pointer"
+                  className="w-full h-11 rounded-lg bg-trace-iris hover:bg-trace-iris-hover text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-trace-royal/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2 mt-2 cursor-pointer"
                 >
                   {loading ? (
                     <>
@@ -512,7 +513,7 @@ export default function AuthModal() {
             {/* STEP 2: Enter 6-digit Code ONLY & Click Verify Code */}
             {forgotStep === 2 && (
               <form onSubmit={handleVerifyCode} className="space-y-4">
-                <div className="p-3 rounded-xl bg-blue-50/70 border border-blue-100 text-xs text-[#006398] flex items-start gap-2">
+                <div className="p-3 rounded-xl bg-trace-iris-tint/70 border border-trace-iris-light text-xs text-trace-royal flex items-start gap-2">
                   <Mail className="w-4 h-4 shrink-0 mt-0.5" />
                   <span>
                     A 6-digit verification code has been dispatched to <strong>{forgotEmail}</strong>. Please check your inbox or spam folder.
@@ -521,14 +522,14 @@ export default function AuthModal() {
 
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#131b2e]">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-trace-ink">
                       6-Digit Verification Code
                     </label>
                     <button
                       type="button"
                       onClick={handleResendCode}
                       disabled={resendCooldown > 0 || loading}
-                      className="text-xs font-semibold text-[#006398] hover:underline disabled:opacity-50 disabled:no-underline cursor-pointer"
+                      className="text-xs font-semibold text-trace-royal hover:underline disabled:opacity-50 disabled:no-underline cursor-pointer"
                     >
                       {resendCooldown > 0 ? `Resend in ${resendCooldown}s` : 'Resend Code'}
                     </button>
@@ -542,7 +543,7 @@ export default function AuthModal() {
                       placeholder="• • • • • •"
                       value={forgotCode}
                       onChange={(e) => setForgotCode(e.target.value.replace(/[^0-9]/g, ''))}
-                      className="w-full h-12 pl-10 pr-3.5 rounded-lg border border-[#cbd5e1] focus:border-[#006398] focus:ring-1 focus:ring-[#006398] text-center font-mono text-lg tracking-[0.5em] font-bold outline-none bg-white"
+                      className="w-full h-12 pl-10 pr-3.5 rounded-lg border border-trace-border focus:border-trace-royal focus:ring-1 focus:ring-trace-royal text-center font-mono text-lg tracking-[0.5em] font-bold outline-none bg-white"
                       autoFocus
                     />
                   </div>
@@ -551,7 +552,7 @@ export default function AuthModal() {
                 <button
                   type="submit"
                   disabled={loading || forgotCode.trim().length !== 6}
-                  className="w-full h-11 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-[#006398]/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2 mt-2 cursor-pointer"
+                  className="w-full h-11 rounded-lg bg-trace-iris hover:bg-trace-iris-hover text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-trace-royal/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2 mt-2 cursor-pointer"
                 >
                   {loading ? (
                     <>
@@ -574,7 +575,7 @@ export default function AuthModal() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#131b2e] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-trace-ink mb-1.5">
                     New Password
                   </label>
                   <div className="relative">
@@ -585,13 +586,13 @@ export default function AuthModal() {
                       placeholder="Minimum 6 characters"
                       value={forgotNewPassword}
                       onChange={(e) => setForgotNewPassword(e.target.value)}
-                      className="w-full h-11 pl-10 pr-10 rounded-lg border border-[#cbd5e1] focus:border-[#006398] focus:ring-1 focus:ring-[#006398] text-sm outline-none bg-white"
+                      className="w-full h-11 pl-10 pr-10 rounded-lg border border-trace-border focus:border-trace-royal focus:ring-1 focus:ring-trace-royal text-sm outline-none bg-white"
                       autoFocus
                     />
                     <button
                       type="button"
                       onClick={() => setShowForgotPass(!showForgotPass)}
-                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-trace-copy cursor-pointer"
                       title={showForgotPass ? 'Hide password' : 'Show password'}
                     >
                       {showForgotPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -600,7 +601,7 @@ export default function AuthModal() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#131b2e] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-trace-ink mb-1.5">
                     Confirm New Password
                   </label>
                   <div className="relative">
@@ -611,12 +612,12 @@ export default function AuthModal() {
                       placeholder="Re-enter new password"
                       value={forgotConfirmPassword}
                       onChange={(e) => setForgotConfirmPassword(e.target.value)}
-                      className="w-full h-11 pl-10 pr-10 rounded-lg border border-[#cbd5e1] focus:border-[#006398] focus:ring-1 focus:ring-[#006398] text-sm outline-none bg-white"
+                      className="w-full h-11 pl-10 pr-10 rounded-lg border border-trace-border focus:border-trace-royal focus:ring-1 focus:ring-trace-royal text-sm outline-none bg-white"
                     />
                     <button
                       type="button"
                       onClick={() => setShowForgotConfirm(!showForgotConfirm)}
-                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-trace-copy cursor-pointer"
                       title={showForgotConfirm ? 'Hide password' : 'Show password'}
                     >
                       {showForgotConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -627,7 +628,7 @@ export default function AuthModal() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full h-11 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-[#006398]/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2 mt-2 cursor-pointer"
+                  className="w-full h-11 rounded-lg bg-trace-iris hover:bg-trace-iris-hover text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-trace-royal/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2 mt-2 cursor-pointer"
                 >
                   {loading ? (
                     <>
@@ -648,15 +649,15 @@ export default function AuthModal() {
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-[#0B192C]">Password Changed Successfully</h3>
-                  <p className="text-xs text-slate-600 mt-1">
+                  <h3 className="text-lg font-bold text-trace-ink">Password Changed Successfully</h3>
+                  <p className="text-xs text-trace-copy mt-1">
                     Your password has been securely reset. You can now log in to your account with your new credentials.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={handleFinishReset}
-                  className="w-full h-11 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-[#006398]/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full h-11 rounded-lg bg-trace-iris hover:bg-trace-iris-hover text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-trace-royal/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>Sign In With New Password</span>
                 </button>
@@ -664,14 +665,14 @@ export default function AuthModal() {
             )}
 
             {/* Back to Login link */}
-            <div className="mt-5 pt-4 border-t border-[#e2e8f0] text-center">
+            <div className="mt-5 pt-4 border-t border-trace-line text-center">
               <button
                 type="button"
                 onClick={() => {
                   setError('');
                   setAuthModalMode('login');
                 }}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#006398] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-trace-royal hover:underline cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Back to Sign In</span>
@@ -685,13 +686,13 @@ export default function AuthModal() {
           <div>
             <div className="text-center mb-6">
               <img
-                src="/innovation-academy/trace-logo.png"
+                src={traceLogo}
                 alt="TRACE Innovation Academy"
-                className="h-10 w-auto object-contain mx-auto mb-3"
+                className="w-24 h-auto object-contain mx-auto mb-3"
                 loading="lazy" decoding="async"
               />
-              <h2 className="text-2xl font-extrabold text-[#0B192C]">Create Account</h2>
-              <p className="text-xs text-[#44474c] mt-1">
+              <h2 className="text-2xl font-extrabold text-trace-ink">Create Account</h2>
+              <p className="text-xs text-trace-copy mt-1">
                 Join TRACE Sri Lanka innovation programs &amp; masterclasses
               </p>
             </div>
@@ -712,7 +713,7 @@ export default function AuthModal() {
 
             <form onSubmit={handleRegisterSubmit} className="space-y-3">
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#131b2e] mb-1">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-trace-ink mb-1">
                   Full Name
                 </label>
                 <div className="relative">
@@ -723,13 +724,13 @@ export default function AuthModal() {
                     placeholder="e.g. Kasun Fernando"
                     value={regData.name}
                     onChange={(e) => setRegData({ ...regData, name: e.target.value })}
-                    className="w-full h-10 pl-9 pr-3 rounded-lg border border-[#cbd5e1] focus:border-[#006398] text-xs outline-none bg-white"
+                    className="w-full h-10 pl-9 pr-3 rounded-lg border border-trace-border focus:border-trace-royal text-xs outline-none bg-white"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#131b2e] mb-1">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-trace-ink mb-1">
                   Email Address
                 </label>
                 <div className="relative">
@@ -740,14 +741,14 @@ export default function AuthModal() {
                     placeholder="name@domain.lk"
                     value={regData.email}
                     onChange={(e) => setRegData({ ...regData, email: e.target.value })}
-                    className="w-full h-10 pl-9 pr-3 rounded-lg border border-[#cbd5e1] focus:border-[#006398] text-xs outline-none bg-white"
+                    className="w-full h-10 pl-9 pr-3 rounded-lg border border-trace-border focus:border-trace-royal text-xs outline-none bg-white"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#131b2e] mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-trace-ink mb-1">
                     Phone
                   </label>
                   <input
@@ -755,11 +756,11 @@ export default function AuthModal() {
                     placeholder="+94 7X XXX XXXX"
                     value={regData.phone}
                     onChange={(e) => setRegData({ ...regData, phone: e.target.value })}
-                    className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] focus:border-[#006398] text-xs outline-none bg-white"
+                    className="w-full h-10 px-3 rounded-lg border border-trace-border focus:border-trace-royal text-xs outline-none bg-white"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#131b2e] mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-trace-ink mb-1">
                     Organization / Uni
                   </label>
                   <input
@@ -767,14 +768,14 @@ export default function AuthModal() {
                     placeholder="e.g. UoM / Startup"
                     value={regData.organization}
                     onChange={(e) => setRegData({ ...regData, organization: e.target.value })}
-                    className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] focus:border-[#006398] text-xs outline-none bg-white"
+                    className="w-full h-10 px-3 rounded-lg border border-trace-border focus:border-trace-royal text-xs outline-none bg-white"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#131b2e] mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-trace-ink mb-1">
                     Password
                   </label>
                   <input
@@ -783,11 +784,11 @@ export default function AuthModal() {
                     placeholder="Min 6 chars"
                     value={regData.password}
                     onChange={(e) => setRegData({ ...regData, password: e.target.value })}
-                    className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] focus:border-[#006398] text-xs outline-none bg-white"
+                    className="w-full h-10 px-3 rounded-lg border border-trace-border focus:border-trace-royal text-xs outline-none bg-white"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#131b2e] mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-trace-ink mb-1">
                     Confirm Password
                   </label>
                   <input
@@ -796,7 +797,7 @@ export default function AuthModal() {
                     placeholder="Re-enter password"
                     value={regData.confirmPassword}
                     onChange={(e) => setRegData({ ...regData, confirmPassword: e.target.value })}
-                    className="w-full h-10 px-3 rounded-lg border border-[#cbd5e1] focus:border-[#006398] text-xs outline-none bg-white"
+                    className="w-full h-10 px-3 rounded-lg border border-trace-border focus:border-trace-royal text-xs outline-none bg-white"
                   />
                 </div>
               </div>
@@ -810,12 +811,12 @@ export default function AuthModal() {
               </button>
             </form>
 
-            <div className="mt-5 text-center text-xs text-[#44474c]">
+            <div className="mt-5 text-center text-xs text-trace-copy">
               Already have an account?{' '}
               <button
                 type="button"
                 onClick={() => setAuthModalMode('login')}
-                className="font-bold text-[#006398] hover:underline cursor-pointer"
+                className="font-bold text-trace-royal hover:underline cursor-pointer"
               >
                 Sign In
               </button>

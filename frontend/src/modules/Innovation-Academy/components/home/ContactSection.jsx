@@ -66,19 +66,19 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-14 sm:py-20 bg-[#f4f8fc] relative overflow-hidden">
+    <section id="contact" className="py-14 sm:py-20 bg-trace-royal-tint relative overflow-hidden">
       {/* Subtle Dot Grid Background Patterns */}
       <div
         className="absolute top-0 left-0 w-64 h-64 opacity-30 pointer-events-none"
         style={{
-          backgroundImage: 'radial-gradient(#006398 1px, transparent 1px)',
+          backgroundImage: 'radial-gradient(var(--trace-royal) 1px, transparent 1px)',
           backgroundSize: '16px 16px',
         }}
       ></div>
       <div
         className="absolute bottom-0 right-0 w-72 h-72 opacity-30 pointer-events-none"
         style={{
-          backgroundImage: 'radial-gradient(#006398 1px, transparent 1px)',
+          backgroundImage: 'radial-gradient(var(--trace-royal) 1px, transparent 1px)',
           backgroundSize: '16px 16px',
         }}
       ></div>
@@ -89,17 +89,17 @@ export default function ContactSection() {
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
               {/* Pill Badge */}
-              <span className="inline-block px-3.5 py-1.5 rounded-full bg-[#e0f2fe] text-[#006398] text-[11px] font-extrabold uppercase tracking-wider mb-3.5">
+              <span className="inline-block px-3.5 py-1.5 rounded-full bg-trace-iris-light text-trace-royal text-[11px] font-extrabold uppercase tracking-wider mb-3.5">
                 GET IN TOUCH
               </span>
 
               {/* Title */}
-              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0B192C] tracking-tight leading-[1.15] mb-3.5">
+              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-trace-ink tracking-tight leading-[1.15] mb-3.5">
                 Let's Connect
               </h2>
 
               {/* Description */}
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-8 max-w-md">
+              <p className="text-sm sm:text-base text-trace-copy leading-relaxed mb-8 max-w-md">
                 Have inquiries about admissions, curriculum tracks, or corporate sponsorship? Our
                 innovation secretariat is here to help.
               </p>
@@ -109,16 +109,16 @@ export default function ContactSection() {
                 {/* 1. Email */}
                 <a
                   href="mailto:projects@trace.lk"
-                  className="bg-white rounded-2xl border border-slate-100 shadow-xs hover:shadow-md hover:border-slate-300 p-4 flex items-center gap-4 transition-all group"
+                  className="bg-white rounded-2xl border border-trace-line shadow-xs hover:shadow-md hover:border-trace-border p-4 flex items-center gap-4 transition-all group"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-[#004e85] text-white flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform">
-                    <Mail className="w-5 h-5 text-[#8ed0ff]" />
+                  <div className="w-12 h-12 rounded-xl bg-trace-royal-dark text-white flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                    <Mail className="w-5 h-5 text-trace-royal-soft" />
                   </div>
                   <div className="flex flex-col min-w-0">
                     <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">
                       EMAIL
                     </span>
-                    <span className="text-sm font-bold text-[#0B192C] truncate mt-0.5 group-hover:text-[#006398] transition-colors">
+                    <span className="text-sm font-bold text-trace-ink truncate mt-0.5 group-hover:text-trace-royal transition-colors">
                       connect@trace.lk
                     </span>
                   </div>
@@ -129,16 +129,16 @@ export default function ContactSection() {
                   href="https://tracesrilanka.lk"
                   target="_blank"
                   rel="noreferrer"
-                  className="bg-white rounded-2xl border border-slate-100 shadow-xs hover:shadow-md hover:border-slate-300 p-4 flex items-center gap-4 transition-all group"
+                  className="bg-white rounded-2xl border border-trace-line shadow-xs hover:shadow-md hover:border-trace-border p-4 flex items-center gap-4 transition-all group"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-[#004e85] text-white flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform">
-                    <Globe className="w-5 h-5 text-[#8ed0ff]" />
+                  <div className="w-12 h-12 rounded-xl bg-trace-royal-dark text-white flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                    <Globe className="w-5 h-5 text-trace-royal-soft" />
                   </div>
                   <div className="flex flex-col min-w-0">
                     <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">
                       WEBSITE
                     </span>
-                    <span className="text-sm font-bold text-[#0B192C] truncate mt-0.5 group-hover:text-[#006398] transition-colors">
+                    <span className="text-sm font-bold text-trace-ink truncate mt-0.5 group-hover:text-trace-royal transition-colors">
                       www.tracesrilanka.lk
                     </span>
                   </div>
@@ -147,31 +147,31 @@ export default function ContactSection() {
                 {/* 3. Contact Number */}
                 <a
                   href="tel:+94701510444"
-                  className="bg-white rounded-2xl border border-slate-100 shadow-xs hover:shadow-md hover:border-slate-300 p-4 flex items-center gap-4 transition-all group"
+                  className="bg-white rounded-2xl border border-trace-line shadow-xs hover:shadow-md hover:border-trace-border p-4 flex items-center gap-4 transition-all group"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-[#004e85] text-white flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform">
-                    <Phone className="w-5 h-5 text-[#8ed0ff]" />
+                  <div className="w-12 h-12 rounded-xl bg-trace-royal-dark text-white flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                    <Phone className="w-5 h-5 text-trace-royal-soft" />
                   </div>
                   <div className="flex flex-col min-w-0">
                     <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">
                       CONTACT NUMBER
                     </span>
-                    <span className="text-sm font-bold text-[#0B192C] truncate mt-0.5 group-hover:text-[#006398] transition-colors">
+                    <span className="text-sm font-bold text-trace-ink truncate mt-0.5 group-hover:text-trace-royal transition-colors">
                       070 670 6791
                     </span>
                   </div>
                 </a>
 
                 {/* 4. Location */}
-                <div className="bg-white rounded-2xl border border-slate-100 shadow-xs p-4 flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-[#004e85] text-white flex items-center justify-center shrink-0 shadow-sm">
-                    <MapPin className="w-5 h-5 text-[#8ed0ff]" />
+                <div className="bg-white rounded-2xl border border-trace-line shadow-xs p-4 flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-trace-royal-dark text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <MapPin className="w-5 h-5 text-trace-royal-soft" />
                   </div>
                   <div className="flex flex-col min-w-0">
                     <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">
                       LOCATION
                     </span>
-                    <span className="text-xs sm:text-sm font-bold text-[#0B192C] truncate mt-0.5">
+                    <span className="text-xs sm:text-sm font-bold text-trace-ink truncate mt-0.5">
                       TRACE Expert City, Maradana, Colombo 00100
                     </span>
                   </div>
@@ -182,12 +182,12 @@ export default function ContactSection() {
 
           {/* Right Column: Clean White Form Card (7 Cols) */}
           <div className="lg:col-span-7">
-            <div className="bg-white rounded-3xl border border-slate-100 shadow-xl p-6 sm:p-10">
+            <div className="bg-white rounded-3xl border border-trace-line shadow-xl p-6 sm:p-10">
               <form onSubmit={handleSubmit} className="space-y-5">
                 {/* Row 1: Full Name & Email Address */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-700 mb-2">
+                    <label className="block text-[11px] font-extrabold uppercase tracking-wider text-trace-copy mb-2">
                       FULL NAME
                     </label>
                     <input
@@ -197,12 +197,12 @@ export default function ContactSection() {
                       placeholder="e.g. Kasun Fernando"
                       value={formData.name}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#f8fafc]/50 text-sm text-[#0B192C] placeholder:text-slate-400 focus:bg-white focus:border-[#006398] focus:ring-2 focus:ring-[#006398]/20 outline-none transition-all"
+                      className="w-full px-4 py-3 rounded-xl border border-trace-line bg-trace-surface/50 text-sm text-trace-ink placeholder:text-slate-400 focus:bg-white focus:border-trace-royal focus:ring-2 focus:ring-trace-royal/20 outline-none transition-all"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-700 mb-2">
+                    <label className="block text-[11px] font-extrabold uppercase tracking-wider text-trace-copy mb-2">
                       EMAIL ADDRESS
                     </label>
                     <input
@@ -212,21 +212,21 @@ export default function ContactSection() {
                       placeholder="name@domain.lk"
                       value={formData.email}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#f8fafc]/50 text-sm text-[#0B192C] placeholder:text-slate-400 focus:bg-white focus:border-[#006398] focus:ring-2 focus:ring-[#006398]/20 outline-none transition-all"
+                      className="w-full px-4 py-3 rounded-xl border border-trace-line bg-trace-surface/50 text-sm text-trace-ink placeholder:text-slate-400 focus:bg-white focus:border-trace-royal focus:ring-2 focus:ring-trace-royal/20 outline-none transition-all"
                     />
                   </div>
                 </div>
 
                 {/* Row 2: Program Track / Engagement */}
                 <div>
-                  <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-700 mb-2">
+                  <label className="block text-[11px] font-extrabold uppercase tracking-wider text-trace-copy mb-2">
                     PROGRAM TRACK / ENGAGEMENT
                   </label>
                   <select
                     name="programTrack"
                     value={formData.programTrack}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#f8fafc]/50 text-sm text-[#0B192C] focus:bg-white focus:border-[#006398] focus:ring-2 focus:ring-[#006398]/20 outline-none transition-all cursor-pointer"
+                    className="w-full px-4 py-3 rounded-xl border border-trace-line bg-trace-surface/50 text-sm text-trace-ink focus:bg-white focus:border-trace-royal focus:ring-2 focus:ring-trace-royal/20 outline-none transition-all cursor-pointer"
                   >
                     <option value="Innovation & Design Thinking Masterclass (1 Month)">
                       Innovation &amp; Design Thinking Masterclass (1 Month)
@@ -245,7 +245,7 @@ export default function ContactSection() {
 
                 {/* Row 3: Message */}
                 <div>
-                  <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-700 mb-2">
+                  <label className="block text-[11px] font-extrabold uppercase tracking-wider text-trace-copy mb-2">
                     MESSAGE
                   </label>
                   <textarea
@@ -255,7 +255,7 @@ export default function ContactSection() {
                     placeholder="Provide details regarding your background and program goals..."
                     value={formData.message}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#f8fafc]/50 text-sm text-[#0B192C] placeholder:text-slate-400 focus:bg-white focus:border-[#006398] focus:ring-2 focus:ring-[#006398]/20 outline-none transition-all resize-none"
+                    className="w-full px-4 py-3 rounded-xl border border-trace-line bg-trace-surface/50 text-sm text-trace-ink placeholder:text-slate-400 focus:bg-white focus:border-trace-royal focus:ring-2 focus:ring-trace-royal/20 outline-none transition-all resize-none"
                   ></textarea>
                 </div>
 
@@ -263,7 +263,7 @@ export default function ContactSection() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3.5 px-6 rounded-xl bg-[#005fa3] hover:bg-[#004e85] text-white font-bold text-sm tracking-wide transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 group"
+                  className="w-full py-3.5 px-6 rounded-xl bg-trace-royal hover:bg-trace-royal-dark text-white font-bold text-sm tracking-wide transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 group"
                 >
                   <span>{loading ? 'Sending Message...' : 'Send Message'}</span>
                   <Send className="w-4 h-4 fill-white text-white group-hover:translate-x-0.5 transition-transform" />

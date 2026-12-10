@@ -382,7 +382,7 @@ export default function ProfilePage({
                           transform: 'translateY(-50%)',
                           background: 'none',
                           border: 'none',
-                          color: '#94a3b8',
+                          color: 'var(--trace-slate-500)',
                           cursor: 'pointer',
                           fontSize: '0.9rem',
                           padding: 0,
@@ -397,7 +397,7 @@ export default function ProfilePage({
                   {/* New Password */}
                   <div className="profile-form-group">
                     <label htmlFor="prof-new-pass">
-                      New Password * <span style={{ fontSize: '0.75rem', fontWeight: '400', color: '#64748b' }}>(min. 6 characters)</span>
+                      New Password * <span style={{ fontSize: '0.75rem', fontWeight: '400', color: 'var(--trace-slate-500)' }}>(min. 6 characters)</span>
                     </label>
                     <div style={{ position: 'relative' }}>
                       <input
@@ -419,7 +419,7 @@ export default function ProfilePage({
                           transform: 'translateY(-50%)',
                           background: 'none',
                           border: 'none',
-                          color: '#94a3b8',
+                          color: 'var(--trace-slate-500)',
                           cursor: 'pointer',
                           fontSize: '0.9rem',
                           padding: 0,
@@ -457,7 +457,7 @@ export default function ProfilePage({
                           transform: 'translateY(-50%)',
                           background: 'none',
                           border: 'none',
-                          color: '#94a3b8',
+                          color: 'var(--trace-slate-500)',
                           cursor: 'pointer',
                           fontSize: '0.9rem',
                           padding: 0,
@@ -482,7 +482,7 @@ export default function ProfilePage({
                     className="btn-save-changes-blue"
                     disabled={changingPassword || (confirmPassword && confirmPassword !== newPassword)}
                     style={{
-                      background: 'linear-gradient(135deg, #1e1b4b 0%, #312e81 100%)',
+                      background: 'linear-gradient(135deg, var(--trace-slate-900) 0%, var(--trace-iris-900) 100%)',
                       display: 'flex',
                       alignItems: 'center',
                       gap: '0.5rem',
