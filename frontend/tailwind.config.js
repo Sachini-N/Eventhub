@@ -65,9 +65,9 @@ export default {
         background: '#faf8ff',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
-        display: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
-        heading: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        sans: ['Manrope', 'Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        display: ['Space Grotesk', 'Manrope', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        heading: ['Space Grotesk', 'Manrope', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
       },
       boxShadow: {
         card: '0 1px 3px 0 rgba(16, 45, 72, 0.06), 0 1px 2px -1px rgba(16, 45, 72, 0.04)',

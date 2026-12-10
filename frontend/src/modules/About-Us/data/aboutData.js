@@ -330,7 +330,7 @@ export const GOVERNANCE_GROUPS = [
   },
   {
     id: 'operations-team',
-    title: 'Operations Team (9)',
+    title: 'Coparate office Staff (9)',
     members: [
       {
         name: 'Heminda Jayaweera',

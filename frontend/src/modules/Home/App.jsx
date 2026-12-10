@@ -1,6 +1,29 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Facebook, Globe, Instagram, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
+import {
+  ArrowRight,
+  Facebook,
+  Globe,
+  GraduationCap,
+  Instagram,
+  Linkedin,
+  Mail,
+  MapPin,
+  Palette,
+  Phone,
+  Rocket,
+  Share2,
+  Users,
+} from 'lucide-react';
+import { PILLARS_DATA } from '../About-Us/data/aboutData';
 import './index.css';
+
+const PILLAR_ICON_MAP = {
+  accelerators: Rocket,
+  education: GraduationCap,
+  industry: Share2,
+  design: Palette,
+  community: Users,
+};
 
 const NAV_LINKS = [
   { key: 'home', label: 'Home', href: '/home' },
@@ -121,8 +144,9 @@ const STATS = [
     icon: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
   },
   {
+    prefix: '$',
     n: 120,
-    suffix: 'M USD',
+    suffix: 'M',
     label: 'Ecosystem Revenue',
     icon: 'M3 3v18h18M7 16l4-4 4 4 5-6',
   },
@@ -206,7 +230,7 @@ export default function App() {
           io.unobserve(entry.target);
         });
       },
-      { threshold: 0.2 }
+      { threshold: 0.05 }
     );
 
     revealEls.forEach((el) => io.observe(el));
@@ -220,13 +244,12 @@ export default function App() {
       <main id="home">
         <section className="hero">
           <div className="wrap">
-            <div>
+            <div className="hero-content">
               <h1 className="rv">
                 Sri Lanka’s Largest <em>Innovation</em> Ecosystem
               </h1>
               <p className="lead rv">
-                Empowering entrepreneurs, accelerating startups and connecting industries to shape
-                Sri Lanka’s innovation-driven future.
+                Establishing Sri Lanka as a leading hub for technology and innovation in the region
               </p>
               <div className="cta rv">
                 <a className="btn p" href="#impact">
@@ -237,12 +260,6 @@ export default function App() {
                 </a>
               </div>
             </div>
-
-            <div className="frame rv">
-              <div className="photo">
-                <img src="/about-us/hero.jpeg" alt="TRACE Sri Lanka community" />
-              </div>
-            </div>
           </div>
         </section>
 
@@ -250,6 +267,7 @@ export default function App() {
           <div className="wrap">
             <div className="head rv">
               <h2>TRACE Ecosystem in Numbers</h2>
+              <div className="head-bar" aria-hidden="true" />
               <p>
                 Building connections, empowering innovators and strengthening Sri Lanka’s technology
                 ecosystem.
@@ -258,17 +276,57 @@ export default function App() {
             <div className="grid">
               {STATS.map((stat, idx) => (
                 <div className="card rv" key={stat.label} data-stat-idx={idx}>
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d={stat.icon} />
-                  </svg>
-                  <div className="num">
-                    {stat.prefix && <span className="num-prefix">{stat.prefix}</span>}
-                    <span>{counts[idx].toLocaleString('en-US')}</span>
-                    {stat.suffix && <sup>{stat.suffix}</sup>}
+                  <div className="stat-icon-box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d={stat.icon} />
+                    </svg>
                   </div>
-                  <div className="label">{stat.label}</div>
+                  <div className="stat-body">
+                    <div className="num">
+                      {stat.prefix && <span className="num-prefix">{stat.prefix}</span>}
+                      <span>{counts[idx].toLocaleString('en-US')}</span>
+                      {stat.suffix && <sup>{stat.suffix}</sup>}
+                    </div>
+                    <div className="label">{stat.label}</div>
+                  </div>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="pillars" id="pillars">
+          <div className="wrap">
+            <div className="pillars-head rv">
+              <h2>{PILLARS_DATA.title}</h2>
+              <p>{PILLARS_DATA.subtitle}</p>
+            </div>
+            <div className="pillars-grid">
+              {PILLARS_DATA.items.map((pillar) => {
+                const Icon = PILLAR_ICON_MAP[pillar.visualType] || Rocket;
+                return (
+                  <article key={pillar.id} className="pillar-card rv">
+                    <div>
+                      <div className="pillar-img-wrap">
+                        <img src={pillar.image} alt={pillar.title} loading="lazy" />
+                      </div>
+                      <div className={`pillar-badge pillar-badge-${pillar.accent || 'sky'}`}>
+                        <Icon size={16} />
+                      </div>
+                      <h3>{pillar.title}</h3>
+                      <p>{pillar.description}</p>
+                    </div>
+                    {pillar.showLearnMore && (
+                      <div className="pillar-footer">
+                        <a href="/about#pillars" className="pillar-learn-more">
+                          <span>Learn More</span>
+                          <ArrowRight size={14} />
+                        </a>
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
