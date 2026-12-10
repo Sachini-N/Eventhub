@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import traceLogo from '../../../../../../TRACE_Complete_Branding/assets/logos/svg/trace-logo-gradient.svg';
 
 export default function SignupModal({
   isOpen,
@@ -145,10 +146,10 @@ export default function SignupModal({
           width: '92%',
           borderRadius: '20px',
           padding: '2rem 1.85rem',
-          boxShadow: '0 20px 40px rgba(15, 23, 42, 0.25)',
+          boxShadow: '0 20px 40px color-mix(in srgb, var(--trace-ink) 25%, transparent)',
           background: '#ffffff',
           position: 'relative',
-          border: '1px solid #e2e8f0',
+          border: '1px solid var(--trace-slate-200)',
           maxHeight: '94vh',
           overflowY: 'auto',
         }}
@@ -160,8 +161,8 @@ export default function SignupModal({
           style={{
             top: '18px',
             right: '18px',
-            background: '#f1f5f9',
-            color: '#475569',
+            background: 'var(--trace-slate-100)',
+            color: 'var(--trace-slate-700)',
             width: '32px',
             height: '32px',
             borderRadius: '50%',
@@ -179,21 +180,17 @@ export default function SignupModal({
         <div style={{ textAlign: 'center', marginBottom: '1.25rem' }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginBottom: '0.6rem' }}>
             <img
-              src="/trace-logo.png"
-              alt="TRACE Logo"
-              style={{
-                height: '42px',
-                objectFit: 'contain',
-                filter: 'drop-shadow(0 4px 10px rgba(93, 77, 246, 0.25))',
-              }}
+              src={traceLogo}
+              alt="TRACE Sri Lanka"
+              className="trace-logo-img"
               loading="lazy" decoding="async"
             />
           </div>
 
-          <h2 style={{ fontSize: '1.4rem', fontWeight: '800', color: '#0f172a', margin: '0 0 0.25rem 0' }}>
+          <h2 style={{ fontSize: '1.4rem', fontWeight: '800', color: 'var(--trace-ink)', margin: '0 0 0.25rem 0' }}>
             Join TRACE Hub
           </h2>
-          <p style={{ fontSize: '0.84rem', color: '#64748b', margin: 0, lineHeight: 1.4 }}>
+          <p style={{ fontSize: '0.84rem', color: 'var(--trace-slate-500)', margin: 0, lineHeight: 1.4 }}>
             Create an account to register for events & explore spaces
           </p>
         </div>
@@ -201,7 +198,7 @@ export default function SignupModal({
         <form onSubmit={handleSubmit} autoComplete="off">
           {/* Full Name */}
           <div className="form-group" style={{ marginBottom: '0.9rem' }}>
-            <label htmlFor="signup-name" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '700', color: '#334155', marginBottom: '0.3rem' }}>
+            <label htmlFor="signup-name" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '700', color: 'var(--trace-slate-700)', marginBottom: '0.3rem' }}>
               Full Name *
             </label>
             <div style={{ position: 'relative' }}>
@@ -212,7 +209,7 @@ export default function SignupModal({
                   left: '14px',
                   top: '50%',
                   transform: 'translateY(-50%)',
-                  color: '#94a3b8',
+                  color: 'var(--trace-slate-500)',
                   fontSize: '0.9rem',
                 }}
               ></i>
@@ -230,10 +227,10 @@ export default function SignupModal({
                   padding: '0.65rem 0.85rem 0.65rem 2.5rem',
                   fontSize: '0.88rem',
                   borderRadius: '10px',
-                  border: '1px solid #cbd5e1',
+                  border: '1px solid var(--trace-slate-300)',
                   outline: 'none',
                   background: '#ffffff',
-                  color: '#0f172a',
+                  color: 'var(--trace-ink)',
                   boxSizing: 'border-box',
                 }}
               />
@@ -242,7 +239,7 @@ export default function SignupModal({
 
           {/* Email Address */}
           <div className="form-group" style={{ marginBottom: '0.9rem' }}>
-            <label htmlFor="signup-email" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '700', color: '#334155', marginBottom: '0.3rem' }}>
+            <label htmlFor="signup-email" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '700', color: 'var(--trace-slate-700)', marginBottom: '0.3rem' }}>
               Email Address *
             </label>
             <div style={{ position: 'relative' }}>
@@ -253,7 +250,7 @@ export default function SignupModal({
                   left: '14px',
                   top: '50%',
                   transform: 'translateY(-50%)',
-                  color: email.length > 0 && !isEmailValid ? '#ef4444' : '#94a3b8',
+                  color: email.length > 0 && !isEmailValid ? '#ef4444' : 'var(--trace-slate-500)',
                   fontSize: '0.9rem',
                 }}
               ></i>
@@ -271,10 +268,10 @@ export default function SignupModal({
                   padding: '0.65rem 0.85rem 0.65rem 2.5rem',
                   fontSize: '0.88rem',
                   borderRadius: '10px',
-                  border: `1px solid ${email.length > 0 && !isEmailValid ? '#ef4444' : '#cbd5e1'}`,
+                  border: `1px solid ${email.length > 0 && !isEmailValid ? '#ef4444' : 'var(--trace-slate-300)'}`,
                   outline: 'none',
                   background: '#ffffff',
-                  color: '#0f172a',
+                  color: 'var(--trace-ink)',
                   boxSizing: 'border-box',
                 }}
               />
@@ -288,7 +285,7 @@ export default function SignupModal({
 
           {/* Contact Phone */}
           <div className="form-group" style={{ marginBottom: '0.9rem' }}>
-            <label htmlFor="signup-phone" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '700', color: '#334155', marginBottom: '0.3rem' }}>
+            <label htmlFor="signup-phone" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '700', color: 'var(--trace-slate-700)', marginBottom: '0.3rem' }}>
               Contact Phone Number
             </label>
             <div style={{ position: 'relative' }}>
@@ -299,7 +296,7 @@ export default function SignupModal({
                   left: '14px',
                   top: '50%',
                   transform: 'translateY(-50%)',
-                  color: phone.length > 0 && !isPhoneValid ? '#ef4444' : '#94a3b8',
+                  color: phone.length > 0 && !isPhoneValid ? '#ef4444' : 'var(--trace-slate-500)',
                   fontSize: '0.85rem',
                 }}
               ></i>
@@ -316,10 +313,10 @@ export default function SignupModal({
                   padding: '0.65rem 0.85rem 0.65rem 2.5rem',
                   fontSize: '0.88rem',
                   borderRadius: '10px',
-                  border: `1px solid ${phone.length > 0 && !isPhoneValid ? '#ef4444' : '#cbd5e1'}`,
+                  border: `1px solid ${phone.length > 0 && !isPhoneValid ? '#ef4444' : 'var(--trace-slate-300)'}`,
                   outline: 'none',
                   background: '#ffffff',
-                  color: '#0f172a',
+                  color: 'var(--trace-ink)',
                   boxSizing: 'border-box',
                 }}
               />
@@ -333,7 +330,7 @@ export default function SignupModal({
 
           {/* Password with Show/Hide Toggle */}
           <div className="form-group" style={{ marginBottom: '0.9rem' }}>
-            <label htmlFor="signup-password" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '700', color: '#334155', marginBottom: '0.3rem' }}>
+            <label htmlFor="signup-password" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '700', color: 'var(--trace-slate-700)', marginBottom: '0.3rem' }}>
               Create Password (Min 8 chars) *
             </label>
             <div style={{ position: 'relative' }}>
@@ -344,7 +341,7 @@ export default function SignupModal({
                   left: '14px',
                   top: '50%',
                   transform: 'translateY(-50%)',
-                  color: '#94a3b8',
+                  color: 'var(--trace-slate-500)',
                   fontSize: '0.9rem',
                 }}
               ></i>
@@ -363,10 +360,10 @@ export default function SignupModal({
                   padding: '0.65rem 2.6rem 0.65rem 2.5rem',
                   fontSize: '0.88rem',
                   borderRadius: '10px',
-                  border: '1px solid #cbd5e1',
+                  border: '1px solid var(--trace-slate-300)',
                   outline: 'none',
                   background: '#ffffff',
-                  color: '#0f172a',
+                  color: 'var(--trace-ink)',
                   boxSizing: 'border-box',
                 }}
               />
@@ -380,7 +377,7 @@ export default function SignupModal({
                   transform: 'translateY(-50%)',
                   background: 'none',
                   border: 'none',
-                  color: '#94a3b8',
+                  color: 'var(--trace-slate-500)',
                   cursor: 'pointer',
                   fontSize: '0.9rem',
                   padding: 0,
@@ -399,7 +396,7 @@ export default function SignupModal({
 
           {/* Confirm Password (Double Check) */}
           <div className="form-group" style={{ marginBottom: '1.1rem' }}>
-            <label htmlFor="signup-confirm-password" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '700', color: '#334155', marginBottom: '0.3rem' }}>
+            <label htmlFor="signup-confirm-password" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '700', color: 'var(--trace-slate-700)', marginBottom: '0.3rem' }}>
               Confirm Password *
             </label>
             <div style={{ position: 'relative' }}>
@@ -410,7 +407,7 @@ export default function SignupModal({
                   left: '14px',
                   top: '50%',
                   transform: 'translateY(-50%)',
-                  color: isPasswordMatch ? '#10b981' : isPasswordMismatch ? '#ef4444' : '#94a3b8',
+                  color: isPasswordMatch ? '#10b981' : isPasswordMismatch ? '#ef4444' : 'var(--trace-slate-500)',
                   fontSize: '0.9rem',
                 }}
               ></i>
@@ -429,10 +426,10 @@ export default function SignupModal({
                   padding: '0.65rem 2.6rem 0.65rem 2.5rem',
                   fontSize: '0.88rem',
                   borderRadius: '10px',
-                  border: `1px solid ${isPasswordMatch ? '#10b981' : isPasswordMismatch ? '#ef4444' : '#cbd5e1'}`,
+                  border: `1px solid ${isPasswordMatch ? '#10b981' : isPasswordMismatch ? '#ef4444' : 'var(--trace-slate-300)'}`,
                   outline: 'none',
                   background: '#ffffff',
-                  color: '#0f172a',
+                  color: 'var(--trace-ink)',
                   boxSizing: 'border-box',
                 }}
               />
@@ -446,7 +443,7 @@ export default function SignupModal({
                   transform: 'translateY(-50%)',
                   background: 'none',
                   border: 'none',
-                  color: '#94a3b8',
+                  color: 'var(--trace-slate-500)',
                   cursor: 'pointer',
                   fontSize: '0.9rem',
                   padding: 0,
@@ -470,12 +467,12 @@ export default function SignupModal({
 
           {/* Terms & Conditions Agreement */}
           <div style={{ marginBottom: '1.15rem', fontSize: '0.82rem' }}>
-            <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#475569', cursor: 'pointer', fontWeight: '600' }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--trace-slate-700)', cursor: 'pointer', fontWeight: '600' }}>
               <input
                 type="checkbox"
                 checked={agreeTerms}
                 onChange={(e) => setAgreeTerms(e.target.checked)}
-                style={{ accentColor: '#5d4df6', width: '16px', height: '16px' }}
+                style={{ accentColor: 'var(--trace-iris)', width: '16px', height: '16px' }}
               />
               I agree to TRACE Terms of Service & Privacy Policy
             </label>
@@ -491,7 +488,7 @@ export default function SignupModal({
               fontSize: '0.92rem',
               fontWeight: '800',
               borderRadius: '12px',
-              background: 'linear-gradient(135deg, #5d4df6 0%, #4338ca 100%)',
+              background: 'linear-gradient(135deg, var(--trace-iris) 0%, var(--trace-iris-700) 100%)',
               color: '#ffffff',
               border: 'none',
               cursor: 'pointer',
@@ -499,7 +496,7 @@ export default function SignupModal({
               alignItems: 'center',
               justifyContent: 'center',
               gap: '8px',
-              boxShadow: '0 4px 14px rgba(93, 77, 246, 0.35)',
+              boxShadow: '0 4px 14px color-mix(in srgb, var(--trace-iris) 35%, transparent)',
               transition: 'all 0.2s ease',
             }}
           >
@@ -519,10 +516,10 @@ export default function SignupModal({
             style={{
               marginTop: '1.25rem',
               paddingTop: '0.9rem',
-              borderTop: '1px solid #f1f5f9',
+              borderTop: '1px solid var(--trace-slate-100)',
               textAlign: 'center',
               fontSize: '0.85rem',
-              color: '#64748b',
+              color: 'var(--trace-slate-500)',
             }}
           >
             Already have an account?{' '}
@@ -535,7 +532,7 @@ export default function SignupModal({
                 background: 'none',
                 border: 'none',
                 padding: 0,
-                color: '#5d4df6',
+                color: 'var(--trace-iris)',
                 fontWeight: '800',
                 cursor: 'pointer',
                 fontSize: '0.85rem',

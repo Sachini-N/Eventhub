@@ -40,7 +40,7 @@ const AdminSettings = lazy(() => import('./pages/admin/AdminSettings'));
 
 const PageFallback = () => (
   <div className="min-h-[50vh] flex items-center justify-center">
-    <div className="w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+    <div className="w-8 h-8 border-4 border-trace-iris border-t-transparent rounded-full animate-spin"></div>
   </div>
 );
 
@@ -61,13 +61,13 @@ class AcademyErrorBoundary extends Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex flex-col items-center justify-center bg-[#faf8ff] p-6 text-center">
-          <h2 className="text-xl font-bold text-[#0B192C] mb-2">Something went wrong</h2>
-          <p className="text-sm text-slate-600 mb-4">Please reload the page to continue.</p>
+        <div className="min-h-screen flex flex-col items-center justify-center bg-trace-iris-tint p-6 text-center">
+          <h2 className="text-xl font-bold text-trace-ink mb-2">Something went wrong</h2>
+          <p className="text-sm text-trace-copy mb-4">Please reload the page to continue.</p>
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="px-5 py-2.5 rounded-lg bg-[#006398] text-white text-xs font-bold uppercase tracking-wider"
+            className="px-5 py-2.5 rounded-lg bg-trace-iris text-white text-xs font-bold uppercase tracking-wider"
           >
             Reload Page
           </button>

@@ -227,15 +227,15 @@ export default function CalendarPage({
               padding: '4rem 2rem',
               background: '#ffffff',
               borderRadius: '16px',
-              border: '1px solid #e2e8f0',
+              border: '1px solid var(--trace-slate-200)',
               textAlign: 'center',
               margin: '2rem auto',
               maxWidth: '500px',
             }}
           >
-            <i className="fa-solid fa-lock" style={{ fontSize: '2.5rem', color: '#64748b', marginBottom: '1rem' }}></i>
+            <i className="fa-solid fa-lock" style={{ fontSize: '2.5rem', color: 'var(--trace-slate-500)', marginBottom: '1rem' }}></i>
             <h3 style={{ fontSize: '1.25rem', fontWeight: '700', marginBottom: '0.5rem' }}>Log In Required</h3>
-            <p style={{ color: '#64748b', marginBottom: '1.5rem' }}>Please log in to view your calendar of registered events.</p>
+            <p style={{ color: 'var(--trace-slate-500)', marginBottom: '1.5rem' }}>Please log in to view your calendar of registered events.</p>
             <button className="btn btn-primary" onClick={openLoginModal}>
               Log In Now
             </button>
@@ -406,7 +406,7 @@ export default function CalendarPage({
                   padding: '2.5rem 1.5rem',
                   textAlign: 'center',
                   background: '#ffffff',
-                  border: '1px solid #e2e8f0',
+                  border: '1px solid var(--trace-slate-200)',
                   borderRadius: '16px',
                   boxShadow: '0 2px 8px rgba(0, 0, 0, 0.03)',
                 }}
@@ -416,8 +416,8 @@ export default function CalendarPage({
                     width: '60px',
                     height: '60px',
                     borderRadius: '50%',
-                    background: '#f1f5f9',
-                    color: '#64748b',
+                    background: 'var(--trace-slate-100)',
+                    color: 'var(--trace-slate-500)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -427,10 +427,10 @@ export default function CalendarPage({
                 >
                   <i className="fa-regular fa-calendar-xmark"></i>
                 </div>
-                <h3 style={{ fontSize: '1.25rem', fontWeight: '800', color: '#0f172a', marginBottom: '0.5rem' }}>
+                <h3 style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--trace-ink)', marginBottom: '0.5rem' }}>
                   No Event Registered
                 </h3>
-                <p style={{ fontSize: '0.88rem', color: '#64748b', lineHeight: '1.5', margin: '0 0 1.25rem 0' }}>
+                <p style={{ fontSize: '0.88rem', color: 'var(--trace-slate-500)', lineHeight: '1.5', margin: '0 0 1.25rem 0' }}>
                   {selectedDate
                     ? `You have not registered for any events on ${selectedDate.toLocaleDateString('en-US', {
                         month: 'long',
@@ -441,7 +441,7 @@ export default function CalendarPage({
                 </p>
                 <button
                   className="btn-side-gcal"
-                  style={{ borderColor: '#cbd5e1', color: '#475569', margin: '0 auto', maxWidth: '220px' }}
+                  style={{ borderColor: 'var(--trace-slate-300)', color: 'var(--trace-slate-700)', margin: '0 auto', maxWidth: '220px' }}
                   onClick={onOpenUpcoming}
                 >
                   Browse Upcoming Events
@@ -467,7 +467,7 @@ export default function CalendarPage({
               <h3 className="upcoming-panel-title">Upcoming Registered Events</h3>
 
               {eventsList.length === 0 ? (
-                <p style={{ fontSize: '0.85rem', color: '#64748b' }}>
+                <p style={{ fontSize: '0.85rem', color: 'var(--trace-slate-500)' }}>
                   No registered events found. Explore upcoming events to register!
                 </p>
               ) : (

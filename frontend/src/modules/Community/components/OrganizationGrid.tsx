@@ -16,10 +16,10 @@ export const OrganizationGrid: React.FC<OrganizationGridProps> = ({
 }) => {
   if (!organizations || organizations.length === 0) {
     return (
-      <div className="py-10 px-4 text-center bg-white rounded-xl border border-dashed border-slate-200">
-        <Building2 className="w-8 h-8 text-slate-300 mx-auto mb-2" />
-        <p className="text-sm font-medium text-slate-500">No organizations added to this sector yet.</p>
-        <p className="text-xs text-slate-400 mt-1">Use the Admin Portal to add community partners.</p>
+      <div className="py-10 px-4 text-center bg-white rounded-xl border border-dashed border-trace-line">
+        <Building2 className="w-8 h-8 text-trace-border mx-auto mb-2" />
+        <p className="text-sm font-medium text-trace-copy">No organizations added to this sector yet.</p>
+        <p className="text-xs text-trace-muted mt-1">Use the Admin Portal to add community partners.</p>
       </div>
     );
   }

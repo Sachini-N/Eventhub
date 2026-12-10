@@ -39,10 +39,10 @@ export default function VenueDetailBookingModal({
                 position: 'absolute',
                 top: '12px',
                 right: '16px',
-                background: 'rgba(241, 245, 249, 0.95)',
+                background: 'color-mix(in srgb, var(--trace-slate-100) 95%, transparent)',
                 backdropFilter: 'blur(4px)',
-                color: '#0f172a',
-                border: '1px solid #cbd5e1',
+                color: 'var(--trace-ink)',
+                border: '1px solid var(--trace-slate-300)',
                 borderRadius: '50%',
                 width: '36px',
                 height: '36px',
@@ -68,7 +68,7 @@ export default function VenueDetailBookingModal({
                 justifyContent: 'space-between',
                 alignItems: 'center',
                 padding: '0.85rem 1.5rem',
-                borderBottom: '1px solid #e2e8f0',
+                borderBottom: '1px solid var(--trace-slate-200)',
                 background: '#ffffff',
                 flexWrap: 'wrap',
                 gap: '0.75rem',
@@ -87,8 +87,8 @@ export default function VenueDetailBookingModal({
                     fontWeight: 700,
                     fontSize: '0.86rem',
                     cursor: 'pointer',
-                    background: modalActiveTab === 'details' ? '#5d4df6' : '#f1f5f9',
-                    color: modalActiveTab === 'details' ? '#ffffff' : '#64748b',
+                    background: modalActiveTab === 'details' ? 'var(--trace-iris)' : 'var(--trace-slate-100)',
+                    color: modalActiveTab === 'details' ? '#ffffff' : 'var(--trace-slate-500)',
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '6px',
@@ -108,8 +108,8 @@ export default function VenueDetailBookingModal({
                     fontWeight: 700,
                     fontSize: '0.86rem',
                     cursor: 'pointer',
-                    background: modalActiveTab === 'booking' ? '#5d4df6' : '#f1f5f9',
-                    color: modalActiveTab === 'booking' ? '#ffffff' : '#64748b',
+                    background: modalActiveTab === 'booking' ? 'var(--trace-iris)' : 'var(--trace-slate-100)',
+                    color: modalActiveTab === 'booking' ? '#ffffff' : 'var(--trace-slate-500)',
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '6px',
@@ -125,9 +125,9 @@ export default function VenueDetailBookingModal({
             {modalActiveTab === 'booking' ? (
               <div className="venue-booking-split-grid" style={{ minHeight: '560px', maxHeight: 'calc(90vh - 65px)', overflowY: 'auto' }}>
                 {/* Left Side: Space Snapshot */}
-                <div className="venue-booking-sidebar" style={{ padding: '1.75rem', background: '#f8fafc', borderRight: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                <div className="venue-booking-sidebar" style={{ padding: '1.75rem', background: 'var(--trace-slate-100)', borderRight: '1px solid var(--trace-slate-200)', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                   {activeVenueModal.coverImage && isRealVenuePhoto(activeVenueModal.coverImage) ? (
-                    <div style={{ height: '180px', borderRadius: '12px', overflow: 'hidden', background: '#0f172a' }}>
+                    <div style={{ height: '180px', borderRadius: '12px', overflow: 'hidden', background: 'var(--trace-ink)' }}>
                       <img
                         src={optimizeImageUrl(activeVenueModal.coverImage, 600)}
                         alt={activeVenueModal.name}
@@ -139,20 +139,20 @@ export default function VenueDetailBookingModal({
                   ) : null}
 
                   <div>
-                    <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#5d4df6', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                    <span style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--trace-iris)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                       Selected Facility
                     </span>
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', margin: '4px 0 6px 0' }}>
+                    <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--trace-ink)', margin: '4px 0 6px 0' }}>
                       {activeVenueModal.name}
                     </h3>
-                    <div style={{ fontSize: '0.82rem', color: '#64748b', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                    <div style={{ fontSize: '0.82rem', color: 'var(--trace-slate-500)', display: 'flex', alignItems: 'center', gap: '4px' }}>
                       <i className="fa-solid fa-location-dot"></i> {activeVenueModal.branch || activeVenueModal.address}
                     </div>
                   </div>
 
-                  <div style={{ background: '#ffffff', borderRadius: '10px', padding: '0.85rem 1rem', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                  <div style={{ background: '#ffffff', borderRadius: '10px', padding: '0.85rem 1rem', border: '1px solid var(--trace-slate-200)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.82rem' }}>
-                      <span style={{ color: '#64748b', fontWeight: 600 }}>Rate / Pricing:</span>
+                      <span style={{ color: 'var(--trace-slate-500)', fontWeight: 600 }}>Rate / Pricing:</span>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                         <strong style={{ color: '#059669' }}>{getVenuePriceDetails(activeVenueModal).baseText}</strong>
                         {getVenuePriceDetails(activeVenueModal).taxText && (
@@ -160,9 +160,9 @@ export default function VenueDetailBookingModal({
                             style={{
                               fontSize: '0.72rem',
                               fontWeight: 800,
-                              color: '#4f46e5',
-                              background: '#eef2ff',
-                              border: '1px solid #c7d2fe',
+                              color: 'var(--trace-iris)',
+                              background: 'var(--trace-iris-50)',
+                              border: '1px solid var(--trace-iris-100)',
                               padding: '1px 5px',
                               borderRadius: '4px',
                             }}
@@ -173,15 +173,15 @@ export default function VenueDetailBookingModal({
                       </div>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem' }}>
-                      <span style={{ color: '#64748b', fontWeight: 600 }}>Capacity:</span>
-                      <strong style={{ color: '#0f172a' }}>
+                      <span style={{ color: 'var(--trace-slate-500)', fontWeight: 600 }}>Capacity:</span>
+                      <strong style={{ color: 'var(--trace-ink)' }}>
                         {typeof activeVenueModal.capacity === 'number' && activeVenueModal.capacity > 0
                           ? `${activeVenueModal.capacity} Guests`
                           : (activeVenueModal.capacity || 'Custom Setup')}
                       </strong>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', alignItems: 'center', marginTop: '0.35rem' }}>
-                      <span style={{ color: '#64748b', fontWeight: 600 }}>Space Type:</span>
+                      <span style={{ color: 'var(--trace-slate-500)', fontWeight: 600 }}>Space Type:</span>
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', justifyContent: 'flex-end', maxWidth: '65%' }}>
                         {getSpaceTypes(activeVenueModal).map((st) => (
                           <span
@@ -189,9 +189,9 @@ export default function VenueDetailBookingModal({
                             style={{
                               fontSize: '0.72rem',
                               fontWeight: 700,
-                              color: '#0284c7',
-                              background: '#f0f9ff',
-                              border: '1px solid #bae6fd',
+                              color: 'var(--trace-royal)',
+                              background: 'var(--trace-royal-50)',
+                              border: '1px solid var(--trace-royal-100)',
                               padding: '1px 6px',
                               borderRadius: '4px',
                             }}
@@ -204,11 +204,11 @@ export default function VenueDetailBookingModal({
                   </div>
 
                   {/* Trust / Notification Box */}
-                  <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '10px', padding: '0.85rem 1rem', marginTop: 'auto' }}>
-                    <div style={{ fontSize: '0.78rem', color: '#1e40af', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
+                  <div style={{ background: 'var(--trace-royal-50)', border: '1px solid var(--trace-royal-100)', borderRadius: '10px', padding: '0.85rem 1rem', marginTop: 'auto' }}>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--trace-royal-900)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
                       <i className="fa-solid fa-shield-halved"></i> Direct TRACE Inquiry
                     </div>
-                    <p style={{ fontSize: '0.76rem', color: '#3b82f6', margin: 0, lineHeight: 1.45 }}>
+                    <p style={{ fontSize: '0.76rem', color: 'var(--trace-royal-500)', margin: 0, lineHeight: 1.45 }}>
                       Inquiry requests are dispatched in real-time to <strong>connect@trace.lk</strong>. Our facilities coordinator will contact you promptly.
                     </p>
                   </div>
@@ -217,10 +217,10 @@ export default function VenueDetailBookingModal({
                 {/* Right Side: Inquiry Form */}
                 <div className="venue-booking-form-content" style={{ padding: '2rem 2.25rem', overflowY: 'auto', background: '#ffffff' }}>
                   <div style={{ marginBottom: '1.25rem' }}>
-                    <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#0f172a', margin: '0 0 0.35rem 0' }}>
+                    <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--trace-ink)', margin: '0 0 0.35rem 0' }}>
                       Inquire Space
                     </h3>
-                    <p style={{ fontSize: '0.86rem', color: '#64748b', margin: 0 }}>
+                    <p style={{ fontSize: '0.86rem', color: 'var(--trace-slate-500)', margin: 0 }}>
                       Fill in your event details below to submit an inquiry.
                     </p>
                   </div>
@@ -228,7 +228,7 @@ export default function VenueDetailBookingModal({
                   <form onSubmit={handleInquirySubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                     <div className="venue-form-row-2col">
                       <div>
-                        <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#334155', marginBottom: '0.3rem', display: 'block' }}>
+                        <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--trace-slate-700)', marginBottom: '0.3rem', display: 'block' }}>
                           Full Name *
                         </label>
                         <input
@@ -241,7 +241,7 @@ export default function VenueDetailBookingModal({
                         />
                       </div>
                       <div>
-                        <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#334155', marginBottom: '0.3rem', display: 'block' }}>
+                        <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--trace-slate-700)', marginBottom: '0.3rem', display: 'block' }}>
                           Email Address *
                         </label>
                         <input
@@ -257,7 +257,7 @@ export default function VenueDetailBookingModal({
 
                     <div className="venue-form-row-2col">
                       <div>
-                        <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#334155', marginBottom: '0.3rem', display: 'block' }}>
+                        <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--trace-slate-700)', marginBottom: '0.3rem', display: 'block' }}>
                           Phone Number *
                         </label>
                         <input
@@ -270,7 +270,7 @@ export default function VenueDetailBookingModal({
                         />
                       </div>
                       <div>
-                        <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#334155', marginBottom: '0.3rem', display: 'block' }}>
+                        <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--trace-slate-700)', marginBottom: '0.3rem', display: 'block' }}>
                           Target Event Date *
                         </label>
                         <input
@@ -285,7 +285,7 @@ export default function VenueDetailBookingModal({
                     </div>
 
                     <div>
-                      <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#334155', marginBottom: '0.3rem', display: 'block' }}>
+                      <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--trace-slate-700)', marginBottom: '0.3rem', display: 'block' }}>
                         Event Title / Purpose *
                       </label>
                       <input
@@ -300,7 +300,7 @@ export default function VenueDetailBookingModal({
 
                     <div className="venue-form-row-2col">
                       <div>
-                        <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#334155', marginBottom: '0.3rem', display: 'block' }}>
+                        <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--trace-slate-700)', marginBottom: '0.3rem', display: 'block' }}>
                           Duration (Hours)
                         </label>
                         <input
@@ -314,7 +314,7 @@ export default function VenueDetailBookingModal({
                         />
                       </div>
                       <div>
-                        <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#334155', marginBottom: '0.3rem', display: 'block' }}>
+                        <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--trace-slate-700)', marginBottom: '0.3rem', display: 'block' }}>
                           Expected Attendees
                         </label>
                         <input
@@ -329,7 +329,7 @@ export default function VenueDetailBookingModal({
                     </div>
 
                     <div>
-                      <label style={{ fontSize: '0.8rem', fontWeight: '700', color: '#334155', marginBottom: '0.3rem', display: 'block' }}>
+                      <label style={{ fontSize: '0.8rem', fontWeight: '700', color: 'var(--trace-slate-700)', marginBottom: '0.3rem', display: 'block' }}>
                         Special Requirements or Notes (Optional)
                       </label>
                       <textarea
@@ -348,7 +348,7 @@ export default function VenueDetailBookingModal({
                         style={{
                           background: 'none',
                           border: 'none',
-                          color: '#64748b',
+                          color: 'var(--trace-slate-500)',
                           fontWeight: 700,
                           fontSize: '0.88rem',
                           cursor: 'pointer',
@@ -361,7 +361,7 @@ export default function VenueDetailBookingModal({
                         type="submit"
                         className="btn btn-primary"
                         style={{
-                          background: 'linear-gradient(135deg, #5d4df6 0%, #4f46e5 100%)',
+                          background: 'linear-gradient(135deg, var(--trace-iris) 0%, var(--trace-iris) 100%)',
                           color: '#ffffff',
                           fontWeight: 800,
                           fontSize: '0.92rem',
@@ -372,7 +372,7 @@ export default function VenueDetailBookingModal({
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: '8px',
-                          boxShadow: '0 4px 14px rgba(93, 77, 246, 0.3)',
+                          boxShadow: '0 4px 14px color-mix(in srgb, var(--trace-iris) 30%, transparent)',
                         }}
                         disabled={isSubmittingInquiry}
                       >
@@ -413,7 +413,7 @@ export default function VenueDetailBookingModal({
                     return (
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', height: '100%', flex: 1 }}>
                         {/* Main Active Photo View */}
-                        <div className="modal-active-photo-box" style={{ position: 'relative', overflow: 'hidden', width: '100%', flex: 1, minHeight: '360px', borderRadius: '16px', background: '#0f172a', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 8px 24px rgba(0,0,0,0.12)' }}>
+                        <div className="modal-active-photo-box" style={{ position: 'relative', overflow: 'hidden', width: '100%', flex: 1, minHeight: '360px', borderRadius: '16px', background: 'var(--trace-ink)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 8px 24px rgba(0,0,0,0.12)' }}>
                           <img
                             key={modalActivePhotoIndex}
                             src={optimizeImageUrl(currentImg, 1200)}
@@ -457,7 +457,7 @@ export default function VenueDetailBookingModal({
                                   left: '12px',
                                   top: '50%',
                                   transform: 'translateY(-50%)',
-                                  background: 'rgba(15, 23, 42, 0.75)',
+                                  background: 'color-mix(in srgb, var(--trace-ink) 75%, transparent)',
                                   backdropFilter: 'blur(4px)',
                                   color: '#ffffff',
                                   border: '1px solid rgba(255, 255, 255, 0.25)',
@@ -489,7 +489,7 @@ export default function VenueDetailBookingModal({
                                   right: '12px',
                                   top: '50%',
                                   transform: 'translateY(-50%)',
-                                  background: 'rgba(15, 23, 42, 0.75)',
+                                  background: 'color-mix(in srgb, var(--trace-ink) 75%, transparent)',
                                   backdropFilter: 'blur(4px)',
                                   color: '#ffffff',
                                   border: '1px solid rgba(255, 255, 255, 0.25)',
@@ -514,7 +514,7 @@ export default function VenueDetailBookingModal({
                                   position: 'absolute',
                                   top: '12px',
                                   right: '12px',
-                                  background: 'rgba(15, 23, 42, 0.85)',
+                                  background: 'color-mix(in srgb, var(--trace-ink) 85%, transparent)',
                                   backdropFilter: 'blur(6px)',
                                   color: '#ffffff',
                                   padding: '4px 12px',
@@ -544,11 +544,11 @@ export default function VenueDetailBookingModal({
                                   borderRadius: '8px',
                                   overflow: 'hidden',
                                   cursor: 'pointer',
-                                  border: modalActivePhotoIndex === idx ? '2.5px solid #5d4df6' : '1px solid #cbd5e1',
+                                  border: modalActivePhotoIndex === idx ? '2.5px solid var(--trace-iris)' : '1px solid var(--trace-slate-300)',
                                   opacity: modalActivePhotoIndex === idx ? 1 : 0.65,
                                   transition: 'all 0.2s ease',
                                   flexShrink: 0,
-                                  background: '#0f172a',
+                                  background: 'var(--trace-ink)',
                                 }}
                               >
                                 <img
@@ -572,12 +572,12 @@ export default function VenueDetailBookingModal({
 
                   {/* 1. SPACE NAME & TOP BADGES */}
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', paddingRight: '2.5rem' }}>
-                    <h2 style={{ fontSize: '1.75rem', fontWeight: '800', color: '#0f172a', margin: 0, lineHeight: 1.2, letterSpacing: '-0.02em' }}>
+                    <h2 style={{ fontSize: '1.75rem', fontWeight: '800', color: 'var(--trace-ink)', margin: 0, lineHeight: 1.2, letterSpacing: '-0.02em' }}>
                       {activeVenueModal.name}
                     </h2>
 
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                      <span style={{ background: '#eef2ff', color: '#5d4df6', fontWeight: '700', padding: '0.25rem 0.65rem', borderRadius: '20px', fontSize: '0.76rem', border: '1px solid #c7d2fe', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                      <span style={{ background: 'var(--trace-iris-50)', color: 'var(--trace-iris)', fontWeight: '700', padding: '0.25rem 0.65rem', borderRadius: '20px', fontSize: '0.76rem', border: '1px solid var(--trace-iris-100)', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
                         <i className="fa-solid fa-building"></i> {activeVenueModal.branch || 'TRACE Expert City'}
                       </span>
                       <span style={{ fontSize: '0.76rem', fontWeight: '700', color: activeVenueModal.status === 'Available' ? '#059669' : '#d97706', background: activeVenueModal.status === 'Available' ? '#dcfce7' : '#fef3c7', padding: '0.25rem 0.65rem', borderRadius: '20px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
@@ -606,9 +606,9 @@ export default function VenueDetailBookingModal({
                                 style={{
                                   fontSize: '0.74rem',
                                   fontWeight: 800,
-                                  color: '#4f46e5',
-                                  background: '#eef2ff',
-                                  border: '1px solid #c7d2fe',
+                                  color: 'var(--trace-iris)',
+                                  background: 'var(--trace-iris-50)',
+                                  border: '1px solid var(--trace-iris-100)',
                                   padding: '1px 6px',
                                   borderRadius: '4px',
                                   marginLeft: '2px',
@@ -630,9 +630,9 @@ export default function VenueDetailBookingModal({
                           style={{
                             fontSize: '0.76rem',
                             fontWeight: '700',
-                            color: '#0369a1',
-                            background: '#e0f2fe',
-                            border: '1px solid #bae6fd',
+                            color: 'var(--trace-royal)',
+                            background: 'var(--trace-royal-50)',
+                            border: '1px solid var(--trace-royal-100)',
                             padding: '0.25rem 0.65rem',
                             borderRadius: '20px',
                             display: 'inline-flex',
@@ -643,10 +643,10 @@ export default function VenueDetailBookingModal({
                           <i className={`fa-solid ${getSpaceTypeIcon(st)}`}></i> {st}
                         </span>
                       ))}
-                      <span style={{ fontSize: '0.76rem', fontWeight: '700', color: '#5d4df6', background: '#eff6ff', border: '1px solid #dbeafe', padding: '0.25rem 0.65rem', borderRadius: '20px' }}>
+                      <span style={{ fontSize: '0.76rem', fontWeight: '700', color: 'var(--trace-iris)', background: 'var(--trace-royal-50)', border: '1px solid var(--trace-royal-100)', padding: '0.25rem 0.65rem', borderRadius: '20px' }}>
                         📍 {getSpaceProvince(activeVenueModal)}
                       </span>
-                      <span style={{ fontSize: '0.76rem', fontWeight: '700', color: '#0052cc', background: '#e0f2fe', border: '1px solid #bae6fd', padding: '0.25rem 0.65rem', borderRadius: '20px' }}>
+                      <span style={{ fontSize: '0.76rem', fontWeight: '700', color: 'var(--trace-royal)', background: 'var(--trace-royal-50)', border: '1px solid var(--trace-royal-100)', padding: '0.25rem 0.65rem', borderRadius: '20px' }}>
                         👥 Capacity:{' '}
                         {typeof activeVenueModal.capacity === 'number' && activeVenueModal.capacity > 0
                           ? `${activeVenueModal.capacity} Guests`
@@ -656,8 +656,8 @@ export default function VenueDetailBookingModal({
                               ? activeVenueModal.capacity
                               : 'Custom Setup')}
                       </span>
-                      <span style={{ fontSize: '0.82rem', color: '#475569', fontWeight: '600' }}>
-                        <i className="fa-solid fa-location-dot" style={{ color: '#64748b', marginRight: '4px' }}></i>
+                      <span style={{ fontSize: '0.82rem', color: 'var(--trace-slate-700)', fontWeight: '600' }}>
+                        <i className="fa-solid fa-location-dot" style={{ color: 'var(--trace-slate-500)', marginRight: '4px' }}></i>
                         {activeVenueModal.address}
                       </span>
                     </div>
@@ -665,15 +665,15 @@ export default function VenueDetailBookingModal({
 
                   {/* 2. SPACE OVERVIEW DESCRIPTION */}
                   <div>
-                    <h4 style={{ fontSize: '0.82rem', fontWeight: '800', color: '#0f172a', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '0.4rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      <i className="fa-solid fa-circle-info" style={{ color: '#0052cc' }}></i> Space Overview
+                    <h4 style={{ fontSize: '0.82rem', fontWeight: '800', color: 'var(--trace-ink)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '0.4rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <i className="fa-solid fa-circle-info" style={{ color: 'var(--trace-royal)' }}></i> Space Overview
                     </h4>
                     {activeVenueModal.description ? (
-                      <div style={{ fontSize: '0.86rem', color: '#475569', lineHeight: 1.55 }}>
+                      <div style={{ fontSize: '0.86rem', color: 'var(--trace-slate-700)', lineHeight: 1.55 }}>
                         <FormattedText content={activeVenueModal.description} className="space-modal-description-text" />
                       </div>
                     ) : (
-                      <p style={{ fontSize: '0.86rem', color: '#475569', lineHeight: 1.55, margin: 0 }}>
+                      <p style={{ fontSize: '0.86rem', color: 'var(--trace-slate-700)', lineHeight: 1.55, margin: 0 }}>
                         Enterprise auditorium & event venue equipped with modern AV, air conditioning, stage lighting, and high-speed fiber internet.
                       </p>
                     )}
@@ -682,12 +682,12 @@ export default function VenueDetailBookingModal({
                   {/* 3. INCLUDED FACILITIES & AMENITIES */}
                   {activeVenueModal.amenities && activeVenueModal.amenities.length > 0 && (
                     <div>
-                      <h4 style={{ fontSize: '0.82rem', fontWeight: '800', color: '#0f172a', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                        <i className="fa-solid fa-sliders" style={{ color: '#0052cc' }}></i> Included Facilities
+                      <h4 style={{ fontSize: '0.82rem', fontWeight: '800', color: 'var(--trace-ink)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                        <i className="fa-solid fa-sliders" style={{ color: 'var(--trace-royal)' }}></i> Included Facilities
                       </h4>
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
                         {activeVenueModal.amenities.map((am, i) => (
-                          <span key={i} style={{ fontSize: '0.78rem', fontWeight: '700', color: '#1e293b', background: '#f1f5f9', padding: '5px 11px', borderRadius: '8px', border: '1px solid #cbd5e1', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                          <span key={i} style={{ fontSize: '0.78rem', fontWeight: '700', color: 'var(--trace-slate-900)', background: 'var(--trace-slate-100)', padding: '5px 11px', borderRadius: '8px', border: '1px solid var(--trace-slate-300)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                             <i className="fa-solid fa-check" style={{ color: '#10b981', fontSize: '0.75rem' }}></i> {am}
                           </span>
                         ))}
@@ -707,14 +707,14 @@ export default function VenueDetailBookingModal({
                         borderRadius: '10px',
                         fontWeight: 800,
                         fontSize: '0.92rem',
-                        background: 'linear-gradient(135deg, #5d4df6 0%, #4f46e5 100%)',
+                        background: 'linear-gradient(135deg, var(--trace-iris) 0%, var(--trace-iris) 100%)',
                         color: '#ffffff',
                         display: 'inline-flex',
                         alignItems: 'center',
                         justifyContent: 'center',
                         gap: '8px',
                         cursor: 'pointer',
-                        boxShadow: '0 4px 14px rgba(93, 77, 246, 0.35)',
+                        boxShadow: '0 4px 14px color-mix(in srgb, var(--trace-iris) 35%, transparent)',
                         border: 'none',
                       }}
                     >
@@ -743,45 +743,45 @@ export default function VenueDetailBookingModal({
               <div style={{ width: '64px', height: '64px', background: '#dcfce7', color: '#16a34a', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem', margin: '0 auto 1rem' }}>
                 <i className="fa-solid fa-circle-check"></i>
               </div>
-              <h2 style={{ fontSize: '1.6rem', fontWeight: '800', color: '#0f172a', margin: '0 0 0.3rem 0' }}>
+              <h2 style={{ fontSize: '1.6rem', fontWeight: '800', color: 'var(--trace-ink)', margin: '0 0 0.3rem 0' }}>
                 Space Inquiry Submitted!
               </h2>
-              <p style={{ fontSize: '0.9rem', color: '#64748b', margin: 0 }}>
+              <p style={{ fontSize: '0.9rem', color: 'var(--trace-slate-500)', margin: 0 }}>
                 Your space inquiry has been dispatched to <strong>connect@trace.lk</strong> and a confirmation copy was sent to your email.
               </p>
             </div>
 
-            <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: '0.85rem', borderBottom: '1px dashed #cbd5e1', marginBottom: '0.85rem' }}>
-                <span style={{ fontSize: '0.82rem', color: '#64748b', fontWeight: '700' }}>INQUIRY REFERENCE</span>
-                <span style={{ fontSize: '1rem', fontWeight: '800', color: '#5d4df6', background: '#eff6ff', padding: '0.2rem 0.6rem', borderRadius: '6px' }}>
+            <div style={{ background: 'var(--trace-slate-100)', border: '1px solid var(--trace-slate-200)', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: '0.85rem', borderBottom: '1px dashed var(--trace-slate-300)', marginBottom: '0.85rem' }}>
+                <span style={{ fontSize: '0.82rem', color: 'var(--trace-slate-500)', fontWeight: '700' }}>INQUIRY REFERENCE</span>
+                <span style={{ fontSize: '1rem', fontWeight: '800', color: 'var(--trace-iris)', background: 'var(--trace-royal-50)', padding: '0.2rem 0.6rem', borderRadius: '6px' }}>
                   {bookingConfirmation.bookingRef}
                 </span>
               </div>
 
               <div className="venue-receipt-grid">
                 <div>
-                  <span style={{ color: '#64748b', fontSize: '0.78rem', display: 'block', fontWeight: '600' }}>VENUE SPACE</span>
-                  <strong style={{ color: '#0f172a' }}>{bookingConfirmation.venueName}</strong>
+                  <span style={{ color: 'var(--trace-slate-500)', fontSize: '0.78rem', display: 'block', fontWeight: '600' }}>VENUE SPACE</span>
+                  <strong style={{ color: 'var(--trace-ink)' }}>{bookingConfirmation.venueName}</strong>
                 </div>
                 <div>
-                  <span style={{ color: '#64748b', fontSize: '0.78rem', display: 'block', fontWeight: '600' }}>LOCATION / BRANCH</span>
-                  <strong style={{ color: '#0f172a' }}>{bookingConfirmation.branch}</strong>
+                  <span style={{ color: 'var(--trace-slate-500)', fontSize: '0.78rem', display: 'block', fontWeight: '600' }}>LOCATION / BRANCH</span>
+                  <strong style={{ color: 'var(--trace-ink)' }}>{bookingConfirmation.branch}</strong>
                 </div>
                 <div>
-                  <span style={{ color: '#64748b', fontSize: '0.78rem', display: 'block', fontWeight: '600' }}>EVENT TITLE</span>
-                  <strong style={{ color: '#0f172a' }}>{bookingConfirmation.eventTitle}</strong>
+                  <span style={{ color: 'var(--trace-slate-500)', fontSize: '0.78rem', display: 'block', fontWeight: '600' }}>EVENT TITLE</span>
+                  <strong style={{ color: 'var(--trace-ink)' }}>{bookingConfirmation.eventTitle}</strong>
                 </div>
                 <div>
-                  <span style={{ color: '#64748b', fontSize: '0.78rem', display: 'block', fontWeight: '600' }}>TARGET DATE & DURATION</span>
-                  <strong style={{ color: '#0f172a' }}>{bookingConfirmation.eventDate} ({bookingConfirmation.durationHours || 4} Hours)</strong>
+                  <span style={{ color: 'var(--trace-slate-500)', fontSize: '0.78rem', display: 'block', fontWeight: '600' }}>TARGET DATE & DURATION</span>
+                  <strong style={{ color: 'var(--trace-ink)' }}>{bookingConfirmation.eventDate} ({bookingConfirmation.durationHours || 4} Hours)</strong>
                 </div>
                 <div>
-                  <span style={{ color: '#64748b', fontSize: '0.78rem', display: 'block', fontWeight: '600' }}>APPLICANT</span>
-                  <strong style={{ color: '#0f172a' }}>{bookingConfirmation.name}</strong>
+                  <span style={{ color: 'var(--trace-slate-500)', fontSize: '0.78rem', display: 'block', fontWeight: '600' }}>APPLICANT</span>
+                  <strong style={{ color: 'var(--trace-ink)' }}>{bookingConfirmation.name}</strong>
                 </div>
                 <div>
-                  <span style={{ color: '#64748b', fontSize: '0.78rem', display: 'block', fontWeight: '600' }}>STATUS</span>
+                  <span style={{ color: 'var(--trace-slate-500)', fontSize: '0.78rem', display: 'block', fontWeight: '600' }}>STATUS</span>
                   <span style={{ color: '#d97706', fontWeight: '700', background: '#fef3c7', padding: '0.15rem 0.5rem', borderRadius: '4px', fontSize: '0.78rem', display: 'inline-block' }}>
                     ● {bookingConfirmation.status || 'Pending Review'}
                   </span>

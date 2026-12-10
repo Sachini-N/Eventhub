@@ -1,3 +1,9 @@
+import acceleratorIcon from '../../../../../TRACE_Complete_Branding/assets/pillars/pillar-accelerator.png';
+import connectorIcon from '../../../../../TRACE_Complete_Branding/assets/pillars/pillar-connector.png';
+import designIcon from '../../../../../TRACE_Complete_Branding/assets/pillars/pillar-design.png';
+import educationIcon from '../../../../../TRACE_Complete_Branding/assets/pillars/pillar-education.png';
+import industryIcon from '../../../../../TRACE_Complete_Branding/assets/pillars/pillar-industry.png';
+
 export const NAV_LINKS = [
   { label: 'Home', href: 'https://tracesrilanka.lk/home', active: false },
   { label: 'About', href: '#about', active: true },
@@ -33,8 +39,10 @@ export const STORY_DATA = {
     'TRACE is more than a place; it is the nucleus of a transformative movement that nurtures talent, drives collaboration, and cultivates an enduring legacy of technological advancement and inclusive economic growth. Through unwavering dedication, we aspire to empower Sri Lanka to become a global beacon of innovation and creativity.',
 };
 
+const publicPolicyImage = '/about-us/public-policy-lobbying.jpeg';
+
 export const PILLARS_DATA = {
-  title: 'Five Pillars of Innovation',
+  title: 'Six Pillars of Innovation',
   subtitle: 'Connecting talent, research, industry, and community',
   items: [
     {
@@ -42,55 +50,66 @@ export const PILLARS_DATA = {
       title: 'Accelerators & Incubators',
       description:
         'TRACE drives entrepreneurship across Sri Lanka through powerful accelerator and incubator programs—including the National Startup Accelerator, Good Life X, AGcelerator, and the BREAD Center—empowering startups with expert mentorship, R&D grants, and global exposure.',
-      accent: 'sky',
+      icon: acceleratorIcon,
       featured: false,
       showLearnMore: true,
       visualType: 'accelerators',
-      image: '/about-us/accelerators-incubators.png',
+      image: '/about-us/accelerators-incubators.jpeg',
     },
     {
       id: 'education-talent',
       title: 'Education & Talent Management',
       description:
         "Bridging Sri Lanka's tech skills gap through cutting-edge training programs, practical workshops, certification courses, and STEAM curriculum support in local schools to build globally competitive talent.",
-      accent: 'emerald',
+      icon: educationIcon,
       featured: false,
       showLearnMore: true,
       visualType: 'education',
-      image: '/about-us/education-talent-management.png',
+      image: '/about-us/education-talent-management.jpeg',
     },
     {
       id: 'industry-transformation',
       title: 'Industry & Business Transformation',
       description:
         "Fueling Sri Lanka's technological transformation through strategic industry collaborations, applied R&D initiatives, and investments that help businesses scale and innovate.",
-      accent: 'indigo',
+      icon: industryIcon,
       featured: false,
       showLearnMore: true,
       visualType: 'industry',
-      image: '/about-us/industry-business-transformation.png',
+      image: '/about-us/industry-business-transformation.jpeg',
     },
     {
       id: 'design-creativity',
       title: 'Design & Creativity Center',
       description:
         'Fostering design-led innovation and creative problem-solving through Science, Technology, Engineering, Arts, and Mathematics (STEAM) labs and collaborative spaces.',
-      accent: 'sky-soft',
+      icon: designIcon,
       featured: false,
       showLearnMore: false,
       visualType: 'design',
-      image: '/about-us/design-creativity-center.png',
+      image: '/about-us/design-creativity-center.jpeg',
     },
     {
       id: 'community-hub',
       title: 'Community Hub',
       description:
         "Opening doors and creating connections that matter—linking startups, industry leaders, partners, and TRACE ambassadors to build powerful synergies across Sri Lanka's growing tech ecosystem.",
-      accent: 'sky',
+      icon: connectorIcon,
       featured: false,
       showLearnMore: false,
       visualType: 'community',
-      image: '/about-us/community-hub.png',
+      image: '/about-us/community-hub.jpeg',
+    },
+    {
+      id: 'public-policy-lobbying',
+      title: 'Public Policy Lobbying',
+      description:
+        'Serves as the collective advocacy voice for Sri Lanka’s tech and innovation ecosystem, bridging the gap between industry leaders, startups, and government policymakers. This pillar actively shapes legislation, promotes progressive trade and tax policies, and eliminates regulatory barriers to create an enabling environment for tech export growth, foreign direct investment, and national digital infrastructure development.',
+      icon: publicPolicyImage,
+      featured: false,
+      showLearnMore: false,
+      visualType: 'public-policy',
+      image: publicPolicyImage,
     },
   ],
 };
@@ -330,7 +349,7 @@ export const GOVERNANCE_GROUPS = [
   },
   {
     id: 'operations-team',
-    title: 'Coparate office Staff (9)',
+    title: 'Coparate office Staff (10)',
     members: [
       {
         name: 'Heminda Jayaweera',
@@ -343,59 +362,66 @@ export const GOVERNANCE_GROUPS = [
       {
         name: 'Manodya Nabadawewa',
         role: 'Head of Special Projects Executive Assistant to Executive Director',
-        image: '/about-us/team/manodya-nabadawewa.jpg',
+        image: '/about-us/team/manodya-nabadawewa.jpeg',
         initials: 'MN',
         hasLinkedIn: true,
       },
       {
         name: 'Eresh Chathuranga',
         role: 'Senior Manager - Operation',
-        image: '/about-us/team/eresh-chathuranga.jpg',
+        image: '/about-us/team/eresh-chathuranga.jpeg',
         initials: 'EC',
         hasLinkedIn: true,
       },
       {
         name: 'Thihara Mallikaratchy',
         role: 'Associate Manager',
-        image: '/about-us/team/thihara-mallikaratchy.jpg',
+        image: '/about-us/team/thihara-mallikaratchy.jpeg',
         initials: 'TM',
         hasLinkedIn: true,
       },
       {
         name: 'Neranjana Rashmi',
         role: 'Executive - Project Management',
-        image: '/about-us/team/neranjana-rashmi.png',
+        image: '/about-us/team/neranjana-rashmi.jpeg',
         initials: 'NR',
         hasLinkedIn: true,
         linkedinUrl: 'https://www.linkedin.com/in/neranjana-rashmi',
       },
       {
-        name: 'Isuruka Perera',
-        role: 'Finance Executive',
-        image: '/about-us/team/isuruka-perera.webp',
-        initials: 'IP',
+        name: 'Noora Navavi',
+        role: 'Executive Innovation Manager',
+        image: '/about-us/team/noora-navavi.jpeg',
+        initials: 'NN',
+        hasLinkedIn: false,
+      },
+      {
+        name: 'Tharusha Randima',
+        role: '',
+        image: '/about-us/team/tharusha-randima.jpeg',
+        initials: 'TR',
         hasLinkedIn: false,
       },
       {
         name: 'Sheron Deeshan',
         role: 'Project Coordinator',
-        image: '/about-us/team/sheron-deeshan.jpg',
+        image: '/about-us/team/sheron-deeshan.jpeg',
         initials: 'SD',
         hasLinkedIn: true,
       },
       {
         name: 'Asal Handapangoda',
         role: 'Project Coordinator',
-        image: '/about-us/team/asal-handapangoda.png',
+        image: '/about-us/team/asal-handapangoda.jpeg',
         initials: 'AH',
         hasLinkedIn: true,
         linkedinUrl: 'https://www.linkedin.com/in/asal-handapangoda/',
       },
       {
-        name: 'Noora Navavi',
-        role: 'Executive Innovation Manager',
-        image: '/about-us/team/noora-navavi.jpg',
-        initials: 'NN',
+        name: 'Isuruka Perera',
+        role: 'Finance Executive',
+        image: '/about-us/team/isuruka-perera.webp',
+        initials: 'IP',
         hasLinkedIn: false,
       },
     ],
@@ -405,38 +431,38 @@ export const GOVERNANCE_GROUPS = [
     title: 'Interns (5)',
     members: [
       {
-        name: 'Gamitha Chiranga',
+        name: 'Gamitha Rathnayaka',
         role: '',
         image: '/about-us/team/gamitha-chiranga.jpg',
-        initials: 'GC',
-        hasLinkedIn: false,
-      },
-      {
-        name: 'Achini Inushika',
-        role: '',
-        image: '/about-us/team/achini-inushika.png',
-        initials: 'AI',
-        hasLinkedIn: false,
-      },
-      {
-        name: 'Dinusha Lakmali',
-        role: '',
-        image: '/about-us/team/dinusha-lakmali.png',
-        initials: 'DL',
+        initials: 'GR',
         hasLinkedIn: false,
       },
       {
         name: 'Sachini Nisansala',
         role: '',
-        image: '/about-us/team/sachini-nisansala.jpg',
+        image: '/about-us/team/sachini-nisansala.jpeg',
         initials: 'SN',
         hasLinkedIn: false,
       },
       {
         name: 'Induwara Rathnayake',
         role: '',
-        image: '/about-us/team/induwara-rathnayake.jpg',
+        image: '/about-us/team/induwara-rathnayake.jpeg',
         initials: 'IR',
+        hasLinkedIn: false,
+      },
+      {
+        name: 'Achini Inushika',
+        role: '',
+        image: '/about-us/team/achini-inushika.jpeg',
+        initials: 'AI',
+        hasLinkedIn: false,
+      },
+      {
+        name: 'Dinusha Lakmali',
+        role: '',
+        image: '/about-us/team/dinusha-lakmali.jpeg',
+        initials: 'DL',
         hasLinkedIn: false,
       },
     ],
@@ -446,7 +472,7 @@ export const GOVERNANCE_GROUPS = [
 export const FOOTER_ABOUT_LINKS = [
   { label: 'About TRACE', href: '#about' },
   { label: 'Our Purpose', href: '#story' },
-  { label: 'Five Pillars of Innovation', href: '#pillars' },
+  { label: PILLARS_DATA.title, href: '#pillars' },
   { label: 'Heritage Transformed', href: '#ecosystem' },
   { label: 'Our Core Team', href: '#governance' },
 ];

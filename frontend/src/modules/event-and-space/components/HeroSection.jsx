@@ -165,7 +165,7 @@ export default function HeroSection({ scrollToEvents, onNavigateSpaces }) {
           </video>
         )}
 
-        <div className="hero-video-overlay" style={{ zIndex: 2 }} />
+        <div className="trace-photo-shade" aria-hidden="true" />
 
         {/* Slideshow Arrow Navigation & Dot Indicators */}
         {isImageMode && heroImagesList.length > 1 && (

@@ -198,7 +198,7 @@ export default function PastEventsSection({
               <div className="active-category-banner">
                 <div className="active-cat-info">
                   <div className="active-cat-breadcrumb">
-                    <span onClick={() => handleSelectSeries('all')} style={{ cursor: 'pointer', color: '#0284c7' }}>
+                    <span onClick={() => handleSelectSeries('all')} style={{ cursor: 'pointer', color: 'var(--trace-royal)' }}>
                       <i className="fa-solid fa-shapes" style={{ marginRight: '5px' }}></i> Categories
                     </span>
                     <i className="fa-solid fa-chevron-right" style={{ fontSize: '0.65rem' }}></i>
@@ -328,8 +328,8 @@ export default function PastEventsSection({
                                 style={{
                                   fontSize: '0.72rem',
                                   fontWeight: '700',
-                                  background: '#e0e7ff',
-                                  color: '#3730a3',
+                                  background: 'var(--trace-iris-100)',
+                                  color: 'var(--trace-iris-900)',
                                   padding: '2px 8px',
                                   borderRadius: '12px',
                                 }}
@@ -353,7 +353,7 @@ export default function PastEventsSection({
                 </div>
               ) : (
                 <div className="empty-state">
-                  <i className={activeSeries.icon} style={{ fontSize: '2.5rem', color: '#94a3b8', marginBottom: '1rem' }}></i>
+                  <i className={activeSeries.icon} style={{ fontSize: '2.5rem', color: 'var(--trace-slate-500)', marginBottom: '1rem' }}></i>
                   <h3>No events found in {activeSeries.displayName || activeSeries.name}</h3>
                   <p>Try resetting search filters or check other categories.</p>
                   <button
@@ -384,7 +384,7 @@ export default function PastEventsSection({
                 <div className="past-series-header-row">
                   <div>
                     <h2 className="past-series-header-title">
-                      <i className="fa-solid fa-shapes" style={{ color: '#0284c7' }}></i>
+                      <i className="fa-solid fa-shapes" style={{ color: 'var(--trace-royal)' }}></i>
                       Browse by Category &amp; Series
                     </h2>
                     <p className="past-series-header-subtitle">
@@ -440,14 +440,14 @@ export default function PastEventsSection({
               </section>
 
               {/* Subtle footer toggle to view full archive if user ever needs it */}
-              <div style={{ textAlign: 'center', marginTop: '3.5rem', paddingTop: '2rem', borderTop: '1px dashed #e2e8f0' }}>
+              <div style={{ textAlign: 'center', marginTop: '3.5rem', paddingTop: '2rem', borderTop: '1px dashed var(--trace-slate-200)' }}>
                 <button
                   type="button"
                   onClick={() => setShowFullArchive(!showFullArchive)}
                   style={{
                     background: 'none',
                     border: 'none',
-                    color: '#64748b',
+                    color: 'var(--trace-slate-500)',
                     fontSize: '0.92rem',
                     fontWeight: '600',
                     cursor: 'pointer',
@@ -458,8 +458,8 @@ export default function PastEventsSection({
                     borderRadius: '8px',
                     transition: 'color 0.2s ease',
                   }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = '#0f172a')}
-                  onMouseLeave={(e) => (e.currentTarget.style.color = '#64748b')}
+                  onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--trace-ink)')}
+                  onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--trace-slate-500)')}
                 >
                   <i className={`fa-solid ${showFullArchive ? 'fa-chevron-up' : 'fa-list-ul'}`}></i>
                   {showFullArchive ? 'Hide Full Archive List' : 'Looking for all past events? View Full Archive List'}
@@ -549,8 +549,8 @@ export default function PastEventsSection({
 
         {/* Dynamic Grid Showing Past Events */}
         {homeDisplayEvents.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '2.5rem 1rem', background: '#ffffff', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
-            <p style={{ color: '#64748b', margin: 0 }}>No past events under this series yet.</p>
+          <div style={{ textAlign: 'center', padding: '2.5rem 1rem', background: '#ffffff', borderRadius: '12px', border: '1px solid var(--trace-slate-200)' }}>
+            <p style={{ color: 'var(--trace-slate-500)', margin: 0 }}>No past events under this series yet.</p>
           </div>
         ) : (
           <div className="events-grid-3col">

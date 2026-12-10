@@ -125,17 +125,17 @@ export default function AdminDashboard() {
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-[#0B192C]">Dashboard Overview</h2>
-          <p className="text-xs sm:text-sm text-[#44474c] mt-1">
+          <h2 className="text-2xl font-bold text-trace-ink">Dashboard Overview</h2>
+          <p className="text-xs sm:text-sm text-trace-copy mt-1">
             Real-time admissions, workshop capacities, and academy operations.
           </p>
         </div>
 
         <button
           onClick={handleExportCSV}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-[#cbd5e1] hover:bg-[#f8fafc] text-xs font-bold text-slate-700 shadow-xs transition-colors self-start sm:self-auto cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-trace-border hover:bg-trace-surface text-xs font-bold text-trace-copy shadow-xs transition-colors self-start sm:self-auto cursor-pointer"
         >
-          <Download className="w-3.5 h-3.5 text-[#006398]" />
+          <Download className="w-3.5 h-3.5 text-trace-royal" />
           <span>Export Data</span>
         </button>
       </div>
@@ -143,108 +143,108 @@ export default function AdminDashboard() {
       {/* 4 KPI Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Metric 1 */}
-        <div className="p-5 bg-white rounded-2xl border border-[#e2e8f0] shadow-sm hover:shadow-md transition-shadow">
+        <div className="p-5 bg-white rounded-2xl border border-trace-line shadow-sm hover:shadow-md transition-shadow">
           <div className="flex items-start justify-between">
-            <span className="text-xs text-[#75777d] font-bold uppercase tracking-wider">
+            <span className="text-xs text-trace-muted font-bold uppercase tracking-wider">
               Total Applicants
             </span>
-            <div className="w-8 h-8 rounded-lg bg-[#f2f3ff] flex items-center justify-center text-[#006398]">
+            <div className="w-8 h-8 rounded-lg bg-trace-iris-tint flex items-center justify-center text-trace-royal">
               <Users className="w-[18px] h-[18px]" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-extrabold text-[#0B192C]">
+            <span className="text-3xl font-extrabold text-trace-ink">
               {stats.totalParticipants || 384}
             </span>
-            <span className="text-xs text-[#75777d]">Candidates</span>
+            <span className="text-xs text-trace-muted">Candidates</span>
           </div>
           <div className="mt-2 flex items-center justify-between text-xs">
             <span className="text-emerald-600 font-semibold flex items-center gap-1">
               <TrendingUp className="w-3.5 h-3.5" /> +24% growth
             </span>
-            <span className="text-[#75777d] text-[11px]">Admissions Live</span>
+            <span className="text-trace-muted text-[11px]">Admissions Live</span>
           </div>
-          <div className="mt-3 w-full h-1.5 bg-[#eaedff] rounded-full overflow-hidden">
-            <div className="bg-[#006398] h-full rounded-full" style={{ width: '68%' }}></div>
+          <div className="mt-3 w-full h-1.5 bg-trace-iris-light rounded-full overflow-hidden">
+            <div className="bg-trace-iris h-full rounded-full" style={{ width: '68%' }}></div>
           </div>
         </div>
 
         {/* Metric 2 */}
-        <div className="p-5 bg-white rounded-2xl border border-[#e2e8f0] shadow-sm hover:shadow-md transition-shadow">
+        <div className="p-5 bg-white rounded-2xl border border-trace-line shadow-sm hover:shadow-md transition-shadow">
           <div className="flex items-start justify-between">
-            <span className="text-xs text-[#75777d] font-bold uppercase tracking-wider">
+            <span className="text-xs text-trace-muted font-bold uppercase tracking-wider">
               Program 01 &amp; 02 Cohorts
             </span>
-            <div className="w-8 h-8 rounded-lg bg-[#f2f3ff] flex items-center justify-center text-[#006398]">
+            <div className="w-8 h-8 rounded-lg bg-trace-iris-tint flex items-center justify-center text-trace-royal">
               <UserCheck className="w-[18px] h-[18px]" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-extrabold text-[#0B192C]">
+            <span className="text-3xl font-extrabold text-trace-ink">
               {(stats.prog1Registrations || 40) + (stats.prog2Registrations || 28)}
             </span>
-            <span className="text-xs text-[#75777d]">/ 75 Target Seats</span>
+            <span className="text-xs text-trace-muted">/ 75 Target Seats</span>
           </div>
-          <div className="mt-2 text-[11px] text-[#44474c] flex items-center justify-between pt-1">
-            <span>Prog 01: <strong className="text-[#0B192C]">{stats.prog1Registrations || 40}</strong></span>
-            <span>Prog 02: <strong className="text-[#0B192C]">{stats.prog2Registrations || 28}</strong></span>
+          <div className="mt-2 text-[11px] text-trace-copy flex items-center justify-between pt-1">
+            <span>Prog 01: <strong className="text-trace-ink">{stats.prog1Registrations || 40}</strong></span>
+            <span>Prog 02: <strong className="text-trace-ink">{stats.prog2Registrations || 28}</strong></span>
           </div>
-          <div className="mt-3 w-full h-1.5 bg-[#eaedff] rounded-full overflow-hidden">
-            <div className="bg-[#006398] h-full rounded-full" style={{ width: '90.6%' }}></div>
+          <div className="mt-3 w-full h-1.5 bg-trace-iris-light rounded-full overflow-hidden">
+            <div className="bg-trace-iris h-full rounded-full" style={{ width: '90.6%' }}></div>
           </div>
         </div>
 
         {/* Metric 3 */}
-        <div className="p-5 bg-white rounded-2xl border border-[#e2e8f0] shadow-sm hover:shadow-md transition-shadow">
+        <div className="p-5 bg-white rounded-2xl border border-trace-line shadow-sm hover:shadow-md transition-shadow">
           <div className="flex items-start justify-between">
-            <span className="text-xs text-[#75777d] font-bold uppercase tracking-wider">
+            <span className="text-xs text-trace-muted font-bold uppercase tracking-wider">
               Workshops &amp; Maker Labs
             </span>
-            <div className="w-8 h-8 rounded-lg bg-[#f2f3ff] flex items-center justify-center text-[#006398]">
+            <div className="w-8 h-8 rounded-lg bg-trace-iris-tint flex items-center justify-center text-trace-royal">
               <FlaskConical className="w-[18px] h-[18px]" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-extrabold text-[#0B192C]">
+            <span className="text-3xl font-extrabold text-trace-ink">
               {stats.totalWorkshops || 18}
             </span>
-            <span className="text-xs text-[#75777d]">Sessions</span>
+            <span className="text-xs text-trace-muted">Sessions</span>
           </div>
           <div className="mt-2 flex items-center justify-between text-xs">
-            <span className="text-[#006398] font-semibold">
+            <span className="text-trace-royal font-semibold">
               {stats.upcomingWorkshops || 4} upcoming sessions
             </span>
-            <span className="text-[#75777d] text-[11px]">98.4% Attendance</span>
+            <span className="text-trace-muted text-[11px]">98.4% Attendance</span>
           </div>
-          <div className="mt-3 w-full h-1.5 bg-[#eaedff] rounded-full overflow-hidden">
-            <div className="bg-[#006398] h-full rounded-full" style={{ width: '85%' }}></div>
+          <div className="mt-3 w-full h-1.5 bg-trace-iris-light rounded-full overflow-hidden">
+            <div className="bg-trace-iris h-full rounded-full" style={{ width: '85%' }}></div>
           </div>
         </div>
 
         {/* Metric 4 */}
-        <div className="p-5 bg-white rounded-2xl border border-[#e2e8f0] shadow-sm hover:shadow-md transition-shadow">
+        <div className="p-5 bg-white rounded-2xl border border-trace-line shadow-sm hover:shadow-md transition-shadow">
           <div className="flex items-start justify-between">
-            <span className="text-xs text-[#75777d] font-bold uppercase tracking-wider">
+            <span className="text-xs text-trace-muted font-bold uppercase tracking-wider">
               Inquiries &amp; Visit Requests
             </span>
-            <div className="w-8 h-8 rounded-lg bg-[#f2f3ff] flex items-center justify-center text-[#006398]">
+            <div className="w-8 h-8 rounded-lg bg-trace-iris-tint flex items-center justify-center text-trace-royal">
               <Mail className="w-[18px] h-[18px]" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-extrabold text-[#0B192C]">
+            <span className="text-3xl font-extrabold text-trace-ink">
               {(stats.pendingVisitRequests || 14) + (stats.unreadInquiries || 48)}
             </span>
-            <span className="text-xs text-[#75777d]">Submissions</span>
+            <span className="text-xs text-trace-muted">Submissions</span>
           </div>
           <div className="mt-2 flex items-center justify-between text-xs">
             <span className="text-amber-700 font-bold bg-amber-50 px-2 py-0.5 rounded text-[11px]">
               {stats.pendingVisitRequests || 3} Pending Visits
             </span>
-            <span className="text-[#75777d] text-[11px]">94% SLA &lt;24h</span>
+            <span className="text-trace-muted text-[11px]">94% SLA &lt;24h</span>
           </div>
-          <div className="mt-3 w-full h-1.5 bg-[#eaedff] rounded-full overflow-hidden">
-            <div className="bg-[#006398] h-full rounded-full" style={{ width: '94%' }}></div>
+          <div className="mt-3 w-full h-1.5 bg-trace-iris-light rounded-full overflow-hidden">
+            <div className="bg-trace-iris h-full rounded-full" style={{ width: '94%' }}></div>
           </div>
         </div>
       </div>
@@ -254,22 +254,22 @@ export default function AdminDashboard() {
         {/* Left Column (8 cols): Cohorts Table & Admissions Queue */}
         <div className="lg:col-span-8 space-y-8">
           {/* Active Cohorts */}
-          <div className="bg-white rounded-2xl border border-[#e2e8f0] p-6 shadow-sm">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#e2e8f0] gap-2">
+          <div className="bg-white rounded-2xl border border-trace-line p-6 shadow-sm">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-trace-line gap-2">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#006398]"></span>
-                  <h3 className="text-lg font-bold text-[#0B192C]">
+                  <span className="w-2.5 h-2.5 rounded-full bg-trace-iris"></span>
+                  <h3 className="text-lg font-bold text-trace-ink">
                     Active Academic &amp; Incubation Cohorts
                   </h3>
                 </div>
-                <p className="text-xs text-[#44474c] mt-0.5">
+                <p className="text-xs text-trace-copy mt-0.5">
                   Current running curricula with syllabus tracking and student capacity metrics
                 </p>
               </div>
               <Link
                 to="/admin/programs"
-                className="text-xs font-bold text-[#006398] hover:underline"
+                className="text-xs font-bold text-trace-royal hover:underline"
               >
                 Manage Programs
               </Link>
@@ -278,7 +278,7 @@ export default function AdminDashboard() {
             <div className="overflow-x-auto mt-4">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="bg-[#f2f3ff] text-[#44474c] font-bold uppercase tracking-wider">
+                  <tr className="bg-trace-iris-tint text-trace-copy font-bold uppercase tracking-wider">
                     <th className="py-3 px-3 rounded-l-lg">Program Details</th>
                     <th className="py-3 px-3">Cohort</th>
                     <th className="py-3 px-3">Duration</th>
@@ -287,17 +287,17 @@ export default function AdminDashboard() {
                     <th className="py-3 px-3 rounded-r-lg text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#f2f3ff] text-[#131b2e]">
-                  <tr className="hover:bg-[#faf8ff]">
+                <tbody className="divide-y divide-trace-iris-tint text-trace-ink">
+                  <tr className="hover:bg-trace-iris-tint">
                     <td className="py-3 px-3 font-bold">
                       <div>Innovation &amp; Design Thinking Masterclass</div>
-                      <span className="text-[11px] text-[#75777d] font-normal">
+                      <span className="text-[11px] text-trace-muted font-normal">
                         Lead: TRACE Studio Mentors
                       </span>
                     </td>
                     <td className="py-3 px-3 font-semibold">Cohort 12</td>
-                    <td className="py-3 px-3 text-[#44474c]">1 Month</td>
-                    <td className="py-3 px-3 font-bold text-[#006398]">40/45 Seats</td>
+                    <td className="py-3 px-3 text-trace-copy">1 Month</td>
+                    <td className="py-3 px-3 font-bold text-trace-royal">40/45 Seats</td>
                     <td className="py-3 px-3">
                       <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold text-[11px]">
                         In Progress
@@ -306,32 +306,32 @@ export default function AdminDashboard() {
                     <td className="py-3 px-3 text-right">
                       <Link
                         to="/admin/programs"
-                        className="px-2.5 py-1 rounded bg-[#eaedff] text-[#006398] hover:bg-[#dae2fd] font-semibold"
+                        className="px-2.5 py-1 rounded bg-trace-iris-light text-trace-royal hover:bg-trace-iris-light font-semibold"
                       >
                         Manage
                       </Link>
                     </td>
                   </tr>
 
-                  <tr className="hover:bg-[#faf8ff]">
+                  <tr className="hover:bg-trace-iris-tint">
                     <td className="py-3 px-3 font-bold">
                       <div>Pre-Incubation Program on Startup Innovation</div>
-                      <span className="text-[11px] text-[#75777d] font-normal">
+                      <span className="text-[11px] text-trace-muted font-normal">
                         Seed Stage Pipeline • National Cohort
                       </span>
                     </td>
                     <td className="py-3 px-3 font-semibold">Cohort 08</td>
-                    <td className="py-3 px-3 text-[#44474c]">3 Months</td>
-                    <td className="py-3 px-3 font-bold text-[#006398]">28/30 Seats</td>
+                    <td className="py-3 px-3 text-trace-copy">3 Months</td>
+                    <td className="py-3 px-3 font-bold text-trace-royal">28/30 Seats</td>
                     <td className="py-3 px-3">
-                      <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-semibold text-[11px]">
+                      <span className="px-2 py-0.5 rounded-full bg-trace-iris-light text-trace-royal font-semibold text-[11px]">
                         Active (M2)
                       </span>
                     </td>
                     <td className="py-3 px-3 text-right">
                       <Link
                         to="/admin/programs"
-                        className="px-2.5 py-1 rounded bg-[#eaedff] text-[#006398] hover:bg-[#dae2fd] font-semibold"
+                        className="px-2.5 py-1 rounded bg-trace-iris-light text-trace-royal hover:bg-trace-iris-light font-semibold"
                       >
                         Manage
                       </Link>
@@ -343,17 +343,17 @@ export default function AdminDashboard() {
           </div>
 
           {/* Admissions Queue */}
-          <div className="bg-white rounded-2xl border border-[#e2e8f0] p-6 shadow-sm">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#e2e8f0] gap-2">
+          <div className="bg-white rounded-2xl border border-trace-line p-6 shadow-sm">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-trace-line gap-2">
               <div>
-                <h3 className="text-lg font-bold text-[#0B192C]">Admissions &amp; Expressions Queue</h3>
-                <p className="text-xs text-[#44474c]">
+                <h3 className="text-lg font-bold text-trace-ink">Admissions &amp; Expressions Queue</h3>
+                <p className="text-xs text-trace-copy">
                   Review candidate applications for program registration and workshop access
                 </p>
               </div>
               <Link
                 to="/admin/registrations"
-                className="text-xs font-bold text-[#006398] hover:underline"
+                className="text-xs font-bold text-trace-royal hover:underline"
               >
                 View All Registrations
               </Link>
@@ -362,7 +362,7 @@ export default function AdminDashboard() {
             <div className="overflow-x-auto mt-4">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="bg-[#f2f3ff] text-[#44474c] font-bold uppercase tracking-wider">
+                  <tr className="bg-trace-iris-tint text-trace-copy font-bold uppercase tracking-wider">
                     <th className="py-3 px-3 rounded-l-lg">Candidate</th>
                     <th className="py-3 px-3">Program Track</th>
                     <th className="py-3 px-3">Reference</th>
@@ -370,17 +370,17 @@ export default function AdminDashboard() {
                     <th className="py-3 px-3 rounded-r-lg text-right">Review Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#f2f3ff]">
+                <tbody className="divide-y divide-trace-iris-tint">
                   {statsData.recentRegistrations?.map((cand, idx) => (
-                    <tr key={cand._id || idx} className="hover:bg-[#faf8ff]">
-                      <td className="py-3 px-3 font-bold text-[#0B192C]">
+                    <tr key={cand._id || idx} className="hover:bg-trace-iris-tint">
+                      <td className="py-3 px-3 font-bold text-trace-ink">
                         <div>{cand.fullName}</div>
-                        <span className="text-[11px] text-[#75777d] font-normal">{cand.email}</span>
+                        <span className="text-[11px] text-trace-muted font-normal">{cand.email}</span>
                       </td>
-                      <td className="py-3 px-3 font-medium text-[#131b2e]">
+                      <td className="py-3 px-3 font-medium text-trace-ink">
                         {cand.programTitle}
                       </td>
-                      <td className="py-3 px-3 font-mono text-[11px] text-[#75777d]">
+                      <td className="py-3 px-3 font-mono text-[11px] text-trace-muted">
                         {cand.referenceNumber}
                       </td>
                       <td className="py-3 px-3">
@@ -404,7 +404,7 @@ export default function AdminDashboard() {
                               cand._id
                             )
                           }
-                          className="p-1.5 rounded-lg text-[#006398] hover:bg-[#eaedff] transition-colors"
+                          className="p-1.5 rounded-lg text-trace-royal hover:bg-trace-iris-light transition-colors"
                           title="Evaluate Candidate"
                         >
                           <Eye className="w-4 h-4" />
@@ -421,13 +421,13 @@ export default function AdminDashboard() {
         {/* Right Column (4 cols): Workshops Agenda & Fast Actions */}
         <div className="lg:col-span-4 space-y-8">
           {/* Upcoming Workshop Agenda */}
-          <div className="bg-white rounded-2xl border border-[#e2e8f0] p-6 shadow-sm">
-            <div className="flex items-center justify-between pb-3 border-b border-[#e2e8f0] mb-4">
+          <div className="bg-white rounded-2xl border border-trace-line p-6 shadow-sm">
+            <div className="flex items-center justify-between pb-3 border-b border-trace-line mb-4">
               <div className="flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-[#006398]" />
-                <h3 className="text-base font-bold text-[#0B192C]">Campus Workshop Agenda</h3>
+                <Calendar className="w-4 h-4 text-trace-royal" />
+                <h3 className="text-base font-bold text-trace-ink">Campus Workshop Agenda</h3>
               </div>
-              <span className="text-[10px] font-bold uppercase tracking-wider bg-[#eaedff] text-[#006398] px-2 py-0.5 rounded">
+              <span className="text-[10px] font-bold uppercase tracking-wider bg-trace-iris-light text-trace-royal px-2 py-0.5 rounded">
                 Bay 05
               </span>
             </div>
@@ -437,21 +437,21 @@ export default function AdminDashboard() {
                 statsData.upcomingWorkshopList.map((w, idx) => (
                   <div
                     key={w._id || idx}
-                    className="p-3 rounded-xl bg-[#faf8ff] border border-[#e2e8f0] space-y-1.5"
+                    className="p-3 rounded-xl bg-trace-iris-tint border border-trace-line space-y-1.5"
                   >
                     <div className="flex items-center justify-between text-[11px]">
-                      <span className="font-bold text-[#006398]">{w.date}</span>
-                      <span className="text-[#75777d]">{w.startTime}</span>
+                      <span className="font-bold text-trace-royal">{w.date}</span>
+                      <span className="text-trace-muted">{w.startTime}</span>
                     </div>
-                    <h4 className="text-xs font-bold text-[#0B192C] leading-snug">{w.title}</h4>
-                    <div className="flex items-center justify-between text-[11px] text-[#75777d] pt-1">
+                    <h4 className="text-xs font-bold text-trace-ink leading-snug">{w.title}</h4>
+                    <div className="flex items-center justify-between text-[11px] text-trace-muted pt-1">
                       <span>{w.speakerName}</span>
                       <span className="font-semibold text-emerald-700">{w.status}</span>
                     </div>
                   </div>
                 ))
               ) : (
-                <div className="p-4 rounded-xl bg-[#faf8ff] border border-dashed border-[#cbd5e1] text-center text-xs text-slate-500">
+                <div className="p-4 rounded-xl bg-trace-iris-tint border border-dashed border-trace-border text-center text-xs text-trace-muted">
                   No upcoming workshops scheduled in database.
                 </div>
               )}
@@ -459,7 +459,7 @@ export default function AdminDashboard() {
 
             <Link
               to="/admin/workshops"
-              className="mt-4 w-full py-2.5 rounded-lg bg-[#f2f3ff] hover:bg-[#eaedff] text-[#006398] text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors"
+              className="mt-4 w-full py-2.5 rounded-lg bg-trace-iris-tint hover:bg-trace-iris-light text-trace-royal text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors"
             >
               <span>+ Schedule Workshop Session</span>
             </Link>
@@ -471,18 +471,18 @@ export default function AdminDashboard() {
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
           <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 sm:p-7 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#e2e8f0] pb-3">
+            <div className="flex items-center justify-between border-b border-trace-line pb-3">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-[#eaedff] text-[#006398] flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg bg-trace-iris-light text-trace-royal flex items-center justify-center">
                   <BadgeCheck className="w-[18px] h-[18px]" />
                 </div>
-                <h3 className="text-base font-bold text-[#0B192C]">
+                <h3 className="text-base font-bold text-trace-ink">
                   Candidate Dossier Evaluation
                 </h3>
               </div>
               <button
                 onClick={() => setModalOpen(false)}
-                className="p-1 rounded-lg text-[#75777d] hover:bg-[#f2f3ff]"
+                className="p-1 rounded-lg text-trace-muted hover:bg-trace-iris-tint"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -495,23 +495,23 @@ export default function AdminDashboard() {
               </div>
             )}
 
-            <div className="p-3.5 bg-[#f2f3ff] rounded-xl space-y-1.5 text-xs text-[#131b2e]">
+            <div className="p-3.5 bg-trace-iris-tint rounded-xl space-y-1.5 text-xs text-trace-ink">
               <div className="flex justify-between">
-                <span className="text-[#75777d]">Candidate:</span>
+                <span className="text-trace-muted">Candidate:</span>
                 <span className="font-bold">{selectedCandidate.name}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#75777d]">Target Track:</span>
-                <span className="font-bold text-[#006398]">{selectedCandidate.track}</span>
+                <span className="text-trace-muted">Target Track:</span>
+                <span className="font-bold text-trace-royal">{selectedCandidate.track}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#75777d]">Background:</span>
+                <span className="text-trace-muted">Background:</span>
                 <span className="font-medium">{selectedCandidate.affiliation}</span>
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#131b2e] mb-1.5">
+              <label className="block text-xs font-bold text-trace-ink mb-1.5">
                 Evaluation Notes / Screening Decision:
               </label>
               <textarea
@@ -519,20 +519,20 @@ export default function AdminDashboard() {
                 value={evalNotes}
                 onChange={(e) => setEvalNotes(e.target.value)}
                 placeholder="Enter feedback for admissions committee or rationale for approval..."
-                className="w-full p-2.5 rounded-lg border border-[#cbd5e1] text-xs outline-none focus:border-[#006398]"
+                className="w-full p-2.5 rounded-lg border border-trace-border text-xs outline-none focus:border-trace-royal"
               ></textarea>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#e2e8f0]">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-trace-line">
               <button
                 onClick={() => setModalOpen(false)}
-                className="px-4 py-2 rounded-lg bg-[#f1f5f9] hover:bg-[#e2e8f0] text-xs font-bold text-[#131b2e]"
+                className="px-4 py-2 rounded-lg bg-trace-surface hover:bg-trace-line text-xs font-bold text-trace-ink"
               >
                 Postpone
               </button>
               <button
                 onClick={handleApproveCandidate}
-                className="px-4 py-2 rounded-lg bg-[#006398] hover:bg-[#0284c7] text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm"
+                className="px-4 py-2 rounded-lg bg-trace-iris hover:bg-trace-iris-hover text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 <span>Endorse &amp; Shortlist</span>

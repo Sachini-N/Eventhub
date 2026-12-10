@@ -14,14 +14,14 @@ export function ModalShell({ open, onClose, title, children }) {
       aria-label={title}
     >
       <div
-        className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 relative"
+        className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-trace-line relative"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Close modal"
-          className="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+          className="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-trace-copy hover:bg-trace-surface transition-colors"
         >
           <X className="w-4 h-4" />
         </button>
@@ -42,12 +42,12 @@ export function MemberModal({ member, onClose }) {
             initials={member.initials}
             size="lg"
           />
-          <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#0284C7]">
+          <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-trace-iris-hover">
             {member.groupTitle}
           </p>
-          <h3 className="text-xl font-bold text-[#0F1E36]">{member.name}</h3>
-          <p className="text-sm text-slate-600">{member.role}</p>
-          <p className="text-xs text-slate-500 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-100">
+          <h3 className="text-xl font-bold text-trace-ink">{member.name}</h3>
+          <p className="text-sm text-trace-copy">{member.role}</p>
+          <p className="text-xs text-trace-muted leading-relaxed bg-trace-surface p-4 rounded-xl border border-trace-line">
             Serving on TRACE Expert City’s leadership and stewardship network to advance
             Sri Lanka’s technology exports, research ecosystems, and startup growth.
           </p>

@@ -10,7 +10,7 @@ export function App() {
   return (
     <BrowserRouter>
       <div className="projects-app">
-        <TraceNavbar activeKey="projects" contactHref="#contact" />
+        <TraceNavbar activeKey="projects" />
         <div className="page-shell">
 
           <Routes>

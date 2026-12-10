@@ -2,34 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Scoped Preflight for Community & Innovation Academy modules only.
-   Uses :where(.tw-module) so specificity is only (0,0,1) — always beaten by Tailwind
-   utility classes (0,1,0) like bg-[#0070F3] or bg-white/[0.08], while keeping
-   Event & Space custom CSS 100% untouched. */
-html,
-body,
-.tw-module,
-.tw-module * {
-  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-}
-
-.tw-module h1,
-.tw-module h2,
-.tw-module h3,
-.tw-module h4,
-.tw-module h5,
-.tw-module h6,
-.tw-module .font-display,
-.tw-module .font-heading {
-  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-}
-
-html,
-body {
-  margin: 0;
-  padding: 0;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* Layout resets stay scoped to modules that use Tailwind. */
+.tw-module {
+  font-family: var(--font-body);
 }
 
 :where(.tw-module),
@@ -39,8 +14,7 @@ body {
   box-sizing: border-box;
   border-width: 0;
   border-style: solid;
-  border-color: #e5e7eb;
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  border-color: var(--trace-slate-200);
 }
 
 :where(.tw-module) button,
@@ -61,6 +35,31 @@ body {
   background-color: transparent;
   background-image: none;
   cursor: pointer;
+}
+
+.tw-module :where(h1, h2, h3, h4, h5, h6, button, .font-heading, .font-display, nav a) {
+  font-family: var(--font-display);
+}
+
+.tw-module h1 {
+  font-weight: 700;
+}
+
+.tw-module :is(h2, h3) {
+  font-weight: 600;
+}
+
+.tw-module :is(h4, h5, h6) {
+  font-weight: 700;
+}
+
+.tw-module button {
+  font-weight: 600;
+}
+
+:where(.tw-module) :is(a, button, input, select, textarea, [role="button"]):focus-visible {
+  outline: 2px solid var(--trace-iris);
+  outline-offset: 3px;
 }
 
 :where(.tw-module a),
@@ -120,7 +119,7 @@ body {
 }
 
 .glass-panel-dark {
-  background: rgba(14, 28, 47, 0.9);
+  background: color-mix(in srgb, var(--trace-ink) 90%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -162,4 +161,50 @@ body {
 
 .animate-scaleUp {
   animation: scaleUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.community-app {
+  --community-sector-accent: var(--trace-mango);
+  --community-sector-color: var(--trace-mango-900);
+  --community-sector-surface: var(--trace-mango-100);
+}
+
+.community-app :is(#corporate, [data-sector="corporate"]) {
+  --community-sector-accent: var(--trace-violet);
+  --community-sector-color: var(--trace-violet-900);
+  --community-sector-surface: var(--trace-violet-100);
+}
+
+.community-app :is(#startups, [data-sector="startups"]) {
+  --community-sector-accent: var(--trace-iris);
+  --community-sector-color: var(--trace-iris-900);
+  --community-sector-surface: var(--trace-iris-100);
+}
+
+.community-app :is(#university, [data-sector="university"]) {
+  --community-sector-accent: var(--trace-royal);
+  --community-sector-color: var(--trace-royal-900);
+  --community-sector-surface: var(--trace-royal-100);
+}
+
+.community-app .community-sector-chip {
+  background-color: var(--community-sector-surface);
+  color: var(--community-sector-color);
+}
+
+.community-app .community-organization-card {
+  border-top: 4px solid var(--community-sector-accent);
+}
+
+.community-app .community-hero {
+  background: linear-gradient(rgb(0 0 0 / 55%), rgb(0 0 0 / 65%)),
+    #1b1b1b url('/community/community-hero.jpg') center 65% / cover no-repeat;
+}
+
+.community-app .community-hero :is(h1, p) {
+  text-shadow: 0 1px 3px rgb(0 0 0 / 85%), 0 2px 12px rgb(0 0 0 / 80%);
+}
+
+.community-app .community-hero :is(a, button):focus-visible {
+  outline-color: var(--trace-aanamalu);
 }

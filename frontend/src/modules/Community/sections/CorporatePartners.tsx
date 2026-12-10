@@ -15,29 +15,29 @@ export const CorporatePartners: React.FC<CorporatePartnersProps> = ({
   highlightedSlug,
 }) => {
   return (
-    <section id="corporate" className="scroll-mt-32 py-12 sm:py-16 bg-white border-b border-[#E5E7EB]">
+    <section id="corporate" className="scroll-mt-32 py-12 sm:py-16 bg-white border-b border-trace-line">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading & Description */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 pb-4 border-b border-slate-100">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 pb-4 border-b border-trace-line">
           <div>
             <div className="flex items-center gap-2 mb-1.5">
-              <span className="px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider bg-blue-50 text-blue-800 border border-blue-200">
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-display font-bold uppercase tracking-wider community-sector-chip">
                 Sector 01
               </span>
-              <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+              <span className="text-xs font-semibold text-trace-muted uppercase tracking-wider">
                 Enterprise &amp; Multinational Scale
               </span>
             </div>
-            <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#102D48]">
+            <h2 className="font-heading font-semibold text-2xl sm:text-[28px] text-trace-ink">
               Corporate Partners
             </h2>
-            <p className="text-sm text-slate-600 mt-1.5 max-w-2xl leading-relaxed">
+            <p className="text-sm text-trace-copy mt-1.5 max-w-2xl leading-relaxed">
               Explore the corporate organizations connected with the TRACE innovation ecosystem.
             </p>
           </div>
 
           <div className="flex items-center gap-2 self-start sm:self-auto">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-display font-semibold community-sector-chip">
               <Building2 className="w-3.5 h-3.5" />
               <span>{organizations.length} Organizations</span>
             </span>

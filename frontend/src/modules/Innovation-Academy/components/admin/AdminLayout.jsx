@@ -1,3 +1,4 @@
+import traceLogo from '../../../../../../TRACE_Complete_Branding/assets/logos/svg/trace-logo-white.svg';
 import React, { useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
@@ -46,7 +47,7 @@ export default function AdminLayout() {
   ];
 
   return (
-    <div className="min-h-screen flex bg-[#faf8ff] text-[#131b2e]">
+    <div className="min-h-screen flex bg-trace-iris-tint text-trace-ink">
       {/* Mobile Drawer Overlay */}
       {sidebarOpen && (
         <div
@@ -57,7 +58,7 @@ export default function AdminLayout() {
 
       {/* Fixed/Sticky Dark Navy Sidebar Matching Google Stitch Design */}
       <aside
-        className={`fixed lg:sticky top-0 left-0 h-screen w-72 bg-[#0e1c2f] text-white z-50 flex flex-col justify-between transition-transform duration-300 shadow-xl ${
+        className={`fixed lg:sticky top-0 left-0 h-screen w-72 bg-trace-ink text-white z-50 flex flex-col justify-between transition-transform duration-300 shadow-xl ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
@@ -66,9 +67,9 @@ export default function AdminLayout() {
           <div className="h-16 px-6 flex items-center justify-between border-b border-white/10 shrink-0">
             <Link to="/" className="flex items-center">
               <img
-                src="/innovation-academy/trace-logo-white.png"
+                src={traceLogo}
                 alt="TRACE Innovation Academy"
-                className="h-8 w-auto object-contain"
+                className="w-24 h-auto object-contain"
                 loading="lazy" decoding="async"
               />
             </Link>
@@ -84,12 +85,12 @@ export default function AdminLayout() {
           {/* Academy Portal Badge with Pulse */}
           <div className="px-4 py-3 shrink-0">
             <div className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 flex items-center justify-between">
-              <span className="text-[11px] font-bold text-[#cce5ff] uppercase tracking-wider">
+              <span className="text-[11px] font-bold text-trace-royal-light uppercase tracking-wider">
                 OPERATIONS INTELLIGENCE
               </span>
               <span className="flex h-2 w-2 relative">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#5bb8fe] opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#006398]"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-trace-royal-soft opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-trace-iris"></span>
               </span>
             </div>
           </div>
@@ -121,8 +122,8 @@ export default function AdminLayout() {
         <div className="p-4 border-t border-white/10 shrink-0">
           <div className="p-3 rounded-xl bg-white/5 border border-white/5 mb-3">
             <div className="flex items-center gap-2 mb-1">
-              <Shield className="w-4 h-4 text-[#5bb8fe]" />
-              <span className="text-[10px] uppercase font-bold text-[#cce5ff] tracking-wider">
+              <Shield className="w-4 h-4 text-trace-royal-soft" />
+              <span className="text-[10px] uppercase font-bold text-trace-royal-light tracking-wider">
                 TRACE Incubation Engine
               </span>
             </div>
@@ -134,7 +135,7 @@ export default function AdminLayout() {
           <div className="flex items-center justify-between pt-1">
             <Link
               to="/"
-              className="text-xs text-[#bac7e1] hover:text-white flex items-center gap-1 font-semibold"
+              className="text-xs text-trace-border hover:text-white flex items-center gap-1 font-semibold"
             >
               <span>Public Website</span>
               <ExternalLink className="w-3 h-3" />
@@ -153,11 +154,11 @@ export default function AdminLayout() {
       {/* Main Content Pane */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Header Bar from Stitch Design */}
-        <header className="h-16 bg-white/95 backdrop-blur-md border-b border-[#e2e8f0] sticky top-0 z-30 px-4 sm:px-6 flex items-center justify-between gap-4">
+        <header className="h-16 bg-white/95 backdrop-blur-md border-b border-trace-line sticky top-0 z-30 px-4 sm:px-6 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 flex-1 max-w-xl">
             <button
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2 rounded-lg text-[#131b2e] hover:bg-[#eaedff]"
+              className="lg:hidden p-2 rounded-lg text-trace-ink hover:bg-trace-iris-light"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -167,7 +168,7 @@ export default function AdminLayout() {
               <input
                 type="text"
                 placeholder="Search programs, candidates, workshops, or partner visits..."
-                className="w-full h-10 pl-10 pr-4 rounded-lg bg-[#f2f3ff] text-xs placeholder:text-[#94a3b8] focus:bg-white focus:ring-1 focus:ring-[#006398] outline-none transition-all"
+                className="w-full h-10 pl-10 pr-4 rounded-lg bg-trace-iris-tint text-xs placeholder:text-[#94a3b8] focus:bg-white focus:ring-1 focus:ring-trace-royal outline-none transition-all"
               />
             </div>
           </div>

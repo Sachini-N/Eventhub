@@ -818,9 +818,9 @@ export default function VenuesPage({ showToast }) {
                             style={{
                               fontSize: '0.74rem',
                               fontWeight: '700',
-                              color: '#0284c7',
-                              background: '#f0f9ff',
-                              border: '1px solid #bae6fd',
+                              color: 'var(--trace-royal)',
+                              background: 'var(--trace-royal-50)',
+                              border: '1px solid var(--trace-royal-100)',
                               padding: '2px 7px',
                               borderRadius: '6px',
                               display: 'inline-flex',
@@ -831,7 +831,7 @@ export default function VenuesPage({ showToast }) {
                             <i className={`fa-solid ${getSpaceTypeIcon(st)}`}></i> {st}
                           </span>
                         ))}
-                        <span style={{ fontSize: '0.74rem', fontWeight: '700', color: '#5d4df6', background: '#eff6ff', border: '1px solid #dbeafe', padding: '2px 7px', borderRadius: '6px' }}>
+                        <span style={{ fontSize: '0.74rem', fontWeight: '700', color: 'var(--trace-iris)', background: 'var(--trace-royal-50)', border: '1px solid var(--trace-royal-100)', padding: '2px 7px', borderRadius: '6px' }}>
                           📍 {getSpaceProvince(v)}
                         </span>
                       </div>
@@ -851,9 +851,9 @@ export default function VenuesPage({ showToast }) {
                                   marginLeft: '4px',
                                   fontSize: '0.72rem',
                                   fontWeight: 800,
-                                  color: '#4f46e5',
-                                  background: '#eef2ff',
-                                  border: '1px solid #c7d2fe',
+                                  color: 'var(--trace-iris)',
+                                  background: 'var(--trace-iris-50)',
+                                  border: '1px solid var(--trace-iris-100)',
                                   padding: '1px 6px',
                                   borderRadius: '4px',
                                   letterSpacing: '0.02em',
@@ -912,7 +912,7 @@ export default function VenuesPage({ showToast }) {
                         type="button"
                         style={{
                           flex: 1,
-                          background: 'linear-gradient(135deg, #5d4df6 0%, #4f46e5 100%)',
+                          background: 'var(--trace-iris)',
                           color: '#ffffff',
                           border: 'none',
                           borderRadius: '8px',
@@ -925,7 +925,7 @@ export default function VenuesPage({ showToast }) {
                           justifyContent: 'center',
                           gap: '6px',
                           transition: 'all 0.2s ease',
-                          boxShadow: '0 2px 8px rgba(93, 77, 246, 0.25)',
+                          boxShadow: '0 2px 8px color-mix(in srgb, var(--trace-iris) 25%, transparent)',
                         }}
                         onClick={(e) => {
                           e.stopPropagation();

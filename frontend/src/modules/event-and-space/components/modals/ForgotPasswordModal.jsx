@@ -187,10 +187,10 @@ export default function ForgotPasswordModal({
           width: '92%',
           borderRadius: '20px',
           padding: '2.25rem 2rem',
-          boxShadow: '0 24px 48px rgba(15, 23, 42, 0.28)',
+          boxShadow: '0 24px 48px color-mix(in srgb, var(--trace-ink) 28%, transparent)',
           background: '#ffffff',
           position: 'relative',
-          border: '1px solid #e2e8f0',
+          border: '1px solid var(--trace-slate-200)',
         }}
       >
         {/* Close Button */}
@@ -201,8 +201,8 @@ export default function ForgotPasswordModal({
           style={{
             top: '20px',
             right: '20px',
-            background: '#f1f5f9',
-            color: '#475569',
+            background: 'var(--trace-slate-100)',
+            color: 'var(--trace-slate-700)',
             width: '32px',
             height: '32px',
             borderRadius: '50%',
@@ -226,7 +226,7 @@ export default function ForgotPasswordModal({
                 width: '36px',
                 height: '4px',
                 borderRadius: '4px',
-                background: '#5d4df6',
+                background: 'var(--trace-iris)',
                 transition: 'all 0.3s ease',
               }}
               title="Step 1: Request Code"
@@ -236,7 +236,7 @@ export default function ForgotPasswordModal({
                 width: '36px',
                 height: '4px',
                 borderRadius: '4px',
-                background: step === 'verify' || step === 'new-password' ? '#5d4df6' : '#e2e8f0',
+                background: step === 'verify' || step === 'new-password' ? 'var(--trace-iris)' : 'var(--trace-slate-200)',
                 transition: 'all 0.3s ease',
               }}
               title="Step 2: Verify Code"
@@ -246,7 +246,7 @@ export default function ForgotPasswordModal({
                 width: '36px',
                 height: '4px',
                 borderRadius: '4px',
-                background: step === 'new-password' ? '#5d4df6' : '#e2e8f0',
+                background: step === 'new-password' ? 'var(--trace-iris)' : 'var(--trace-slate-200)',
                 transition: 'all 0.3s ease',
               }}
               title="Step 3: New Password"
@@ -261,14 +261,14 @@ export default function ForgotPasswordModal({
               width: '54px',
               height: '54px',
               borderRadius: '16px',
-              background: 'linear-gradient(135deg, #ede9fe 0%, #e0e7ff 100%)',
-              color: '#5d4df6',
+              background: 'linear-gradient(135deg, var(--trace-violet-100) 0%, var(--trace-iris-100) 100%)',
+              color: 'var(--trace-iris)',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
               fontSize: '1.5rem',
               marginBottom: '0.85rem',
-              boxShadow: '0 6px 16px rgba(93, 77, 246, 0.15)',
+              boxShadow: '0 6px 16px color-mix(in srgb, var(--trace-iris) 15%, transparent)',
             }}
           >
             {step === 'success' ? (
@@ -282,24 +282,24 @@ export default function ForgotPasswordModal({
             )}
           </div>
 
-          <h2 style={{ fontSize: '1.45rem', fontWeight: '800', color: '#0f172a', margin: '0 0 0.35rem 0' }}>
+          <h2 style={{ fontSize: '1.45rem', fontWeight: '800', color: 'var(--trace-ink)', margin: '0 0 0.35rem 0' }}>
             {step === 'request' && 'Forgot Password?'}
             {step === 'verify' && 'Enter Verification Code'}
             {step === 'new-password' && 'Create New Password'}
             {step === 'success' && 'Password Reset Complete!'}
           </h2>
 
-          <p style={{ fontSize: '0.85rem', color: '#64748b', margin: 0, lineHeight: 1.45 }}>
+          <p style={{ fontSize: '0.85rem', color: 'var(--trace-slate-500)', margin: 0, lineHeight: 1.45 }}>
             {step === 'request' &&
               "Enter your registered account email, and we'll send a 6-digit recovery code to reset your password."}
             {step === 'verify' && (
               <>
-                Enter the 6-digit code sent to <strong style={{ color: '#0f172a' }}>{email}</strong> to verify your identity.
+                Enter the 6-digit code sent to <strong style={{ color: 'var(--trace-ink)' }}>{email}</strong> to verify your identity.
               </>
             )}
             {step === 'new-password' && (
               <>
-                Create a new strong password for <strong style={{ color: '#0f172a' }}>{email}</strong>.
+                Create a new strong password for <strong style={{ color: 'var(--trace-ink)' }}>{email}</strong>.
               </>
             )}
             {step === 'success' && 'Your account password has been updated securely. You can now log in.'}
@@ -312,7 +312,7 @@ export default function ForgotPasswordModal({
             <div className="form-group" style={{ marginBottom: '1.25rem' }}>
               <label
                 htmlFor="forgot-email"
-                style={{ display: 'block', fontSize: '0.82rem', fontWeight: '700', color: '#334155', marginBottom: '0.4rem' }}
+                style={{ display: 'block', fontSize: '0.82rem', fontWeight: '700', color: 'var(--trace-slate-700)', marginBottom: '0.4rem' }}
               >
                 Registered Email Address *
               </label>
@@ -324,7 +324,7 @@ export default function ForgotPasswordModal({
                     left: '14px',
                     top: '50%',
                     transform: 'translateY(-50%)',
-                    color: '#94a3b8',
+                    color: 'var(--trace-slate-500)',
                     fontSize: '0.9rem',
                   }}
                 ></i>
@@ -341,10 +341,10 @@ export default function ForgotPasswordModal({
                     padding: '0.75rem 0.85rem 0.75rem 2.5rem',
                     fontSize: '0.88rem',
                     borderRadius: '10px',
-                    border: '1px solid #cbd5e1',
+                    border: '1px solid var(--trace-slate-300)',
                     outline: 'none',
                     background: '#ffffff',
-                    color: '#0f172a',
+                    color: 'var(--trace-ink)',
                     boxSizing: 'border-box',
                   }}
                 />
@@ -361,7 +361,7 @@ export default function ForgotPasswordModal({
                 fontSize: '0.95rem',
                 fontWeight: '800',
                 borderRadius: '12px',
-                background: 'linear-gradient(135deg, #5d4df6 0%, #4338ca 100%)',
+                background: 'linear-gradient(135deg, var(--trace-iris) 0%, var(--trace-iris-700) 100%)',
                 color: '#ffffff',
                 border: 'none',
                 cursor: loading ? 'not-allowed' : 'pointer',
@@ -369,7 +369,7 @@ export default function ForgotPasswordModal({
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: '8px',
-                boxShadow: '0 4px 14px rgba(93, 77, 246, 0.35)',
+                boxShadow: '0 4px 14px color-mix(in srgb, var(--trace-iris) 35%, transparent)',
                 transition: 'all 0.2s ease',
               }}
             >
@@ -385,7 +385,7 @@ export default function ForgotPasswordModal({
             </button>
 
             {/* Back to Login Link */}
-            <div style={{ marginTop: '1.25rem', textAlign: 'center', fontSize: '0.85rem', color: '#64748b' }}>
+            <div style={{ marginTop: '1.25rem', textAlign: 'center', fontSize: '0.85rem', color: 'var(--trace-slate-500)' }}>
               Remember your password?{' '}
               <button
                 type="button"
@@ -397,7 +397,7 @@ export default function ForgotPasswordModal({
                   background: 'none',
                   border: 'none',
                   padding: 0,
-                  color: '#5d4df6',
+                  color: 'var(--trace-iris)',
                   fontWeight: '800',
                   cursor: 'pointer',
                   fontSize: '0.85rem',
@@ -416,7 +416,7 @@ export default function ForgotPasswordModal({
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.45rem' }}>
                 <label
                   htmlFor="reset-otp"
-                  style={{ fontSize: '0.82rem', fontWeight: '700', color: '#334155', margin: 0 }}
+                  style={{ fontSize: '0.82rem', fontWeight: '700', color: 'var(--trace-slate-700)', margin: 0 }}
                 >
                   6-Digit Verification Code *
                 </label>
@@ -427,7 +427,7 @@ export default function ForgotPasswordModal({
                     background: 'none',
                     border: 'none',
                     padding: 0,
-                    color: '#5d4df6',
+                    color: 'var(--trace-iris)',
                     fontSize: '0.78rem',
                     fontWeight: '600',
                     cursor: 'pointer',
@@ -445,7 +445,7 @@ export default function ForgotPasswordModal({
                     left: '14px',
                     top: '50%',
                     transform: 'translateY(-50%)',
-                    color: '#94a3b8',
+                    color: 'var(--trace-slate-500)',
                     fontSize: '0.9rem',
                   }}
                 ></i>
@@ -467,10 +467,10 @@ export default function ForgotPasswordModal({
                     fontWeight: '800',
                     textAlign: 'center',
                     borderRadius: '12px',
-                    border: '1.5px solid #cbd5e1',
+                    border: '1.5px solid var(--trace-slate-300)',
                     outline: 'none',
-                    background: '#f8fafc',
-                    color: '#1e1b4b',
+                    background: 'var(--trace-slate-100)',
+                    color: 'var(--trace-slate-900)',
                     boxSizing: 'border-box',
                     fontFamily: 'monospace',
                   }}
@@ -479,7 +479,7 @@ export default function ForgotPasswordModal({
 
               {/* Resend Code Row */}
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.65rem' }}>
-                <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
+                <span style={{ fontSize: '0.75rem', color: 'var(--trace-slate-500)' }}>
                   Check your inbox or spam folder
                 </span>
                 <button
@@ -492,7 +492,7 @@ export default function ForgotPasswordModal({
                     padding: 0,
                     fontSize: '0.8rem',
                     fontWeight: '700',
-                    color: countdown > 0 ? '#94a3b8' : '#5d4df6',
+                    color: countdown > 0 ? 'var(--trace-slate-500)' : 'var(--trace-iris)',
                     cursor: countdown > 0 ? 'default' : 'pointer',
                     display: 'flex',
                     alignItems: 'center',
@@ -517,8 +517,8 @@ export default function ForgotPasswordModal({
                 borderRadius: '12px',
                 background:
                   otp.length === 6 && !loading
-                    ? 'linear-gradient(135deg, #5d4df6 0%, #4338ca 100%)'
-                    : '#cbd5e1',
+                    ? 'linear-gradient(135deg, var(--trace-iris) 0%, var(--trace-iris-700) 100%)'
+                    : 'var(--trace-slate-300)',
                 color: '#ffffff',
                 border: 'none',
                 cursor: otp.length === 6 && !loading ? 'pointer' : 'not-allowed',
@@ -527,7 +527,7 @@ export default function ForgotPasswordModal({
                 justifyContent: 'center',
                 gap: '8px',
                 boxShadow:
-                  otp.length === 6 && !loading ? '0 4px 14px rgba(93, 77, 246, 0.35)' : 'none',
+                  otp.length === 6 && !loading ? '0 4px 14px color-mix(in srgb, var(--trace-iris) 35%, transparent)' : 'none',
                 transition: 'all 0.2s ease',
               }}
             >
@@ -543,7 +543,7 @@ export default function ForgotPasswordModal({
             </button>
 
             {/* Change email or back */}
-            <div style={{ marginTop: '1.25rem', textAlign: 'center', fontSize: '0.85rem', color: '#64748b' }}>
+            <div style={{ marginTop: '1.25rem', textAlign: 'center', fontSize: '0.85rem', color: 'var(--trace-slate-500)' }}>
               Entered wrong email?{' '}
               <button
                 type="button"
@@ -554,7 +554,7 @@ export default function ForgotPasswordModal({
                   background: 'none',
                   border: 'none',
                   padding: 0,
-                  color: '#5d4df6',
+                  color: 'var(--trace-iris)',
                   fontWeight: '800',
                   cursor: 'pointer',
                   fontSize: '0.85rem',
@@ -573,9 +573,9 @@ export default function ForgotPasswordModal({
             <div className="form-group" style={{ marginBottom: '1.1rem' }}>
               <label
                 htmlFor="reset-new-password"
-                style={{ display: 'block', fontSize: '0.82rem', fontWeight: '700', color: '#334155', marginBottom: '0.4rem' }}
+                style={{ display: 'block', fontSize: '0.82rem', fontWeight: '700', color: 'var(--trace-slate-700)', marginBottom: '0.4rem' }}
               >
-                New Password * <span style={{ fontSize: '0.75rem', fontWeight: '400', color: '#64748b' }}>(min. 6 characters)</span>
+                New Password * <span style={{ fontSize: '0.75rem', fontWeight: '400', color: 'var(--trace-slate-500)' }}>(min. 6 characters)</span>
               </label>
               <div style={{ position: 'relative' }}>
                 <i
@@ -585,7 +585,7 @@ export default function ForgotPasswordModal({
                     left: '14px',
                     top: '50%',
                     transform: 'translateY(-50%)',
-                    color: '#94a3b8',
+                    color: 'var(--trace-slate-500)',
                     fontSize: '0.9rem',
                   }}
                 ></i>
@@ -603,10 +603,10 @@ export default function ForgotPasswordModal({
                     padding: '0.72rem 2.6rem 0.72rem 2.5rem',
                     fontSize: '0.88rem',
                     borderRadius: '10px',
-                    border: '1px solid #cbd5e1',
+                    border: '1px solid var(--trace-slate-300)',
                     outline: 'none',
                     background: '#ffffff',
-                    color: '#0f172a',
+                    color: 'var(--trace-ink)',
                     boxSizing: 'border-box',
                   }}
                 />
@@ -620,7 +620,7 @@ export default function ForgotPasswordModal({
                     transform: 'translateY(-50%)',
                     background: 'none',
                     border: 'none',
-                    color: '#94a3b8',
+                    color: 'var(--trace-slate-500)',
                     cursor: 'pointer',
                     fontSize: '0.9rem',
                     padding: 0,
@@ -636,7 +636,7 @@ export default function ForgotPasswordModal({
             <div className="form-group" style={{ marginBottom: '1.35rem' }}>
               <label
                 htmlFor="reset-confirm-password"
-                style={{ display: 'block', fontSize: '0.82rem', fontWeight: '700', color: '#334155', marginBottom: '0.4rem' }}
+                style={{ display: 'block', fontSize: '0.82rem', fontWeight: '700', color: 'var(--trace-slate-700)', marginBottom: '0.4rem' }}
               >
                 Confirm New Password *
               </label>
@@ -648,7 +648,7 @@ export default function ForgotPasswordModal({
                     left: '14px',
                     top: '50%',
                     transform: 'translateY(-50%)',
-                    color: '#94a3b8',
+                    color: 'var(--trace-slate-500)',
                     fontSize: '0.9rem',
                   }}
                 ></i>
@@ -666,11 +666,11 @@ export default function ForgotPasswordModal({
                     fontSize: '0.88rem',
                     borderRadius: '10px',
                     border: `1px solid ${
-                      confirmPassword && confirmPassword !== newPassword ? '#f43f5e' : '#cbd5e1'
+                      confirmPassword && confirmPassword !== newPassword ? '#f43f5e' : 'var(--trace-slate-300)'
                     }`,
                     outline: 'none',
                     background: '#ffffff',
-                    color: '#0f172a',
+                    color: 'var(--trace-ink)',
                     boxSizing: 'border-box',
                   }}
                 />
@@ -684,7 +684,7 @@ export default function ForgotPasswordModal({
                     transform: 'translateY(-50%)',
                     background: 'none',
                     border: 'none',
-                    color: '#94a3b8',
+                    color: 'var(--trace-slate-500)',
                     cursor: 'pointer',
                     fontSize: '0.9rem',
                     padding: 0,
@@ -711,7 +711,7 @@ export default function ForgotPasswordModal({
                 fontSize: '0.95rem',
                 fontWeight: '800',
                 borderRadius: '12px',
-                background: 'linear-gradient(135deg, #5d4df6 0%, #4338ca 100%)',
+                background: 'linear-gradient(135deg, var(--trace-iris) 0%, var(--trace-iris-700) 100%)',
                 color: '#ffffff',
                 border: 'none',
                 cursor: loading ? 'not-allowed' : 'pointer',
@@ -719,7 +719,7 @@ export default function ForgotPasswordModal({
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: '8px',
-                boxShadow: '0 4px 14px rgba(93, 77, 246, 0.35)',
+                boxShadow: '0 4px 14px color-mix(in srgb, var(--trace-iris) 35%, transparent)',
                 transition: 'all 0.2s ease',
               }}
             >

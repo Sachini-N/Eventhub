@@ -1,29 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import {
-  ArrowRight,
-  Facebook,
-  Globe,
-  GraduationCap,
-  Instagram,
-  Linkedin,
-  Mail,
-  MapPin,
-  Palette,
-  Phone,
-  Rocket,
-  Share2,
-  Users,
-} from 'lucide-react';
-import { PILLARS_DATA } from '../About-Us/data/aboutData';
+import { ArrowRight, ChevronDown, Mail, MapPin, Phone } from 'lucide-react';
+import { FOOTER_CONTACT, PILLARS_DATA } from '../About-Us/data/aboutData';
+import TraceFooter from '../../common/TraceFooter';
+import { HOME_CONTACT_HREF } from '../../common/navigation';
+import traceLogo from '../../../../TRACE_Complete_Branding/assets/logos/svg/trace-logo-gradient.svg';
+import traceLogoWhite from '../../../../TRACE_Complete_Branding/assets/logos/svg/trace-logo-white.svg';
 import './index.css';
-
-const PILLAR_ICON_MAP = {
-  accelerators: Rocket,
-  education: GraduationCap,
-  industry: Share2,
-  design: Palette,
-  community: Users,
-};
 
 const NAV_LINKS = [
   { key: 'home', label: 'Home', href: '/home' },
@@ -36,14 +18,45 @@ const NAV_LINKS = [
   { key: 'blog', label: 'Blog', href: '/blog' },
 ];
 
-export function TraceNavbar({ activeKey = 'home', contactHref = '#contact' }) {
+export function TraceNavbar({
+  activeKey = 'home',
+  fixed = false,
+  overlayHero = false,
+  showContact = true,
+  actions = [],
+  headerActions = [],
+  onNavigate,
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const actionsRef = useRef(null);
+
+  useEffect(() => {
+    if (!overlayHero) return;
+
+    const handleScroll = () => setScrolled(window.scrollY > 40);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [overlayHero]);
+
+  const overHero = overlayHero && !scrolled && !menuOpen;
+
+  const closeMenus = () => {
+    setMenuOpen(false);
+    actionsRef.current?.removeAttribute('open');
+  };
 
   return (
-    <header className="trace-header" id="top">
+    <header
+      className={`trace-header${fixed ? ' trace-header-fixed' : ''}`}
+      data-over-hero={overHero ? '' : undefined}
+      data-header-actions={headerActions.length > 0 ? '' : undefined}
+      id="top"
+    >
       <div className="nav nav-wrap">
         <a className="logo" href="/home">
-          <img src="/about-us/trace-logo.png" alt="TRACE Sri Lanka" />
+          <img src={overHero ? traceLogoWhite : traceLogo} alt="TRACE Sri Lanka" />
         </a>
         <button
           type="button"
@@ -56,33 +69,93 @@ export function TraceNavbar({ activeKey = 'home', contactHref = '#contact' }) {
           <span />
           <span />
         </button>
-        <nav className={menuOpen ? 'open' : ''}>
+        <nav aria-label="Main navigation" className={menuOpen ? 'open' : ''}>
           <ul>
-            {NAV_LINKS.map((link) => (
-              <li key={link.label}>
-                <a
-                  href={link.href}
-                  className={link.key === activeKey ? 'active' : undefined}
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {link.label}
+            {NAV_LINKS.map((link) => {
+              const isCurrent = link.key === activeKey;
+              const hasActions = isCurrent && actions.length > 0;
+              return (
+                <li key={link.key} className={hasActions ? 'trace-nav-with-actions' : undefined}>
+                  <a
+                    href={link.href}
+                    className={isCurrent ? 'active' : undefined}
+                    aria-current={isCurrent ? 'page' : undefined}
+                    onClick={(event) => {
+                      closeMenus();
+                      onNavigate?.(event, link.key);
+                    }}
+                  >
+                    {link.label}
+                  </a>
+                  {hasActions && (
+                    <details
+                      className="trace-nav-actions"
+                      ref={actionsRef}
+                      onBlur={(event) => {
+                        if (!event.currentTarget.contains(event.relatedTarget)) {
+                          event.currentTarget.removeAttribute('open');
+                        }
+                      }}
+                      onKeyDown={(event) => {
+                        if (event.key === 'Escape') {
+                          event.currentTarget.removeAttribute('open');
+                          event.currentTarget.querySelector('summary')?.focus();
+                        }
+                      }}
+                    >
+                      <summary aria-label={`${link.label} options`}>
+                        <ChevronDown size={14} aria-hidden="true" />
+                      </summary>
+                      <div className="trace-nav-actions-panel">
+                        {actions.map(({ label, onClick }) => (
+                          <button
+                            key={label}
+                            type="button"
+                            onClick={() => {
+                              closeMenus();
+                              onClick();
+                            }}
+                          >
+                            {label}
+                          </button>
+                        ))}
+                      </div>
+                    </details>
+                  )}
+                </li>
+              );
+            })}
+            {showContact && (
+              <li className="mobile-only-contact">
+                <a href={HOME_CONTACT_HREF} className="nav-contact-btn" onClick={closeMenus}>
+                  Contact
                 </a>
               </li>
-            ))}
-            <li className="mobile-only-contact">
-              <a
-                href={contactHref}
-                className="nav-contact-btn"
-                onClick={() => setMenuOpen(false)}
-              >
-                Contact
-              </a>
-            </li>
+            )}
           </ul>
         </nav>
-        <a href={contactHref} className="nav-contact-btn desktop-only-contact">
-          Contact
-        </a>
+        {showContact && (
+          <a href={HOME_CONTACT_HREF} className="nav-contact-btn desktop-only-contact" onClick={closeMenus}>
+            Contact
+          </a>
+        )}
+        {headerActions.length > 0 && (
+          <div className="trace-nav-header-actions" role="group" aria-label="Account">
+            {headerActions.map(({ label, onClick, primary }) => (
+              <button
+                key={label}
+                type="button"
+                className={primary ? 'trace-nav-primary-action' : undefined}
+                onClick={() => {
+                  closeMenus();
+                  onClick();
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     </header>
   );
@@ -165,13 +238,6 @@ const STATS = [
   },
 ];
 
-const SOCIAL_LINKS = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/trace-sri-lanka/' },
-  { label: 'Facebook', href: 'https://www.facebook.com/tracesrilanka/' },
-  { label: 'Instagram', href: 'https://www.instagram.com/tracesrilanka/' },
-  { label: 'YouTube', href: 'https://www.youtube.com/@tracesrilanka' },
-];
-
 const FOOTER_EXPLORE = [
   { label: 'About Us', href: '/about' },
   { label: 'Projects', href: '/projects' },
@@ -189,6 +255,10 @@ export default function App() {
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
+
+    if (window.location.hash === '#contact') {
+      root.querySelector('#contact')?.scrollIntoView({ behavior: 'instant' });
+    }
 
     const animateStat = (idx, target) => {
       if (animatedRefs.current.has(idx)) return;
@@ -239,7 +309,7 @@ export default function App() {
 
   return (
     <div className="home-page" ref={rootRef}>
-      <TraceNavbar activeKey="home" contactHref="#contact" />
+      <TraceNavbar activeKey="home" fixed overlayHero />
 
       <main id="home">
         <section className="hero">
@@ -302,134 +372,63 @@ export default function App() {
               <p>{PILLARS_DATA.subtitle}</p>
             </div>
             <div className="pillars-grid">
-              {PILLARS_DATA.items.map((pillar) => {
-                const Icon = PILLAR_ICON_MAP[pillar.visualType] || Rocket;
-                return (
-                  <article key={pillar.id} className="pillar-card rv">
+              {PILLARS_DATA.items.map((pillar) => (
+                  <article key={pillar.id} className="pillar-card trace-pillar-card rv" data-trace-pillar={pillar.visualType}>
                     <div>
                       <div className="pillar-img-wrap">
                         <img src={pillar.image} alt={pillar.title} loading="lazy" />
                       </div>
-                      <div className={`pillar-badge pillar-badge-${pillar.accent || 'sky'}`}>
-                        <Icon size={16} />
+                      <div className="trace-pillar-badge">
+                        <img src={pillar.icon} alt="" loading="lazy" />
                       </div>
                       <h3>{pillar.title}</h3>
                       <p>{pillar.description}</p>
                     </div>
-                    {pillar.showLearnMore && (
-                      <div className="pillar-footer">
-                        <a href="/about#pillars" className="pillar-learn-more">
-                          <span>Learn More</span>
-                          <ArrowRight size={14} />
-                        </a>
-                      </div>
-                    )}
+                    <div className="pillar-footer">
+                      <a href="/about#pillars" className="pillar-learn-more" aria-label={`Learn more about ${pillar.title}`}>
+                        <span>Learn More</span>
+                        <ArrowRight size={14} aria-hidden="true" />
+                      </a>
+                    </div>
                   </article>
-                );
-              })}
+              ))}
             </div>
+          </div>
+        </section>
+        <section className="home-contact" id="contact" aria-labelledby="home-contact-title" tabIndex={-1}>
+          <div className="wrap">
+            <div className="head">
+              <h2 id="home-contact-title">Contact Us</h2>
+            </div>
+            <address className="home-contact-details">
+              <div className="home-contact-card">
+                <Mail size={22} aria-hidden="true" />
+                <strong>Email</strong>
+                <a href={`mailto:${FOOTER_CONTACT.email}`}>{FOOTER_CONTACT.email}</a>
+              </div>
+              <div className="home-contact-card">
+                <Phone size={22} aria-hidden="true" />
+                <strong>Phone</strong>
+                <a href={`tel:${FOOTER_CONTACT.phone.replace(/\s/g, '')}`}>{FOOTER_CONTACT.phone}</a>
+              </div>
+              <div className="home-contact-card">
+                <MapPin size={22} aria-hidden="true" />
+                <strong>Address</strong>
+                <span>{FOOTER_CONTACT.organization}, {FOOTER_CONTACT.addressLine1} {FOOTER_CONTACT.addressLine2}</span>
+              </div>
+            </address>
           </div>
         </section>
       </main>
 
-      <footer id="contact">
-        <div className="wrap">
-          <div className="f">
-            <div className="f-brand">
-              <div className="f-brand-top">
-                <a href="/home" className="f-logo-link">
-                  <img src="/about-us/trace-logo.png" alt="TRACE Sri Lanka" className="f-logo-img" />
-                </a>
-                <span className="f-divider" aria-hidden="true" />
-                <span className="f-kicker">TRACE SRI LANKA</span>
-              </div>
-              <p>
-                TRACE Sri Lanka is the country’s largest innovation ecosystem, connecting
-                entrepreneurs, startups, corporates and partners from TRACE Expert City.
-              </p>
-              <div className="f-socials">
-                <a
-                  href="https://www.facebook.com/tracesrilanka/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="TRACE on Facebook"
-                >
-                  <Facebook size={16} />
-                </a>
-                <a
-                  href="https://www.instagram.com/tracesrilanka/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="TRACE on Instagram"
-                >
-                  <Instagram size={16} />
-                </a>
-                <a
-                  href="https://www.linkedin.com/company/trace-sri-lanka/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="TRACE on LinkedIn"
-                >
-                  <Linkedin size={16} />
-                </a>
-                <a
-                  href="https://tracesrilanka.lk"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="TRACE Website"
-                >
-                  <Globe size={16} />
-                </a>
-              </div>
-            </div>
-
-            <div>
-              <h4>EXPLORE</h4>
-              <ul>
-                {FOOTER_EXPLORE.map((link) => (
-                  <li key={link.label}>
-                    <a href={link.href}>{link.label}</a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h4>CONTACT</h4>
-              <div className="f-contact-list">
-                <div className="f-contact-item">
-                  <MapPin size={16} className="f-icon" />
-                  <div>
-                    <strong>TRACE Expert City</strong>
-                    <span>Maradana,</span>
-                    <span>Colombo 10.</span>
-                  </div>
-                </div>
-                <div className="f-contact-item">
-                  <Phone size={16} className="f-icon" />
-                  <a href="tel:+94706706791">+94 70 670 6791</a>
-                </div>
-                <div className="f-contact-item">
-                  <Mail size={16} className="f-icon" />
-                  <a href="mailto:connect@trace.lk">connect@trace.lk</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="copy">
-            <span>
-              © {new Date().getFullYear()} TRACE Sri Lanka (Technologically Re-Awakening Culture of
-              Excellence). All Rights Reserved.
-            </span>
-            <div className="copy-links">
-              <a href="/about">About Us</a>
-              <span aria-hidden="true">•</span>
-              <a href="/projects">Projects</a>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <TraceFooter
+        id="home-footer"
+        description="TRACE Sri Lanka is the country’s largest innovation ecosystem, connecting entrepreneurs, startups, corporates and partners from TRACE Expert City."
+        linkTitle="Explore"
+        bottomLinks={<><a href="/about">About Us</a><a href="/projects">Projects</a></>}
+      >
+        {FOOTER_EXPLORE.map(({ label, href }) => <li key={label}><a href={href}>{label}</a></li>)}
+      </TraceFooter>
     </div>
   );
 }

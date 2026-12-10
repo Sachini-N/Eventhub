@@ -1,12 +1,13 @@
 import React from 'react';
+import traceLogo from '../../../../../TRACE_Complete_Branding/assets/logos/svg/trace-logo-gradient.svg';
 
 export function TraceLogo({ className = '' }) {
   return (
-    <a href="https://tracesrilanka.lk/" className={`inline-flex items-center group ${className}`}>
+    <a href="https://www.trace.lk/" className={`inline-flex items-center group ${className}`}>
       <img
-        src="/about-us/trace-logo.png"
+        src={traceLogo}
         alt="TRACE Sri Lanka"
-        className="h-9 w-auto object-contain transition-opacity group-hover:opacity-90"
+        className="w-24 h-auto object-contain transition-opacity group-hover:opacity-90"
       />
     </a>
   );
@@ -51,7 +52,7 @@ export function MemberAvatar({ name, image, initials, size = 'md' }) {
   if (image && !failed) {
     return (
       <div
-        className={`${sizeClass} rounded-xl mx-auto bg-slate-100 ring-2 ring-slate-100 group-hover:ring-sky-200 overflow-hidden shadow-md transition-all duration-200`}
+        className={`${sizeClass} rounded-xl mx-auto bg-trace-surface ring-2 ring-slate-100 group-hover:ring-trace-iris-light overflow-hidden shadow-md transition-all duration-200`}
       >
         <img
           src={image}
@@ -66,9 +67,9 @@ export function MemberAvatar({ name, image, initials, size = 'md' }) {
 
   return (
     <div
-      className={`${sizeClass} rounded-xl mx-auto bg-slate-50 text-slate-600 border border-slate-100 flex items-center justify-center`}
+      className={`${sizeClass} rounded-xl mx-auto bg-trace-surface text-trace-copy border border-trace-line flex items-center justify-center`}
     >
-      <span className="text-sm font-bold text-slate-600">{initials}</span>
+      <span className="text-sm font-bold text-trace-copy">{initials}</span>
     </div>
   );
 }

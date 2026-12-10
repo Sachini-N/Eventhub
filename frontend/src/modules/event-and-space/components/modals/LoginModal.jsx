@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import traceLogo from '../../../../../../TRACE_Complete_Branding/assets/logos/svg/trace-logo-gradient.svg';
 
 export default function LoginModal({
   isOpen,
@@ -135,10 +136,10 @@ export default function LoginModal({
           width: '92%',
           borderRadius: '20px',
           padding: '2.25rem 2rem',
-          boxShadow: '0 20px 40px rgba(15, 23, 42, 0.25)',
+          boxShadow: '0 20px 40px color-mix(in srgb, var(--trace-ink) 25%, transparent)',
           background: '#ffffff',
           position: 'relative',
-          border: '1px solid #e2e8f0',
+          border: '1px solid var(--trace-slate-200)',
         }}
       >
         {/* Close Button */}
@@ -148,8 +149,8 @@ export default function LoginModal({
           style={{
             top: '20px',
             right: '20px',
-            background: '#f1f5f9',
-            color: '#475569',
+            background: 'var(--trace-slate-100)',
+            color: 'var(--trace-slate-700)',
             width: '32px',
             height: '32px',
             borderRadius: '50%',
@@ -167,21 +168,17 @@ export default function LoginModal({
         <div style={{ textAlign: 'center', marginBottom: '1.75rem' }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginBottom: '0.85rem' }}>
             <img
-              src="/trace-logo.png"
-              alt="TRACE Logo"
-              style={{
-                height: '48px',
-                objectFit: 'contain',
-                filter: 'drop-shadow(0 4px 10px rgba(93, 77, 246, 0.25))',
-              }}
+              src={traceLogo}
+              alt="TRACE Sri Lanka"
+              className="trace-logo-img"
               loading="lazy" decoding="async"
             />
           </div>
 
-          <h2 style={{ fontSize: '1.5rem', fontWeight: '800', color: '#0f172a', margin: '0 0 0.35rem 0' }}>
+          <h2 style={{ fontSize: '1.5rem', fontWeight: '800', color: 'var(--trace-ink)', margin: '0 0 0.35rem 0' }}>
             Welcome Back
           </h2>
-          <p style={{ fontSize: '0.86rem', color: '#64748b', margin: 0, lineHeight: 1.4 }}>
+          <p style={{ fontSize: '0.86rem', color: 'var(--trace-slate-500)', margin: 0, lineHeight: 1.4 }}>
             Log in to access your TRACE events, bookings & portal
           </p>
         </div>
@@ -189,7 +186,7 @@ export default function LoginModal({
         <form onSubmit={handleSubmit} autoComplete="off">
           {/* Email Address */}
           <div className="form-group" style={{ marginBottom: '1.15rem' }}>
-            <label htmlFor="login-email" style={{ display: 'block', fontSize: '0.82rem', fontWeight: '700', color: '#334155', marginBottom: '0.4rem' }}>
+            <label htmlFor="login-email" style={{ display: 'block', fontSize: '0.82rem', fontWeight: '700', color: 'var(--trace-slate-700)', marginBottom: '0.4rem' }}>
               Email Address *
             </label>
             <div style={{ position: 'relative' }}>
@@ -200,7 +197,7 @@ export default function LoginModal({
                   left: '14px',
                   top: '50%',
                   transform: 'translateY(-50%)',
-                  color: '#94a3b8',
+                  color: 'var(--trace-slate-500)',
                   fontSize: '0.9rem',
                 }}
               ></i>
@@ -218,10 +215,10 @@ export default function LoginModal({
                   padding: '0.7rem 0.85rem 0.7rem 2.5rem',
                   fontSize: '0.88rem',
                   borderRadius: '10px',
-                  border: '1px solid #cbd5e1',
+                  border: '1px solid var(--trace-slate-300)',
                   outline: 'none',
                   background: '#ffffff',
-                  color: '#0f172a',
+                  color: 'var(--trace-ink)',
                   boxSizing: 'border-box',
                 }}
               />
@@ -230,7 +227,7 @@ export default function LoginModal({
 
           {/* Password with Show/Hide Toggle */}
           <div className="form-group" style={{ marginBottom: '1.15rem' }}>
-            <label htmlFor="login-password" style={{ display: 'block', fontSize: '0.82rem', fontWeight: '700', color: '#334155', marginBottom: '0.4rem' }}>
+            <label htmlFor="login-password" style={{ display: 'block', fontSize: '0.82rem', fontWeight: '700', color: 'var(--trace-slate-700)', marginBottom: '0.4rem' }}>
               Password *
             </label>
             <div style={{ position: 'relative' }}>
@@ -241,7 +238,7 @@ export default function LoginModal({
                   left: '14px',
                   top: '50%',
                   transform: 'translateY(-50%)',
-                  color: '#94a3b8',
+                  color: 'var(--trace-slate-500)',
                   fontSize: '0.9rem',
                 }}
               ></i>
@@ -259,10 +256,10 @@ export default function LoginModal({
                   padding: '0.7rem 2.6rem 0.7rem 2.5rem',
                   fontSize: '0.88rem',
                   borderRadius: '10px',
-                  border: '1px solid #cbd5e1',
+                  border: '1px solid var(--trace-slate-300)',
                   outline: 'none',
                   background: '#ffffff',
-                  color: '#0f172a',
+                  color: 'var(--trace-ink)',
                   boxSizing: 'border-box',
                 }}
               />
@@ -276,7 +273,7 @@ export default function LoginModal({
                   transform: 'translateY(-50%)',
                   background: 'none',
                   border: 'none',
-                  color: '#94a3b8',
+                  color: 'var(--trace-slate-500)',
                   cursor: 'pointer',
                   fontSize: '0.9rem',
                   padding: 0,
@@ -298,7 +295,7 @@ export default function LoginModal({
               fontSize: '0.82rem',
             }}
           >
-            <label style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#475569', cursor: 'pointer', fontWeight: '600' }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--trace-slate-700)', cursor: 'pointer', fontWeight: '600' }}>
               <input
                 type="checkbox"
                 checked={rememberMe}
@@ -310,7 +307,7 @@ export default function LoginModal({
                     localStorage.removeItem('eventhub_remember_email');
                   }
                 }}
-                style={{ accentColor: '#5d4df6', width: '15px', height: '15px' }}
+                style={{ accentColor: 'var(--trace-iris)', width: '15px', height: '15px' }}
               />
               Remember me
             </label>
@@ -327,7 +324,7 @@ export default function LoginModal({
                 background: 'none',
                 border: 'none',
                 padding: 0,
-                color: '#5d4df6',
+                color: 'var(--trace-iris)',
                 fontWeight: '700',
                 cursor: 'pointer',
                 fontSize: '0.82rem',
@@ -351,7 +348,7 @@ export default function LoginModal({
               fontSize: '0.95rem',
               fontWeight: '800',
               borderRadius: '12px',
-              background: 'linear-gradient(135deg, #5d4df6 0%, #4338ca 100%)',
+              background: 'linear-gradient(135deg, var(--trace-iris) 0%, var(--trace-iris-700) 100%)',
               color: '#ffffff',
               border: 'none',
               cursor: 'pointer',
@@ -359,7 +356,7 @@ export default function LoginModal({
               alignItems: 'center',
               justifyContent: 'center',
               gap: '8px',
-              boxShadow: '0 4px 14px rgba(93, 77, 246, 0.35)',
+              boxShadow: '0 4px 14px color-mix(in srgb, var(--trace-iris) 35%, transparent)',
               transition: 'all 0.2s ease',
             }}
           >
@@ -379,10 +376,10 @@ export default function LoginModal({
             style={{
               marginTop: '1.5rem',
               paddingTop: '1rem',
-              borderTop: '1px solid #f1f5f9',
+              borderTop: '1px solid var(--trace-slate-100)',
               textAlign: 'center',
               fontSize: '0.86rem',
-              color: '#64748b',
+              color: 'var(--trace-slate-500)',
             }}
           >
             Don't have an account?{' '}
@@ -395,7 +392,7 @@ export default function LoginModal({
                 background: 'none',
                 border: 'none',
                 padding: 0,
-                color: '#5d4df6',
+                color: 'var(--trace-iris)',
                 fontWeight: '800',
                 cursor: 'pointer',
                 fontSize: '0.86rem',

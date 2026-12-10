@@ -5,7 +5,7 @@ import Footer from '../common/Footer';
 
 export default function ParticipantLayout() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#faf8ff]">
+    <div className="min-h-screen flex flex-col bg-trace-iris-tint">
       {/* 1. Standard Top Navigation Header matching Home Page */}
       <Navbar />
 

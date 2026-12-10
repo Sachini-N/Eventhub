@@ -219,7 +219,7 @@ export default function AdminContactMessages() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <div className="w-8 h-8 border-4 border-[#006398] border-t-transparent rounded-full animate-spin"></div>
+        <div className="w-8 h-8 border-4 border-trace-royal border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -227,8 +227,8 @@ export default function AdminContactMessages() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-[#0B192C]">Contact Inquiries &amp; Participant Chats</h2>
-        <p className="text-xs sm:text-sm text-[#44474c] mt-1">
+        <h2 className="text-2xl font-bold text-trace-ink">Contact Inquiries &amp; Participant Chats</h2>
+        <p className="text-xs sm:text-sm text-trace-copy mt-1">
           All participant inquiry threads, questions, and secretariat responses unified by participant.
         </p>
       </div>
@@ -242,8 +242,8 @@ export default function AdminContactMessages() {
                 key={m._id || m.id}
                 className={`p-6 rounded-2xl border transition-all flex flex-col md:flex-row md:items-start justify-between gap-6 ${
                   m.status === 'Unread'
-                    ? 'bg-white border-[#006398]/40 shadow-sm ring-1 ring-[#006398]/15'
-                    : 'bg-white border-[#e2e8f0]'
+                    ? 'bg-white border-trace-royal/40 shadow-sm ring-1 ring-trace-royal/15'
+                    : 'bg-white border-trace-line'
                 }`}
               >
                 <div className="space-y-2 flex-1">
@@ -254,42 +254,42 @@ export default function AdminContactMessages() {
                           ? 'bg-red-100 text-red-800 animate-pulse'
                           : m.status === 'Replied'
                           ? 'bg-emerald-100 text-emerald-800'
-                          : 'bg-slate-100 text-slate-800'
+                          : 'bg-trace-surface text-trace-copy'
                       }`}
                     >
                       {m.status}
                     </span>
 
                     {convCount > 1 && (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#e0f2fe] text-[#006398] flex items-center gap-1">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-trace-iris-light text-trace-royal flex items-center gap-1">
                         <MessageSquare className="w-3 h-3" />
                         {convCount} messages in thread
                       </span>
                     )}
 
-                    <span className="text-xs font-semibold text-[#75777d]">
+                    <span className="text-xs font-semibold text-trace-muted">
                       {new Date(m.createdAt).toLocaleString()}
                     </span>
                   </div>
 
                   <div className="flex items-baseline gap-2">
-                    <h3 className="text-base font-bold text-[#0B192C]">{m.name}</h3>
+                    <h3 className="text-base font-bold text-trace-ink">{m.name}</h3>
                     <a
                       href={`mailto:${m.email}`}
-                      className="text-xs text-[#006398] hover:underline font-medium"
+                      className="text-xs text-trace-royal hover:underline font-medium"
                     >
                       ({m.email})
                     </a>
                   </div>
 
                   {m.programOfInterest && (
-                    <div className="text-xs font-semibold text-[#006398] bg-[#eaedff] px-2.5 py-1 rounded-md w-fit">
+                    <div className="text-xs font-semibold text-trace-royal bg-trace-iris-light px-2.5 py-1 rounded-md w-fit">
                       Interest: {m.programOfInterest}
                     </div>
                   )}
 
-                  <div className="text-xs sm:text-sm text-[#44474c] leading-relaxed pt-1">
-                    <span className="font-semibold text-slate-700">Latest Message: </span>
+                  <div className="text-xs sm:text-sm text-trace-copy leading-relaxed pt-1">
+                    <span className="font-semibold text-trace-copy">Latest Message: </span>
                     "{m.message}"
                   </div>
 
@@ -306,7 +306,7 @@ export default function AdminContactMessages() {
                 <div className="flex items-center gap-2 shrink-0 self-start md:self-auto">
                   <button
                     onClick={() => handleOpenTriage(m)}
-                    className="px-4 py-2 rounded-xl bg-[#006398] hover:bg-[#00476e] text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-xs cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-trace-iris hover:bg-trace-royal-dark text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-xs cursor-pointer"
                   >
                     <MessageSquare className="w-3.5 h-3.5" />
                     <span>Open Chat ({convCount})</span>
@@ -322,7 +322,7 @@ export default function AdminContactMessages() {
                       </button>
                       <button
                         onClick={() => setDeleteConfirmId(null)}
-                        className="px-2.5 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs transition-colors cursor-pointer"
+                        className="px-2.5 py-2 rounded-lg bg-trace-line hover:bg-slate-300 text-trace-copy font-bold text-xs transition-colors cursor-pointer"
                       >
                         Cancel
                       </button>
@@ -341,7 +341,7 @@ export default function AdminContactMessages() {
             );
           })
         ) : (
-          <div className="p-12 text-center bg-white rounded-2xl border border-[#e2e8f0] text-xs text-[#75777d]">
+          <div className="p-12 text-center bg-white rounded-2xl border border-trace-line text-xs text-trace-muted">
             No contact messages in inbox.
           </div>
         )}
@@ -350,30 +350,30 @@ export default function AdminContactMessages() {
       {/* Triage / Interactive Chat Thread Modal */}
       {selectedMsg && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-150">
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-150">
+          <div className="bg-white rounded-3xl border border-trace-line shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-150">
             {/* Modal Header */}
-            <div className="px-6 py-4 bg-[#faf8ff] border-b border-slate-100 flex items-center justify-between shrink-0">
+            <div className="px-6 py-4 bg-trace-iris-tint border-b border-trace-line flex items-center justify-between shrink-0">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#006398] to-[#0284c7] text-white flex items-center justify-center shadow-xs">
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-trace-royal to-trace-iris-hover text-white flex items-center justify-center shadow-xs">
                   <MessageSquare className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm sm:text-base font-extrabold text-[#0B192C]">
+                  <h3 className="text-sm sm:text-base font-extrabold text-trace-ink">
                     Chat with {selectedMsg.name}
                   </h3>
-                  <p className="text-[11px] text-slate-500">{selectedMsg.email}</p>
+                  <p className="text-[11px] text-trace-muted">{selectedMsg.email}</p>
                 </div>
               </div>
               <button
                 onClick={() => setSelectedMsg(null)}
-                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+                className="p-1.5 rounded-xl text-slate-400 hover:text-trace-copy hover:bg-trace-surface transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Scrollable Conversation Thread */}
-            <div className="flex-1 p-5 sm:p-6 overflow-y-auto space-y-3.5 bg-slate-50/50">
+            <div className="flex-1 p-5 sm:p-6 overflow-y-auto space-y-3.5 bg-trace-surface/50">
               {Array.isArray(selectedMsg.conversation) && selectedMsg.conversation.length > 0 ? (
                 selectedMsg.conversation.map((chat, idx) => {
                   const isAdmin = chat.sender === 'admin';
@@ -387,7 +387,7 @@ export default function AdminContactMessages() {
                       <div
                         className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-xs font-bold shadow-xs ${
                           isAdmin
-                            ? 'bg-[#006398] text-white'
+                            ? 'bg-trace-iris text-white'
                             : 'bg-slate-700 text-white'
                         }`}
                       >
@@ -397,15 +397,15 @@ export default function AdminContactMessages() {
                       <div
                         className={`max-w-[80%] rounded-2xl p-3.5 shadow-xs text-xs sm:text-sm leading-relaxed ${
                           isAdmin
-                            ? 'bg-[#006398] text-white rounded-tr-none'
-                            : 'bg-white border border-slate-200 text-slate-800 rounded-tl-none'
+                            ? 'bg-trace-iris text-white rounded-tr-none'
+                            : 'bg-white border border-trace-line text-trace-copy rounded-tl-none'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-3 mb-1 pb-1 border-b border-black/5 text-[10px] font-bold">
-                          <span className={isAdmin ? 'text-blue-100' : 'text-[#006398]'}>
+                          <span className={isAdmin ? 'text-trace-iris-light' : 'text-trace-royal'}>
                             {isAdmin ? 'TRACE Secretariat (You)' : (chat.senderName || selectedMsg.name)}
                           </span>
-                          <span className={isAdmin ? 'text-blue-200' : 'text-slate-400'}>
+                          <span className={isAdmin ? 'text-trace-iris-light' : 'text-slate-400'}>
                             {new Date(chat.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                           </span>
                         </div>
@@ -415,7 +415,7 @@ export default function AdminContactMessages() {
                   );
                 })
               ) : (
-                <div className="p-4 bg-white rounded-xl border border-slate-200 text-xs text-slate-700">
+                <div className="p-4 bg-white rounded-xl border border-trace-line text-xs text-trace-copy">
                   <div className="font-bold mb-1">Inquiry:</div>
                   <p>{selectedMsg.message}</p>
                 </div>
@@ -424,10 +424,10 @@ export default function AdminContactMessages() {
             </div>
 
             {/* Secretariat Reply Form at Bottom */}
-            <form onSubmit={handleSaveTriage} className="p-4 sm:p-5 bg-white border-t border-slate-200 shrink-0 space-y-3">
+            <form onSubmit={handleSaveTriage} className="p-4 sm:p-5 bg-white border-t border-trace-line shrink-0 space-y-3">
               <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
-                  <CornerDownRight className="w-4 h-4 text-[#006398]" />
+                <div className="flex items-center gap-1.5 text-xs font-bold text-trace-copy">
+                  <CornerDownRight className="w-4 h-4 text-trace-royal" />
                   <span>Reply as TRACE Secretariat:</span>
                 </div>
                 <div className="flex items-center gap-1.5">
@@ -435,7 +435,7 @@ export default function AdminContactMessages() {
                   <select
                     value={statusVal}
                     onChange={(e) => setStatusVal(e.target.value)}
-                    className="px-2 py-1 rounded-lg border border-slate-200 text-xs font-bold bg-slate-50 text-slate-700 outline-none"
+                    className="px-2 py-1 rounded-lg border border-trace-line text-xs font-bold bg-trace-surface text-trace-copy outline-none"
                   >
                     <option value="Replied">Replied</option>
                     <option value="Unread">Unread</option>
@@ -451,12 +451,12 @@ export default function AdminContactMessages() {
                   value={replyText}
                   onChange={(e) => setReplyText(e.target.value)}
                   placeholder={`Type reply to ${selectedMsg.name}... Participant will receive it in their notifications box.`}
-                  className="w-full p-3.5 pr-28 rounded-2xl border border-slate-200 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#006398] resize-none bg-slate-50/50"
+                  className="w-full p-3.5 pr-28 rounded-2xl border border-trace-line text-xs sm:text-sm text-trace-copy focus:outline-none focus:ring-2 focus:ring-trace-royal resize-none bg-trace-surface/50"
                 ></textarea>
                 <button
                   type="submit"
                   disabled={submittingReply || !replyText.trim()}
-                  className="absolute right-3 bottom-3.5 px-4 py-2 rounded-xl bg-[#006398] hover:bg-[#00476e] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="absolute right-3 bottom-3.5 px-4 py-2 rounded-xl bg-trace-iris hover:bg-trace-royal-dark text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {submittingReply ? (
                     <>

@@ -43,9 +43,9 @@ export const OrganizationCard: React.FC<OrganizationCardProps> = ({
       : `https://${rawWebsite}`)
     : undefined;
 
-  const cardClassName = `group relative bg-white border rounded-xl p-4 flex flex-col justify-between cursor-pointer transition-all duration-200 select-none no-underline text-inherit ${isHighlighted
-    ? 'border-[#0070F3] ring-4 ring-blue-500/25 shadow-xl scale-[1.02] bg-blue-50/20'
-    : 'border-[#E5E7EB] hover:border-blue-400 hover:shadow-card-hover hover:-translate-y-0.5 shadow-card'
+  const cardClassName = `community-organization-card group relative bg-white border rounded-[14px] p-4 flex flex-col justify-between cursor-pointer transition-all duration-200 select-none no-underline text-inherit ${isHighlighted
+    ? 'border-trace-iris ring-4 ring-trace-iris-soft shadow-xl scale-[1.02]'
+    : 'border-trace-line hover:border-trace-iris hover:shadow-[var(--shadow-md)] hover:-translate-y-0.5 shadow-[var(--shadow-sm)]'
     }`;
 
   const cardContent = (
@@ -53,8 +53,8 @@ export const OrganizationCard: React.FC<OrganizationCardProps> = ({
       <div>
         {/* Logo Container: Standard dimensions, object-fit contain, never cropped */}
         <div
-          className={`w-full h-24 rounded-lg ${organization.slug === 'slasscom' ? 'bg-[#102D48]' : 'bg-[#F8FAFC]'
-            } border border-slate-100 flex items-center justify-center p-2.5 mb-3 group-hover:bg-blue-50/40 transition`}
+          className={`w-full h-24 rounded-lg ${organization.slug === 'slasscom' ? 'bg-trace-ink' : 'bg-trace-surface group-hover:bg-trace-iris-tint'
+            } border border-trace-line flex items-center justify-center p-2.5 mb-3 transition`}
           title={hasWebsite ? `Visit official website for ${organization.name}` : organization.name}
         >
           {!imageError && organization.logo ? (
@@ -74,9 +74,9 @@ export const OrganizationCard: React.FC<OrganizationCardProps> = ({
             />
           ) : (
             /* Styled Monogram Fallback */
-            <div className="flex flex-col items-center justify-center text-center">
-              <Building2 className="w-7 h-7 text-slate-400 group-hover:text-blue-500 mb-1 transition" />
-              <span className="font-heading font-extrabold text-xs text-[#102D48] tracking-wider uppercase">
+            <div className={`flex flex-col items-center justify-center text-center ${organization.slug === 'slasscom' ? 'text-white' : 'text-trace-copy'}`}>
+              <Building2 className="w-7 h-7 mb-1" />
+              <span className="font-heading font-bold text-xs tracking-wider uppercase">
                 {organization.name.slice(0, 3)}
               </span>
             </div>
@@ -85,37 +85,37 @@ export const OrganizationCard: React.FC<OrganizationCardProps> = ({
 
         {/* Category Badge */}
         <div className="mb-1.5 flex items-center justify-between">
-          <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-600 group-hover:bg-blue-50 group-hover:text-blue-700 transition">
+          <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-display font-bold uppercase tracking-wider community-sector-chip transition">
             {formatCategory(organization.category)}
           </span>
           {organization.featured && (
-            <span className="w-2 h-2 rounded-full bg-[#0070F3]" title="Featured Partner"></span>
+            <span className="w-2 h-2 rounded-full bg-trace-iris" title="Featured Partner"></span>
           )}
         </div>
 
         {/* Organization Name */}
-        <h3 className="font-heading font-bold text-sm sm:text-base text-[#102D48] group-hover:text-[#0070F3] transition line-clamp-1">
+        <h3 className="font-heading font-semibold text-sm sm:text-base text-trace-ink group-hover:text-trace-royal transition line-clamp-1">
           {organization.name}
         </h3>
 
         {/* Short Description */}
         {(organization.shortDescription || organization.description) && (
-          <p className="text-xs text-slate-500 line-clamp-2 mt-1 leading-relaxed">
+          <p className="text-xs text-trace-copy line-clamp-2 mt-1 leading-relaxed">
             {organization.shortDescription || organization.description}
           </p>
         )}
       </div>
 
       {/* Card Footer: Directly indicates visiting official website */}
-      <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-        <span className="text-[11px] text-slate-400 truncate max-w-[120px]">
+      <div className="pt-3 mt-3 border-t border-trace-line flex items-center justify-between text-xs">
+        <span className="text-[11px] text-trace-muted truncate max-w-[120px]">
           {hasWebsite
             ? rawWebsite.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]
             : 'TRACE Sri Lanka'}
         </span>
         {hasWebsite && (
           <span
-            className="text-[#0070F3] flex items-center group-hover:translate-x-0.5 transition-transform"
+            className="text-trace-royal flex items-center group-hover:translate-x-0.5 transition-transform"
             title={`Visit ${organization.name}`}
           >
             <ExternalLink className="w-3.5 h-3.5" />

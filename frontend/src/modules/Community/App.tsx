@@ -63,7 +63,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F7FA] text-[#102D48]">
+    <div className="min-h-screen flex flex-col bg-trace-surface text-trace-ink">
       {/* 1. Header */}
       <Header />
 
@@ -115,7 +115,7 @@ export const App: React.FC = () => {
       </main>
 
       {/* Footer */}
-      <Footer onNavigate={scrollToSection} />
+      <Footer />
     </div>
   );
 };

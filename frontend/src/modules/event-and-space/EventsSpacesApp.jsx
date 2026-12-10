@@ -598,14 +598,6 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const focusSearch = () => {
-    scrollToEvents('upcoming');
-    setTimeout(() => {
-      const input = document.getElementById('filter-search') || document.getElementById('search-input');
-      if (input) input.focus();
-    }, 100);
-  };
-
   const handleNotificationClick = async (notif) => {
     if (!notif) return;
     if (notif.meta?.eventId) {
@@ -737,7 +729,6 @@ export default function App() {
           setActiveTab={setActiveTab}
           scrollToHero={scrollToHero}
           scrollToEvents={scrollToEvents}
-          focusSearch={focusSearch}
           currentUser={currentUser}
           logout={promptLogout}
           openLoginModal={() => setShowLogin(true)}
@@ -828,9 +819,9 @@ export default function App() {
 
         <React.Suspense
           fallback={
-            <div style={{ padding: '5rem 0', textAlign: 'center', color: '#6366f1' }}>
+            <div style={{ padding: '5rem 0', textAlign: 'center', color: 'var(--trace-iris)' }}>
               <i className="fa-solid fa-circle-notch fa-spin" style={{ fontSize: '2.5rem', marginBottom: '1rem', display: 'block' }}></i>
-              <span style={{ color: '#64748b', fontSize: '0.95rem', fontWeight: '500' }}>Loading view...</span>
+              <span style={{ color: 'var(--trace-slate-500)', fontSize: '0.95rem', fontWeight: '500' }}>Loading view...</span>
             </div>
           }
         >
