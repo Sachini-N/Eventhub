@@ -130,7 +130,7 @@ export const IMPACT_DATA = {
 export const GOVERNANCE_GROUPS = [
   {
     id: 'founders-advisors',
-    title: 'Board of Founders / Advisors (11)',
+    title: 'TRACE Provider Advisor (11)',
     members: [
       {
         name: 'Dr. Ajith Pasqual',
@@ -223,7 +223,7 @@ export const GOVERNANCE_GROUPS = [
   },
   {
     id: 'board-council',
-    title: 'Board Directors / Council (15)',
+    title: 'TRACE Council Member (14)',
     members: [
       {
         name: 'Kusal Subasinghe',
@@ -298,14 +298,6 @@ export const GOVERNANCE_GROUPS = [
         linkedinUrl: 'https://www.linkedin.com/in/mnmshirazi/',
       },
       {
-        name: 'Nuwan Senaratna',
-        role: 'Director of Orysys & Founder of Lanka Data',
-        image: '/about-us/team/nuwan-senaratna.jpg',
-        initials: 'NS',
-        hasLinkedIn: true,
-        linkedinUrl: 'https://www.linkedin.com/in/nuwansenaratna/',
-      },
-      {
         name: 'Praveena Joseph De Saram',
         role: 'Managing Director at The Shiranee Joseph de Saram Foundation',
         image: '/about-us/team/praveena-joseph-de-saram.jpg',
@@ -349,7 +341,7 @@ export const GOVERNANCE_GROUPS = [
   },
   {
     id: 'operations-team',
-    title: 'Coparate office Staff (10)',
+    title: 'Coparate office Staff (9)',
     members: [
       {
         name: 'Heminda Jayaweera',
@@ -361,10 +353,11 @@ export const GOVERNANCE_GROUPS = [
       },
       {
         name: 'Manodya Nabadawewa',
-        role: 'Head of Special Projects Executive Assistant to Executive Director',
+        role: 'Head of Project and Innovation',
         image: '/about-us/team/manodya-nabadawewa.jpeg',
         initials: 'MN',
         hasLinkedIn: true,
+        linkedinUrl: 'https://www.linkedin.com/in/manodyanabadawewa/',
       },
       {
         name: 'Eresh Chathuranga',
@@ -372,6 +365,7 @@ export const GOVERNANCE_GROUPS = [
         image: '/about-us/team/eresh-chathuranga.jpeg',
         initials: 'EC',
         hasLinkedIn: true,
+        linkedinUrl: 'https://www.linkedin.com/in/eresh-chathuranga-1b391310a/',
       },
       {
         name: 'Thihara Mallikaratchy',
@@ -379,10 +373,11 @@ export const GOVERNANCE_GROUPS = [
         image: '/about-us/team/thihara-mallikaratchy.jpeg',
         initials: 'TM',
         hasLinkedIn: true,
+        linkedinUrl: 'https://www.linkedin.com/in/thiharam/',
       },
       {
         name: 'Neranjana Rashmi',
-        role: 'Executive - Project Management',
+        role: 'Senior Executive - Project Management',
         image: '/about-us/team/neranjana-rashmi.jpeg',
         initials: 'NR',
         hasLinkedIn: true,
@@ -390,17 +385,11 @@ export const GOVERNANCE_GROUPS = [
       },
       {
         name: 'Noora Navavi',
-        role: 'Executive Innovation Manager',
+        role: 'Executive Innovation Management',
         image: '/about-us/team/noora-navavi.jpeg',
         initials: 'NN',
-        hasLinkedIn: false,
-      },
-      {
-        name: 'Tharusha Randima',
-        role: '',
-        image: '/about-us/team/tharusha-randima.jpeg',
-        initials: 'TR',
-        hasLinkedIn: false,
+        hasLinkedIn: true,
+        linkedinUrl: 'https://www.linkedin.com/in/noora-navavi/',
       },
       {
         name: 'Sheron Deeshan',
@@ -408,6 +397,7 @@ export const GOVERNANCE_GROUPS = [
         image: '/about-us/team/sheron-deeshan.jpeg',
         initials: 'SD',
         hasLinkedIn: true,
+        linkedinUrl: 'https://www.linkedin.com/in/sheron-deeshan/',
       },
       {
         name: 'Asal Handapangoda',
@@ -442,7 +432,8 @@ export const GOVERNANCE_GROUPS = [
         role: '',
         image: '/about-us/team/sachini-nisansala.jpeg',
         initials: 'SN',
-        hasLinkedIn: false,
+        hasLinkedIn: true,
+        linkedinUrl: 'https://www.linkedin.com/in/sachini-thennakoon-6b5277320/',
       },
       {
         name: 'Induwara Rathnayake',
@@ -456,14 +447,16 @@ export const GOVERNANCE_GROUPS = [
         role: '',
         image: '/about-us/team/achini-inushika.jpeg',
         initials: 'AI',
-        hasLinkedIn: false,
+        hasLinkedIn: true,
+        linkedinUrl: 'https://www.linkedin.com/in/achini-jayarathne-598167337/',
       },
       {
         name: 'Dinusha Lakmali',
         role: '',
         image: '/about-us/team/dinusha-lakmali.jpeg',
         initials: 'DL',
-        hasLinkedIn: false,
+        hasLinkedIn: true,
+        linkedinUrl: 'https://www.linkedin.com/in/dinusha-lakmali-769829334/',
       },
     ],
   },
