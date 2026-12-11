@@ -2,7 +2,7 @@ import React from 'react';
 import { Linkedin } from 'lucide-react';
 import { MemberAvatar } from './Visuals';
 
-function MemberCard({ member, groupTitle, onSelectMember }) {
+function MemberCard({ member, groupTitle, onSelectMember, nameHeading: NameHeading }) {
   const selectMember = () => onSelectMember({ ...member, groupTitle });
   const selectionProps = onSelectMember ? {
     onClick: selectMember,
@@ -27,7 +27,7 @@ function MemberCard({ member, groupTitle, onSelectMember }) {
           image={member.image}
           initials={member.initials ?? member.name[0]}
         />
-        <h4 className="text-[13px] font-bold text-trace-ink mb-1">{member.name}</h4>
+        <NameHeading className="text-[13px] font-bold text-trace-ink mb-1">{member.name}</NameHeading>
         {member.role && (
           <p className="text-[11px] text-trace-muted leading-relaxed max-w-[220px] mx-auto">
             {member.role}
@@ -62,10 +62,15 @@ function MemberCard({ member, groupTitle, onSelectMember }) {
   );
 }
 
-export default function MemberGroup({ id, title, members, onSelectMember }) {
+export default function MemberGroup({ title, members, onSelectMember, headingLevel = 3 }) {
+  const GroupHeading = `h${headingLevel}`;
+  const headingStyle = headingLevel === 3
+    ? 'text-base sm:text-lg text-trace-ink'
+    : 'text-sm sm:text-base text-trace-iris-hover';
+
   return (
-    <div id={id}>
-      <h3 className="text-base sm:text-lg font-bold text-trace-ink mb-5">{title}</h3>
+    <div>
+      <GroupHeading className={`${headingStyle} font-bold mb-5`}>{title}</GroupHeading>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
         {members.map((member) => (
           <MemberCard
@@ -73,6 +78,7 @@ export default function MemberGroup({ id, title, members, onSelectMember }) {
             member={member}
             groupTitle={title}
             onSelectMember={onSelectMember}
+            nameHeading={`h${headingLevel + 1}`}
           />
         ))}
       </div>

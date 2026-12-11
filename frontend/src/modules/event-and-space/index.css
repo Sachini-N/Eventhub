@@ -573,51 +573,6 @@ body:has(> #root > .app-root) {
   margin-bottom: 2.25rem;
 }
 
-.hero-custom-actions {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-}
-
-.btn-hero-primary {
-  background: var(--primary-blue);
-  color: var(--trace-white);
-  font-weight: 600;
-  font-size: 0.95rem;
-  padding: 0.85rem 1.75rem;
-  border-radius: var(--radius-md);
-  border: none;
-  cursor: pointer;
-  box-shadow: var(--shadow-md);
-  transition: all 0.2s ease;
-}
-
-.btn-hero-primary:hover {
-  background: var(--primary-blue-hover);
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-lg);
-}
-
-.btn-hero-secondary {
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  font-weight: 600;
-  font-size: 0.95rem;
-  padding: 0.85rem 1.75rem;
-  border-radius: var(--radius-md);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  backdrop-filter: blur(8px);
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.btn-hero-secondary:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.6);
-  transform: translateY(-2px);
-}
-
 /* Compact Slim Docked Stats Bar at the bottom of Hero */
 .hero-docked-stats {
   background: #ffffff;
@@ -694,11 +649,6 @@ body:has(> #root > .app-root) {
 
   .hero-custom-title {
     font-size: 2.15rem;
-  }
-
-  .hero-custom-actions {
-    flex-direction: column;
-    align-items: stretch;
   }
 
   .hero-docked-stats {

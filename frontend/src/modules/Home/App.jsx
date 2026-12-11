@@ -163,11 +163,11 @@ export function TraceNavbar({
 
 const STATS = [
   {
-    n: 5000,
+    n: 100,
     suffix: '+',
-    label: 'Innovation Community',
+    label: 'Innovation Ecosystem',
     featured: true,
-    icon: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
+    icon: 'M12 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM19 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12 7v5m0 0-7 5m7-5 7 5',
   },
   {
     prefix: '$',
@@ -182,6 +182,12 @@ const STATS = [
     suffix: '+',
     label: 'Startups',
     icon: 'M12 3c3 2 5 5 5 9l-2 3H9l-2-3c0-4 2-7 5-9zM9 18l-2 3M15 18l2 3M12 9v.01',
+  },
+  {
+    n: 500,
+    suffix: '+',
+    label: 'Researchers',
+    icon: 'M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M8 15h8',
   },
   {
     n: 50,
@@ -200,12 +206,6 @@ const STATS = [
     suffix: '',
     label: 'Locations',
     icon: 'M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
-  },
-  {
-    n: 500,
-    suffix: '+',
-    label: 'Researchers',
-    icon: 'M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M8 15h8',
   },
   {
     n: 28,

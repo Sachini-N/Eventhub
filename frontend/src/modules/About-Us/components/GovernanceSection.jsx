@@ -1,6 +1,6 @@
 import React from 'react';
 import { GOVERNANCE_GROUPS } from '../data/aboutData';
-import { UNIVERSITY_REPRESENTATIVES } from '../data/universityRepresentatives';
+import { UNIVERSITY_REPRESENTATIVE_GROUPS } from '../data/universityRepresentatives';
 import MemberGroup from './MemberGroup';
 
 export default function GovernanceSection({ onSelectMember }) {
@@ -21,11 +21,16 @@ export default function GovernanceSection({ onSelectMember }) {
           {GOVERNANCE_GROUPS.map(({ id, title, members }) => (
             <MemberGroup key={id} title={title} members={members} onSelectMember={onSelectMember} />
           ))}
-          <MemberGroup
-            id="university-representatives"
-            title="University Representatives"
-            members={UNIVERSITY_REPRESENTATIVES}
-          />
+          <div id="university-representatives">
+            <h3 className="text-base sm:text-lg font-bold text-trace-ink mb-5">
+              University Innovation Representation
+            </h3>
+            <div className="space-y-8">
+              {UNIVERSITY_REPRESENTATIVE_GROUPS.map(({ university, representatives }) => (
+                <MemberGroup key={university} title={university} members={representatives} headingLevel={4} />
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

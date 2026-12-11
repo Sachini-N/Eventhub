@@ -127,10 +127,28 @@ export const IMPACT_DATA = {
   ctaLabel: 'Our Programs',
 };
 
+const aroshaBrouwer = {
+  name: 'Arosha Brouwer',
+  role: 'Chief Impact Officer for TrueTribe',
+  image: '/about-us/team/arosha-brouwer.jpg',
+  initials: 'AB',
+  hasLinkedIn: true,
+  linkedinUrl: 'https://www.linkedin.com/in/aroshabrouwer/',
+};
+
+const sivarajahRamanathan = {
+  name: 'Sivarajah Ramanathan',
+  role: 'Former Mission Director at Startup TN',
+  image: '/about-us/team/sivarajah-ramanathan.png',
+  initials: 'SR',
+  hasLinkedIn: true,
+  linkedinUrl: 'https://www.linkedin.com/in/sivarajahr/',
+};
+
 export const GOVERNANCE_GROUPS = [
   {
-    id: 'founders-advisors',
-    title: 'TRACE Provider Advisor (11)',
+    id: 'board-of-founders',
+    title: 'Board of Founders',
     members: [
       {
         name: 'Dr. Ajith Pasqual',
@@ -222,6 +240,35 @@ export const GOVERNANCE_GROUPS = [
     ],
   },
   {
+    id: 'global-innovation-ambassadors',
+    title: 'Global Innovation Ambassadors',
+    members: [
+      {
+        name: 'Dr. Bandula Wijay',
+        image: '/about-us/team/bandula-wijay.jpeg',
+        initials: 'BW',
+        hasLinkedIn: true,
+        linkedinUrl: 'https://www.linkedin.com/in/bandula-wijay-phd-dsc-b7581224/',
+      },
+      aroshaBrouwer,
+      {
+        name: 'Geetha Tharmaratnam',
+        image: '/about-us/team/geetha-tharmaratnam.jpeg',
+        initials: 'GT',
+        hasLinkedIn: true,
+        linkedinUrl: 'https://www.linkedin.com/in/geetha-tharmaratnam/',
+      },
+      sivarajahRamanathan,
+      {
+        name: 'Sojan Prajapati',
+        image: '/about-us/team/sojan-prajapati.jpeg',
+        initials: 'SP',
+        hasLinkedIn: true,
+        linkedinUrl: 'https://www.linkedin.com/in/sojan-prajapati/',
+      },
+    ],
+  },
+  {
     id: 'board-council',
     title: 'TRACE Council Member (14)',
     members: [
@@ -265,14 +312,7 @@ export const GOVERNANCE_GROUPS = [
         hasLinkedIn: true,
         linkedinUrl: 'https://www.linkedin.com/in/ajith-pasqual/',
       },
-      {
-        name: 'Arosha Brouwer',
-        role: 'Chief Impact Officer for TrueTribe',
-        image: '/about-us/team/arosha-brouwer.jpg',
-        initials: 'AB',
-        hasLinkedIn: true,
-        linkedinUrl: 'https://www.linkedin.com/in/aroshabrouwer/',
-      },
+      aroshaBrouwer,
       {
         name: 'Clautilda Arockiam',
         role: 'Head of Marketing & Strategy - Global Sports & Fashion at Henkel',
@@ -329,14 +369,7 @@ export const GOVERNANCE_GROUPS = [
         hasLinkedIn: true,
         linkedinUrl: 'https://www.linkedin.com/in/ruchira-wijesena/',
       },
-      {
-        name: 'Sivarajah Ramanathan',
-        role: 'Former Mission Director at Startup TN',
-        image: '/about-us/team/sivarajah-ramanathan.png',
-        initials: 'SR',
-        hasLinkedIn: true,
-        linkedinUrl: 'https://www.linkedin.com/in/sivarajahr/',
-      },
+      sivarajahRamanathan,
     ],
   },
   {
@@ -408,10 +441,10 @@ export const GOVERNANCE_GROUPS = [
         linkedinUrl: 'https://www.linkedin.com/in/asal-handapangoda/',
       },
       {
-        name: 'Isuruka Perera',
+        name: 'Sandunika Palindi',
         role: 'Finance Executive',
-        image: '/about-us/team/isuruka-perera.webp',
-        initials: 'IP',
+        image: '/about-us/team/sandunika-palindi.jpeg',
+        initials: 'SP',
         hasLinkedIn: false,
       },
     ],
