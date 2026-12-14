@@ -1,1 +1,1 @@
-export const HOME_CONTACT_HREF = '/home#contact';
+export const CONTACT_HREF = '/contact';

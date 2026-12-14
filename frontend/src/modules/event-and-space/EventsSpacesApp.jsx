@@ -3,7 +3,6 @@ import React, { useState, useEffect } from 'react';
 import { cachedFetchJson } from '../../common/apiCache';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
-import WhyJoinSection from './components/WhyJoinSection';
 import UpcomingEventsSection from './components/UpcomingEventsSection';
 import UpcomingEventsPage from './components/UpcomingEventsPage';
 import PastEventsSection from './components/PastEventsSection';
@@ -755,7 +754,6 @@ export default function App() {
         {activeTab === 'home' && (
           <>
             <HeroSection />
-            <WhyJoinSection />
             <UpcomingEventsSection
               events={events}
               activeTab={activeTab}

@@ -7,11 +7,15 @@ const ProjectsApp = lazy(() => import('./modules/Projects/App.jsx'));
 const AboutUsApp = lazy(() => import('./modules/About-Us/App.jsx'));
 const BlogPageApp = lazy(() => import('./modules/Blog-Page/App.jsx'));
 const HomeApp = lazy(() => import('./modules/Home/App.jsx'));
+const ContactPage = lazy(() => import('./modules/Contact/ContactPage.jsx'));
 
 const getActiveModule = (pathname) => {
   const clean = (pathname || '/').toLowerCase();
   if (clean === '/' || clean === '/home' || clean.startsWith('/home/')) {
     return 'home';
+  }
+  if (clean === '/contact' || clean === '/contact/') {
+    return 'contact';
   }
   if (clean === '/community' || clean.startsWith('/community/')) {
     return 'community';
@@ -63,6 +67,8 @@ export default function App() {
       document.title = 'Blog & Latest News | TRACE Sri Lanka';
     } else if (activeModule === 'home') {
       document.title = 'TRACE Sri Lanka — Sri Lanka’s Largest Innovation Ecosystem';
+    } else if (activeModule === 'contact') {
+      document.title = 'Contact Us | TRACE Sri Lanka';
     } else {
       document.title = 'TRACE EventHub & Spaces Tracker - Discover Tech Events & Book Hub Facilities in Sri Lanka';
     }
@@ -120,6 +126,14 @@ export default function App() {
     return (
       <Suspense fallback={<ModuleLoader />}>
         <HomeApp />
+      </Suspense>
+    );
+  }
+
+  if (activeModule === 'contact') {
+    return (
+      <Suspense fallback={<ModuleLoader />}>
+        <ContactPage />
       </Suspense>
     );
   }
