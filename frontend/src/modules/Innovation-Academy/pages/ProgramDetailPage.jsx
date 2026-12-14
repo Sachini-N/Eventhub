@@ -561,7 +561,7 @@ export default function ProgramDetailPage() {
                     </p>
                     <Link
                       to="/programs"
-                      className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-lg bg-trace-ink hover:bg-trace-dark-surface text-white font-bold text-xs uppercase tracking-wider transition-colors"
+                      className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-lg bg-trace-iris hover:bg-trace-iris-hover text-white font-bold text-xs uppercase tracking-wider transition-colors"
                     >
                       <span>Browse All Programs</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -582,7 +582,7 @@ export default function ProgramDetailPage() {
                       <button
                         type="button"
                         onClick={openLoginModal}
-                        className="py-2.5 text-center bg-trace-ink hover:bg-trace-dark-surface text-white font-bold rounded-lg text-xs transition-colors cursor-pointer shadow-xs"
+                        className="py-2.5 text-center border border-trace-iris text-trace-iris-hover hover:bg-trace-iris-tint font-bold rounded-lg text-xs transition-colors cursor-pointer shadow-xs"
                       >
                         Login
                       </button>

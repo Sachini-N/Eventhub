@@ -805,7 +805,7 @@ export default function AuthModal() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full h-11 rounded-lg bg-[#ba1a1a] hover:bg-[#93000a] text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-[#ba1a1a]/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2 mt-3 cursor-pointer"
+                className="w-full h-11 rounded-lg bg-trace-iris hover:bg-trace-iris-hover text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-trace-iris/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2 mt-3 cursor-pointer"
               >
                 {loading ? <span>Creating Account...</span> : <span>Create Account</span>}
               </button>

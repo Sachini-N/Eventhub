@@ -93,10 +93,6 @@ export function ProjectDetails({ project }) {
 
         {/* 3. Project name and short introduction */}
         <section className="hero-intro-block">
-          <div className="hero-eyebrow">
-            <span className="eyebrow-dot" aria-hidden="true" />
-            <span>{project.eyebrow}</span>
-          </div>
           <h1 className="hero-title">{project.name}</h1>
           <p className="hero-lead">{project.intro}</p>
         </section>
@@ -135,7 +131,6 @@ export function ProjectDetails({ project }) {
         <section className="detail-section" aria-labelledby="about-heading">
           <div className="about-grid">
             <div>
-              <span className="section-label">About the Project</span>
               <h2 id="about-heading" className="section-heading" style={{ marginBottom: 0 }}>
                 {project.about.title}
               </h2>
@@ -182,7 +177,6 @@ export function ProjectDetails({ project }) {
               <div className="spotlight-icon-wrap" aria-hidden="true">
                 <Quote size={22} />
               </div>
-              <span className="section-label">{project.spotlight.eyebrow}</span>
               <h2 id="spotlight-heading" className="spotlight-title">
                 {project.spotlight.title}
               </h2>
@@ -203,7 +197,6 @@ export function ProjectDetails({ project }) {
           <section className="detail-section" aria-labelledby="events-heading">
             <div className="events-header">
               <div>
-                <span className="section-label">{project.upcomingEvents.eyebrow}</span>
                 <h2 id="events-heading" className="section-heading" style={{ marginBottom: '8px' }}>
                   {project.upcomingEvents.title}
                 </h2>
@@ -245,7 +238,6 @@ export function ProjectDetails({ project }) {
           <section className="detail-section" aria-labelledby="gallery-heading">
             <div className="gallery-header">
               <div>
-                <span className="section-label">{project.gallery.eyebrow}</span>
                 <h2 id="gallery-heading" className="section-heading" style={{ marginBottom: '14px' }}>
                   {project.gallery.title}
                 </h2>
@@ -308,7 +300,6 @@ export function ProjectDetails({ project }) {
 
         {/* 5. What We Do section */}
         <section className="detail-section" aria-labelledby="what-we-do-heading">
-          <span className="section-label">Strategic Pillars</span>
           <h2 id="what-we-do-heading" className="section-heading">
             What We Do
           </h2>
@@ -328,7 +319,6 @@ export function ProjectDetails({ project }) {
 
         {/* 6. Key Features section with icons */}
         <section className="detail-section" aria-labelledby="features-heading">
-          <span className="section-label">Core Capabilities</span>
           <h2 id="features-heading" className="section-heading">
             Key Features
           </h2>
@@ -348,7 +338,6 @@ export function ProjectDetails({ project }) {
 
         {/* 7. Target Audience section */}
         <section className="detail-section" aria-labelledby="audience-heading">
-          <span className="section-label">Ecosystem Beneficiaries</span>
           <h2 id="audience-heading" className="section-heading">
             Target Audience
           </h2>
@@ -371,10 +360,6 @@ export function ProjectDetails({ project }) {
         {/* 8. Contact Us / Learn More section */}
         <section className="cta-banner" aria-labelledby="cta-heading">
           <div className="cta-copy">
-            <div className="cta-eyebrow">
-              <span className="eyebrow-dot" aria-hidden="true" />
-              <span>Partner With TRACE Sri Lanka</span>
-            </div>
             <h2 id="cta-heading" className="cta-title">
               {project.cta.title}
             </h2>

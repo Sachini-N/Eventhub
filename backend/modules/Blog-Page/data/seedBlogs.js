@@ -2,7 +2,7 @@ const SEED_BLOGS = [
   {
     title: 'TRACE Sri Lanka Showcases Its Innovation Ecosystem to Regional Delegation Selected by the Asian Development Bank',
     slug: 'trace-sri-lanka-showcases-innovation-ecosystem-adb-delegation',
-    category: 'Visit',
+    category: 'Delegation Visit',
     featured: true,
     publishedDate: '2026-11-11',
     publishedTime: '10:00',
@@ -67,7 +67,7 @@ const SEED_BLOGS = [
   {
     title: 'TRACE Sri Lanka Welcomes the World Bank Group',
     slug: 'trace-sri-lanka-welcomes-the-world-bank-group',
-    category: 'Visit',
+    category: 'Delegation Visit',
     featured: false,
     publishedDate: '2026-10-20',
     publishedTime: '11:30',
@@ -80,7 +80,7 @@ const SEED_BLOGS = [
   {
     title: 'EFASL Youth Leadership Programme 2026: Connecting Generations, Empowering Future Leaders',
     slug: 'efasl-youth-leadership-programme-2026',
-    category: 'Visit',
+    category: 'Community',
     featured: false,
     publishedDate: '2026-10-19',
     publishedTime: '15:00',
@@ -93,7 +93,7 @@ const SEED_BLOGS = [
   {
     title: 'TRACE Sri Lanka Welcomes German Parliamentary Delegation to Strengthen International Collaboration',
     slug: 'trace-welcomes-german-parliamentary-delegation',
-    category: 'Visit',
+    category: 'Delegation Visit',
     featured: false,
     publishedDate: '2026-10-12',
     publishedTime: '14:00',
@@ -106,7 +106,7 @@ const SEED_BLOGS = [
   {
     title: 'World Bank Group Vice President and CIO Visits TRACE Expert City to Explore Sri Lanka’s Innovation Ecosystem',
     slug: 'world-bank-vp-and-cio-visits-trace-expert-city',
-    category: 'Visit',
+    category: 'Delegation Visit',
     featured: false,
     publishedDate: '2026-10-12',
     publishedTime: '10:00',
@@ -132,7 +132,7 @@ const SEED_BLOGS = [
   {
     title: 'Strengthening Cross-Border Innovation: C-CAMP Delegation Visits TRACE Sri Lanka',
     slug: 'c-camp-delegation-visits-trace-sri-lanka',
-    category: 'Technology',
+    category: 'Delegation Visit',
     featured: false,
     publishedDate: '2026-09-28',
     publishedTime: '13:45',
@@ -145,7 +145,7 @@ const SEED_BLOGS = [
   {
     title: 'Mohamed Aflal: Turning Local Challenges into Community Impact',
     slug: 'mohamed-aflal-turning-local-challenges-into-community-impact',
-    category: 'Visit',
+    category: 'Community',
     featured: false,
     publishedDate: '2026-09-15',
     publishedTime: '09:50',
@@ -171,7 +171,7 @@ const SEED_BLOGS = [
   {
     title: 'TRACE Angel Meetup: Connecting Investors with Sri Lanka’s Startup Ecosystem',
     slug: 'trace-angel-meetup-connecting-investors-with-startups',
-    category: 'Session',
+    category: 'Events',
     featured: false,
     publishedDate: '2026-09-02',
     publishedTime: '18:00',
@@ -197,7 +197,7 @@ const SEED_BLOGS = [
   {
     title: 'Faculty of Agriculture and Plantation Management Students Explore Food Technology at BREAD Centre',
     slug: 'agriculture-students-explore-food-technology-bread-centre',
-    category: 'Technology',
+    category: 'Visit',
     featured: false,
     publishedDate: '2026-08-21',
     publishedTime: '16:40',
@@ -210,7 +210,7 @@ const SEED_BLOGS = [
   {
     title: 'Finding Your Way Back: How Project Roots Is Reconnecting Sri Lankans Around the World with Home',
     slug: 'finding-your-way-back-project-roots-sri-lanka',
-    category: 'Visit',
+    category: 'Community',
     featured: false,
     publishedDate: '2026-08-20',
     publishedTime: '11:00',
@@ -236,7 +236,7 @@ const SEED_BLOGS = [
   {
     title: 'Shivarajah Ramanathan Appointed to TRACE Governing Council to Drive Sri Lanka’s Tech and Innovation Future',
     slug: 'shivarajah-ramanathan-appointed-trace-governing-council',
-    category: 'Visit',
+    category: 'News',
     featured: false,
     publishedDate: '2026-08-11',
     publishedTime: '10:10',
@@ -262,7 +262,7 @@ const SEED_BLOGS = [
   {
     title: 'Driving Sri Lanka’s Circular Transition: Nalanda Innovation Hub Leads Action in Ratnapura and Balangoda',
     slug: 'driving-sri-lankas-circular-transition-nalanda-innovation-hub',
-    category: 'Session',
+    category: 'Innovation',
     featured: false,
     publishedDate: '2026-08-04',
     publishedTime: '15:40',
@@ -301,7 +301,7 @@ const SEED_BLOGS = [
   {
     title: 'Giving Back, Together: TRACE Sri Lanka and LSEG Partner for Life-Saving Impact',
     slug: 'trace-sri-lanka-and-lseg-blood-donation-campaign',
-    category: 'Visit',
+    category: 'Events',
     featured: false,
     publishedDate: '2026-07-27',
     publishedTime: '11:30',
@@ -405,7 +405,7 @@ const SEED_BLOGS = [
   {
     title: "TRACE Angel X: Connecting Sri Lanka's Most Promising Startups with Investment Opportunities",
     slug: 'trace-angel-x-connecting-startups-with-investment',
-    category: 'Session',
+    category: 'Innovation',
     featured: false,
     publishedDate: '2026-07-08',
     publishedTime: '11:40',
@@ -431,7 +431,7 @@ const SEED_BLOGS = [
   {
     title: "TRACE Expert City and Universal College Lanka (UCL) Sign MoU to Strengthen Sri Lanka's Innovation Ecosystem",
     slug: 'trace-and-ucl-sign-mou-strengthen-innovation-ecosystem',
-    category: 'Visit',
+    category: 'News',
     featured: false,
     publishedDate: '2026-07-02',
     publishedTime: '12:00',
@@ -444,7 +444,7 @@ const SEED_BLOGS = [
   {
     title: 'EFASL Launches Second Cohort of Youth Leadership Program to Empower Sri Lanka’s Future Leaders',
     slug: 'efasl-launches-second-cohort-youth-leadership-program',
-    category: 'Visit',
+    category: 'Community',
     featured: false,
     publishedDate: '2026-06-25',
     publishedTime: '15:20',
@@ -470,7 +470,7 @@ const SEED_BLOGS = [
   {
     title: 'TRACE Sri Lanka and Project Roots Sign MoU to Promote Innovation and Sustainable Development',
     slug: 'trace-and-project-roots-sign-mou',
-    category: 'Visit',
+    category: 'News',
     featured: false,
     publishedDate: '2026-06-19',
     publishedTime: '11:25',
@@ -509,7 +509,7 @@ const SEED_BLOGS = [
   {
     title: 'TRACE Sri Lanka Launches Project ANGEL X to Connect Investment Ready Startups with Strategic Capital',
     slug: 'trace-launches-project-angel-x-strategic-capital',
-    category: 'Session',
+    category: 'Events',
     featured: false,
     publishedDate: '2026-06-09',
     publishedTime: '16:00',
@@ -522,7 +522,7 @@ const SEED_BLOGS = [
   {
     title: 'TingTing - A Prixa Company Signs MoU with TRACE Sri Lanka to Drive Innovation',
     slug: 'tingting-prixa-signs-mou-with-trace-sri-lanka',
-    category: 'Visit',
+    category: 'News',
     featured: false,
     publishedDate: '2026-06-08',
     publishedTime: '11:00',
@@ -548,7 +548,7 @@ const SEED_BLOGS = [
   {
     title: 'University of Kelaniya Signs MoU with TRACE Sri Lanka to Drive Innovation',
     slug: 'university-of-kelaniya-signs-mou-with-trace-sri-lanka',
-    category: 'Visit',
+    category: 'News',
     featured: false,
     publishedDate: '2025-11-25',
     publishedTime: '10:30',
@@ -561,7 +561,7 @@ const SEED_BLOGS = [
   {
     title: 'TRACE and Uva Wellassa University Join Forces to Ignite Innovation',
     slug: 'trace-and-uva-wellassa-university-join-forces',
-    category: 'Visit',
+    category: 'News',
     featured: false,
     publishedDate: '2025-11-18',
     publishedTime: '11:00',
@@ -574,7 +574,7 @@ const SEED_BLOGS = [
   {
     title: 'TRACE - Sri Lanka hosted a delegation from the University of Hamburg, Germany',
     slug: 'trace-hosted-delegation-from-university-of-hamburg',
-    category: 'Visit',
+    category: 'Delegation Visit',
     featured: false,
     publishedDate: '2025-10-06',
     publishedTime: '14:00',
@@ -587,7 +587,7 @@ const SEED_BLOGS = [
   {
     title: 'Port City Colombo Signs MOU with Trace Sri Lanka to Grow Tech Industry',
     slug: 'port-city-colombo-signs-mou-with-trace-sri-lanka',
-    category: 'Visit',
+    category: 'News',
     featured: false,
     publishedDate: '2025-09-10',
     publishedTime: '10:00',

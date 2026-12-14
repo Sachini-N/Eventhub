@@ -28,6 +28,7 @@ function MemberCard({ member, groupTitle, onSelectMember, nameHeading: NameHeadi
           initials={member.initials ?? member.name[0]}
         />
         <NameHeading className="text-[13px] font-bold text-trace-ink mb-1">{member.name}</NameHeading>
+        {member.country && <p className="text-xs font-semibold text-trace-copy mb-1">{member.country}</p>}
         {member.role && (
           <p className="text-[11px] text-trace-muted leading-relaxed max-w-[220px] mx-auto">
             {member.role}

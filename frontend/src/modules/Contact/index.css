@@ -110,14 +110,16 @@
 
 .contact-page .contact-inquiry-form .contact-submit {
   margin-top: 4px;
+  border-color: transparent;
   border-radius: 999px;
+  background: var(--trace-iris);
+  color: var(--trace-white);
   font-weight: 600;
   cursor: pointer;
 }
 
 .contact-page .contact-submit:hover:not(:disabled) {
-  border-color: var(--trace-iris);
-  background: var(--trace-iris-50);
+  background: var(--trace-iris-700);
 }
 
 .contact-page :is(button, input, textarea):focus-visible {

@@ -88,11 +88,6 @@ export default function ContactSection() {
           {/* Left Column: Let's Connect & 4 Info Cards (5 Cols) */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
-              {/* Pill Badge */}
-              <span className="inline-block px-3.5 py-1.5 rounded-full bg-trace-iris-light text-trace-royal text-[11px] font-extrabold uppercase tracking-wider mb-3.5">
-                GET IN TOUCH
-              </span>
-
               {/* Title */}
               <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-trace-ink tracking-tight leading-[1.15] mb-3.5">
                 Let's Connect

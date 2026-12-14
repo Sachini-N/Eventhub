@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import { programService, uploadService } from '../../services/api';
 import { formatImageUrl, handleImageError } from '../../utils/imageUrl';
 import { toast } from '../../context/ToastContext';
@@ -447,15 +446,15 @@ export default function AdminPrograms() {
             <div className="pt-4 border-t border-trace-line flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <span className="text-xs text-trace-muted font-mono">/{prog.slug}</span>
-                <Link
-                  to={`/programs/${prog.slug}`}
+                <a
+                  href={`/innovation-academy/programs/${prog.slug}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-1 text-slate-400 hover:text-trace-royal transition-colors"
                   title="View Public Page"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
-                </Link>
+                </a>
               </div>
 
               <div className="flex items-center gap-2">

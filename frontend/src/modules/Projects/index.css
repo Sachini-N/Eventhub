@@ -125,31 +125,6 @@ img {
   text-align: center;
 }
 
-.header-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-light);
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--trace-royal) 7%, transparent);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--trace-blue);
-  font-family: var(--font-display);
-  margin-bottom: 18px;
-}
-
-.eyebrow-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--trace-gradient);
-}
-
 .project-header-title {
   font-size: clamp(2.25rem, 4.5vw, 3.25rem);
   font-weight: 700;
@@ -559,18 +534,6 @@ img {
   margin-bottom: 28px;
 }
 
-.hero-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--trace-blue);
-  margin-bottom: 10px;
-}
-
 .hero-title {
   font-size: clamp(2.1rem, 4.2vw, 3.1rem);
   font-weight: 700;
@@ -745,19 +708,19 @@ img {
   gap: 8px;
   padding: 12px 24px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-hover);
-  background: var(--trace-gradient);
+  border: 1px solid transparent;
+  background: var(--trace-iris);
   color: #ffffff;
   font-size: 0.925rem;
   font-weight: 600;
-  box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--trace-royal) 38%, transparent);
-  transition: transform 0.2s var(--transition-smooth), filter 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--trace-iris) 38%, transparent);
+  transition: transform 0.2s var(--transition-smooth), background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .apply-now-btn:hover {
+  background-color: var(--trace-iris-700);
   transform: translateY(-2px);
-  filter: brightness(1.06);
-  box-shadow: 0 12px 24px -6px color-mix(in srgb, var(--trace-royal) 45%, transparent);
+  box-shadow: 0 12px 24px -6px color-mix(in srgb, var(--trace-iris) 45%, transparent);
 }
 
 /* Executive Spotlight Card */
@@ -1245,18 +1208,6 @@ img {
   z-index: 1;
 }
 
-.cta-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--trace-iris-300);
-  margin-bottom: 10px;
-}
-
 .cta-title {
   font-size: clamp(1.5rem, 2.8vw, 2rem);
   font-weight: 600;
@@ -1279,24 +1230,24 @@ img {
   z-index: 1;
 }
 
-.btn-primary {
+.projects-app .btn-primary {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 13px 24px;
   border-radius: var(--radius-sm);
   border: none;
-  background: var(--trace-gradient);
+  background: var(--trace-iris);
   color: #ffffff;
   font-size: 0.925rem;
   font-weight: 600;
-  box-shadow: 0 10px 24px -6px color-mix(in srgb, var(--trace-royal) 50%, transparent);
-  transition: transform 0.2s ease, filter 0.2s ease;
+  box-shadow: 0 10px 24px -6px color-mix(in srgb, var(--trace-iris) 50%, transparent);
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
-.btn-primary:hover {
+.projects-app .btn-primary:hover {
+  background-color: var(--trace-iris-700);
   transform: translateY(-2px);
-  filter: brightness(1.08);
 }
 
 .btn-secondary {

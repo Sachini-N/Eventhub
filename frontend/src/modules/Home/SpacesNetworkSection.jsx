@@ -1,6 +1,7 @@
-import React, { useRef } from 'react';
+import React, { useId, useRef } from 'react';
 import { Building2, MapPinned, Rocket, UsersRound, X, ZoomIn } from 'lucide-react';
 import traceSpacesMap from './assets/trace-spaces-map.jpg';
+import './SpacesNetworkSection.css';
 
 const MAP_DESCRIPTION = 'TRACE Spaces innovation hubs across Sri Lanka';
 
@@ -26,13 +27,15 @@ const SPACES_FEATURES = [
 ];
 
 export default function SpacesNetworkSection() {
+  const sectionTitleId = useId();
+  const dialogTitleId = useId();
   const dialogRef = useRef(null);
 
   return (
-    <section className="home-spaces-network" aria-labelledby="spaces-network-title">
-      <div className="wrap">
-        <div className="head">
-          <h2 id="spaces-network-title">Why TRACE Events and Spaces?</h2>
+    <section className="trace-spaces-network" aria-labelledby={sectionTitleId}>
+      <div className="spaces-network-content">
+        <div className="spaces-network-heading">
+          <h2 id={sectionTitleId}>TRACE Island Wide Spaces Network</h2>
           <p>Empowering Sri Lanka’s technology, startup, and innovation ecosystem through connected regional spaces and events.</p>
         </div>
 
@@ -40,7 +43,7 @@ export default function SpacesNetworkSection() {
           <div className="trace-map-card">
             <div className="trace-map-badge-row">
               <h3 className="trace-network-pill">
-                <MapPinned size={16} aria-hidden="true" /> Island-Wide Network
+                <MapPinned size={16} aria-hidden="true" /> Island Wide Network
               </h3>
               <span className="trace-hubs-count">15+ Innovation Hubs</span>
             </div>
@@ -85,13 +88,13 @@ export default function SpacesNetworkSection() {
       <dialog
         className="trace-map-dialog"
         ref={dialogRef}
-        aria-labelledby="spaces-map-dialog-title"
+        aria-labelledby={dialogTitleId}
         onClick={(event) => {
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}
       >
         <div className="trace-map-dialog-header">
-          <h2 id="spaces-map-dialog-title">TRACE Spaces Island-Wide Network</h2>
+          <h2 id={dialogTitleId}>TRACE Spaces Island Wide Network</h2>
           <button type="button" aria-label="Close map" onClick={() => dialogRef.current?.close()}>
             <X size={20} aria-hidden="true" />
           </button>

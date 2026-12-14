@@ -34,12 +34,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <section className="community-hero relative overflow-hidden text-white min-h-[calc(100vh-64px+var(--trace-navbar-offset))] flex flex-col justify-center pt-[calc(2.5rem+var(--trace-navbar-offset))] pb-10 sm:pt-[calc(3.5rem+var(--trace-navbar-offset))] sm:pb-14 px-4 sm:px-6 lg:px-8">
       <div className="max-w-[1440px] mx-auto relative z-10">
         <div className="max-w-4xl mx-auto text-center flex flex-col items-center">
-          {/* Pill Badge */}
-          <div className="inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-trace-ink border border-white/15 text-trace-royal-soft text-xs font-display font-bold tracking-[0.12em] uppercase mb-4 shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-current animate-ping"></span>
-            TRACE Sri Lanka Collaborative Ecosystem
-          </div>
-
           {/* Main Title */}
           <h1 className="font-heading font-bold text-4xl sm:text-5xl tracking-[-0.03em] leading-[1.05] mb-4 text-white text-center">
             TRACE Community

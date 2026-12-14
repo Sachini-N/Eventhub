@@ -12,10 +12,6 @@ export default function HeroSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Copy */}
           <div className="lg:col-span-6 space-y-5">
-            <span className="inline-flex items-center gap-2 bg-[#E0F2FE] text-[#0284C7] rounded-full px-3 py-1 text-[11px] font-display font-bold tracking-[0.12em] uppercase">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0284C7]" aria-hidden="true" />
-              {HERO_DATA.eyebrow}
-            </span>
             <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#0F1E36] leading-[1.15] tracking-tight">
               {HERO_DATA.title}
             </h1>

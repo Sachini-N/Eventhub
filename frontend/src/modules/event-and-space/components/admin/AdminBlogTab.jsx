@@ -2,13 +2,9 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { invalidateApiCache } from '../../../../common/apiCache';
+import { BLOG_CATEGORIES, formatBlogCategory } from '../../../Blog-Page/data/blogData';
 
-const BLOG_CATEGORIES = ['Visit', 'Events', 'Session', 'Technology'];
-const normalizeBlogCategory = (cat) => {
-  if (!cat || cat === 'News' || cat === 'Community') return 'Visit';
-  if (cat === 'Innovation') return 'Session';
-  return cat;
-};
+const BLOG_EDITOR_CATEGORIES = [...BLOG_CATEGORIES.slice(1), 'News', 'Innovation', 'Community'];
 const EMPTY_PHOTOS = ['', '', '', ''];
 
 const getTodayDate = () => {
@@ -204,7 +200,7 @@ export default function AdminBlogTab({ token, showToast }) {
     setEditingId(blog._id);
     setForm({
       title: blog.title || '',
-      category: normalizeBlogCategory(blog.category),
+      category: formatBlogCategory(blog),
       publishedDate: blog.publishedDate || getTodayDate(),
       publishedTime: blog.publishedTime || getCurrentTime(),
       location: blog.location || 'TRACE Expert City, Colombo 10',
@@ -309,7 +305,7 @@ export default function AdminBlogTab({ token, showToast }) {
   const displayedBlogs = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return blogs.filter((b) => {
-      if (categoryFilter !== 'All' && normalizeBlogCategory(b.category) !== categoryFilter) return false;
+      if (categoryFilter !== 'All' && formatBlogCategory(b) !== categoryFilter) return false;
       if (!q) return true;
       return (
         (b.title || '').toLowerCase().includes(q) ||
@@ -437,7 +433,7 @@ export default function AdminBlogTab({ token, showToast }) {
                 background: '#ffffff',
               }}
             >
-              {BLOG_CATEGORIES.map((cat) => (
+              {BLOG_EDITOR_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>{cat}</option>
               ))}
             </select>
@@ -769,7 +765,7 @@ export default function AdminBlogTab({ token, showToast }) {
               }}
             >
               <option value="All">All Categories</option>
-              {BLOG_CATEGORIES.map((cat) => (
+              {BLOG_EDITOR_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>{cat}</option>
               ))}
             </select>
@@ -843,7 +839,7 @@ export default function AdminBlogTab({ token, showToast }) {
                           </span>
                         )}
                         <span style={{ fontSize: '0.68rem', fontWeight: 700, background: '#e0f2fe', color: '#0284c7', padding: '2px 7px', borderRadius: '999px' }}>
-                          {normalizeBlogCategory(blog.category)}
+                          {formatBlogCategory(blog)}
                         </span>
                         <span style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 600 }}>
                           {blog.publishedDate} {blog.publishedTime ? `• ${blog.publishedTime}` : ''}

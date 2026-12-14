@@ -3,7 +3,7 @@ const Blog = require('../model/Blog');
 const { SEED_BLOGS } = require('../data/seedBlogs');
 const logger = require('../../../common/logger');
 
-const VALID_CATEGORIES = new Set(['Visit', 'Events', 'Session', 'Technology', 'News', 'Innovation', 'Community']);
+const VALID_CATEGORIES = new Set(Blog.schema.path('category').enumValues);
 
 const createSlug = (title = '') => {
   const base = String(title)
@@ -88,9 +88,8 @@ const getBlogById = async (req, res) => {
   try {
     const { id } = req.params;
     const isObjectId = mongoose.Types.ObjectId.isValid(id);
-    const blog = isObjectId
-      ? await Blog.findById(id).lean()
-      : await Blog.findOne({ slug: id }).lean();
+    const identifier = isObjectId ? { _id: id } : { slug: id };
+    const blog = await Blog.findOne({ ...identifier, isPublished: { $ne: false } }).lean();
 
     if (!blog) {
       return res.status(404).json({ success: false, message: 'Blog post not found' });

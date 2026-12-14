@@ -39,7 +39,7 @@
 }
 
 .app-root :where(h1, h2, h3, h4, h5, h6, button, .btn, .nav-link, .nav-dropdown-item,
-  .hero-custom-badge, .venues-hero-tag, .stat-value) {
+  .venues-hero-tag, .stat-value) {
   font-family: var(--font-display);
 }
 
@@ -438,7 +438,7 @@ body:has(> #root > .app-root) {
 }
 
 .btn-teal-submit {
-  background-color: var(--teal-accent);
+  background-color: var(--trace-iris);
   color: white;
   font-weight: 700;
   border-radius: var(--radius-md);
@@ -446,7 +446,7 @@ body:has(> #root > .app-root) {
 }
 
 .btn-teal-submit:hover {
-  background-color: var(--teal-hover);
+  background-color: var(--trace-iris-700);
 }
 
 /* Hero Section */
@@ -527,38 +527,17 @@ body:has(> #root > .app-root) {
   padding: 1rem 0;
 }
 
-.hero-custom-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.45rem 1.15rem;
-  background: var(--trace-ink);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(10px);
-  border-radius: 9999px;
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: var(--trace-white);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  margin-bottom: 1.6rem;
-}
-
-.badge-dot-amber {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background-color: #f59e0b;
-  display: inline-block;
-}
-
-.hero-custom-title {
+.hero-custom-title,
+.event-status-heading {
   font-size: 3.4rem;
   font-weight: 700;
   line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.hero-custom-title {
   color: #ffffff;
   margin-bottom: 1.35rem;
-  letter-spacing: -0.025em;
   text-wrap: balance;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
 }
@@ -571,6 +550,83 @@ body:has(> #root > .app-root) {
   max-width: 640px;
   margin-inline: auto;
   margin-bottom: 2.25rem;
+}
+
+.event-list-heading {
+  padding: clamp(2rem, 6vw, 4rem) 1rem 2rem;
+  background: var(--bg-main);
+  text-align: center;
+}
+
+.event-list-heading h1 {
+  margin: 0 0 1.25rem;
+  color: var(--trace-ink);
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  line-height: 1.1;
+}
+
+.event-list-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.event-list-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.375rem clamp(0.65rem, 2vw, 1rem);
+  border: 1px solid var(--trace-slate-200);
+  border-radius: 0.65rem;
+  background: var(--trace-white);
+  color: var(--trace-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.event-list-heading .event-list-tabs a[aria-current='page'],
+.event-list-heading .event-list-tabs a:hover {
+  border-color: var(--trace-iris);
+  background: var(--trace-iris);
+  color: var(--trace-white);
+}
+
+.event-status-heading {
+  margin: 0 0 1rem;
+  color: var(--trace-ink);
+  text-align: center;
+}
+
+.event-status-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.event-status-filters button {
+  min-height: 2.5rem;
+  padding: 0.375rem 0.875rem;
+  border: 1px solid var(--trace-slate-200);
+  border-radius: 999px;
+  background: var(--trace-white);
+  color: var(--trace-ink);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.event-status-filters button:hover {
+  border-color: var(--trace-iris);
+}
+
+.event-status-filters button[aria-pressed='true'] {
+  border-color: var(--trace-iris);
+  background: var(--trace-iris);
+  color: var(--trace-white);
 }
 
 /* Compact Slim Docked Stats Bar at the bottom of Hero */
@@ -626,7 +682,8 @@ body:has(> #root > .app-root) {
 }
 
 @media (max-width: 1024px) {
-  .hero-custom-title {
+  .hero-custom-title,
+  .event-status-heading {
     font-size: 2.75rem;
   }
 
@@ -647,7 +704,8 @@ body:has(> #root > .app-root) {
     min-height: auto;
   }
 
-  .hero-custom-title {
+  .hero-custom-title,
+  .event-status-heading {
     font-size: 2.15rem;
   }
 
@@ -1179,7 +1237,7 @@ body:has(> #root > .app-root) {
 }
 
 .btn-card-action {
-  background-color: var(--teal-accent);
+  background-color: var(--trace-iris);
   color: white;
   width: 100%;
   padding: 0.7rem;
@@ -1194,7 +1252,7 @@ body:has(> #root > .app-root) {
 }
 
 .btn-card-action:hover {
-  background-color: var(--teal-hover);
+  background-color: var(--trace-iris-700);
 }
 
 .btn-card-secondary {
@@ -2011,6 +2069,11 @@ textarea:not(.tw-module *):focus {
   color: var(--trace-slate-200);
 }
 
+.spaces-page .trace-spaces-network {
+  margin-bottom: 2.5rem;
+  border-radius: 20px;
+}
+
 .past-archive-card {
   height: 100%;
   cursor: pointer;
@@ -2409,7 +2472,7 @@ textarea:not(.tw-module *):focus {
 
 .btn-register-solid {
   flex: 1;
-  background-color: var(--trace-royal-900);
+  background-color: var(--trace-iris);
   color: #ffffff;
   border: none;
   border-radius: 6px;
@@ -2422,7 +2485,7 @@ textarea:not(.tw-module *):focus {
 }
 
 .btn-register-solid:hover {
-  background-color: var(--trace-royal-900);
+  background-color: var(--trace-iris-700);
 }
 
 .btn-registered-disabled {
@@ -2810,7 +2873,7 @@ textarea:not(.tw-module *):focus {
 
 .btn-submit-registration {
   flex: 2;
-  background-color: var(--trace-royal-900);
+  background-color: var(--trace-iris);
   color: #ffffff;
   border: none;
   border-radius: 8px;
@@ -2826,7 +2889,7 @@ textarea:not(.tw-module *):focus {
 }
 
 .btn-submit-registration:hover {
-  background-color: var(--trace-royal-900);
+  background-color: var(--trace-iris-700);
 }
 
 .btn-cancel-registration {
@@ -3377,7 +3440,7 @@ textarea:not(.tw-module *):focus {
 
 .btn-my-add-calendar {
   flex: 1;
-  background-color: var(--trace-royal);
+  background-color: var(--trace-iris);
   color: #ffffff;
   font-weight: 700;
   font-size: 0.8rem;
@@ -3395,8 +3458,8 @@ textarea:not(.tw-module *):focus {
 }
 
 .btn-my-add-calendar:hover {
-  background-color: var(--trace-royal);
-  box-shadow: 0 4px 10px color-mix(in srgb, var(--trace-royal) 30%, transparent);
+  background-color: var(--trace-iris-700);
+  box-shadow: 0 4px 10px color-mix(in srgb, var(--trace-iris) 30%, transparent);
 }
 
 .btn-my-cancel-pass {
@@ -6656,7 +6719,7 @@ html:has(.admin-dashboard-layout),
 
 .btn-side-view-event {
   width: 100%;
-  background-color: #00b894;
+  background-color: var(--trace-iris);
   color: #ffffff;
   font-weight: 700;
   font-size: 0.9rem;
@@ -6668,7 +6731,7 @@ html:has(.admin-dashboard-layout),
 }
 
 .btn-side-view-event:hover {
-  background-color: #00a383;
+  background-color: var(--trace-iris-700);
 }
 
 .btn-side-gcal {
@@ -10188,7 +10251,7 @@ body.dark-mode .meta-value {
 
 .btn-proceed-booking {
   width: 100%;
-  background: linear-gradient(135deg, var(--primary-blue) 0%, var(--trace-royal-900) 100%);
+  background: var(--trace-iris);
   color: #ffffff;
   font-weight: 700;
   font-size: 0.95rem;
@@ -10200,14 +10263,14 @@ body.dark-mode .meta-value {
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  box-shadow: 0 4px 14px color-mix(in srgb, var(--trace-royal) 25%, transparent);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--trace-iris) 25%, transparent);
   transition: all 0.2s ease;
   margin-top: 1.5rem;
 }
 
 .btn-proceed-booking:hover {
-  background: linear-gradient(135deg, var(--trace-royal-900) 0%, var(--trace-royal-900) 100%);
-  box-shadow: 0 6px 18px color-mix(in srgb, var(--trace-royal) 35%, transparent);
+  background: var(--trace-iris-700);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--trace-iris) 35%, transparent);
   transform: translateY(-1px);
 }
 
@@ -11462,19 +11525,6 @@ textarea.venue-inquiry-input {
   flex-direction: column;
   align-items: center;
   gap: 0.6rem;
-}
-
-.hero-live-preview-badge {
-  display: inline-block;
-  padding: 3px 10px;
-  border-radius: 9999px;
-  background: color-mix(in srgb, var(--trace-royal) 25%, transparent);
-  border: 1px solid color-mix(in srgb, var(--trace-royal-300) 40%, transparent);
-  color: var(--trace-royal-300);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
 }
 
 .hero-live-preview-title {

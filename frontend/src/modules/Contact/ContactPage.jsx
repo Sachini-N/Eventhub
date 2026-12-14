@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import TraceFooter from '../../common/TraceFooter';
+import SiteFooter from '../../common/SiteFooter';
 import { TraceNavbar } from '../Home/App';
 import { contactService } from '../Innovation-Academy/services/api';
 import './index.css';
@@ -105,7 +105,7 @@ export default function ContactPage() {
           </div>
         </div>
       </main>
-      <TraceFooter />
+      <SiteFooter />
     </>
   );
 }

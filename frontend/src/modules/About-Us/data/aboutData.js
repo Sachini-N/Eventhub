@@ -148,7 +148,7 @@ const sivarajahRamanathan = {
 export const GOVERNANCE_GROUPS = [
   {
     id: 'board-of-founders',
-    title: 'Board of Founders',
+    title: 'Founders',
     members: [
       {
         name: 'Dr. Ajith Pasqual',
@@ -245,22 +245,25 @@ export const GOVERNANCE_GROUPS = [
     members: [
       {
         name: 'Dr. Bandula Wijay',
+        country: 'USA',
         image: '/about-us/team/bandula-wijay.jpeg',
         initials: 'BW',
         hasLinkedIn: true,
         linkedinUrl: 'https://www.linkedin.com/in/bandula-wijay-phd-dsc-b7581224/',
       },
-      aroshaBrouwer,
+      { ...aroshaBrouwer, country: 'Netherlands' },
       {
         name: 'Geetha Tharmaratnam',
+        country: 'United Kingdom',
         image: '/about-us/team/geetha-tharmaratnam.jpeg',
         initials: 'GT',
         hasLinkedIn: true,
         linkedinUrl: 'https://www.linkedin.com/in/geetha-tharmaratnam/',
       },
-      sivarajahRamanathan,
+      { ...sivarajahRamanathan, country: 'India' },
       {
         name: 'Sojan Prajapati',
+        country: 'Nepal',
         image: '/about-us/team/sojan-prajapati.jpeg',
         initials: 'SP',
         hasLinkedIn: true,
@@ -270,7 +273,7 @@ export const GOVERNANCE_GROUPS = [
   },
   {
     id: 'board-council',
-    title: 'TRACE Council Member (14)',
+    title: 'Council Members',
     members: [
       {
         name: 'Kusal Subasinghe',
@@ -374,7 +377,7 @@ export const GOVERNANCE_GROUPS = [
   },
   {
     id: 'operations-team',
-    title: 'Coparate office Staff (9)',
+    title: 'Corporate Office Staffs',
     members: [
       {
         name: 'Heminda Jayaweera',
@@ -386,7 +389,7 @@ export const GOVERNANCE_GROUPS = [
       },
       {
         name: 'Manodya Nabadawewa',
-        role: 'Head of Project and Innovation',
+        role: 'Projects and Innovations',
         image: '/about-us/team/manodya-nabadawewa.jpeg',
         initials: 'MN',
         hasLinkedIn: true,
@@ -410,11 +413,18 @@ export const GOVERNANCE_GROUPS = [
       },
       {
         name: 'Neranjana Rashmi',
-        role: 'Senior Executive - Project Management',
+        role: 'Senior Executive - Projects and Innovations',
         image: '/about-us/team/neranjana-rashmi.jpeg',
         initials: 'NR',
         hasLinkedIn: true,
         linkedinUrl: 'https://www.linkedin.com/in/neranjana-rashmi',
+      },
+      {
+        name: 'Sandunika Palindi',
+        role: 'Finance Executive',
+        image: '/about-us/team/sandunika-palindi.jpeg',
+        initials: 'SP',
+        hasLinkedIn: false,
       },
       {
         name: 'Noora Navavi',
@@ -439,13 +449,6 @@ export const GOVERNANCE_GROUPS = [
         initials: 'AH',
         hasLinkedIn: true,
         linkedinUrl: 'https://www.linkedin.com/in/asal-handapangoda/',
-      },
-      {
-        name: 'Sandunika Palindi',
-        role: 'Finance Executive',
-        image: '/about-us/team/sandunika-palindi.jpeg',
-        initials: 'SP',
-        hasLinkedIn: false,
       },
     ],
   },

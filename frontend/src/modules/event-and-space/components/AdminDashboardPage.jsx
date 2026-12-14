@@ -11,26 +11,14 @@ const AdminRegistrationsTab = React.lazy(() => import('./admin/AdminRegistration
 const AdminUsersTab = React.lazy(() => import('./admin/AdminUsersTab'));
 const AdminVenuesTab = React.lazy(() => import('./admin/AdminVenuesTab'));
 const AdminInquiriesTab = React.lazy(() => import('./admin/AdminInquiriesTab'));
-const AdminBlogTab = React.lazy(() => import('./admin/AdminBlogTab'));
 const AdminUserModals = React.lazy(() => import('./admin/AdminUserModals'));
 
 export default function AdminDashboardPage({
   currentUser,
-  setCurrentUser,
   token,
-  setToken,
   logout,
-  openCreateEventModal,
   showToast,
-  onEventUpdated,
-  onEventCreated,
-  onEventDeleted,
 }) {
-  // Admin Login Form State
-  const [adminEmail, setAdminEmail] = useState('');
-  const [adminPassword, setAdminPassword] = useState('');
-  const [loggingIn, setLoggingIn] = useState(false);
-
   // Dashboard Data & Navigation State (Pre-populated from cache for instant 0ms load)
   const [events, setEvents] = useState(() => {
     try {
@@ -40,19 +28,11 @@ export default function AdminDashboardPage({
       return [];
     }
   });
-  const [registrations, setRegistrations] = useState(() => {
-    try {
-      const cached = sessionStorage.getItem('eventhub_admin_cached_registrations');
-      return cached ? JSON.parse(cached) : [];
-    } catch (e) {
-      return [];
-    }
-  });
+  const [registrations, setRegistrations] = useState([]);
   const [loading, setLoading] = useState(() => {
     try {
       const hasEvents = sessionStorage.getItem('eventhub_admin_cached_events') || sessionStorage.getItem('eventhub_cached_events');
-      const hasRegs = sessionStorage.getItem('eventhub_admin_cached_registrations');
-      return !(hasEvents || hasRegs);
+      return !hasEvents;
     } catch (e) {
       return true;
     }
@@ -112,14 +92,7 @@ export default function AdminDashboardPage({
   const [editingVenue, setEditingVenue] = useState(null);
 
   // Registered Users & Branch Admins State
-  const [registeredUsers, setRegisteredUsers] = useState(() => {
-    try {
-      const cached = sessionStorage.getItem('eventhub_admin_cached_users');
-      return cached ? JSON.parse(cached) : [];
-    } catch (e) {
-      return [];
-    }
-  });
+  const [registeredUsers, setRegisteredUsers] = useState([]);
   const [userRoleFilter, setUserRoleFilter] = useState('all'); // 'all', 'admins', 'users'
   const [showAddBranchAdminModal, setShowAddBranchAdminModal] = useState(false);
   const [editingAdminUser, setEditingAdminUser] = useState(null);
@@ -261,14 +234,7 @@ export default function AdminDashboardPage({
   });
 
   const [showAddVenueModal, setShowAddVenueModal] = useState(false);
-  const [venueBookings, setVenueBookings] = useState(() => {
-    try {
-      const cached = sessionStorage.getItem('eventhub_admin_cached_bookings');
-      return cached ? JSON.parse(cached) : [];
-    } catch (e) {
-      return [];
-    }
-  });
+  const [venueBookings, setVenueBookings] = useState([]);
   const [inquirySearchQuery, setInquirySearchQuery] = useState('');
   const [inquiryBranchFilter, setInquiryBranchFilter] = useState('all');
   const [inquiryStatusFilter, setInquiryStatusFilter] = useState('all');
@@ -278,8 +244,6 @@ export default function AdminDashboardPage({
   const [venueTypeFilter, setVenueTypeFilter] = useState('all');
   const [venueCapacityFilter, setVenueCapacityFilter] = useState('all');
   const [sidebarHidden, setSidebarHidden] = useState(false);
-
-  const isAdmin = currentUser && (currentUser.role === 'admin' || currentUser.role === 'super_admin' || currentUser.role === 'branch_admin' || currentUser.email === 'admin@trace.lk' || currentUser.isAdmin);
 
   const fetchDashboardData = async (silent = false, bustCache = true) => {
     // Only show blocking spinner if cache is completely empty
@@ -316,9 +280,6 @@ export default function AdminDashboardPage({
       if (regsResult.status === 'fulfilled' && regsResult.value?.success) {
         const data = regsResult.value.data || [];
         setRegistrations(data);
-        try {
-          sessionStorage.setItem('eventhub_admin_cached_registrations', JSON.stringify(data));
-        } catch (e) { }
       }
 
       // 3. Venues
@@ -336,18 +297,12 @@ export default function AdminDashboardPage({
       if (bookingsResult.status === 'fulfilled' && bookingsResult.value?.success) {
         const data = bookingsResult.value.data || [];
         setVenueBookings(data);
-        try {
-          sessionStorage.setItem('eventhub_admin_cached_bookings', JSON.stringify(data));
-        } catch (e) { }
       }
 
       // 5. Registered Users
       if (usersResult.status === 'fulfilled' && usersResult.value?.success) {
         const data = usersResult.value.data || [];
         setRegisteredUsers(data);
-        try {
-          sessionStorage.setItem('eventhub_admin_cached_users', JSON.stringify(data));
-        } catch (e) { }
       }
 
       // 6. Hero Settings
@@ -546,11 +501,8 @@ export default function AdminDashboardPage({
   };
 
   useEffect(() => {
-    if (isAdmin) {
-      const hasCached = events.length > 0 || registrations.length > 0;
-      fetchDashboardData(hasCached);
-    }
-  }, [isAdmin]);
+    fetchDashboardData(events.length > 0);
+  }, [token]);
 
   // Sync state when a registration is selected for the slide-over drawer
   useEffect(() => {
@@ -561,54 +513,6 @@ export default function AdminDashboardPage({
       setIsEditingNotes(false);
     }
   }, [selectedReg]);
-
-  // Handle Admin Security Login Submission
-  const handleAdminLogin = async (e) => {
-    e.preventDefault();
-    setLoggingIn(true);
-
-    try {
-      const response = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: adminEmail, password: adminPassword }),
-      });
-
-      const result = await response.json();
-
-      if (result.success) {
-        const user = result.data.user;
-        const authToken = result.data.token;
-
-        const allowedAdminRoles = ['admin', 'super_admin', 'branch_admin'];
-        if (!allowedAdminRoles.includes(user.role) && user.email !== 'admin@trace.lk' && !user.isAdmin) {
-          if (showToast) {
-            showToast('Access denied. Account does not have admin privileges.', 'error');
-          }
-          setLoggingIn(false);
-          return;
-        }
-
-        // Store Admin Auth State
-        localStorage.setItem('eventhub_token', authToken);
-        if (setToken) setToken(authToken);
-        if (setCurrentUser) setCurrentUser(user);
-
-        if (showToast) {
-          showToast(`Welcome back to Admin Portal, ${user.name}!`, 'success');
-        }
-      } else {
-        if (showToast) {
-          showToast(result.message || 'Invalid admin credentials.', 'error');
-        }
-      }
-    } catch (err) {
-      console.error('Admin login error:', err);
-      if (showToast) showToast('Network error during admin login.', 'error');
-    } finally {
-      setLoggingIn(false);
-    }
-  };
 
   // Delete Event Handler
   const handleDeleteEvent = async (eventId, eventTitle) => {
@@ -629,7 +533,6 @@ export default function AdminDashboardPage({
       if (result.success) {
         if (showToast) showToast(`"${eventTitle}" deleted from MongoDB`, 'success');
         setEvents((prev) => prev.filter((e) => e._id !== eventId));
-        if (onEventDeleted) onEventDeleted(eventId);
         notifyEventUpdated({ _id: eventId, deleted: true });
         fetchDashboardData();
       } else {
@@ -667,7 +570,6 @@ export default function AdminDashboardPage({
         if (showToast) showToast(`Duplicated "${evt.title}" successfully!`, 'success');
         if (result.data) {
           setEvents((prev) => [result.data, ...prev]);
-          if (onEventCreated) onEventCreated(result.data);
           notifyEventUpdated(result.data);
         }
         fetchDashboardData();
@@ -777,68 +679,6 @@ export default function AdminDashboardPage({
     }
     return nameStr.substring(0, 2).toUpperCase();
   };
-
-  // If not logged in as Admin, show Security Login Screen
-  if (!isAdmin) {
-    return (
-      <div className="admin-login-wrapper">
-        <div className="admin-login-card">
-          <div className="admin-login-badge">
-            <i className="fa-solid fa-user-shield"></i>
-          </div>
-          <h2>TRACE Admin Portal</h2>
-          <p className="admin-login-sub">
-            Please log in with administrator credentials to access the Event Management Dashboard.
-          </p>
-
-          <form onSubmit={handleAdminLogin} autoComplete="off">
-            <div className="profile-form-group" style={{ marginBottom: '1.25rem' }}>
-              <label htmlFor="admin-email-input">Admin Email Address</label>
-              <input
-                type="email"
-                id="admin-email-input"
-                autoComplete="off"
-                required
-                value={adminEmail}
-                onChange={(e) => setAdminEmail(e.target.value)}
-                placeholder="admin@trace.lk"
-              />
-            </div>
-
-            <div className="profile-form-group" style={{ marginBottom: '1.5rem' }}>
-              <label htmlFor="admin-password-input">Admin Password</label>
-              <input
-                type="password"
-                id="admin-password-input"
-                autoComplete="new-password"
-                required
-                value={adminPassword}
-                onChange={(e) => setAdminPassword(e.target.value)}
-                placeholder="••••••••"
-              />
-            </div>
-
-
-
-            <button
-              type="submit"
-              className="btn-save-changes-blue"
-              style={{ width: '100%' }}
-              disabled={loggingIn}
-            >
-              {loggingIn ? (
-                <>
-                  <i className="fa-solid fa-spinner fa-spin"></i> Authenticating...
-                </>
-              ) : (
-                'Log In as Admin'
-              )}
-            </button>
-          </form>
-        </div>
-      </div>
-    );
-  }
 
   // Statistics Calculations
   const totalEventsCount = events.length;
@@ -1128,9 +968,6 @@ export default function AdminDashboardPage({
               ? { ...b, status: newStatus }
               : b
           );
-          try {
-            sessionStorage.setItem('eventhub_admin_cached_bookings', JSON.stringify(updated));
-          } catch (e) { }
           return updated;
         });
         if (showToast) showToast(`Inquiry status updated to "${newStatus}"`, 'success');
@@ -1157,9 +994,6 @@ export default function AdminDashboardPage({
           const updated = prev.filter(
             (b) => String(b._id || b.id) !== String(bookingId) && b.bookingRef !== bookingRef
           );
-          try {
-            sessionStorage.setItem('eventhub_admin_cached_bookings', JSON.stringify(updated));
-          } catch (e) { }
           return updated;
         });
         if (showToast) showToast('Inquiry deleted successfully', 'success');
@@ -1332,7 +1166,7 @@ export default function AdminDashboardPage({
           </div>
           {!sidebarHidden && (
             <div className="brand-text-block">
-              <span className="brand-title">EventPro Admin</span>
+              <span className="brand-title">Events &amp; Spaces</span>
               <span className="brand-subtitle">Enterprise Suite</span>
             </div>
           )}
@@ -1495,17 +1329,6 @@ export default function AdminDashboardPage({
             )}
           </button>
 
-          <button
-            className={`admin-nav-item ${activeMenu === 'blog' ? 'active' : ''}`}
-            onClick={() => setActiveMenu('blog')}
-            title="Blog & News Manager"
-          >
-            <i className="fa-solid fa-newspaper"></i>
-            {!sidebarHidden && <span>Blog Posts</span>}
-            {!sidebarHidden && (
-              <i className={`fa-solid ${activeMenu === 'blog' ? 'fa-chevron-up' : 'fa-chevron-down'} nav-arrow`}></i>
-            )}
-          </button>
         </nav>
 
         {/* Sidebar Footer */}
@@ -1539,10 +1362,6 @@ export default function AdminDashboardPage({
                 handleRemoveHeroPhoto={handleRemoveHeroPhoto}
                 heroMockupSlideIndex={heroMockupSlideIndex}
               />
-            </React.Suspense>
-          ) : activeMenu === 'blog' ? (
-            <React.Suspense fallback={<div style={{ padding: '2rem', color: '#64748b' }}>Loading blog manager...</div>}>
-              <AdminBlogTab token={token} showToast={showToast} />
             </React.Suspense>
           ) : activeMenu === 'registrations' ? (
             <React.Suspense fallback={<div style={{ padding: '2rem', color: '#64748b' }}>Loading registrations...</div>}>
@@ -2268,7 +2087,6 @@ export default function AdminDashboardPage({
               if (newEvent && newEvent._id) {
                 setEvents((prev) => [newEvent, ...prev]);
               }
-              if (onEventCreated) onEventCreated(newEvent);
               fetchDashboardData();
               setActiveMenu('events');
             }}
@@ -2302,7 +2120,6 @@ export default function AdminDashboardPage({
                   return next;
                 });
               }
-              if (onEventUpdated) onEventUpdated(updatedEvent);
               fetchDashboardData(true);
             }}
             showToast={showToast}

@@ -2,12 +2,12 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ChevronDown, Search, X } from 'lucide-react';
 import '../../common/tailwind-modules.css';
 import { cachedFetchJson } from '../../common/apiCache';
-import { BLOG_CATEGORIES, FALLBACK_BLOGS } from './data/blogData';
+import { BLOG_CATEGORIES, FALLBACK_BLOGS, formatBlogCategory } from './data/blogData';
 import Navbar from './components/Navbar';
 import FeaturedCard from './components/FeaturedCard';
 import ArticleCard from './components/ArticleCard';
 import ArticleModal from './components/ArticleModal';
-import Footer from './components/Footer';
+import SiteFooter from '../../common/SiteFooter';
 
 const INITIAL_GRID_COUNT = 6;
 const LOAD_MORE_STEP = 6;
@@ -19,6 +19,19 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(INITIAL_GRID_COUNT);
   const [selectedBlog, setSelectedBlog] = useState(null);
+  const [linkedArticle, setLinkedArticle] = useState(() => (
+    typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('article')
+  ));
+
+  const closeArticle = () => {
+    setSelectedBlog(null);
+    if (linkedArticle) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('article');
+      window.history.replaceState(window.history.state, '', url);
+      setLinkedArticle(null);
+    }
+  };
 
   useEffect(() => {
     let active = true;
@@ -57,18 +70,12 @@ export default function App() {
       if (featuredBlog && (blog._id || blog.slug) === (featuredBlog._id || featuredBlog.slug)) {
         return false;
       }
-      if (activeCategory !== 'All') {
-        const matchesCategory =
-          blog.category === activeCategory ||
-          (activeCategory === 'Visit' && (blog.category === 'News' || blog.category === 'Community')) ||
-          (activeCategory === 'Session' && blog.category === 'Innovation');
-        if (!matchesCategory) return false;
-      }
+      const category = formatBlogCategory(blog);
+      if (activeCategory !== 'All' && category !== activeCategory) return false;
       if (query) {
         const title = (blog.title || '').toLowerCase();
         const desc = (blog.description || '').toLowerCase();
-        const cat = (blog.category || '').toLowerCase();
-        return title.includes(query) || desc.includes(query) || cat.includes(query);
+        return title.includes(query) || desc.includes(query) || category.toLowerCase().includes(query);
       }
       return true;
     });
@@ -80,6 +87,10 @@ export default function App() {
   );
 
   const hasMore = visibleCount < filteredBlogs.length;
+  const openArticle = selectedBlog || (linkedArticle && (
+    blogs.find((blog) => blog.slug === linkedArticle)
+    ?? FALLBACK_BLOGS.find((blog) => blog.slug === linkedArticle)
+  ));
 
   return (
     <div className="min-h-screen flex flex-col bg-trace-surface text-trace-ink">
@@ -187,7 +198,7 @@ export default function App() {
                     setActiveCategory('All');
                     setSearchQuery('');
                   }}
-                  className="inline-flex items-center px-4 py-2 rounded-full bg-trace-iris text-white text-xs font-semibold hover:bg-trace-royal-dark transition-colors"
+                  className="inline-flex items-center px-4 py-2 rounded-full bg-trace-iris text-white text-xs font-semibold hover:bg-trace-iris-hover transition-colors"
                 >
                   Reset Filters
                 </button>
@@ -211,9 +222,9 @@ export default function App() {
         </section>
       </main>
 
-      <Footer onSelectCategory={setActiveCategory} />
+      <SiteFooter />
 
-      <ArticleModal blog={selectedBlog} onClose={() => setSelectedBlog(null)} />
+      <ArticleModal blog={openArticle} onClose={closeArticle} />
     </div>
   );
 }

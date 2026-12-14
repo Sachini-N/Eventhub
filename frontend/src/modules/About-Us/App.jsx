@@ -6,7 +6,7 @@ import StorySection from './components/StorySection';
 import PillarsSection from './components/PillarsSection';
 import ImpactSection from './components/ImpactSection';
 import GovernanceSection from './components/GovernanceSection';
-import Footer from './components/Footer';
+import SiteFooter from '../../common/SiteFooter';
 import { MemberModal } from './components/Modals';
 
 export default function App() {
@@ -42,7 +42,7 @@ export default function App() {
         <GovernanceSection onSelectMember={setSelectedMember} />
       </main>
 
-      <Footer />
+      <SiteFooter />
 
       <MemberModal
         member={selectedMember}

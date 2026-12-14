@@ -9,13 +9,13 @@ export const BLOG_NAV_LINKS = [
   { label: 'Blog', href: '#top', active: true },
 ];
 
-export const BLOG_CATEGORIES = ['All', 'Visit', 'Events', 'Session', 'Technology'];
+export const BLOG_CATEGORIES = ['All', 'Delegation Visit', 'Visit', 'Events', 'Session', 'Technology'];
 
-export function formatBlogCategory(category) {
-  if (!category || category === 'News' || category === 'Community') return 'Visit';
-  if (category === 'Innovation') return 'Session';
-  return category;
-}
+const LEGACY_CATEGORIES = new Set(['News', 'Community', 'Innovation']);
+const LEGACY_TECHNOLOGY_VISITS = new Set([
+  'c-camp-delegation-visits-trace-sri-lanka',
+  'agriculture-students-explore-food-technology-bread-centre',
+]);
 
 export const DEFAULT_BLOG_FALLBACK_IMAGE = '/about-us/hero.jpeg';
 
@@ -56,7 +56,7 @@ export const FALLBACK_BLOGS = [
     _id: 'blog-1',
     title: 'TRACE Sri Lanka Showcases Its Innovation Ecosystem to Regional Delegation Selected by the Asian Development Bank',
     slug: 'trace-sri-lanka-showcases-innovation-ecosystem-adb-delegation',
-    category: 'Visit',
+    category: 'Delegation Visit',
     featured: true,
     publishedDate: '2026-11-11',
     publishedTime: '10:00',
@@ -126,7 +126,7 @@ export const FALLBACK_BLOGS = [
     _id: 'blog-6',
     title: 'TRACE Sri Lanka Welcomes the World Bank Group',
     slug: 'trace-sri-lanka-welcomes-the-world-bank-group',
-    category: 'Visit',
+    category: 'Delegation Visit',
     featured: false,
     publishedDate: '2026-10-20',
     publishedTime: '11:30',
@@ -140,7 +140,7 @@ export const FALLBACK_BLOGS = [
     _id: 'blog-7',
     title: 'EFASL Youth Leadership Programme 2026: Connecting Generations, Empowering Future Leaders',
     slug: 'efasl-youth-leadership-programme-2026',
-    category: 'Visit',
+    category: 'Community',
     featured: false,
     publishedDate: '2026-10-19',
     publishedTime: '15:00',
@@ -154,7 +154,7 @@ export const FALLBACK_BLOGS = [
     _id: 'blog-8',
     title: 'TRACE Sri Lanka Welcomes German Parliamentary Delegation to Strengthen International Collaboration',
     slug: 'trace-welcomes-german-parliamentary-delegation',
-    category: 'Visit',
+    category: 'Delegation Visit',
     featured: false,
     publishedDate: '2026-10-12',
     publishedTime: '14:00',
@@ -168,7 +168,7 @@ export const FALLBACK_BLOGS = [
     _id: 'blog-9',
     title: 'World Bank Group Vice President and CIO Visits TRACE Expert City to Explore Sri Lanka’s Innovation Ecosystem',
     slug: 'world-bank-vp-and-cio-visits-trace-expert-city',
-    category: 'Visit',
+    category: 'Delegation Visit',
     featured: false,
     publishedDate: '2026-10-12',
     publishedTime: '10:00',
@@ -196,7 +196,7 @@ export const FALLBACK_BLOGS = [
     _id: 'blog-11',
     title: 'Strengthening Cross-Border Innovation: C-CAMP Delegation Visits TRACE Sri Lanka',
     slug: 'c-camp-delegation-visits-trace-sri-lanka',
-    category: 'Technology',
+    category: 'Delegation Visit',
     featured: false,
     publishedDate: '2026-09-28',
     publishedTime: '13:45',
@@ -210,7 +210,7 @@ export const FALLBACK_BLOGS = [
     _id: 'blog-12',
     title: 'Mohamed Aflal: Turning Local Challenges into Community Impact',
     slug: 'mohamed-aflal-turning-local-challenges-into-community-impact',
-    category: 'Visit',
+    category: 'Community',
     featured: false,
     publishedDate: '2026-09-15',
     publishedTime: '09:50',
@@ -238,7 +238,7 @@ export const FALLBACK_BLOGS = [
     _id: 'blog-14',
     title: 'TRACE Angel Meetup: Connecting Investors with Sri Lanka’s Startup Ecosystem',
     slug: 'trace-angel-meetup-connecting-investors-with-startups',
-    category: 'Session',
+    category: 'Events',
     featured: false,
     publishedDate: '2026-09-02',
     publishedTime: '18:00',
@@ -266,7 +266,7 @@ export const FALLBACK_BLOGS = [
     _id: 'blog-16',
     title: 'Faculty of Agriculture and Plantation Management Students Explore Food Technology at BREAD Centre',
     slug: 'agriculture-students-explore-food-technology-bread-centre',
-    category: 'Technology',
+    category: 'Visit',
     featured: false,
     publishedDate: '2026-08-21',
     publishedTime: '16:40',
@@ -280,7 +280,7 @@ export const FALLBACK_BLOGS = [
     _id: 'blog-17',
     title: 'Finding Your Way Back: How Project Roots Is Reconnecting Sri Lankans Around the World with Home',
     slug: 'finding-your-way-back-project-roots-sri-lanka',
-    category: 'Visit',
+    category: 'Community',
     featured: false,
     publishedDate: '2026-08-20',
     publishedTime: '11:00',
@@ -308,7 +308,7 @@ export const FALLBACK_BLOGS = [
     _id: 'blog-19',
     title: 'Shivarajah Ramanathan Appointed to TRACE Governing Council to Drive Sri Lanka’s Tech and Innovation Future',
     slug: 'shivarajah-ramanathan-appointed-trace-governing-council',
-    category: 'Visit',
+    category: 'News',
     featured: false,
     publishedDate: '2026-08-11',
     publishedTime: '10:10',
@@ -336,7 +336,7 @@ export const FALLBACK_BLOGS = [
     _id: 'blog-21',
     title: 'Driving Sri Lanka’s Circular Transition: Nalanda Innovation Hub Leads Action in Ratnapura and Balangoda',
     slug: 'driving-sri-lankas-circular-transition-nalanda-innovation-hub',
-    category: 'Session',
+    category: 'Innovation',
     featured: false,
     publishedDate: '2026-08-04',
     publishedTime: '15:40',
@@ -378,7 +378,7 @@ export const FALLBACK_BLOGS = [
     _id: 'blog-24',
     title: 'Giving Back, Together: TRACE Sri Lanka and LSEG Partner for Life-Saving Impact',
     slug: 'trace-sri-lanka-and-lseg-blood-donation-campaign',
-    category: 'Visit',
+    category: 'Events',
     featured: false,
     publishedDate: '2026-07-27',
     publishedTime: '11:30',
@@ -490,7 +490,7 @@ export const FALLBACK_BLOGS = [
     _id: 'blog-32',
     title: "TRACE Angel X: Connecting Sri Lanka's Most Promising Startups with Investment Opportunities",
     slug: 'trace-angel-x-connecting-startups-with-investment',
-    category: 'Session',
+    category: 'Innovation',
     featured: false,
     publishedDate: '2026-07-08',
     publishedTime: '11:40',
@@ -518,7 +518,7 @@ export const FALLBACK_BLOGS = [
     _id: 'blog-34',
     title: "TRACE Expert City and Universal College Lanka (UCL) Sign MoU to Strengthen Sri Lanka's Innovation Ecosystem",
     slug: 'trace-and-ucl-sign-mou-strengthen-innovation-ecosystem',
-    category: 'Visit',
+    category: 'News',
     featured: false,
     publishedDate: '2026-07-02',
     publishedTime: '12:00',
@@ -532,7 +532,7 @@ export const FALLBACK_BLOGS = [
     _id: 'blog-35',
     title: 'EFASL Launches Second Cohort of Youth Leadership Program to Empower Sri Lanka’s Future Leaders',
     slug: 'efasl-launches-second-cohort-youth-leadership-program',
-    category: 'Visit',
+    category: 'Community',
     featured: false,
     publishedDate: '2026-06-25',
     publishedTime: '15:20',
@@ -560,7 +560,7 @@ export const FALLBACK_BLOGS = [
     _id: 'blog-37',
     title: 'TRACE Sri Lanka and Project Roots Sign MoU to Promote Innovation and Sustainable Development',
     slug: 'trace-and-project-roots-sign-mou',
-    category: 'Visit',
+    category: 'News',
     featured: false,
     publishedDate: '2026-06-19',
     publishedTime: '11:25',
@@ -602,7 +602,7 @@ export const FALLBACK_BLOGS = [
     _id: 'blog-40',
     title: 'TRACE Sri Lanka Launches Project ANGEL X to Connect Investment Ready Startups with Strategic Capital',
     slug: 'trace-launches-project-angel-x-strategic-capital',
-    category: 'Session',
+    category: 'Events',
     featured: false,
     publishedDate: '2026-06-09',
     publishedTime: '16:00',
@@ -616,7 +616,7 @@ export const FALLBACK_BLOGS = [
     _id: 'blog-41',
     title: 'TingTing - A Prixa Company Signs MoU with TRACE Sri Lanka to Drive Innovation',
     slug: 'tingting-prixa-signs-mou-with-trace-sri-lanka',
-    category: 'Visit',
+    category: 'News',
     featured: false,
     publishedDate: '2026-06-08',
     publishedTime: '11:00',
@@ -644,7 +644,7 @@ export const FALLBACK_BLOGS = [
     _id: 'blog-43',
     title: 'University of Kelaniya Signs MoU with TRACE Sri Lanka to Drive Innovation',
     slug: 'university-of-kelaniya-signs-mou-with-trace-sri-lanka',
-    category: 'Visit',
+    category: 'News',
     featured: false,
     publishedDate: '2025-11-25',
     publishedTime: '10:30',
@@ -658,7 +658,7 @@ export const FALLBACK_BLOGS = [
     _id: 'blog-44',
     title: 'TRACE and Uva Wellassa University Join Forces to Ignite Innovation',
     slug: 'trace-and-uva-wellassa-university-join-forces',
-    category: 'Visit',
+    category: 'News',
     featured: false,
     publishedDate: '2025-11-18',
     publishedTime: '11:00',
@@ -672,7 +672,7 @@ export const FALLBACK_BLOGS = [
     _id: 'blog-45',
     title: 'TRACE - Sri Lanka hosted a delegation from the University of Hamburg, Germany',
     slug: 'trace-hosted-delegation-from-university-of-hamburg',
-    category: 'Visit',
+    category: 'Delegation Visit',
     featured: false,
     publishedDate: '2025-10-06',
     publishedTime: '14:00',
@@ -686,7 +686,7 @@ export const FALLBACK_BLOGS = [
     _id: 'blog-46',
     title: 'Port City Colombo Signs MOU with Trace Sri Lanka to Grow Tech Industry',
     slug: 'port-city-colombo-signs-mou-with-trace-sri-lanka',
-    category: 'Visit',
+    category: 'News',
     featured: false,
     publishedDate: '2025-09-10',
     publishedTime: '10:00',
@@ -725,4 +725,17 @@ export const FALLBACK_BLOGS = [
     sourceUrl: 'https://tracesrilanka.lk/blog',
   },
 ];
+
+const ARCHIVED_BLOG_CATEGORIES = new Map(FALLBACK_BLOGS.map(({ slug, category }) => [slug, category]));
+
+export function formatBlogCategory({ slug, category, createdAt, updatedAt }) {
+  const isLegacyCategory = LEGACY_CATEGORIES.has(category) ||
+    (category === 'Technology' && LEGACY_TECHNOLOGY_VISITS.has(slug));
+  // Use the corrected archive labels while preserving category choices saved in the editor.
+  const wasEdited = updatedAt && updatedAt !== createdAt;
+  if (isLegacyCategory && !wasEdited) {
+    return ARCHIVED_BLOG_CATEGORIES.get(slug) ?? category;
+  }
+  return category || 'Visit';
+}
 

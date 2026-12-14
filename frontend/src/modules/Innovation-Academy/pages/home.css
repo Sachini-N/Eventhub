@@ -28,24 +28,7 @@
 }
 
 .academy-home .academy-navigation :is(.academy-navigation__register, [data-academy-register]) {
-  background-color: var(--academy-blue);
-  color: #fff;
   box-shadow: none;
-}
-
-.academy-home .academy-navigation[data-over-hero] .academy-navigation__register {
-  background-color: var(--academy-pale);
-  color: var(--academy-blue-deep);
-}
-
-.academy-home .academy-navigation :is(.academy-navigation__register, [data-academy-register]):hover {
-  background-color: var(--trace-royal-900, #182b97);
-  color: #fff;
-}
-
-.academy-home .academy-navigation[data-over-hero] .academy-navigation__register:hover {
-  background-color: #fff;
-  color: var(--academy-blue-deep);
 }
 
 .academy-home .academy-hero {
@@ -78,36 +61,6 @@
   max-width: 55rem;
   margin-inline: auto;
   text-align: center;
-}
-
-.academy-home .academy-hero__eyebrow,
-.academy-home .academy-section-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.625rem;
-  margin-bottom: 0.9rem;
-  font-family: var(--font-display, 'Space Grotesk', sans-serif);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  line-height: 1.35;
-  text-transform: uppercase;
-}
-
-.academy-home .academy-hero__eyebrow {
-  color: var(--academy-sky);
-}
-
-.academy-home .academy-section-eyebrow {
-  color: var(--academy-blue);
-}
-
-.academy-hero__eyebrow::before,
-.academy-section-eyebrow::before {
-  width: 1.25rem;
-  height: 2px;
-  background: currentColor;
-  content: '';
 }
 
 .academy-home .academy-hero h1 {
@@ -237,12 +190,12 @@
 }
 
 .academy-home .academy-button--solid {
-  background-color: var(--academy-blue);
+  background-color: var(--trace-iris);
   color: #fff;
 }
 
 .academy-home .academy-button--solid:hover {
-  background-color: var(--trace-royal-900, #182b97);
+  background-color: var(--trace-iris-700);
   color: #fff;
 }
 

@@ -28,14 +28,6 @@ export const Startups: React.FC<StartupsProps> = ({
         {/* Section Heading & Description */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 pb-4 border-b border-trace-line">
           <div>
-            <div className="flex items-center gap-2 mb-1.5">
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-display font-bold uppercase tracking-wider community-sector-chip">
-                Sector 02
-              </span>
-              <span className="text-xs font-semibold text-trace-muted uppercase tracking-wider">
-                High-Growth Venture Engines
-              </span>
-            </div>
             <h2 className="font-heading font-semibold text-2xl sm:text-[28px] text-trace-ink">
               Startups
             </h2>

@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { PILLARS_DATA } from '../About-Us/data/aboutData';
-import TraceFooter from '../../common/TraceFooter';
+import SiteFooter from '../../common/SiteFooter';
 import { CONTACT_HREF } from '../../common/navigation';
 import GlobalInnovationSection from './GlobalInnovationSection';
+import DelegationVisitsSection from './DelegationVisitsSection';
 import SpacesNetworkSection from './SpacesNetworkSection';
 import traceLogo from '../../../../TRACE_Complete_Branding/assets/logos/svg/trace-logo-gradient.svg';
 import traceLogoWhite from '../../../../TRACE_Complete_Branding/assets/logos/svg/trace-logo-white.svg';
@@ -167,7 +168,7 @@ const STATS = [
   {
     n: 5000,
     suffix: '+',
-    label: 'Innovation Ecosystem',
+    label: 'Innovation Community',
     featured: true,
     icon: 'M12 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM19 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12 7v5m0 0-7 5m7-5 7 5',
   },
@@ -186,9 +187,9 @@ const STATS = [
     icon: 'M12 3c3 2 5 5 5 9l-2 3H9l-2-3c0-4 2-7 5-9zM9 18l-2 3M15 18l2 3M12 9v.01',
   },
   {
-    n: 500,
+    n: 650,
     suffix: '+',
-    label: 'Researchers',
+    label: 'Researches',
     icon: 'M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M8 15h8',
   },
   {
@@ -241,15 +242,6 @@ const STATS = [
     label: 'Indirect Income to Government',
     icon: 'M12 2a10 10 0 1 0 10 10H12V2zM20.5 7A10 10 0 0 0 15 2.5V8h5.5z',
   },
-];
-
-const FOOTER_EXPLORE = [
-  { label: 'About Us', href: '/about' },
-  { label: 'Projects', href: '/projects' },
-  { label: 'Innovation Academy', href: '/innovation-academy' },
-  { label: 'Events & Spaces', href: '/events' },
-  { label: 'Community', href: '/community' },
-  { label: 'Blog & News', href: '/blog' },
 ];
 
 export default function App() {
@@ -412,16 +404,10 @@ export default function App() {
         </section>
         <SpacesNetworkSection />
         <GlobalInnovationSection />
+        <DelegationVisitsSection />
       </main>
 
-      <TraceFooter
-        id="contact"
-        description="TRACE Sri Lanka is the country’s largest innovation ecosystem, connecting entrepreneurs, startups, corporates and partners from TRACE Expert City."
-        linkTitle="Explore"
-        bottomLinks={<><a href="/about">About Us</a><a href="/projects">Projects</a></>}
-      >
-        {FOOTER_EXPLORE.map(({ label, href }) => <li key={label}><a href={href}>{label}</a></li>)}
-      </TraceFooter>
+      <SiteFooter />
     </div>
   );
 }

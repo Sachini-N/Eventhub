@@ -268,7 +268,7 @@ export default function AdminDashboard() {
                 </p>
               </div>
               <Link
-                to="/admin/programs"
+                to="programs"
                 className="text-xs font-bold text-trace-royal hover:underline"
               >
                 Manage Programs
@@ -305,7 +305,7 @@ export default function AdminDashboard() {
                     </td>
                     <td className="py-3 px-3 text-right">
                       <Link
-                        to="/admin/programs"
+                        to="programs"
                         className="px-2.5 py-1 rounded bg-trace-iris-light text-trace-royal hover:bg-trace-iris-light font-semibold"
                       >
                         Manage
@@ -330,7 +330,7 @@ export default function AdminDashboard() {
                     </td>
                     <td className="py-3 px-3 text-right">
                       <Link
-                        to="/admin/programs"
+                        to="programs"
                         className="px-2.5 py-1 rounded bg-trace-iris-light text-trace-royal hover:bg-trace-iris-light font-semibold"
                       >
                         Manage
@@ -352,7 +352,7 @@ export default function AdminDashboard() {
                 </p>
               </div>
               <Link
-                to="/admin/registrations"
+                to="registrations"
                 className="text-xs font-bold text-trace-royal hover:underline"
               >
                 View All Registrations
@@ -458,7 +458,7 @@ export default function AdminDashboard() {
             </div>
 
             <Link
-              to="/admin/workshops"
+              to="workshops"
               className="mt-4 w-full py-2.5 rounded-lg bg-trace-iris-tint hover:bg-trace-iris-light text-trace-royal text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors"
             >
               <span>+ Schedule Workshop Session</span>

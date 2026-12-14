@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
+import { ADMIN_HUB_HREF, PRIVACY_HREF, TERMS_HREF, getLegacyAdminHref } from './common/navigation';
 
 const EventsSpacesApp = lazy(() => import('./modules/event-and-space/EventsSpacesApp'));
 const CommunityApp = lazy(() => import('./modules/Community/App.tsx'));
@@ -8,14 +9,27 @@ const AboutUsApp = lazy(() => import('./modules/About-Us/App.jsx'));
 const BlogPageApp = lazy(() => import('./modules/Blog-Page/App.jsx'));
 const HomeApp = lazy(() => import('./modules/Home/App.jsx'));
 const ContactPage = lazy(() => import('./modules/Contact/ContactPage.jsx'));
+const LegalPage = lazy(() => import('./modules/Legal/LegalPage.jsx'));
+const AdminHub = lazy(() => import('./modules/Admin/AdminHub.jsx'));
+
+const adminPath = ADMIN_HUB_HREF.toLowerCase();
 
 const getActiveModule = (pathname) => {
   const clean = (pathname || '/').toLowerCase();
+  if (clean === adminPath || clean.startsWith(`${adminPath}/`) || getLegacyAdminHref(clean)) {
+    return 'admin';
+  }
   if (clean === '/' || clean === '/home' || clean.startsWith('/home/')) {
     return 'home';
   }
   if (clean === '/contact' || clean === '/contact/') {
     return 'contact';
+  }
+  if (clean === TERMS_HREF || clean === `${TERMS_HREF}/`) {
+    return 'terms';
+  }
+  if (clean === PRIVACY_HREF || clean === `${PRIVACY_HREF}/`) {
+    return 'privacy';
   }
   if (clean === '/community' || clean.startsWith('/community/')) {
     return 'community';
@@ -69,6 +83,12 @@ export default function App() {
       document.title = 'TRACE Sri Lanka — Sri Lanka’s Largest Innovation Ecosystem';
     } else if (activeModule === 'contact') {
       document.title = 'Contact Us | TRACE Sri Lanka';
+    } else if (activeModule === 'terms') {
+      document.title = 'Terms and Conditions | TRACE Sri Lanka';
+    } else if (activeModule === 'privacy') {
+      document.title = 'Privacy Policy | TRACE Sri Lanka';
+    } else if (activeModule === 'admin') {
+      document.title = 'TRACE Admin Portal';
     } else {
       document.title = 'TRACE EventHub & Spaces Tracker - Discover Tech Events & Book Hub Facilities in Sri Lanka';
     }
@@ -134,6 +154,22 @@ export default function App() {
     return (
       <Suspense fallback={<ModuleLoader />}>
         <ContactPage />
+      </Suspense>
+    );
+  }
+
+  if (activeModule === 'terms' || activeModule === 'privacy') {
+    return (
+      <Suspense fallback={<ModuleLoader />}>
+        <LegalPage documentType={activeModule} />
+      </Suspense>
+    );
+  }
+
+  if (activeModule === 'admin') {
+    return (
+      <Suspense fallback={<ModuleLoader />}>
+        <AdminHub />
       </Suspense>
     );
   }

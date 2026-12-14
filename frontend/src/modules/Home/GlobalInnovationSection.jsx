@@ -1,20 +1,50 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
-import singaporeImage from './assets/singapore-marina-bay.jpg';
-import japanImage from './assets/japan-tokyo-tower.jpg';
+import netherlandsImage from './assets/netherlands-disrupt-asia.jpg';
+import indiaImage from './assets/india-visit.jpg';
+import dubaiImage from './assets/dubai-visit.jpg';
+import nepalImage from './assets/nepal-visit.jpg';
+import germanyImage from './assets/germany-visit.jpg';
 
 const LOCATIONS = [
   {
-    country: 'Singapore',
-    location: 'Marina Bay',
-    image: singaporeImage,
-    imageAlt: 'Marina Bay Sands and the Singapore skyline across the bay',
+    country: 'Netherlands',
+    description: 'Connecting Sri Lankan startups with investors in Amsterdam.',
+    image: netherlandsImage,
+    imageAlt: 'Disrupt Asia 2025 signage at TRACE Expert City',
+    width: 1600,
+    height: 922,
   },
   {
-    country: 'Japan',
-    location: 'Tokyo',
-    image: japanImage,
-    imageAlt: 'Tokyo Tower overlooking the Tokyo skyline',
+    country: 'India',
+    description: 'Highlighting the partnership between SLTC Research University and IIT Madras.',
+    image: indiaImage,
+    imageAlt: 'Attendees seated around a presentation area with the Indian flag on display',
+    width: 1344,
+    height: 756,
+  },
+  {
+    country: 'Dubai',
+    description: 'Helping Sri Lankan businesses explore opportunities to expand into Dubai.',
+    image: dubaiImage,
+    imageAlt: 'Two people shaking hands between TRACE banners',
+    width: 1280,
+    height: 791,
+  },
+  {
+    country: 'Nepal',
+    description: 'Sharing ideas and exploring partnerships with Nepal’s startup community.',
+    image: nepalImage,
+    imageAlt: 'A group posing outside a brick building',
+    width: 1600,
+    height: 1068,
+  },
+  {
+    country: 'Germany',
+    description: 'Exploring technology partnerships and startup exchanges with a German parliamentary delegation.',
+    image: germanyImage,
+    imageAlt: 'Delegates around a conference table during a TRACE presentation',
+    width: 2048,
+    height: 1152,
   },
 ];
 
@@ -24,21 +54,17 @@ export default function GlobalInnovationSection() {
       <div className="wrap">
         <div className="head">
           <h2 id="global-innovation-title">Access to Global Innovation Ecosystems</h2>
-          <p>Sample locations</p>
         </div>
 
-        <div className="global-innovation-grid">
-          {LOCATIONS.map(({ country, location, image, imageAlt }) => (
-            <article className="global-innovation-card" key={country}>
-              <img src={image} alt={imageAlt} width="1672" height="941" loading="lazy" decoding="async" />
-              <div className="global-innovation-card-body">
+        <div className="home-photo-grid">
+          {LOCATIONS.map(({ country, description, image, imageAlt, width, height }) => (
+            <article className="home-photo-card" key={country}>
+              <img src={image} alt={imageAlt} width={width} height={height} loading="lazy" decoding="async" />
+              <div className="home-photo-card-body">
                 <div>
                   <h3>{country}</h3>
-                  <p>{location}</p>
+                  <p>{description}</p>
                 </div>
-                <a className="btn p" href="#contact" aria-label={`Connect with TRACE about ${country}`}>
-                  Connect <ArrowRight size={17} aria-hidden="true" />
-                </a>
               </div>
             </article>
           ))}

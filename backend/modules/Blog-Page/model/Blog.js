@@ -14,7 +14,7 @@ const blogSchema = new mongoose.Schema(
     },
     category: {
       type: String,
-      enum: ['Visit', 'Events', 'Session', 'Technology', 'News', 'Innovation', 'Community'],
+      enum: ['Delegation Visit', 'Visit', 'Events', 'Session', 'Technology', 'News', 'Innovation', 'Community'],
       default: 'Visit',
     },
     description: {

@@ -374,7 +374,7 @@ export default function PastEventsSection({
             <div className="category-hub-landing">
               {/* Page Title & Subtitle Header */}
               <div className="page-header" style={{ marginBottom: '2.5rem' }}>
-                <h1 className="page-title">Past Events</h1>
+                <h2 className="page-title">Past Events</h2>
                 <p className="page-subtitle">
                   Discover past talks, meetups, workshops and signature series at TRACE Expert City.
                 </p>

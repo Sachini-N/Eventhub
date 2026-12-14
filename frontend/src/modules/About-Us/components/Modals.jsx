@@ -1,5 +1,5 @@
 import React from 'react';
-import { X } from 'lucide-react';
+import { Linkedin, X } from 'lucide-react';
 import { MemberAvatar } from './Visuals';
 
 export function ModalShell({ open, onClose, title, children }) {
@@ -46,7 +46,19 @@ export function MemberModal({ member, onClose }) {
             {member.groupTitle}
           </p>
           <h3 className="text-xl font-bold text-trace-ink">{member.name}</h3>
-          <p className="text-sm text-trace-copy">{member.role}</p>
+          {member.country && <p className="text-sm font-semibold text-trace-copy">{member.country}</p>}
+          {member.role && <p className="text-sm text-trace-copy">{member.role}</p>}
+          {member.linkedinUrl && member.hasLinkedIn !== false && (
+            <a
+              href={member.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg bg-trace-iris-tint px-3 py-2 text-sm font-semibold text-trace-iris-hover hover:bg-trace-iris-hover hover:text-white"
+            >
+              <Linkedin className="h-4 w-4" aria-hidden="true" />
+              LinkedIn Profile
+            </a>
+          )}
           <p className="text-xs text-trace-muted leading-relaxed bg-trace-surface p-4 rounded-xl border border-trace-line">
             Serving on TRACE Expert City’s leadership and stewardship network to advance
             Sri Lanka’s technology exports, research ecosystems, and startup growth.
