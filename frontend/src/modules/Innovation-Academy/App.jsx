@@ -1,6 +1,7 @@
-import React, { Component, lazy, Suspense } from 'react';
+import React, { Component, lazy, Suspense, useEffect } from 'react';
 import '../../common/tailwind-modules.css';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { ADMIN_HUB_HREF, getLegacyAdminHref } from '../../common/navigation';
 import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
 import ProtectedRoute from './components/common/ProtectedRoute';
@@ -27,22 +28,19 @@ const MyWorkshops = lazy(() => import('./pages/participant/MyWorkshops'));
 const NotificationsPage = lazy(() => import('./pages/participant/NotificationsPage'));
 const ProfilePage = lazy(() => import('./pages/participant/ProfilePage'));
 
-// Code-split admin intelligence portal
-const AdminLayout = lazy(() => import('./components/admin/AdminLayout'));
-const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
-const AdminPrograms = lazy(() => import('./pages/admin/AdminPrograms'));
-const AdminWorkshops = lazy(() => import('./pages/admin/AdminWorkshops'));
-const AdminFacilitators = lazy(() => import('./pages/admin/AdminFacilitators'));
-const AdminRegistrations = lazy(() => import('./pages/admin/AdminRegistrations'));
-const AdminParticipants = lazy(() => import('./pages/admin/AdminParticipants'));
-const AdminContactMessages = lazy(() => import('./pages/admin/AdminContactMessages'));
-const AdminSettings = lazy(() => import('./pages/admin/AdminSettings'));
-
 const PageFallback = () => (
   <div className="min-h-[50vh] flex items-center justify-center">
     <div className="w-8 h-8 border-4 border-trace-iris border-t-transparent rounded-full animate-spin"></div>
   </div>
 );
+
+function RedirectToAdminHub() {
+  useEffect(() => {
+    const destination = getLegacyAdminHref(window.location.pathname) || `${ADMIN_HUB_HREF}/academy`;
+    window.location.replace(destination);
+  }, []);
+  return <PageFallback />;
+}
 
 class AcademyErrorBoundary extends Component {
   constructor(props) {
@@ -120,25 +118,7 @@ export default function App() {
                 <Route path="*" element={<Navigate to="profile" replace />} />
               </Route>
 
-              {/* Admin Operations Intelligence Portal (Protected, Admin Only) */}
-              <Route
-                path="/admin"
-                element={
-                  <ProtectedRoute adminOnly={true}>
-                    <AdminLayout />
-                  </ProtectedRoute>
-                }
-              >
-                <Route index element={<AdminDashboard />} />
-                <Route path="programs" element={<AdminPrograms />} />
-                <Route path="workshops" element={<AdminWorkshops />} />
-                <Route path="facilitators" element={<AdminFacilitators />} />
-                <Route path="registrations" element={<AdminRegistrations />} />
-                <Route path="participants" element={<AdminParticipants />} />
-                <Route path="visits" element={<Navigate to="/admin" replace />} />
-                <Route path="contact-messages" element={<AdminContactMessages />} />
-                <Route path="settings" element={<AdminSettings />} />
-              </Route>
+              <Route path="/admin/*" element={<RedirectToAdminHub />} />
 
               {/* Fallback */}
               <Route path="*" element={<Navigate to="/" replace />} />

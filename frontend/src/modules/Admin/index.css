@@ -1,0 +1,184 @@
+.trace-admin-hub {
+  min-height: 100dvh;
+  color: var(--trace-ink);
+  background: var(--trace-slate-100);
+}
+
+.trace-admin-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 16px clamp(16px, 3vw, 36px);
+  border-bottom: 1px solid var(--trace-slate-200);
+  background: var(--trace-white);
+}
+
+.trace-admin-header .trace-admin-brand {
+  margin-right: auto;
+  font: 700 20px var(--font-display);
+}
+
+.trace-admin-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.trace-admin-header nav a,
+.trace-admin-header button {
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.trace-admin-header nav a:hover,
+.trace-admin-header nav a.active,
+.trace-admin-header button:hover {
+  color: var(--trace-iris-700);
+  background: var(--trace-iris-50);
+}
+
+.trace-admin-header button {
+  border: 1px solid var(--trace-slate-200);
+  cursor: pointer;
+}
+
+.trace-admin-overview,
+.trace-admin-content {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 48px);
+}
+
+.trace-admin-overview h1,
+.trace-admin-sign-in h2 {
+  margin: 0 0 22px;
+  font: 700 clamp(25px, 3vw, 36px) var(--font-display);
+}
+
+.trace-admin-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 18px;
+}
+
+.trace-admin-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  border: 1px solid var(--trace-slate-200);
+  border-radius: 16px;
+  background: var(--trace-white);
+  box-shadow: 0 6px 18px rgb(11 13 31 / 5%);
+}
+
+.trace-admin-card:hover {
+  border-color: var(--trace-iris-300);
+}
+
+.trace-admin-card h2 {
+  margin: 0;
+  font: 700 20px var(--font-display);
+}
+
+.trace-admin-card p {
+  margin: 0 0 4px;
+  color: var(--trace-slate-700);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.trace-admin-card > svg,
+.trace-admin-card span {
+  color: var(--trace-iris-700);
+}
+
+.trace-admin-card span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.trace-admin-sign-in {
+  display: grid;
+  gap: 10px;
+  width: min(460px, calc(100% - 32px));
+  margin: clamp(28px, 8vw, 96px) auto;
+  padding: clamp(20px, 4vw, 36px);
+  border: 1px solid var(--trace-slate-200);
+  border-radius: 16px;
+  background: var(--trace-white);
+}
+
+.trace-admin-sign-in label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.trace-admin-sign-in input,
+.trace-admin-sign-in button {
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--trace-slate-300);
+  border-radius: 8px;
+}
+
+.trace-admin-sign-in button {
+  margin-top: 8px;
+  border-color: transparent;
+  background: var(--trace-iris-700);
+  color: var(--trace-white);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.trace-admin-sign-in button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.trace-admin-sign-in p {
+  margin: 0;
+  color: #a11d39;
+  font-size: 14px;
+}
+
+.trace-admin-loading {
+  padding: 24px;
+  text-align: center;
+  font-family: var(--font-body);
+}
+
+.trace-admin-hub :is(a, button, input):focus-visible {
+  outline: 2px solid var(--trace-iris);
+  outline-offset: 2px;
+}
+
+.trace-admin-hub:has(.trace-admin-events) {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.trace-admin-hub:has(.trace-admin-events) .trace-admin-workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.trace-admin-hub .trace-admin-events {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.trace-admin-events :is(.admin-dashboard-layout, .admin-sidebar, .admin-main-container) {
+  height: 100%;
+  max-height: 100%;
+}

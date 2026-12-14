@@ -1,8 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ChevronDown, Mail, MapPin, Phone } from 'lucide-react';
-import { FOOTER_CONTACT, PILLARS_DATA } from '../About-Us/data/aboutData';
-import TraceFooter from '../../common/TraceFooter';
-import { HOME_CONTACT_HREF } from '../../common/navigation';
+import { ArrowRight, ChevronDown } from 'lucide-react';
+import { PILLARS_DATA } from '../About-Us/data/aboutData';
+import SiteFooter from '../../common/SiteFooter';
+import { CONTACT_HREF } from '../../common/navigation';
+import GlobalInnovationSection from './GlobalInnovationSection';
+import DelegationVisitsSection from './DelegationVisitsSection';
+import SpacesNetworkSection from './SpacesNetworkSection';
 import traceLogo from '../../../../TRACE_Complete_Branding/assets/logos/svg/trace-logo-gradient.svg';
 import traceLogoWhite from '../../../../TRACE_Complete_Branding/assets/logos/svg/trace-logo-white.svg';
 import './index.css';
@@ -127,7 +130,7 @@ export function TraceNavbar({
             })}
             {showContact && (
               <li className="mobile-only-contact">
-                <a href={HOME_CONTACT_HREF} className="nav-contact-btn" onClick={closeMenus}>
+                <a href={CONTACT_HREF} className="nav-contact-btn" aria-current={activeKey === 'contact' ? 'page' : undefined} onClick={closeMenus}>
                   Contact
                 </a>
               </li>
@@ -135,7 +138,7 @@ export function TraceNavbar({
           </ul>
         </nav>
         {showContact && (
-          <a href={HOME_CONTACT_HREF} className="nav-contact-btn desktop-only-contact" onClick={closeMenus}>
+          <a href={CONTACT_HREF} className="nav-contact-btn desktop-only-contact" aria-current={activeKey === 'contact' ? 'page' : undefined} onClick={closeMenus}>
             Contact
           </a>
         )}
@@ -163,17 +166,17 @@ export function TraceNavbar({
 
 const STATS = [
   {
-    n: 100,
+    n: 5000,
     suffix: '+',
-    label: 'Innovation Ecosystem',
+    label: 'Innovation Community',
     featured: true,
     icon: 'M12 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM19 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12 7v5m0 0-7 5m7-5 7 5',
   },
   {
     prefix: '$',
     n: 120,
-    suffix: 'M',
-    label: 'Ecosystem Annual Revenue',
+    suffix: 'M+',
+    label: 'Annual Ecosystem Revenue',
     featured: true,
     icon: 'M3 16h4v5H3zM10 12h4v9h-4zM17 9h4v12h-4zM3 12l6-6 4 3 7-6M16 3h4v4',
   },
@@ -184,9 +187,9 @@ const STATS = [
     icon: 'M12 3c3 2 5 5 5 9l-2 3H9l-2-3c0-4 2-7 5-9zM9 18l-2 3M15 18l2 3M12 9v.01',
   },
   {
-    n: 500,
+    n: 650,
     suffix: '+',
-    label: 'Researchers',
+    label: 'Researches',
     icon: 'M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M8 15h8',
   },
   {
@@ -198,8 +201,8 @@ const STATS = [
   {
     n: 60,
     suffix: '+',
-    label: 'National & International Partnerships',
-    icon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
+    label: 'Ecosystem Partners',
+    icon: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0z',
   },
   {
     n: 16,
@@ -239,15 +242,6 @@ const STATS = [
     label: 'Indirect Income to Government',
     icon: 'M12 2a10 10 0 1 0 10 10H12V2zM20.5 7A10 10 0 0 0 15 2.5V8h5.5z',
   },
-];
-
-const FOOTER_EXPLORE = [
-  { label: 'About Us', href: '/about' },
-  { label: 'Projects', href: '/projects' },
-  { label: 'Innovation Academy', href: '/innovation-academy' },
-  { label: 'Events & Spaces', href: '/events' },
-  { label: 'Community', href: '/community' },
-  { label: 'Blog & News', href: '/blog' },
 ];
 
 export default function App() {
@@ -342,8 +336,8 @@ export default function App() {
               <h2>TRACE Ecosystem in Numbers</h2>
               <div className="head-bar" aria-hidden="true" />
               <p>
-                Building connections, empowering innovators and strengthening Sri Lanka’s technology
-                ecosystem.
+                Building connections, empowering creativity, and strengthening Sri Lanka’s innovation
+                ecosystem through collaborations.
               </p>
             </div>
             <div className="stats-grid">
@@ -408,40 +402,12 @@ export default function App() {
             </div>
           </div>
         </section>
-        <section className="home-contact" id="contact" aria-labelledby="home-contact-title" tabIndex={-1}>
-          <div className="wrap">
-            <div className="head">
-              <h2 id="home-contact-title">Contact Us</h2>
-            </div>
-            <address className="home-contact-details">
-              <div className="home-contact-card">
-                <Mail size={22} aria-hidden="true" />
-                <strong>Email</strong>
-                <a href={`mailto:${FOOTER_CONTACT.email}`}>{FOOTER_CONTACT.email}</a>
-              </div>
-              <div className="home-contact-card">
-                <Phone size={22} aria-hidden="true" />
-                <strong>Phone</strong>
-                <a href={`tel:${FOOTER_CONTACT.phone.replace(/\s/g, '')}`}>{FOOTER_CONTACT.phone}</a>
-              </div>
-              <div className="home-contact-card">
-                <MapPin size={22} aria-hidden="true" />
-                <strong>Address</strong>
-                <span>{FOOTER_CONTACT.organization}, {FOOTER_CONTACT.addressLine1} {FOOTER_CONTACT.addressLine2}</span>
-              </div>
-            </address>
-          </div>
-        </section>
+        <SpacesNetworkSection />
+        <GlobalInnovationSection />
+        <DelegationVisitsSection />
       </main>
 
-      <TraceFooter
-        id="home-footer"
-        description="TRACE Sri Lanka is the country’s largest innovation ecosystem, connecting entrepreneurs, startups, corporates and partners from TRACE Expert City."
-        linkTitle="Explore"
-        bottomLinks={<><a href="/about">About Us</a><a href="/projects">Projects</a></>}
-      >
-        {FOOTER_EXPLORE.map(({ label, href }) => <li key={label}><a href={href}>{label}</a></li>)}
-      </TraceFooter>
+      <SiteFooter />
     </div>
   );
 }

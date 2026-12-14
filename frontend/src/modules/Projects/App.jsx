@@ -2,7 +2,7 @@ import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Home } from './pages/Home';
 import { ProjectPage } from './pages/ProjectPage';
-import { Footer } from './components/Footer';
+import SiteFooter from '../../common/SiteFooter';
 import { TraceNavbar } from '../Home/App';
 import './index.css';
 
@@ -19,7 +19,7 @@ export function App() {
             <Route path="*" element={<Navigate to="/projects" replace />} />
           </Routes>
 
-          <Footer />
+          <SiteFooter />
         </div>
       </div>
     </BrowserRouter>

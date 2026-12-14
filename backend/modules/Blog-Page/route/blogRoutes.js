@@ -9,11 +9,18 @@ const {
 } = require('../controllers/blogController');
 const { protect, authorize } = require('../../event-and-space/middleware/authMiddleware');
 
-router.get('/', getBlogs);
+const adminAccess = authorize('admin', 'super_admin', 'branch_admin');
+
+router.get('/', (req, res, next) => {
+  if (req.query.includeDrafts !== 'true') return next();
+
+  res.set('Cache-Control', 'private, no-store');
+  return protect(req, res, () => adminAccess(req, res, next));
+}, getBlogs);
 router.get('/:id', getBlogById);
-router.post('/', protect, authorize('admin', 'super_admin', 'branch_admin'), createBlog);
-router.put('/:id', protect, authorize('admin', 'super_admin', 'branch_admin'), updateBlog);
-router.delete('/:id', protect, authorize('admin', 'super_admin', 'branch_admin'), deleteBlog);
+router.post('/', protect, adminAccess, createBlog);
+router.put('/:id', protect, adminAccess, updateBlog);
+router.delete('/:id', protect, adminAccess, deleteBlog);
 
 module.exports = router;
 

@@ -8,7 +8,7 @@ import { LocalPartners } from './sections/LocalPartners';
 import { InternationalPartners } from './sections/InternationalPartners';
 import { GovernmentPartners } from './sections/GovernmentPartners';
 import { UniversityPartners } from './sections/UniversityPartners';
-import { Footer } from './components/Footer';
+import SiteFooter from '../../common/SiteFooter';
 import { useActiveSection } from './hooks/useActiveSection';
 import { Organization } from './types/organization';
 import { fallbackOrganizations } from './data/fallbackData';
@@ -115,7 +115,7 @@ export const App: React.FC = () => {
       </main>
 
       {/* Footer */}
-      <Footer />
+      <SiteFooter />
     </div>
   );
 };

@@ -127,9 +127,6 @@ export default function WorkshopsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="px-3.5 py-1 rounded-full bg-trace-iris-light text-xs font-black uppercase tracking-wider text-trace-royal mb-3 inline-block">
-              TRACE WORKSHOPS
-            </span>
             <h1 className="text-3xl sm:text-5xl font-extrabold text-trace-ink tracking-tight">
               Innovation Workshops & Masterclasses
             </h1>

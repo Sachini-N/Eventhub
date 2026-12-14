@@ -5,7 +5,6 @@ import { useAuth } from '../context/AuthContext';
 import { visitService } from '../services/api';
 import { toast } from '../context/ToastContext';
 import {
-  Building2,
   Calendar,
   Clock,
   Users,
@@ -126,10 +125,6 @@ export default function IndustryVisitsPage() {
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-bold uppercase tracking-widest text-trace-royal-soft mb-4">
-                <Building2 className="w-3.5 h-3.5" />
-                <span>TRACE EXPERT CITY TOURS &amp; DELEGATIONS</span>
-              </div>
               <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
                 Campus Industry Visits
               </h1>
@@ -152,9 +147,6 @@ export default function IndustryVisitsPage() {
             {/* Left: What to Expect & Highlights (5 cols) */}
             <div className="lg:col-span-5 space-y-8">
               <div>
-                <span className="text-xs uppercase font-extrabold tracking-wider text-trace-royal block mb-1">
-                  Institutional Immersion
-                </span>
                 <h2 className="text-2xl font-bold text-trace-ink">
                   What Your Delegation Will Experience
                 </h2>

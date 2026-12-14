@@ -10,16 +10,19 @@ function scrollToSection(id) {
   section.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'start' });
 }
 
-export default function HeroSectionTabs({ label, sections }) {
+export default function HeroSectionTabs({ label, sections, onSelect }) {
   return (
     <div className="trace-hero-section-tabs" role="group" aria-label={label}>
-      {sections.map(({ id, label: sectionLabel, icon: Icon }) => (
+      {sections.map(({ id, targetId = id, label: sectionLabel, icon: Icon }) => (
         <button
           key={id}
           type="button"
           className="trace-hero-section-tab"
-          aria-controls={id}
-          onClick={() => scrollToSection(id)}
+          aria-controls={targetId}
+          onClick={() => {
+            onSelect?.(id);
+            scrollToSection(targetId);
+          }}
         >
           <span className="trace-hero-section-tab-icon" aria-hidden="true"><Icon size={18} /></span>
           <span>{sectionLabel}</span>

@@ -1,49 +1,32 @@
 import traceLogo from '../../../../../../TRACE_Complete_Branding/assets/logos/svg/trace-logo-white.svg';
 import React, { useState } from 'react';
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
-import { toast } from '../../context/ToastContext';
+import { Link, NavLink, Outlet } from 'react-router-dom';
 import {
   LayoutDashboard,
   School,
   FlaskConical,
   UserCheck,
   Users,
-  Building2,
-  Mail,
   Settings,
-  LogOut,
   Menu,
   X,
   Search,
-  Plus,
-  Bell,
   ExternalLink,
   Shield,
-  Download,
   Award,
 } from 'lucide-react';
 
 export default function AdminLayout() {
-  const { user, logout } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const navigate = useNavigate();
-
-  const handleLogout = () => {
-    navigate('/', { replace: true });
-    logout();
-    toast.success('Logged out successfully');
-  };
 
   const navItems = [
-    { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
-    { to: '/admin/programs', label: 'Programs', icon: School },
-    { to: '/admin/workshops', label: 'Workshops', icon: FlaskConical },
-    { to: '/admin/facilitators', label: 'Facilitator Details', icon: Award },
-    { to: '/admin/registrations', label: 'Program Registrations', icon: UserCheck },
-    { to: '/admin/participants', label: 'Participants', icon: Users },
-    { to: '/admin/contact-messages', label: 'Contact Messages', icon: Mail },
-    { to: '/admin/settings', label: 'Settings', icon: Settings },
+    { to: '.', label: 'Dashboard', icon: LayoutDashboard, end: true },
+    { to: 'programs', label: 'Programs', icon: School },
+    { to: 'workshops', label: 'Workshops', icon: FlaskConical },
+    { to: 'facilitators', label: 'Facilitator Details', icon: Award },
+    { to: 'registrations', label: 'Program Registrations', icon: UserCheck },
+    { to: 'participants', label: 'Participants', icon: Users },
+    { to: 'settings', label: 'Settings', icon: Settings },
   ];
 
   return (
@@ -133,20 +116,13 @@ export default function AdminLayout() {
           </div>
 
           <div className="flex items-center justify-between pt-1">
-            <Link
-              to="/"
+            <a
+              href="/innovation-academy"
               className="text-xs text-trace-border hover:text-white flex items-center gap-1 font-semibold"
             >
               <span>Public Website</span>
               <ExternalLink className="w-3 h-3" />
-            </Link>
-            <button
-              onClick={handleLogout}
-              className="text-xs text-red-300 hover:text-red-200 font-semibold flex items-center gap-1"
-            >
-              <LogOut className="w-3 h-3" />
-              <span>Logout</span>
-            </button>
+            </a>
           </div>
         </div>
       </aside>

@@ -1,25 +1,17 @@
 import React, { useRef, useEffect, useState } from 'react';
-import { CalendarDays, History } from 'lucide-react';
-import HeroSectionTabs from '../../../common/HeroSectionTabs';
 import { optimizeImageUrl } from '../utils/eventUtils';
-
-const EVENT_SECTIONS = [
-  { id: 'past-showcase', label: 'Past Events', icon: History },
-  { id: 'events-section', label: 'Upcoming Events', icon: CalendarDays },
-];
 
 const DEFAULT_SETTINGS = {
   heroMediaType: 'default',
   heroImageUrl: '',
   heroImages: [],
   heroVideoUrl: '',
-  heroBadge: 'TRACE COMMUNITY HUB, SRI LANKA',
   heroTitle: 'Where innovation meets community and culture.',
   heroSubtitle:
     "Be part of Sri Lanka's largest innovation ecosystem to make an impact.",
 };
 
-export default function HeroSection() {
+export default function HeroSection({ children }) {
   const videoRef = useRef(null);
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
   const [settings, setSettings] = useState(() => {
@@ -218,24 +210,11 @@ export default function HeroSection() {
       <div className="section-container hero-custom-container">
         {/* Hero Content Area */}
         <div className="hero-custom-content">
-          {/* Badge */}
-          <div className="hero-custom-badge">
-            <span className="badge-dot-amber"></span>
-            <span>{settings.heroBadge || 'TRACE COMMUNITY HUB, SRI LANKA'}</span>
-          </div>
-
-          {/* Heading */}
-          <h1 className="hero-custom-title">
-            {settings.heroTitle || 'Where innovation meets community and culture.'}
-          </h1>
-
-          {/* Subtitle */}
+          <h1 className="hero-custom-title">{settings.heroTitle || DEFAULT_SETTINGS.heroTitle}</h1>
           <p className="hero-custom-subtitle">
-            {settings.heroSubtitle ||
-              "Be part of Sri Lanka's largest innovation ecosystem to make an impact."}
+            {settings.heroSubtitle || DEFAULT_SETTINGS.heroSubtitle}
           </p>
-
-          <HeroSectionTabs label="Event sections" sections={EVENT_SECTIONS} />
+          {children}
         </div>
       </div>
     </section>

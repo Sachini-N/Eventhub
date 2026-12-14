@@ -45,9 +45,6 @@ export default function ProgramsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="px-3 py-1 rounded-full bg-trace-iris-light text-xs font-bold uppercase tracking-wider text-trace-royal mb-3 inline-block">
-              TRACE ACADEMIC CATALOG
-            </span>
             <h1 className="text-4xl sm:text-5xl font-extrabold text-trace-ink tracking-tight">
               Our Programs
             </h1>

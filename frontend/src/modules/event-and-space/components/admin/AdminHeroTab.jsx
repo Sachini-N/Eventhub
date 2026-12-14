@@ -583,34 +583,6 @@ export default function AdminHeroTab({
                     marginBottom: '0.35rem',
                   }}
                 >
-                  BADGE TEXT
-                </label>
-                <input
-                  type="text"
-                  value={heroSettings.heroBadge || ''}
-                  onChange={(e) =>
-                    setHeroSettings((prev) => ({ ...prev, heroBadge: e.target.value }))
-                  }
-                  style={{
-                    width: '100%',
-                    padding: '0.65rem 0.85rem',
-                    border: '1px solid #cbd5e1',
-                    borderRadius: '8px',
-                    fontSize: '0.88rem',
-                  }}
-                />
-              </div>
-
-              <div>
-                <label
-                  style={{
-                    display: 'block',
-                    fontSize: '0.82rem',
-                    fontWeight: 600,
-                    color: '#475569',
-                    marginBottom: '0.35rem',
-                  }}
-                >
                   MAIN TITLE
                 </label>
                 <input
@@ -785,9 +757,6 @@ export default function AdminHeroTab({
               <div className="hero-live-preview-overlay"></div>
 
               <div className="hero-live-preview-content">
-                <span className="hero-live-preview-badge">
-                  {heroSettings.heroBadge || 'TRACE COMMUNITY HUB, SRI LANKA'}
-                </span>
                 <h2 className="hero-live-preview-title">
                   {heroSettings.heroTitle || 'Where innovation meets community and culture.'}
                 </h2>

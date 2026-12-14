@@ -8,9 +8,6 @@ export default function StorySection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left Title */}
           <div className="lg:col-span-4 space-y-3">
-            <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-trace-royal">
-              {STORY_DATA.eyebrow}
-            </p>
             <h2 className="text-2xl sm:text-[28px] font-bold text-trace-ink leading-snug tracking-tight">
               {STORY_DATA.title}
             </h2>

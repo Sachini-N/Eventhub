@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { cachedFetchJson } from '../../../common/apiCache';
 import traceLogo from '../../../../../TRACE_Complete_Branding/assets/logos/svg/trace-logo-gradient.svg';
-import Footer from './Footer';
+import SiteFooter from '../../../common/SiteFooter';
 import FormattedText from './FormattedText';
 
 export default function EventDetailsPage({
@@ -845,7 +845,7 @@ export default function EventDetailsPage({
       </main>
 
       {/* Master TRACE Event Hub Footer */}
-      <Footer />
+      <SiteFooter />
     </div>
   );
 }

@@ -1,16 +1,26 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { isEventPast, stripHtml, optimizeImageUrl, DEFAULT_EVENT_BANNER } from '../utils/eventUtils';
 
+const EVENT_TITLES = {
+  all: 'All Events',
+  upcoming: 'Upcoming Events',
+  past: 'Previous Events',
+};
+
 export default function UpcomingEventsPage({
   events,
   loading,
-  openRegistrationModal,
+  eventStatus = 'upcoming',
+  onSelectEvent,
   currentUser,
+  children,
 }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All Categories');
   const [selectedDate, setSelectedDate] = useState('');
   const [selectedLocation, setSelectedLocation] = useState('Any Location');
+  const pageTitle = EVENT_TITLES[eventStatus];
+  const eventLabel = eventStatus === 'all' ? 'events' : pageTitle.toLowerCase();
 
   // Registered events tracking for logged-in user
   const [userRegisteredEvents, setUserRegisteredEvents] = useState(new Set());
@@ -60,7 +70,7 @@ export default function UpcomingEventsPage({
       'Policy Discussion',
     ]);
     events.forEach((e) => {
-      if (e.category && e.category.trim()) cats.add(e.category.trim());
+      if (e.status !== 'draft' && e.category?.trim()) cats.add(e.category.trim());
     });
     return Array.from(cats);
   }, [events]);
@@ -72,10 +82,13 @@ export default function UpcomingEventsPage({
     'TRACE Expert City',
   ];
 
-  const filteredUpcomingEvents = useMemo(() => {
+  const filteredEvents = useMemo(() => {
     return events.filter((event) => {
       if (event.status === 'draft') return false;
-      if (isEventPast(event)) return false;
+      const completed = isEventPast(event);
+      if ((eventStatus === 'upcoming' && completed) || (eventStatus === 'past' && !completed)) {
+        return false;
+      }
 
       // Search Query
       if (searchQuery.trim()) {
@@ -137,15 +150,15 @@ export default function UpcomingEventsPage({
 
       // Date filter
       if (selectedDate) {
-        const eventDateStr = new Date(event.date).toISOString().split('T')[0];
-        if (eventDateStr !== selectedDate) {
+        const eventDate = new Date(event.date);
+        if (!event.date || Number.isNaN(eventDate.getTime()) || eventDate.toISOString().split('T')[0] !== selectedDate) {
           return false;
         }
       }
 
       return true;
     });
-  }, [events, searchQuery, selectedCategory, selectedLocation, selectedDate]);
+  }, [events, eventStatus, searchQuery, selectedCategory, selectedLocation, selectedDate]);
 
   const handleClearFilters = () => {
     setSearchQuery('');
@@ -177,109 +190,117 @@ export default function UpcomingEventsPage({
   return (
     <div className="upcoming-events-page">
       <div className="section-container">
-        {/* Page Title & Subtitle Header */}
-        <div className="page-header">
-          <h1 className="page-title">Upcoming Events</h1>
-          <p className="page-subtitle">
-            Discover upcoming talks, meetups, workshops and community events at TRACE.
-          </p>
-        </div>
-
-        {/* Filters Bar matching reference screenshot */}
-        <div className="filter-bar-container">
-          <div className="filter-item">
-            <label htmlFor="filter-search">Search Events</label>
-            <div className="search-input-wrapper">
-              <i className="fa-solid fa-magnifying-glass search-icon"></i>
-              <input
-                type="text"
-                id="filter-search"
-                placeholder="Search..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
+        {!children && (
+          <>
+            {/* Page Title & Subtitle Header */}
+            <div className="page-header">
+              <h2 className="page-title">{pageTitle}</h2>
+              <p className="page-subtitle">
+                {eventStatus === 'all'
+                  ? 'Browse upcoming and past talks, meetups, workshops and community events at TRACE.'
+                  : 'Discover upcoming talks, meetups, workshops and community events at TRACE.'}
+              </p>
             </div>
-          </div>
 
-          <div className="filter-item">
-            <label htmlFor="filter-category">Category</label>
-            <div className="select-wrapper">
-              <select
-                id="filter-category"
-                value={selectedCategory}
-                onChange={(e) => setSelectedCategory(e.target.value)}
-              >
-                {categories.map((cat) => (
-                  <option key={cat} value={cat}>
-                    {cat}
-                  </option>
-                ))}
-              </select>
-              <i className="fa-solid fa-chevron-down select-arrow"></i>
+            {/* Filters Bar matching reference screenshot */}
+            <div className="filter-bar-container">
+              <div className="filter-item">
+                <label htmlFor="filter-search">Search Events</label>
+                <div className="search-input-wrapper">
+                  <i className="fa-solid fa-magnifying-glass search-icon"></i>
+                  <input
+                    type="text"
+                    id="filter-search"
+                    placeholder="Search..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                  />
+                </div>
+              </div>
+
+              <div className="filter-item">
+                <label htmlFor="filter-category">Category</label>
+                <div className="select-wrapper">
+                  <select
+                    id="filter-category"
+                    value={selectedCategory}
+                    onChange={(e) => setSelectedCategory(e.target.value)}
+                  >
+                    {categories.map((cat) => (
+                      <option key={cat} value={cat}>
+                        {cat}
+                      </option>
+                    ))}
+                  </select>
+                  <i className="fa-solid fa-chevron-down select-arrow"></i>
+                </div>
+              </div>
+
+              <div className="filter-item">
+                <label htmlFor="filter-date">Date</label>
+                <div className="date-input-wrapper">
+                  <input
+                    type="date"
+                    id="filter-date"
+                    value={selectedDate}
+                    onChange={(e) => setSelectedDate(e.target.value)}
+                  />
+                </div>
+              </div>
+
+              <div className="filter-item">
+                <label htmlFor="filter-location">Location</label>
+                <div className="select-wrapper">
+                  <select
+                    id="filter-location"
+                    value={selectedLocation}
+                    onChange={(e) => setSelectedLocation(e.target.value)}
+                  >
+                    {locations.map((loc) => (
+                      <option key={loc} value={loc}>
+                        {loc}
+                      </option>
+                    ))}
+                  </select>
+                  <i className="fa-solid fa-chevron-down select-arrow"></i>
+                </div>
+              </div>
+
+              <div className="filter-actions">
+                <button className="btn-filter-submit">Filter</button>
+                <button className="btn-filter-clear" onClick={handleClearFilters}>
+                  Clear
+                </button>
+              </div>
             </div>
-          </div>
-
-          <div className="filter-item">
-            <label htmlFor="filter-date">Date</label>
-            <div className="date-input-wrapper">
-              <input
-                type="date"
-                id="filter-date"
-                value={selectedDate}
-                onChange={(e) => setSelectedDate(e.target.value)}
-              />
-            </div>
-          </div>
-
-          <div className="filter-item">
-            <label htmlFor="filter-location">Location</label>
-            <div className="select-wrapper">
-              <select
-                id="filter-location"
-                value={selectedLocation}
-                onChange={(e) => setSelectedLocation(e.target.value)}
-              >
-                {locations.map((loc) => (
-                  <option key={loc} value={loc}>
-                    {loc}
-                  </option>
-                ))}
-              </select>
-              <i className="fa-solid fa-chevron-down select-arrow"></i>
-            </div>
-          </div>
-
-          <div className="filter-actions">
-            <button className="btn-filter-submit">Filter</button>
-            <button className="btn-filter-clear" onClick={handleClearFilters}>
-              Clear
-            </button>
-          </div>
-        </div>
+          </>
+        )}
+        {children}
 
         {/* Loading Spinner */}
         {loading && (
           <div className="loading-state">
             <div className="spinner"></div>
-            <p>Loading upcoming events...</p>
+            <p>Loading {eventLabel}...</p>
           </div>
         )}
 
         {/* Empty State */}
-        {!loading && filteredUpcomingEvents.length === 0 && (
+        {!loading && filteredEvents.length === 0 && (
           <div className="empty-state">
             <i className="fa-solid fa-calendar-xmark"></i>
-            <h3>No upcoming events found</h3>
-            <p>Try resetting or adjusting your search criteria and filters.</p>
+            <h3>No {eventLabel} found</h3>
+            {!children && <p>Try resetting or adjusting your search criteria and filters.</p>}
           </div>
         )}
 
         {/* Events Grid matching reference layout */}
-        {!loading && filteredUpcomingEvents.length > 0 && (
+        {!loading && filteredEvents.length > 0 && (
           <div className="events-grid-3col">
-            {filteredUpcomingEvents.map((event) => {
+            {filteredEvents.map((event) => {
               const catClass = getCategoryClass(event.category);
               const formattedDate = formatEventDate(event.date, event.time);
+              const completed = isEventPast(event);
               const isRegistered = Boolean(
                 currentUser &&
                 (userRegisteredEvents.has(event._id?.toString()) || userRegisteredEvents.has(event.title?.trim()))
@@ -289,14 +310,14 @@ export default function UpcomingEventsPage({
                 <div
                   className="event-card-modern"
                   key={event._id || event.title}
-                  onClick={() => openRegistrationModal(event)}
+                  onClick={() => onSelectEvent(event)}
                   style={{ cursor: 'pointer' }}
                 >
                   <div
                     className="card-media"
                     onClick={(e) => {
                       e.stopPropagation();
-                      openRegistrationModal(event);
+                      onSelectEvent(event);
                     }}
                     style={{ cursor: 'pointer' }}
                     title="Click / tap to view event details"
@@ -324,7 +345,11 @@ export default function UpcomingEventsPage({
                       {(event.category || 'EVENT').toUpperCase()}
                     </span>
 
-                    {isRegistered && (
+                    {completed ? (
+                      <span className="completed-badge-overlay">
+                        <i className="fa-solid fa-circle-check"></i> Completed
+                      </span>
+                    ) : isRegistered && (
                       <div className="registered-badge-overlay">
                         <i className="fa-solid fa-circle-check"></i>
                         <span>Registered</span>
@@ -338,7 +363,7 @@ export default function UpcomingEventsPage({
                       className="event-card-title"
                       onClick={(e) => {
                         e.stopPropagation();
-                        openRegistrationModal(event);
+                        onSelectEvent(event);
                       }}
                       style={{ cursor: 'pointer' }}
                     >
@@ -356,13 +381,13 @@ export default function UpcomingEventsPage({
                         className="btn-details-outline"
                         onClick={(e) => {
                           e.stopPropagation();
-                          openRegistrationModal(event);
+                          onSelectEvent(event);
                         }}
                       >
                         View Details
                       </button>
 
-                      {isRegistered ? (
+                      {!completed && (isRegistered ? (
                         <button
                           className="btn-registered-disabled"
                           disabled
@@ -375,12 +400,12 @@ export default function UpcomingEventsPage({
                           className="btn-register-solid"
                           onClick={(e) => {
                             e.stopPropagation();
-                            openRegistrationModal(event);
+                            onSelectEvent(event);
                           }}
                         >
                           Register
                         </button>
-                      )}
+                      ))}
                     </div>
                   </div>
                 </div>

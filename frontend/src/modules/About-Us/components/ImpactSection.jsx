@@ -17,14 +17,9 @@ export default function ImpactSection({ onExploreFacilities }) {
 
           {/* Right Stats & Narrative */}
           <div className="lg:col-span-6 space-y-6">
-            <div>
-              <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-trace-royal mb-2">
-                {IMPACT_DATA.eyebrow}
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-trace-ink leading-snug tracking-tight">
-                {IMPACT_DATA.title}
-              </h2>
-            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-trace-ink leading-snug tracking-tight">
+              {IMPACT_DATA.title}
+            </h2>
 
             {/* 3 Stat Tiles */}
             <div className="grid grid-cols-3 gap-3 sm:gap-4">
@@ -51,7 +46,7 @@ export default function ImpactSection({ onExploreFacilities }) {
               <button
                 type="button"
                 onClick={onExploreFacilities}
-                className="inline-flex items-center gap-2 bg-trace-ink hover:bg-trace-dark-surface text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-lg transition-colors shadow-sm"
+                className="inline-flex items-center gap-2 bg-trace-iris hover:bg-trace-iris-hover text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-lg transition-colors shadow-sm"
               >
                 {IMPACT_DATA.ctaLabel}
                 <ArrowRight className="w-4 h-4" />

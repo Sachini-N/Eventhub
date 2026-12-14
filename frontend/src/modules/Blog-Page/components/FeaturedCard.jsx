@@ -53,7 +53,7 @@ export default function FeaturedCard({ blog, onSelect }) {
                   Featured
                 </span>
                 <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-trace-iris-tint text-trace-iris-hover border border-trace-iris-light">
-                  {formatBlogCategory(blog.category)}
+                  {formatBlogCategory(blog)}
                 </span>
               </div>
 

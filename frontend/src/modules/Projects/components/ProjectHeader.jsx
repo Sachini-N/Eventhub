@@ -13,11 +13,6 @@ export function ProjectHeader({
   return (
     <header className="project-header">
       <div className="container">
-        <div className="header-eyebrow">
-          <span className="eyebrow-dot" aria-hidden="true" />
-          <span>TRACE Sri Lanka Ecosystem</span>
-        </div>
-
         <h1 className="project-header-title">
           Our <span className="gradient-accent">Projects</span>
         </h1>

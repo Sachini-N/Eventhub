@@ -687,7 +687,7 @@
   }
 }
 
-/* FIVE PILLARS OF INNOVATION */
+/* SIX PILLARS OF INNOVATION */
 .home-page .pillars {
   padding: 88px 0 96px;
   background: var(--trace-slate-100);
@@ -695,12 +695,8 @@
 }
 
 .home-page .pillars-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
   margin-bottom: 40px;
+  text-align: center;
 }
 
 .home-page .pillars-head h2 {
@@ -713,7 +709,7 @@
 .home-page .pillars-head p {
   font-size: 14px;
   color: var(--muted);
-  margin: 0;
+  margin: 8px 0 0;
 }
 
 .home-page .pillars-grid {
@@ -734,6 +730,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  text-align: center;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -758,7 +755,7 @@
 }
 
 .home-page .trace-pillar-badge {
-  margin-bottom: 16px;
+  margin: 0 auto 16px;
 }
 
 .home-page .pillar-card h3 {
@@ -793,112 +790,128 @@
   color: var(--trace-iris-700);
 }
 
-.home-page .home-contact {
+.home-page :is(.home-global-innovation, .home-delegation-visits) {
   padding: clamp(48px, 7vw, 88px) 0;
-  background: radial-gradient(ellipse at 50% 0%, var(--trace-iris-100), transparent 68%),
-    var(--trace-iris-50);
-  scroll-margin-top: calc(var(--trace-navbar-height) + env(safe-area-inset-top, 0px));
 }
 
-.home-page .home-contact .head {
-  position: relative;
-  margin-bottom: 32px;
-}
-
-.home-page .home-contact .head::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  bottom: -12px;
-  width: 44px;
-  height: 3px;
-  margin-inline: auto;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--trace-iris), var(--trace-royal-300));
-}
-
-.home-page .home-contact-details {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  font-style: normal;
-}
-
-.home-page .home-contact-card {
-  display: grid;
-  justify-items: start;
-  align-content: start;
-  gap: 8px;
-  padding: 24px;
-  border: 1px solid var(--trace-iris-100);
-  border-radius: 16px;
-  background: linear-gradient(150deg, var(--card) 68%, #f9f7ff);
-  box-shadow: 0 4px 10px rgb(48 38 132 / 4%), 0 12px 24px rgb(48 38 132 / 7%);
-  color: var(--trace-slate-700);
-}
-
-.home-page .home-contact-card:is(:hover, :focus-within) {
-  border-color: var(--trace-iris-300);
-  box-shadow: 0 5px 10px rgb(48 38 132 / 8%), 0 16px 30px rgb(48 38 132 / 13%);
-}
-
-.home-page .home-contact-card svg,
-.home-page .home-contact-card a {
-  color: var(--trace-iris-700);
-}
-
-.home-page .home-contact-card svg {
-  border-radius: 4px;
+.home-page .home-delegation-visits {
   background: var(--trace-iris-50);
-  box-shadow: 0 0 0 5px var(--trace-iris-50);
 }
 
-.home-page .home-contact-card:is(:hover, :focus-within) svg {
-  background-color: var(--trace-iris-100);
-  box-shadow: 0 0 0 5px var(--trace-iris-100);
+.home-page :is(.home-global-innovation, .home-delegation-visits) .head {
+  max-width: 800px;
+  margin-bottom: clamp(24px, 4vw, 42px);
+}
+
+.home-page .home-photo-grid {
+  --photo-card-gap: clamp(16px, 2.4vw, 28px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--photo-card-gap);
+}
+
+.home-page .home-photo-grid .home-photo-card {
+  width: calc((100% - 2 * var(--photo-card-gap)) / 3);
+}
+
+.home-page .home-photo-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--trace-slate-200);
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--trace-royal) 8%, transparent);
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .home-page .home-contact-card {
-    transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+  .home-page .home-global-innovation .home-photo-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
-  .home-page .home-contact-card svg {
-    transition: background-color 200ms ease, box-shadow 200ms ease;
-  }
-
-  .home-page .home-contact-card:hover {
+  .home-page .home-global-innovation .home-photo-card:hover {
     transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
   }
 }
 
-.home-page .home-contact-card strong {
-  color: var(--navy);
-  font-family: var(--font-display);
+.home-page .home-photo-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--trace-slate-100);
 }
 
-.home-page .home-contact-card a {
+.home-page .home-photo-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: clamp(16px, 2.4vw, 26px);
+}
+
+.home-page .home-photo-card-body h3 {
+  margin: 0;
+  font-size: clamp(1.125rem, 1.7vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.home-page .home-photo-card-body p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.home-page .home-photo-card-body .btn.p {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+}
+
+.home-page .delegation-visit-card :is(time, .visit-photo-credit) {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.home-page .delegation-visit-card time {
+  margin-bottom: 6px;
+}
+
+.home-page .delegation-visit-card .visit-photo-credit {
+  margin-top: 6px;
   text-decoration: underline;
-  text-decoration-color: var(--trace-iris-300);
-  text-underline-offset: 3px;
+  text-underline-offset: 2px;
 }
 
-.home-page .home-contact-card a:hover,
-.home-page .home-contact-card a:focus-visible {
-  text-decoration-color: currentColor;
-}
-
-@media (max-width: 720px) {
-  .home-page .home-contact-details {
-    grid-template-columns: 1fr;
+@media (max-width: 980px) {
+  .home-page .home-photo-grid .home-photo-card {
+    width: calc((100% - var(--photo-card-gap)) / 2);
   }
+}
+
+.home-page footer#contact {
+  scroll-margin-top: var(--trace-navbar-offset);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :root:has(.home-page .home-contact:target) {
+  :root:has(.home-page footer#contact:target) {
     scroll-behavior: smooth;
   }
 }
+
 
 /* PARTNERS */
 .home-page .partners {
@@ -1074,6 +1087,9 @@
 }
 
 @media (max-width: 600px) {
+  .home-page .home-photo-grid .home-photo-card {
+    width: 100%;
+  }
   .home-page .stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;

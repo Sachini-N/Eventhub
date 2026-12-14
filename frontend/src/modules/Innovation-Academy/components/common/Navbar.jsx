@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { HOME_CONTACT_HREF } from '../../../../common/navigation';
+import { CONTACT_HREF } from '../../../../common/navigation';
 import traceLogoGradient from '../../../../../../TRACE_Complete_Branding/assets/logos/svg/trace-logo-gradient.svg';
 import traceLogoWhite from '../../../../../../TRACE_Complete_Branding/assets/logos/svg/trace-logo-white.svg';
 import { useAuth } from '../../context/AuthContext';
@@ -623,7 +623,7 @@ export default function Navbar({ overlayHero = false }) {
                 <button
                   type="button"
                   onClick={openRegisterModal}
-                  className="academy-navigation__register px-5 py-2 rounded-lg bg-[#ba1a1a] hover:bg-[#93000a] text-white text-sm font-bold tracking-wide transition-all shadow-sm shadow-[#ba1a1a]/20 cursor-pointer"
+                  className="academy-navigation__register px-5 py-2 rounded-lg bg-trace-iris hover:bg-trace-iris-hover text-white text-sm font-bold tracking-wide transition-all shadow-sm shadow-trace-iris/20 cursor-pointer"
                 >
                   Register
                 </button>
@@ -770,7 +770,7 @@ export default function Navbar({ overlayHero = false }) {
           </button>
 
           <a
-            href={HOME_CONTACT_HREF}
+            href={CONTACT_HREF}
             onClick={() => setMobileMenuOpen(false)}
             className="block w-full text-left px-3 py-2 rounded-md text-base font-semibold transition-colors text-trace-copy hover:bg-trace-iris-light"
           >
@@ -892,7 +892,7 @@ export default function Navbar({ overlayHero = false }) {
                     openRegisterModal();
                   }}
                   data-academy-register
-                  className="py-2.5 text-center font-bold text-white bg-[#ba1a1a] hover:bg-[#93000a] rounded-lg shadow-sm cursor-pointer transition-colors"
+                  className="py-2.5 text-center font-bold text-white bg-trace-iris hover:bg-trace-iris-hover rounded-lg shadow-sm cursor-pointer transition-colors"
                 >
                   Register
                 </button>

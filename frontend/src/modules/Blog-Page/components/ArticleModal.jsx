@@ -39,7 +39,7 @@ export default function ArticleModal({ blog, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4 overflow-y-auto"
+      className="fixed inset-0 z-[1100] flex items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4 overflow-y-auto"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -58,7 +58,7 @@ export default function ArticleModal({ blog, onClose }) {
               </span>
             )}
             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-trace-iris-tint text-trace-iris-hover border border-trace-iris-light">
-              {formatBlogCategory(blog.category)}
+              {formatBlogCategory(blog)}
             </span>
           </div>
 

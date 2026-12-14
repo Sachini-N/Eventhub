@@ -3,6 +3,7 @@ import FormattedText from './FormattedText';
 import ImageCarouselSlider from './ImageCarouselSlider';
 import { optimizeImageUrl, getSpaceTypes, getSpaceType, getSpaceTypeIcon, AVAILABLE_SPACE_TYPES, getSpaceProvince, isWesternSpace } from '../utils/eventUtils';
 import { cachedFetchJson } from '../../../common/apiCache';
+import SpacesNetworkSection from '../../Home/SpacesNetworkSection';
 
 const VenueDetailBookingModal = React.lazy(() => import('./modals/VenueDetailBookingModal'));
 
@@ -695,6 +696,8 @@ export default function VenuesPage({ showToast }) {
             </button>
           </div>
         </div>
+
+        <SpacesNetworkSection />
 
         {/* Loading Spinner */}
         {loading && (

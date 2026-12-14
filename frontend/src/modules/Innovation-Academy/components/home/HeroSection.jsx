@@ -21,7 +21,6 @@ export default function HeroSection() {
 
       <div className="academy-hero__inner">
         <div className="academy-hero__copy">
-          <p className="academy-hero__eyebrow">TRACE Innovation Academy</p>
           <h1 id="academy-hero-title">
             Inspiring innovation <span>across Sri Lanka</span>
           </h1>

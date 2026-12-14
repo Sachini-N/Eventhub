@@ -47,7 +47,7 @@ export default function ArticleCard({ blog, onSelect }) {
         <div className="space-y-2.5">
           <div className="flex items-center justify-between gap-2 text-[11px]">
             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full font-semibold bg-trace-iris-tint text-trace-iris-hover border border-trace-iris-light">
-              {formatBlogCategory(blog.category)}
+              {formatBlogCategory(blog)}
             </span>
             <div className="flex items-center gap-2 text-trace-muted font-medium">
               <span>{formattedDate}</span>

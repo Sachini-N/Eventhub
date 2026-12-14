@@ -238,7 +238,6 @@ export default function HomePage() {
         >
           <div className="academy-showcase__inner">
             <div>
-              <p className="academy-section-eyebrow">Academy showcase</p>
               <h2 id="academy-showcase-title" className="academy-section-title">
                 Welcome to <span>TRACE Innovation Academy</span>
               </h2>

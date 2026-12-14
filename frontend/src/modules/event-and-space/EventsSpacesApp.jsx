@@ -1,13 +1,15 @@
 import './index.css';
 import React, { useState, useEffect } from 'react';
+import { CalendarDays, History } from 'lucide-react';
 import { cachedFetchJson } from '../../common/apiCache';
+import HeroSectionTabs from '../../common/HeroSectionTabs';
+import { ADMIN_HUB_HREF } from '../../common/navigation';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
-import WhyJoinSection from './components/WhyJoinSection';
-import UpcomingEventsSection from './components/UpcomingEventsSection';
 import UpcomingEventsPage from './components/UpcomingEventsPage';
 import PastEventsSection from './components/PastEventsSection';
-import Footer from './components/Footer';
+import SiteFooter from '../../common/SiteFooter';
+import { isEventPast } from './utils/eventUtils';
 import ToastNotification from './components/modals/ToastNotification';
 import {
   getStoredNotifications,
@@ -22,7 +24,6 @@ const EventDetailsPage = React.lazy(() => import('./components/EventDetailsPage'
 const MyEventsPage = React.lazy(() => import('./components/MyEventsPage'));
 const ProfilePage = React.lazy(() => import('./components/ProfilePage'));
 const CalendarPage = React.lazy(() => import('./components/CalendarPage'));
-const AdminDashboardPage = React.lazy(() => import('./components/AdminDashboardPage'));
 const PastEventDetailsPage = React.lazy(() => import('./components/PastEventDetailsPage'));
 const VenuesPage = React.lazy(() => import('./components/VenuesPage'));
 const ChatbotAgent = React.lazy(() => import('./components/ChatbotAgent'));
@@ -32,7 +33,6 @@ const RegistrationModal = React.lazy(() => import('./components/modals/Registrat
 const ConfirmationModal = React.lazy(() => import('./components/modals/ConfirmationModal'));
 const LightboxModal = React.lazy(() => import('./components/modals/LightboxModal'));
 const MyRegistrationsModal = React.lazy(() => import('./components/modals/MyRegistrationsModal'));
-const AdminModal = React.lazy(() => import('./components/modals/AdminModal'));
 const LoginModal = React.lazy(() => import('./components/modals/LoginModal'));
 const SignupModal = React.lazy(() => import('./components/modals/SignupModal'));
 const ForgotPasswordModal = React.lazy(() => import('./components/modals/ForgotPasswordModal'));
@@ -42,11 +42,11 @@ const TAB_TO_PATH_MAP = {
   home: '/events',
   upcoming: '/events/upcoming',
   past: '/events/past',
+  all: '/events/all',
   'venues-page': '/spaces',
   'my-events': '/events/my-events',
   calendar: '/events/calendar',
   profile: '/events/profile',
-  admin: '/events/admin',
   'event-details': '/events/event-details',
   'past-details': '/events/past-details',
 };
@@ -60,6 +60,7 @@ const PATH_TO_TAB_MAP = {
   '/upcoming': 'upcoming',
   '/events/past': 'past',
   '/past': 'past',
+  '/events/all': 'all',
   '/spaces': 'venues-page',
   '/venues': 'venues-page',
   '/events/spaces': 'venues-page',
@@ -70,13 +71,32 @@ const PATH_TO_TAB_MAP = {
   '/calendar': 'calendar',
   '/events/profile': 'profile',
   '/profile': 'profile',
-  '/events/admin': 'admin',
-  '/admin': 'admin',
   '/events/event-details': 'event-details',
   '/event-details': 'event-details',
   '/events/past-details': 'past-details',
   '/past-details': 'past-details',
 };
+
+const EVENT_LIST_TABS = [
+  { id: 'upcoming', label: 'Upcoming Events' },
+  { id: 'past', label: 'Past Events' },
+  { id: 'all', label: 'All Events' },
+];
+
+const EVENT_STATUS_FILTERS = [
+  { id: 'all', label: 'All Events' },
+  { id: 'upcoming', label: 'Upcoming Events' },
+  { id: 'past', label: 'Previous Events' },
+];
+
+const EVENT_LIST_HEADING_ID = 'trace-events-list';
+const HERO_EVENT_TABS = [
+  { id: 'past', targetId: EVENT_LIST_HEADING_ID, label: 'Past Events', icon: History },
+  { id: 'upcoming', targetId: EVENT_LIST_HEADING_ID, label: 'Upcoming Events', icon: CalendarDays },
+];
+
+const isEventAdmin = (user) => ['admin', 'super_admin', 'branch_admin'].includes(user?.role);
+const openEventAdmin = () => window.location.assign(ADMIN_HUB_HREF + '/events');
 
 const getInitialTab = () => {
   // If legacy hash was entered (e.g. #spaces or #upcoming), clean it away completely
@@ -116,7 +136,7 @@ export default function App() {
     return [];
   });
   const [activeTab, setActiveTabState] = useState(getInitialTab);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [eventStatus, setEventStatus] = useState('all');
   const [loading, setLoading] = useState(() => {
     try {
       const cached = localStorage.getItem('eventhub_cached_events') || sessionStorage.getItem('eventhub_cached_events');
@@ -147,7 +167,6 @@ export default function App() {
   const [confData, setConfData] = useState(null);
   const [lightboxData, setLightboxData] = useState(null); // { event, index }
   const [showMyRegs, setShowMyRegs] = useState(false);
-  const [showAdmin, setShowAdmin] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
   const [showSignup, setShowSignup] = useState(false);
   const [showForgotPassword, setShowForgotPassword] = useState(false);
@@ -171,9 +190,9 @@ export default function App() {
       targetUrl += `?id=${entityId}`;
     }
     if (window.location.pathname !== basePath || window.location.search !== (entityId ? `?id=${entityId}` : '') || window.location.hash) {
-      window.history.pushState({ tab: newTab }, '', targetUrl);
+      window.history.pushState({ tab: newTab, previousTab: activeTab }, '', targetUrl);
     }
-    if (['home', 'upcoming', 'past', 'past-details'].includes(newTab)) {
+    if (['home', 'upcoming', 'past', 'all', 'past-details'].includes(newTab)) {
       fetchEvents(true); // Silent background refresh
     }
   };
@@ -264,21 +283,12 @@ export default function App() {
     const handleBookingCreated = (e) => {
       const booking = e?.detail;
       if (!booking) return;
-      const isAdmin = Boolean(
-        currentUser?.isAdmin ||
-        currentUser?.role === 'admin' ||
-        currentUser?.role === 'super_admin' ||
-        currentUser?.role === 'branch_admin' ||
-        currentUser?.email === 'admin@trace.lk'
-      );
+      const isAdmin = isEventAdmin(currentUser);
       if (isAdmin) {
         showToast(
           `📥 New Space Booking: ${booking.name} requested "${booking.venueName || 'Workspace'}"!`,
           'info',
-          () => {
-            setActiveTab('admin');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          },
+          openEventAdmin,
           'Dashboard'
         );
       }
@@ -294,21 +304,12 @@ export default function App() {
     const handleRegistrationCreated = (e) => {
       const reg = e?.detail;
       if (!reg) return;
-      const isAdmin = Boolean(
-        currentUser?.isAdmin ||
-        currentUser?.role === 'admin' ||
-        currentUser?.role === 'super_admin' ||
-        currentUser?.role === 'branch_admin' ||
-        currentUser?.email === 'admin@trace.lk'
-      );
+      const isAdmin = isEventAdmin(currentUser);
       if (isAdmin) {
         showToast(
           `🎟️ New Event Attendee: ${reg.name} registered for "${reg.eventTitle || 'Event'}"!`,
           'success',
-          () => {
-            setActiveTab('admin');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          },
+          openEventAdmin,
           'Registrations'
         );
       }
@@ -464,10 +465,6 @@ export default function App() {
       const result = await response.json();
       if (result.success && result.data) {
         setCurrentUser(result.data);
-        const u = result.data;
-        if (u.role === 'admin' || u.role === 'super_admin' || u.role === 'branch_admin' || u.email === 'admin@trace.lk' || u.isAdmin) {
-          prefetchAdminData(authToken);
-        }
       } else {
         setToken(null);
         setCurrentUser(null);
@@ -481,48 +478,13 @@ export default function App() {
     }
   };
 
-  const prefetchAdminData = async (authToken) => {
-    if (!authToken) return;
-    try {
-      const headers = { Authorization: `Bearer ${authToken}` };
-      Promise.allSettled([
-        cachedFetchJson('/api/events', { headers, ttlMs: 30000 }).then(d => {
-          if (d.success && Array.isArray(d.data)) {
-            sessionStorage.setItem('eventhub_admin_cached_events', JSON.stringify(d.data));
-            sessionStorage.setItem('eventhub_cached_events', JSON.stringify(d.data));
-          }
-        }),
-        fetch('/api/registrations', { headers }).then(r => r.json()).then(d => {
-          if (d.success && Array.isArray(d.data)) {
-            sessionStorage.setItem('eventhub_admin_cached_registrations', JSON.stringify(d.data));
-          }
-        }),
-        fetch('/api/venues', { headers }).then(r => r.json()).then(d => {
-          if (d.success && Array.isArray(d.data)) {
-            sessionStorage.setItem('eventhub_cached_venues', JSON.stringify(d.data));
-          }
-        }),
-        fetch('/api/venue-bookings', { headers }).then(r => r.json()).then(d => {
-          if (d.success && Array.isArray(d.data)) {
-            sessionStorage.setItem('eventhub_admin_cached_bookings', JSON.stringify(d.data));
-          }
-        }),
-        fetch('/api/auth/users', { headers }).then(r => r.json()).then(d => {
-          if (d.success && Array.isArray(d.data)) {
-            sessionStorage.setItem('eventhub_admin_cached_users', JSON.stringify(d.data));
-          }
-        }),
-      ]);
-    } catch (e) { }
-  };
-
   useEffect(() => {
     fetchEvents(events.length > 0);
     prefetchVenues();
     checkAuthStatus(token);
   }, []);
 
-  const handleAuthSuccess = (data, isAdminUser = false) => {
+  const handleAuthSuccess = (data) => {
     setToken(data.token);
     setCurrentUser(data.user);
     localStorage.setItem('eventhub_token', data.token);
@@ -530,30 +492,7 @@ export default function App() {
       localStorage.setItem('eventhub_user', JSON.stringify(data.user));
     } catch (e) { }
 
-    const user = data.user;
-    const isAdmin = Boolean(
-      isAdminUser ||
-      user?.role === 'admin' ||
-      user?.role === 'super_admin' ||
-      user?.role === 'branch_admin' ||
-      user?.email === 'admin@trace.lk' ||
-      user?.isAdmin
-    );
-
-    if (isAdmin) {
-      try {
-        sessionStorage.removeItem('eventhub_admin_cached_bookings');
-      } catch (e) { }
-      prefetchAdminData(data.token);
-      setActiveTab('admin');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      // If user was on an admin view, redirect home; otherwise stay on the active page (e.g. event details)
-      if (activeTab === 'admin') {
-        setActiveTab('home');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    }
+    if (isEventAdmin(data.user)) openEventAdmin();
   };
 
   const promptLogout = () => {
@@ -588,14 +527,31 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const scrollToHero = () => {
-    setActiveTab('home');
+  const openPastEvent = (event) => {
+    setSelectedPastEvent(event);
+    if (event?._id) sessionStorage.setItem('eventhub_past_event_id', event._id);
+    setActiveTab('past-details', event?._id);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const scrollToEvents = (tabName = 'upcoming') => {
-    setActiveTab(tabName);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const selectEventFromList = (event) => {
+    if (isEventPast(event)) {
+      openPastEvent(event);
+    } else {
+      openEventDetails(event);
+    }
+  };
+
+  const returnToEventList = (fallbackTab) => {
+    const previousTab = window.history.state?.previousTab;
+    setActiveTab(previousTab === 'home' || previousTab === 'all' ? previousTab : fallbackTab);
+  };
+
+  const goToEventList = (event, tab) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    setActiveTab(tab);
+    window.scrollTo({ top: 0 });
   };
 
   const handleNotificationClick = async (notif) => {
@@ -618,16 +574,9 @@ export default function App() {
     }
 
     if (notif.meta?.bookingRef || notif.type === 'booking') {
-      const isAdmin = Boolean(
-        currentUser?.isAdmin ||
-        currentUser?.role === 'admin' ||
-        currentUser?.role === 'super_admin' ||
-        currentUser?.role === 'branch_admin' ||
-        currentUser?.email === 'admin@trace.lk'
-      );
+      const isAdmin = isEventAdmin(currentUser);
       if (isAdmin) {
-        setActiveTab('admin');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        openEventAdmin();
       } else {
         setActiveTab('venues-page');
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -636,16 +585,9 @@ export default function App() {
     }
 
     if (notif.type === 'registration') {
-      const isAdmin = Boolean(
-        currentUser?.isAdmin ||
-        currentUser?.role === 'admin' ||
-        currentUser?.role === 'super_admin' ||
-        currentUser?.role === 'branch_admin' ||
-        currentUser?.email === 'admin@trace.lk'
-      );
+      const isAdmin = isEventAdmin(currentUser);
       if (isAdmin) {
-        setActiveTab('admin');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        openEventAdmin();
       } else {
         setActiveTab('my-events');
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -719,7 +661,22 @@ export default function App() {
     }
   }, [currentUser]);
 
-  const hideHeaderFooter = activeTab === 'event-details' || activeTab === 'admin';
+  const hideHeaderFooter = activeTab === 'event-details';
+  const isEventList = EVENT_LIST_TABS.some(({ id }) => id === activeTab);
+  const eventNavigation = (
+    <nav className="event-list-tabs" aria-label="Browse events">
+      {EVENT_LIST_TABS.map(({ id, label }) => (
+        <a
+          key={id}
+          href={TAB_TO_PATH_MAP[id]}
+          aria-current={activeTab === id ? 'page' : undefined}
+          onClick={(event) => goToEventList(event, id)}
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
+  );
 
   return (
     <div className="app-root">
@@ -727,16 +684,9 @@ export default function App() {
         <Navbar
           activeTab={activeTab}
           setActiveTab={setActiveTab}
-          scrollToHero={scrollToHero}
-          scrollToEvents={scrollToEvents}
           currentUser={currentUser}
           logout={promptLogout}
-          openLoginModal={() => setShowLogin(true)}
-          openSignupModal={() => setShowSignup(true)}
-          openAdminModal={() => {
-            setActiveTab('admin');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
+          openAdminModal={openEventAdmin}
           openMyRegistrationsModal={() => {
             setActiveTab('my-events');
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -752,43 +702,51 @@ export default function App() {
             : 'has-nav-offset'
           }`}
       >
+        {isEventList && (
+          <div className="event-list-heading">
+            <h1>Events</h1>
+            {eventNavigation}
+          </div>
+        )}
+
         {activeTab === 'home' && (
           <>
-            <HeroSection />
-            <WhyJoinSection />
-            <UpcomingEventsSection
-              events={events}
-              activeTab={activeTab}
-              setActiveTab={setActiveTab}
-              searchQuery={searchQuery}
-              setSearchQuery={setSearchQuery}
-              loading={loading}
-              openRegistrationModal={openEventDetails}
-              openGalleryLightbox={(evt, index) => setLightboxData({ event: evt, index })}
-            />
-            <PastEventsSection
+            <HeroSection>
+              <HeroSectionTabs label="Event sections" sections={HERO_EVENT_TABS} onSelect={setEventStatus} />
+            </HeroSection>
+            <UpcomingEventsPage
               events={events}
               loading={loading}
-              setActiveTab={setActiveTab}
-              onSelectPastEvent={(evt) => {
-                setSelectedPastEvent(evt);
-                if (evt?._id) {
-                  sessionStorage.setItem('eventhub_past_event_id', evt._id);
-                  setActiveTab('past-details', evt._id);
-                } else {
-                  setActiveTab('past-details');
-                }
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-            />
+              eventStatus={eventStatus}
+              onSelectEvent={selectEventFromList}
+              currentUser={currentUser}
+            >
+              <h2 id={EVENT_LIST_HEADING_ID} className="event-status-heading trace-hero-section-target" tabIndex={-1}>
+                TRACE Events
+              </h2>
+              <div className="event-status-filters" role="group" aria-label="Filter events by status">
+                {EVENT_STATUS_FILTERS.map(({ id, label }) => (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={eventStatus === id}
+                    onClick={() => setEventStatus(id)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </UpcomingEventsPage>
           </>
         )}
 
-        {activeTab === 'upcoming' && (
+        {(activeTab === 'upcoming' || activeTab === 'all') && (
           <UpcomingEventsPage
+            key={activeTab}
             events={events}
             loading={loading}
-            openRegistrationModal={openEventDetails}
+            eventStatus={activeTab}
+            onSelectEvent={selectEventFromList}
             currentUser={currentUser}
           />
         )}
@@ -799,16 +757,7 @@ export default function App() {
             loading={loading}
             setActiveTab={setActiveTab}
             isFullView={true}
-            onSelectPastEvent={(evt) => {
-              setSelectedPastEvent(evt);
-              if (evt?._id) {
-                sessionStorage.setItem('eventhub_past_event_id', evt._id);
-                setActiveTab('past-details', evt._id);
-              } else {
-                setActiveTab('past-details');
-              }
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
+            onSelectPastEvent={openPastEvent}
           />
         )}
 
@@ -823,7 +772,7 @@ export default function App() {
           {activeTab === 'past-details' && (
             <PastEventDetailsPage
               event={selectedPastEvent}
-              onBack={() => setActiveTab('past')}
+              onBack={() => returnToEventList('past')}
               showToast={showToast}
               onOpenGalleryLightbox={(evt, index) => setLightboxData({ event: evt, index })}
             />
@@ -832,7 +781,7 @@ export default function App() {
           {activeTab === 'event-details' && (
             <EventDetailsPage
               event={selectedDetailsEvent}
-              onBack={() => setActiveTab('upcoming')}
+              onBack={() => returnToEventList('upcoming')}
               currentUser={currentUser}
               onRegistrationSuccess={(data) => {
                 fetchEvents();
@@ -885,71 +834,10 @@ export default function App() {
             <VenuesPage showToast={showToast} />
           )}
 
-          {activeTab === 'admin' && (
-            <AdminDashboardPage
-              currentUser={currentUser}
-              setCurrentUser={setCurrentUser}
-              token={token}
-              setToken={setToken}
-              logout={promptLogout}
-              openCreateEventModal={() => setShowAdmin(true)}
-              showToast={showToast}
-              onEventUpdated={(updatedEvent) => {
-                const targetId = String(updatedEvent?._id || updatedEvent?.id || '');
-                if (targetId) {
-                  setEvents((prev) => {
-                    const next = prev.map((e) =>
-                      String(e._id || e.id) === targetId ? { ...e, ...updatedEvent } : e
-                    );
-                    try {
-                      localStorage.setItem('eventhub_cached_events', JSON.stringify(next));
-                      sessionStorage.setItem('eventhub_cached_events', JSON.stringify(next));
-                    } catch (e) { }
-                    return next;
-                  });
-                  setSelectedPastEvent((prev) =>
-                    String(prev?._id || prev?.id) === targetId ? { ...prev, ...updatedEvent } : prev
-                  );
-                  setSelectedDetailsEvent((prev) =>
-                    String(prev?._id || prev?.id) === targetId ? { ...prev, ...updatedEvent } : prev
-                  );
-                }
-                fetchEvents(true);
-              }}
-              onEventCreated={(newEvent) => {
-                const targetId = String(newEvent?._id || newEvent?.id || '');
-                if (targetId) {
-                  setEvents((prev) => {
-                    const next = [newEvent, ...prev.filter((e) => String(e._id || e.id) !== targetId)];
-                    try {
-                      localStorage.setItem('eventhub_cached_events', JSON.stringify(next));
-                      sessionStorage.setItem('eventhub_cached_events', JSON.stringify(next));
-                    } catch (e) { }
-                    return next;
-                  });
-                }
-                fetchEvents(true);
-              }}
-              onEventDeleted={(deletedId) => {
-                const targetId = String(deletedId || '');
-                if (targetId) {
-                  setEvents((prev) => {
-                    const next = prev.filter((e) => String(e._id || e.id) !== targetId);
-                    try {
-                      localStorage.setItem('eventhub_cached_events', JSON.stringify(next));
-                      sessionStorage.setItem('eventhub_cached_events', JSON.stringify(next));
-                    } catch (e) { }
-                    return next;
-                  });
-                }
-                fetchEvents(true);
-              }}
-            />
-          )}
         </React.Suspense>
       </main>
 
-      {!hideHeaderFooter && <Footer setActiveTab={setActiveTab} />}
+      {!hideHeaderFooter && <SiteFooter />}
 
       {/* Modals - Async Lazy-Loaded and Conditionally Mounted */}
       <React.Suspense fallback={null}>
@@ -997,15 +885,6 @@ export default function App() {
           <MyRegistrationsModal
             isOpen={true}
             onClose={() => setShowMyRegs(false)}
-            showToast={showToast}
-          />
-        )}
-
-        {showAdmin && (
-          <AdminModal
-            isOpen={true}
-            onClose={() => setShowAdmin(false)}
-            onEventCreated={fetchEvents}
             showToast={showToast}
           />
         )}
