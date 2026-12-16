@@ -584,6 +584,23 @@ img {
   );
 }
 
+.hero-banner.hero-banner--wide {
+  aspect-ratio: auto;
+  min-height: 0;
+}
+
+.hero-banner--wide .hero-banner-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1600 / 451;
+  object-fit: contain;
+}
+
+.hero-banner--wide .hero-stats-bar {
+  position: static;
+  padding: clamp(0.75rem, 2.4vw, 1.5rem);
+}
+
 .hero-banner-scrim {
   position: absolute;
   inset: 0;

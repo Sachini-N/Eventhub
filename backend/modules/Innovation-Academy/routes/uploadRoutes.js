@@ -6,6 +6,7 @@ import { protect } from '../middleware/auth.js';
 import logger from '../../../common/logger.js';
 
 const router = express.Router();
+const inlineImageLimit = 2 * 1024 * 1024;
 
 const getCloudinaryConfig = () => ({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -76,12 +77,12 @@ router.post('/', protect, handleImageUpload, async (req, res) => {
     }
   }
 
-  // On ephemeral/serverless environments (Vercel/Render), local disk files are not persistent;
-  // inline small images as data URIs so they never 404 after restart/recycle.
-  if (process.env.VERCEL || process.env.RENDER) {
+  // Program covers may be saved from local admin to a database shared by the public site.
+  const isProgramCover = req.query.purpose === 'program-cover';
+  if (isProgramCover || process.env.VERCEL || process.env.RENDER) {
     try {
       const fileBuffer = fs.readFileSync(req.file.path);
-      if (fileBuffer.length <= 2 * 1024 * 1024) {
+      if (fileBuffer.length <= inlineImageLimit) {
         const mimeType = req.file.mimetype || 'image/jpeg';
         const dataUrl = `data:${mimeType};base64,${fileBuffer.toString('base64')}`;
         try {
@@ -100,6 +101,17 @@ router.post('/', protect, handleImageUpload, async (req, res) => {
     } catch (readErr) {
       logger.warn({ err: readErr.message }, '[Upload Fallback Warning] Could not inline file');
     }
+  }
+
+  if (isProgramCover) {
+    await fs.promises.unlink(req.file.path).catch(() => {});
+    const tooLarge = req.file.size > inlineImageLimit;
+    return res.status(tooLarge ? 413 : 503).json({
+      success: false,
+      message: tooLarge
+        ? 'The image service is unavailable. Use a cover image of 2 MB or less and try again.'
+        : 'Could not save the program cover. Please try again.',
+    });
   }
 
   // Fallback to local uploads storage

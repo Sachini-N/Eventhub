@@ -29,6 +29,7 @@ export default function AdminDashboardPage({
     }
   });
   const [registrations, setRegistrations] = useState([]);
+  const [refreshingRegistrations, setRefreshingRegistrations] = useState(false);
   const [loading, setLoading] = useState(() => {
     try {
       const hasEvents = sessionStorage.getItem('eventhub_admin_cached_events') || sessionStorage.getItem('eventhub_cached_events');
@@ -316,6 +317,23 @@ export default function AdminDashboardPage({
       console.error('Error loading admin dashboard data:', err);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const refreshRegistrations = async () => {
+    setRefreshingRegistrations(true);
+    try {
+      const authToken = localStorage.getItem('eventhub_token') || token;
+      const result = await cachedFetchJson('/api/registrations', {
+        headers: { Authorization: `Bearer ${authToken}` },
+        bustCache: true,
+      });
+      if (!result.success) throw new Error(result.message);
+      setRegistrations(result.data || []);
+    } catch (error) {
+      showToast?.(error.message || 'Could not refresh registrations.', 'error');
+    } finally {
+      setRefreshingRegistrations(false);
     }
   };
 
@@ -1368,6 +1386,8 @@ export default function AdminDashboardPage({
               <AdminRegistrationsTab
                 events={events}
                 registrations={registrations}
+                onRefresh={refreshRegistrations}
+                refreshing={refreshingRegistrations}
                 displayedRegistrations={displayedRegistrations}
                 regEventFilter={regEventFilter}
                 setRegEventFilter={setRegEventFilter}

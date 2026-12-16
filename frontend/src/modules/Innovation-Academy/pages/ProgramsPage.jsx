@@ -3,9 +3,10 @@ import { Link } from 'react-router-dom';
 import Navbar from '../components/common/Navbar';
 import Footer from '../components/common/Footer';
 import { programService } from '../services/api';
-import { DEFAULT_PROGRAMS } from '../data/defaultPrograms';
-import { formatImageUrl } from '../utils/imageUrl';
-import { Brain, Rocket, ArrowRight, CheckCircle2, Calendar, Award, Clock, Lock } from 'lucide-react';
+import { DEFAULT_PROGRAMS, isMasterclassProgram } from '../data/defaultPrograms';
+import ProgramCover from '../components/common/ProgramCover';
+import ProgramFocusAreas from '../components/common/ProgramFocusAreas';
+import { Brain, Rocket, ArrowRight, Award, Clock, Lock } from 'lucide-react';
 
 export default function ProgramsPage() {
   const [programs, setPrograms] = useState(() => {
@@ -33,6 +34,8 @@ export default function ProgramsPage() {
       }
     };
     fetchPrograms();
+    window.addEventListener('focus', fetchPrograms);
+    return () => window.removeEventListener('focus', fetchPrograms);
   }, []);
 
   const displayPrograms = programs && programs.length > 0 ? programs : DEFAULT_PROGRAMS;
@@ -64,45 +67,16 @@ export default function ProgramsPage() {
               } gap-10`}
           >
             {displayPrograms.map((prog, idx) => {
-              const progSlug = prog.slug || (idx === 0 ? 'program-01' : 'program-02');
-              const isProg1 = progSlug === 'program-01' || idx === 0;
+              const progSlug = prog.slug || prog.programId || (idx === 0 ? 'program-01' : 'program-02');
+              const isProg1 = isMasterclassProgram(prog) || progSlug === 'program-01';
               const programDuration = isProg1 ? '1 Month' : '3 Months';
-              const defaultHighlights = isProg1
-                ? [
-                  'Innovation Mindset & Vision Building',
-                  'Design Thinking',
-                  'Rapid Prototyping',
-                  'Idea Pitching & Feedback',
-                ]
-                : [
-                  'Ideation & Problem Discovery',
-                  'Design Thinking & Business Model Canvas',
-                  'Proof of Concept & Rapid Prototyping',
-                  'Go-To-Market Strategy',
-                  'Pitch Deck Development & Investment Readiness',
-                ];
-              const programHighlights =
-                Array.isArray(prog.highlights) && prog.highlights.length > 0
-                  ? prog.highlights
-                  : defaultHighlights;
 
               return (
                 <div
                   key={prog._id || idx}
                   className="rounded-2xl bg-white border border-trace-line shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden"
                 >
-                  <div
-                    className="p-7 text-white bg-cover bg-center relative overflow-hidden"
-                    style={
-                      prog.coverImage
-                        ? {
-                          backgroundImage: `linear-gradient(to right, rgba(0, 30, 60, 0.75), rgba(0, 15, 40, 0.88)), url(${formatImageUrl(prog.coverImage)})`,
-                        }
-                        : isProg1
-                          ? { background: 'var(--trace-grad-dark)' }
-                          : { background: 'linear-gradient(to right, #0B192C, #0e1c2f)' }
-                    }
-                  >
+                  <ProgramCover image={prog.coverImage} className="p-7 text-white">
                     <div className="flex items-center justify-end mb-4">
                       <span className="px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs text-trace-royal-light font-bold">
                         {programDuration}
@@ -124,7 +98,7 @@ export default function ProgramsPage() {
                         </span>
                       </div>
                     </div>
-                  </div>
+                  </ProgramCover>
 
                   <div className="p-7 flex-1 flex flex-col justify-between gap-6">
                     <div className="space-y-6">
@@ -132,19 +106,7 @@ export default function ProgramsPage() {
                         {prog.description}
                       </p>
 
-                      <div className="space-y-2">
-                        <span className="text-xs uppercase font-extrabold tracking-wider text-trace-royal block mb-2">
-                          Core Focus Areas:
-                        </span>
-                        <ul className="space-y-2 text-xs sm:text-sm text-trace-ink">
-                          {programHighlights.map((h, hIdx) => (
-                            <li key={hIdx} className="flex items-start gap-2.5">
-                              <CheckCircle2 className="w-4 h-4 text-trace-royal shrink-0 mt-0.5" />
-                              <span>{h}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                      <ProgramFocusAreas program={prog} />
 
                       {/* Programme Investment & Duration (Clean, Modern Minimalist Design) */}
                       <div className="pt-4 border-t border-trace-line flex items-end justify-between gap-3">
@@ -204,7 +166,7 @@ export default function ProgramsPage() {
 
                       <div className="grid grid-cols-2 gap-3 pt-2">
                         <Link
-                          to={`/programs/${progSlug}`}
+                          to={`/programs/${progSlug}#program-activities`}
                           className="py-3 px-4 rounded-lg border border-trace-border hover:border-trace-royal hover:bg-trace-iris-tint text-trace-ink font-bold text-xs uppercase tracking-wide text-center transition-colors"
                         >
                           View Curriculum

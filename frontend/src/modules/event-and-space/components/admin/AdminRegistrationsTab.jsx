@@ -3,6 +3,8 @@ import React from 'react';
 export default function AdminRegistrationsTab({
   events,
   registrations,
+  onRefresh,
+  refreshing,
   displayedRegistrations,
   regEventFilter,
   setRegEventFilter,
@@ -25,6 +27,10 @@ export default function AdminRegistrationsTab({
             Manage attendees, view details, and export registration data.
           </p>
         </div>
+        <button type="button" className="btn-export-pdf" onClick={onRefresh} disabled={refreshing}>
+          <i className="fa-solid fa-rotate-right" aria-hidden="true"></i>
+          {refreshing ? 'Refreshing…' : 'Refresh registrations'}
+        </button>
       </div>
 
       {/* Filter Toolbar Box */}
@@ -152,7 +158,7 @@ export default function AdminRegistrationsTab({
                         <span className="registrant-email">{reg.email}</span>
                       </td>
                       <td>
-                        <span className="cell-contact-text">{reg.contactNumber || '+94 77 123 4567'}</span>
+                        <span className="cell-contact-text">{reg.contactNumber || '—'}</span>
                       </td>
                       <td>
                         <span className="cell-event-title">{reg.eventTitle || 'Tech Summit 2024'}</span>

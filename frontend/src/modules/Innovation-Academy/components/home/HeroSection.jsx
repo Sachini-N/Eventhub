@@ -1,10 +1,11 @@
 import React from 'react';
-import { GraduationCap, Presentation } from 'lucide-react';
+import { GraduationCap, Presentation, UsersRound } from 'lucide-react';
 import HeroSectionTabs from '../../../../common/HeroSectionTabs';
 
 const ACADEMY_SECTIONS = [
   { id: 'programs', label: 'Programs', icon: GraduationCap },
   { id: 'workshops', label: 'Workshops', icon: Presentation },
+  { id: 'facilitators', to: '/facilitators', label: 'Facilitators', icon: UsersRound },
 ];
 
 export default function HeroSection() {

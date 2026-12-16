@@ -26,7 +26,7 @@ const SPACES_FEATURES = [
   },
 ];
 
-export default function SpacesNetworkSection() {
+export default function SpacesNetworkSection({ showMap = true }) {
   const sectionTitleId = useId();
   const dialogTitleId = useId();
   const dialogRef = useRef(null);
@@ -39,8 +39,8 @@ export default function SpacesNetworkSection() {
           <p>Empowering Sri Lanka’s technology, startup, and innovation ecosystem through connected regional spaces and events.</p>
         </div>
 
-        <div className="spaces-network-grid">
-          <div className="trace-map-card">
+        <div className="spaces-network-grid" data-show-map={showMap}>
+          {showMap && <div className="trace-map-card">
             <div className="trace-map-badge-row">
               <h3 className="trace-network-pill">
                 <MapPinned size={16} aria-hidden="true" /> Island Wide Network
@@ -67,7 +67,7 @@ export default function SpacesNetworkSection() {
                 Colombo &bull; Kandy &bull; Jaffna &bull; Kurunegala &bull; Makandura &bull; Ratnapura &bull; Batticaloa &bull; Southern &amp; Uva
               </p>
             </div>
-          </div>
+          </div>}
 
           <div className="spaces-network-features">
             {SPACES_FEATURES.map(({ title, description, Icon, theme }) => (
@@ -85,7 +85,7 @@ export default function SpacesNetworkSection() {
         </div>
       </div>
 
-      <dialog
+      {showMap && <dialog
         className="trace-map-dialog"
         ref={dialogRef}
         aria-labelledby={dialogTitleId}
@@ -102,7 +102,7 @@ export default function SpacesNetworkSection() {
         <div className="trace-map-dialog-body">
           <img src={traceSpacesMap} alt={MAP_DESCRIPTION} width="723" height="1024" loading="lazy" decoding="async" />
         </div>
-      </dialog>
+      </dialog>}
     </section>
   );
 }

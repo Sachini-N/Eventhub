@@ -15,6 +15,7 @@ import {
   Calendar,
 } from 'lucide-react';
 import { DynamicIcon } from './IconMap';
+import { ExpertCityHero, ExpertCityOfferings } from './ExpertCityDetails';
 
 export function ProjectDetails({ project }) {
   const [modalMode, setModalMode] = useState(null); // 'contact' | 'learn' | 'apply' | null
@@ -43,6 +44,9 @@ export function ProjectDetails({ project }) {
       </main>
     );
   }
+
+  const isExpertCity = project.slug === 'expert-city';
+  const hasDetailBanner = Boolean(project.detailImage);
 
   const handleOpenContact = () => {
     setSubmitted(false);
@@ -85,47 +89,53 @@ export function ProjectDetails({ project }) {
             <span>Back to Projects</span>
           </Link>
 
-          <div className="details-meta-badges">
-            <span className="status-pill blue">{project.statusLabel}</span>
-            <span className="status-pill sky">{project.category}</span>
-          </div>
+          {!isExpertCity && (
+            <div className="details-meta-badges">
+              <span className="status-pill blue">{project.statusLabel}</span>
+              <span className="status-pill sky">{project.category}</span>
+            </div>
+          )}
         </div>
 
-        {/* 3. Project name and short introduction */}
-        <section className="hero-intro-block">
-          <h1 className="hero-title">{project.name}</h1>
-          <p className="hero-lead">{project.intro}</p>
-        </section>
+        {isExpertCity ? <ExpertCityHero project={project} /> : (
+          <>
+            {/* 3. Project name and short introduction */}
+            <section className="hero-intro-block">
+              <h1 className="hero-title">{project.name}</h1>
+              <p className="hero-lead">{project.intro}</p>
+            </section>
 
-        {/* 2. Large project banner / hero section */}
-        <section
-          className={`hero-banner ${project.imageFit === 'contain' ? 'is-contain' : ''}`}
-          style={project.imageBg ? { backgroundColor: project.imageBg } : undefined}
-          aria-label={`${project.name} banner`}
-        >
-          <img
-            src={project.image}
-            alt={project.name}
-            className="hero-banner-img"
-            style={project.imagePosition ? { objectPosition: project.imagePosition } : undefined}
-            loading="eager" decoding="async"
-          />
-          <div className="hero-banner-scrim" />
+            {/* 2. Large project banner / hero section */}
+            <section
+              className={`hero-banner ${hasDetailBanner ? 'hero-banner--wide' : project.imageFit === 'contain' ? 'is-contain' : ''}`}
+              style={!hasDetailBanner && project.imageBg ? { backgroundColor: project.imageBg } : undefined}
+              aria-label={`${project.name} banner`}
+            >
+              <img
+                src={project.detailImage || project.image}
+                alt={project.name}
+                className="hero-banner-img"
+                style={!hasDetailBanner && project.imagePosition ? { objectPosition: project.imagePosition } : undefined}
+                loading="eager" decoding="async"
+              />
+              {!hasDetailBanner && <div className="hero-banner-scrim" />}
 
-          <div className="hero-stats-bar">
-            {project.heroStats.map((stat) => (
-              <div className="hero-stat-card" key={stat.label}>
-                <div className="hero-stat-icon">
-                  <DynamicIcon name={stat.icon} size={18} />
-                </div>
-                <div>
-                  <span className="hero-stat-label">{stat.label}</span>
-                  <span className="hero-stat-value">{stat.value}</span>
-                </div>
+              <div className="hero-stats-bar">
+                {project.heroStats.map((stat) => (
+                  <div className="hero-stat-card" key={stat.label}>
+                    <div className="hero-stat-icon">
+                      <DynamicIcon name={stat.icon} size={18} />
+                    </div>
+                    <div>
+                      <span className="hero-stat-label">{stat.label}</span>
+                      <span className="hero-stat-value">{stat.value}</span>
+                    </div>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        </section>
+            </section>
+          </>
+        )}
 
         {/* 4. About the Project section */}
         <section className="detail-section" aria-labelledby="about-heading">
@@ -298,85 +308,90 @@ export function ProjectDetails({ project }) {
           </section>
         )}
 
-        {/* 5. What We Do section */}
-        <section className="detail-section" aria-labelledby="what-we-do-heading">
-          <h2 id="what-we-do-heading" className="section-heading">
-            What We Do
-          </h2>
+        {isExpertCity ? <ExpertCityOfferings /> : (
+          <>
+            {/* 5. What We Do section */}
+            <section className="detail-section" aria-labelledby="what-we-do-heading">
+              <h2 id="what-we-do-heading" className="section-heading">
+                What We Do
+              </h2>
 
-          <div className="what-we-do-grid">
-            {project.whatWeDo.map((pillar, idx) => (
-              <article className="pillar-card" key={pillar.title}>
-                <div className={`icon-badge ${idx % 2 === 1 ? 'sky' : ''}`}>
-                  <DynamicIcon name={pillar.icon} size={22} />
-                </div>
-                <h3 className="pillar-title">{pillar.title}</h3>
-                <p className="pillar-desc">{pillar.description}</p>
-              </article>
-            ))}
-          </div>
-        </section>
+              <div className="what-we-do-grid">
+                {project.whatWeDo.map((pillar, idx) => (
+                  <article className="pillar-card" key={pillar.title}>
+                    <div className={`icon-badge ${idx % 2 === 1 ? 'sky' : ''}`}>
+                      <DynamicIcon name={pillar.icon} size={22} />
+                    </div>
+                    <h3 className="pillar-title">{pillar.title}</h3>
+                    <p className="pillar-desc">{pillar.description}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
 
-        {/* 6. Key Features section with icons */}
-        <section className="detail-section" aria-labelledby="features-heading">
-          <h2 id="features-heading" className="section-heading">
-            Key Features
-          </h2>
+            {/* 6. Key Features section with icons */}
+            <section className="detail-section" aria-labelledby="features-heading">
+              <h2 id="features-heading" className="section-heading">
+                Key Features
+              </h2>
 
-          <div className="features-grid">
-            {project.keyFeatures.map((feature, idx) => (
-              <article className="feature-card" key={feature.title}>
-                <div className={`icon-badge ${idx % 2 === 1 ? 'sky' : ''}`}>
-                  <DynamicIcon name={feature.icon} size={20} />
-                </div>
-                <h3 className="feature-title">{feature.title}</h3>
-                <p className="feature-desc">{feature.description}</p>
-              </article>
-            ))}
-          </div>
-        </section>
+              <div className="features-grid">
+                {project.keyFeatures.map((feature, idx) => (
+                  <article className="feature-card" key={feature.title}>
+                    <div className={`icon-badge ${idx % 2 === 1 ? 'sky' : ''}`}>
+                      <DynamicIcon name={feature.icon} size={20} />
+                    </div>
+                    <h3 className="feature-title">{feature.title}</h3>
+                    <p className="feature-desc">{feature.description}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
 
-        {/* 7. Target Audience section */}
-        <section className="detail-section" aria-labelledby="audience-heading">
-          <h2 id="audience-heading" className="section-heading">
-            Target Audience
-          </h2>
+            {/* 7. Target Audience section */}
+            <section className="detail-section" aria-labelledby="audience-heading">
+              <h2 id="audience-heading" className="section-heading">
+                Target Audience
+              </h2>
 
-          <div className="audience-grid">
-            {project.targetAudience.map((audience) => (
-              <article className="audience-card" key={audience.number}>
-                <span className="audience-num">{audience.number}</span>
-                <h3 className="audience-title">{audience.title}</h3>
-                <p className="audience-desc">{audience.description}</p>
-                <span className="audience-tag">
-                  <span>{audience.tag}</span>
-                  <ArrowRight size={14} aria-hidden="true" />
-                </span>
-              </article>
-            ))}
-          </div>
-        </section>
+              <div className="audience-grid">
+                {project.targetAudience.map((audience) => (
+                  <article className="audience-card" key={audience.number}>
+                    <span className="audience-num">{audience.number}</span>
+                    <h3 className="audience-title">{audience.title}</h3>
+                    <p className="audience-desc">{audience.description}</p>
+                    <span className="audience-tag">
+                      <span>{audience.tag}</span>
+                      <ArrowRight size={14} aria-hidden="true" />
+                    </span>
+                  </article>
+                ))}
+              </div>
+            </section>
+          </>
+        )}
 
-        {/* 8. Contact Us / Learn More section */}
-        <section className="cta-banner" aria-labelledby="cta-heading">
-          <div className="cta-copy">
-            <h2 id="cta-heading" className="cta-title">
-              {project.cta.title}
-            </h2>
-            <p className="cta-desc">{project.cta.description}</p>
-          </div>
+        {!isExpertCity && (
+          <section className="cta-banner" aria-labelledby="cta-heading">
+            <div className="cta-copy">
+              <h2 id="cta-heading" className="cta-title">
+                {project.cta.title}
+              </h2>
+              <p className="cta-desc">{project.cta.description}</p>
+            </div>
 
-          <div className="cta-actions">
-            <button type="button" className="btn-primary" onClick={handleOpenContact}>
-              <Mail size={17} aria-hidden="true" />
-              <span>Contact Us</span>
-            </button>
-            <button type="button" className="btn-secondary" onClick={handleOpenLearnMore}>
-              <BookOpen size={17} aria-hidden="true" />
-              <span>Learn More</span>
-            </button>
-          </div>
-        </section>
+            <div className="cta-actions">
+              <button type="button" className="btn-primary" onClick={handleOpenContact}>
+                <Mail size={17} aria-hidden="true" />
+                <span>Contact Us</span>
+              </button>
+              <button type="button" className="btn-secondary" onClick={handleOpenLearnMore}>
+                <BookOpen size={17} aria-hidden="true" />
+                <span>Learn More</span>
+              </button>
+            </div>
+          </section>
+        )}
       </div>
 
       {/* Interactive Frontend Modal for Contact Us & Learn More */}

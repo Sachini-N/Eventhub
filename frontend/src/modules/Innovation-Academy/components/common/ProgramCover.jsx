@@ -1,0 +1,23 @@
+import React from 'react';
+import { formatImageUrl } from '../../utils/imageUrl';
+import './ProgramCover.css';
+
+export default function ProgramCover({ as: Element = 'div', image, className = '', children }) {
+  const source = image?.trim();
+
+  return (
+    <Element className={`academy-program-cover ${className}`}>
+      {source && (
+        <img
+          key={source}
+          className="academy-program-cover__image"
+          src={formatImageUrl(source)}
+          alt=""
+          decoding="async"
+          onError={(event) => { event.currentTarget.hidden = true; }}
+        />
+      )}
+      {children}
+    </Element>
+  );
+}

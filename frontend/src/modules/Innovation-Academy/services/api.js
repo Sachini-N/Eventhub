@@ -80,11 +80,11 @@ export const authService = {
 
 export const programService = {
   getPrograms: async (params = {}) => {
-    const res = await api.get('/programs', { params });
+    const res = await api.get('/programs', { params: { _t: Date.now(), ...params } });
     return res.data;
   },
   getProgramBySlug: async (slug) => {
-    const res = await api.get(`/programs/${slug}`);
+    const res = await api.get(`/programs/${slug}`, { params: { _t: Date.now() } });
     return res.data;
   },
   createProgram: async (data) => {
@@ -249,10 +249,11 @@ export const userService = {
 };
 
 export const uploadService = {
-  uploadImage: async (file) => {
+  uploadImage: async (file, { purpose } = {}) => {
     const formData = new FormData();
     formData.append('image', file);
     const res = await api.post('/upload', formData, {
+      params: purpose ? { purpose } : undefined,
       timeout: 120000,
     });
     return res.data;

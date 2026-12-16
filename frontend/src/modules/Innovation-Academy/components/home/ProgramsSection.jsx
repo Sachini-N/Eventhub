@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Brain, Rocket, Check, ArrowRight, Award, Clock, Lock } from 'lucide-react';
+import { Brain, Rocket, ArrowRight, Award, Clock, Lock } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { registrationService } from '../../services/api';
-import { DEFAULT_PROGRAMS } from '../../data/defaultPrograms';
-import { formatImageUrl } from '../../utils/imageUrl';
+import { DEFAULT_PROGRAMS, isMasterclassProgram } from '../../data/defaultPrograms';
+import ProgramCover from '../common/ProgramCover';
+import ProgramFocusAreas from '../common/ProgramFocusAreas';
 
 export default function ProgramsSection({ programs = [] }) {
   const { isAuthenticated } = useAuth();
@@ -62,10 +63,15 @@ export default function ProgramsSection({ programs = [] }) {
     <section id="programs" className="academy-programs trace-hero-section-target" aria-labelledby="academy-programs-title" tabIndex={-1}>
       <div className="academy-section-inner">
         {/* Section Header */}
-        <div className="max-w-3xl mb-8 sm:mb-12">
-          <h2 id="academy-programs-title" className="academy-section-title">
-            Innovation Programs
-          </h2>
+        <div className="mb-8 sm:mb-12">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <h2 id="academy-programs-title" className="academy-section-title">
+              Innovation Programs
+            </h2>
+            <Link to="/programs" className="academy-button academy-button--solid">
+              Explore More Programs <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
           <p className="academy-section-description">
             Directly aligned with Sri Lanka's growing and startup ecosystems.
           </p>
@@ -81,31 +87,10 @@ export default function ProgramsSection({ programs = [] }) {
             } gap-8 items-stretch`}
         >
           {displayPrograms.map((prog, idx) => {
-            const Icon = idx === 0 ? Brain : idx === 1 ? Rocket : Award;
-            const progSlug = prog.slug || (idx === 0 ? 'program-01' : 'program-02');
-
-            const isProg1 = progSlug === 'program-01' || idx === 0;
+            const progSlug = prog.slug || prog.programId || (idx === 0 ? 'program-01' : 'program-02');
+            const isProg1 = isMasterclassProgram(prog) || progSlug === 'program-01';
+            const Icon = isProg1 ? Brain : progSlug === 'program-02' ? Rocket : Award;
             const programDuration = isProg1 ? '1 Month' : '3 Months';
-
-            const defaultHighlights = isProg1
-              ? [
-                'Innovation Mindset & Vision Building',
-                'Design Thinking',
-                'Rapid Prototyping',
-                'Idea Pitching & Feedback',
-              ]
-              : [
-                'Ideation & Problem Discovery',
-                'Design Thinking & Business Model Canvas',
-                'Proof of Concept & Rapid Prototyping',
-                'Go-To-Market Strategy',
-                'Pitch Deck Development & Investment Readiness',
-              ];
-
-            const programHighlights =
-              Array.isArray(prog.highlights) && prog.highlights.length > 0
-                ? prog.highlights
-                : defaultHighlights;
 
             return (
               <div
@@ -113,18 +98,7 @@ export default function ProgramsSection({ programs = [] }) {
                 className="academy-program__card rounded-2xl border transition-shadow duration-300 hover:shadow-xl flex flex-col overflow-hidden group"
               >
                 {/* Top Navy/Blue Gradient Header with Glowing Icon & Cover Image */}
-                <div
-                  className="relative p-8 text-white overflow-hidden text-center flex flex-col items-center bg-cover bg-center"
-                  style={
-                    prog.coverImage
-                      ? {
-                        backgroundImage: `linear-gradient(to bottom, rgba(0, 30, 60, 0.65), rgba(0, 20, 45, 0.88)), url(${formatImageUrl(prog.coverImage)})`,
-                      }
-                      : {
-                        background: 'linear-gradient(135deg, #091531, #182b97)',
-                      }
-                  }
-                >
+                <ProgramCover image={prog.coverImage} className="p-8 text-white text-center flex flex-col items-center">
                   <div className="w-full flex items-center justify-end text-xs mb-4">
                     <span className="px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs text-trace-royal-light font-bold">
                       {programDuration}
@@ -139,26 +113,12 @@ export default function ProgramsSection({ programs = [] }) {
                   <h3 className="text-xl sm:text-2xl font-extrabold text-white leading-snug mt-3 max-w-sm">
                     {prog.title}
                   </h3>
-                </div>
+                </ProgramCover>
 
                 {/* Content Body */}
-                <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between gap-6">
-                  <div className="space-y-6">
-                    <div>
-                      <span className="text-xs uppercase font-extrabold tracking-wider text-trace-royal block mb-4">
-                        CURRICULUM HIGHLIGHTS
-                      </span>
-                      <ul className="space-y-3 text-xs sm:text-sm text-trace-dark-surface">
-                        {programHighlights.map((item, hIdx) => (
-                          <li key={hIdx} className="flex items-start gap-3">
-                            <div className="w-4 h-4 rounded-full bg-trace-royal-light flex items-center justify-center text-trace-royal shrink-0 mt-0.5">
-                              <Check className="w-2.5 h-2.5 stroke-[3]" />
-                            </div>
-                            <span className="leading-snug">{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                <div className="p-6 sm:p-8 flex-1 flex flex-col gap-6">
+                  <div className="flex flex-1 flex-col justify-between gap-6">
+                    <ProgramFocusAreas program={prog} />
 
                     {/* Programme Investment & Duration (Clean, Modern Minimalist Design) */}
                     <div className="pt-4 border-t border-trace-line flex items-end justify-between gap-3">
@@ -198,12 +158,18 @@ export default function ProgramsSection({ programs = [] }) {
                   </div>
 
                   {/* Bottom Footer Bar */}
-                  <div className="pt-5 border-t border-trace-line flex items-center justify-end">
+                  <div className="pt-5 border-t border-trace-line grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <Link
+                      to={`/programs/${progSlug}#program-activities`}
+                      className="academy-button academy-button--outline text-center"
+                    >
+                      View Curriculum
+                    </Link>
                     {prog.enrollmentOpen === false ? (
-                      <span className="py-2.5 px-6 rounded-lg bg-trace-line text-trace-copy font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-1.5 cursor-not-allowed select-none">
-                        <Lock className="w-3.5 h-3.5" />
+                      <button type="button" disabled className="academy-button academy-button--closed">
+                        <Lock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span>Registration Closed</span>
-                      </span>
+                      </button>
                     ) : (
                       <Link
                         to={`/programs/${progSlug}#register`}

@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate, useLocation } from 'react-router-dom';
 import Navbar from '../components/common/Navbar';
 import Footer from '../components/common/Footer';
+import ProgramCover from '../components/common/ProgramCover';
+import ActivityTopics from '../components/common/ActivityTopics';
 import { useAuth } from '../context/AuthContext';
 import { toast } from '../context/ToastContext';
 import {
@@ -9,7 +11,7 @@ import {
   registrationService,
   formatFacilitatorNames,
 } from '../services/api';
-import { getDefaultProgramBySlug } from '../data/defaultPrograms';
+import { getDefaultProgramBySlug, isMasterclassProgram, MASTERCLASS_ACTIVITIES } from '../data/defaultPrograms';
 import { formatImageUrl, handleImageError } from '../utils/imageUrl';
 import {
   Brain,
@@ -213,7 +215,9 @@ export default function ProgramDetailPage() {
     );
   }
 
-  const isProg1 = program.slug === 'program-01';
+  const activities = isMasterclassProgram(program)
+    ? MASTERCLASS_ACTIVITIES
+    : (program.activities || []).map((title) => ({ title }));
 
   return (
     <div className="min-h-screen flex flex-col bg-trace-iris-tint">
@@ -221,23 +225,7 @@ export default function ProgramDetailPage() {
 
       <main className="flex-1">
         {/* Hero Banner */}
-        <section
-          style={
-            program.coverImage
-              ? {
-                backgroundImage: `linear-gradient(to right, rgba(11, 25, 44, 0.72), rgba(0, 23, 75, 0.85)), url(${formatImageUrl(program.coverImage)})`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-              }
-              : {}
-          }
-          className={`py-16 text-white ${program.coverImage
-              ? 'bg-cover bg-center'
-              : isProg1
-                ? 'bg-gradient-to-r from-trace-royal via-trace-royal-dark to-trace-ink'
-                : 'bg-gradient-to-r from-trace-ink via-trace-ink to-trace-royal-dark'
-            } relative overflow-hidden`}
-        >
+        <ProgramCover as="section" image={program.coverImage} className="academy-program-cover--detail py-16 text-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="flex items-center gap-2 mb-4">
               <Link to="/programs" className="text-xs font-semibold text-trace-royal-light hover:underline">
@@ -277,7 +265,7 @@ export default function ProgramDetailPage() {
               </div>
             </div>
           </div>
-        </section>
+        </ProgramCover>
 
         {/* Program Detail Sections */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -324,27 +312,33 @@ export default function ProgramDetailPage() {
               </section>
 
               {/* 2. Program Activities */}
-              <section className="bg-white p-7 sm:p-9 rounded-2xl border border-trace-line shadow-sm">
+              <section id="program-activities" aria-labelledby="program-activities-title" className="trace-hero-section-target bg-white p-7 sm:p-9 rounded-2xl border border-trace-line shadow-sm">
                 <div className="flex items-center gap-2 mb-4">
                   <span className="w-3 h-3 rounded-full bg-trace-iris"></span>
-                  <h2 className="text-2xl font-bold text-trace-ink">2. Program Activities &amp; Sprints</h2>
+                  <h2 id="program-activities-title" className="text-2xl font-bold text-trace-ink">2. Program Activities &amp; Sprints</h2>
                 </div>
-                <div className="space-y-3">
-                  {program.activities?.map((act, i) => (
-                    <div
-                      key={i}
-                      className="p-4 rounded-xl bg-trace-iris-tint border-l-4 border-trace-royal border-t border-r border-b border-trace-line flex items-center justify-between gap-4"
+                <ol className="space-y-3">
+                  {activities.map(({ title, topics, duration }, i) => (
+                    <li
+                      key={`${i}-${title}`}
+                      className="grid gap-3 rounded-2xl border border-trace-line bg-trace-surface p-4 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-start sm:p-5"
                     >
-                      <div className="flex items-center gap-3">
-                        <span className="text-xs uppercase font-extrabold text-trace-royal tracking-wider">
-                          Module {i + 1}
-                        </span>
-                        <span className="text-sm font-bold text-trace-ink">{act}</span>
+                      <span className="justify-self-start rounded-lg bg-trace-iris-light px-2.5 py-1 text-xs font-bold text-trace-royal">
+                        Module {i + 1}
+                      </span>
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1.5">
+                          <h3 className="grow basis-52 text-base font-bold leading-snug text-trace-ink">{title}</h3>
+                          <span className="inline-flex items-center gap-1 whitespace-nowrap text-xs leading-6 text-trace-muted">
+                            {duration && <span className="mr-2 font-semibold">{duration}</span>}
+                            <MapPin className="w-3.5 h-3.5" aria-hidden="true" /> Bay 07 Studio
+                          </span>
+                        </div>
+                        <ActivityTopics topics={topics} />
                       </div>
-                      <span className="text-xs text-trace-muted">Bay 07 Studio</span>
-                    </div>
+                    </li>
                   ))}
-                </div>
+                </ol>
               </section>
 
               {/* 3. Program Information (Audience, Benefits, Outcomes) */}

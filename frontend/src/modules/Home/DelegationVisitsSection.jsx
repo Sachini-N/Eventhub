@@ -45,7 +45,7 @@ export default function DelegationVisitsSection() {
     <section className="home-delegation-visits" aria-labelledby="delegation-visits-title">
       <div className="wrap">
         <div className="head">
-          <h2 id="delegation-visits-title">Delegation Visits at TRACE Expert City</h2>
+          <h2 id="delegation-visits-title">Delegation Visits at Expert City</h2>
         </div>
 
         <div className="home-photo-grid">

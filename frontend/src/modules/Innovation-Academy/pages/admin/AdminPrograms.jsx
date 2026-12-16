@@ -59,6 +59,7 @@ export default function AdminPrograms() {
   const [uploadingCover, setUploadingCover] = useState(false);
   const [uploadError, setUploadError] = useState('');
   const [togglingRegId, setTogglingRegId] = useState(null);
+  const hasInlineCover = formData.coverImage.startsWith('data:');
 
   const handleCoverFileUpload = async (e) => {
     const file = e.target.files?.[0];
@@ -78,7 +79,7 @@ export default function AdminPrograms() {
     setUploadError('');
 
     try {
-      const res = await uploadService.uploadImage(file);
+      const res = await uploadService.uploadImage(file, { purpose: 'program-cover' });
       if (res.success && res.url) {
         setFormData((prev) => ({
           ...prev,
@@ -227,6 +228,7 @@ export default function AdminPrograms() {
 
   const handleSaveProgram = async (e) => {
     if (e && e.preventDefault) e.preventDefault();
+    if (uploadingCover || isSaving) return;
     setSaveSuccess('');
     setSaveError('');
 
@@ -839,7 +841,7 @@ export default function AdminPrograms() {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30 pointer-events-none"></div>
                       <span className="absolute bottom-2.5 left-3 text-[11px] font-bold text-white bg-black/50 px-2 py-0.5 rounded backdrop-blur-sm truncate max-w-[80%]">
-                        {formData.coverImage}
+                        {hasInlineCover ? 'Uploaded cover image' : formData.coverImage}
                       </span>
                       <button
                         type="button"
@@ -884,9 +886,9 @@ export default function AdminPrograms() {
                         <input
                           type="text"
                           name="coverImage"
-                          value={formData.coverImage}
+                          value={hasInlineCover ? '' : formData.coverImage}
                           onChange={handleFormChange}
-                          placeholder="Or paste image URL (e.g. https://...)"
+                          placeholder={hasInlineCover ? 'Replace with an image URL' : 'Or paste an image URL'}
                           className="w-full h-10 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none bg-white"
                         />
                       </div>

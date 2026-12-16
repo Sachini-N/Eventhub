@@ -389,7 +389,7 @@ export const GOVERNANCE_GROUPS = [
       },
       {
         name: 'Manodya Nabadawewa',
-        role: 'Projects and Innovations',
+        role: 'Head of Projects and Innovations',
         image: '/about-us/team/manodya-nabadawewa.jpeg',
         initials: 'MN',
         hasLinkedIn: true,
@@ -413,7 +413,7 @@ export const GOVERNANCE_GROUPS = [
       },
       {
         name: 'Neranjana Rashmi',
-        role: 'Senior Executive - Projects and Innovations',
+        role: 'Senior Executive, Projects and Innovation',
         image: '/about-us/team/neranjana-rashmi.jpeg',
         initials: 'NR',
         hasLinkedIn: true,

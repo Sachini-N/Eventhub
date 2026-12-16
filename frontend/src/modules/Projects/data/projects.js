@@ -6,6 +6,13 @@ import breadCenterImg from '../assets/bread-center.jpeg';
 import theoryToTradeImg from '../assets/theory-to-trade.jpeg';
 import unicornsImg from '../assets/unicorns.jpeg';
 import speakupImg from '../assets/speakup-sri-lanka.jpeg';
+import expertCityBanner from '../assets/expert-city-banner.jpeg';
+import angelXBanner from '../assets/angel-x-banner.jpeg';
+import researchPlusBanner from '../assets/research-plus-banner.jpeg';
+import breadCenterBanner from '../assets/bread-center-banner.jpeg';
+import theoryToTradeBanner from '../assets/theory-to-trade-banner.jpeg';
+import unicornsBanner from '../assets/student-founder-banner.jpeg';
+import speakupBanner from '../assets/speak-up-sri-lanka-banner.jpeg';
 
 export const projects = [
   {
@@ -17,6 +24,7 @@ export const projects = [
     statusLabel: 'Active Hub',
     eyebrow: 'TRACE Flagship • Technology & Innovation Park in the heart of colombo',
     image: expertCityImg,
+    detailImage: expertCityBanner,
     imageFit: 'contain',
     imageBg: '#FFFFFF',
     intro:
@@ -149,6 +157,7 @@ export const projects = [
     statusLabel: 'Active Platform',
     eyebrow: 'TRACE Venture Network • Capital & Angel Syndication',
     image: angelXImg,
+    detailImage: angelXBanner,
     imageFit: 'contain',
     imageBg: '#FFFFFF',
     intro:
@@ -294,6 +303,7 @@ export const projects = [
     statusLabel: 'Grant Open',
     eyebrow: 'Our Research and Development Fund • TRACE Research Plus',
     image: researchPlusImg,
+    detailImage: researchPlusBanner,
     imageFit: 'contain',
     imageBg: '#FFFFFF',
     intro:
@@ -471,6 +481,7 @@ export const projects = [
     statusLabel: 'National Hub',
     eyebrow: 'TRACE Sector Hub • Food & Agriculture Innovation',
     image: breadCenterImg,
+    detailImage: breadCenterBanner,
     imageFit: 'contain',
     imageBg: '#FFFFFF',
     intro:
@@ -681,6 +692,7 @@ export const projects = [
     statusLabel: 'Talent Pipeline',
     eyebrow: 'TRACE Talent Initiative • Industry Immersion & Careers',
     image: theoryToTradeImg,
+    detailImage: theoryToTradeBanner,
     imageFit: 'contain',
     imageBg: '#FFFFFF',
     intro:
@@ -813,6 +825,7 @@ export const projects = [
     statusLabel: 'National Network',
     eyebrow: 'TRACE Campus Ecosystem • University Incubator Network',
     image: unicornsImg,
+    detailImage: unicornsBanner,
     imageFit: 'contain',
     imageBg: '#FFFFFF',
     intro:
@@ -945,6 +958,7 @@ export const projects = [
     statusLabel: 'Advocacy Platform',
     eyebrow: 'TRACE Civic Tech Platform • Citizen Voice & Policy Action',
     image: speakupImg,
+    detailImage: speakupBanner,
     imageFit: 'contain',
     imageBg: '#F8F8F8',
     intro:

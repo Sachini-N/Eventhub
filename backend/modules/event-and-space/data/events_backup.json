@@ -8,7 +8,7 @@
     "time": "17:00 - 20:00",
     "location": "Bay 07 - TRACE Main Auditorium, Bay 07, TRACE Expert City, Maradana Road, Colombo 01000, Sri Lanka",
     "capacity": 100,
-    "registeredCount": 0,
+    "registeredCount": 3,
     "status": "upcoming",
     "coverImage": "/uploads/event-cover-6b1f8ac0c020b78dcda708d4-1797229248901-64429.jpg",
     "videoUrl": "",
@@ -23,7 +23,7 @@
       "linkedin": ""
     },
     "createdAt": "2026-12-14T06:20:48.901Z",
-    "updatedAt": "2026-12-14T06:20:48.901Z"
+    "updatedAt": "2026-12-16T08:17:38.309Z"
   },
   {
     "_id": "6af1786c03e773224de9990c",
