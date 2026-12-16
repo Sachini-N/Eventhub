@@ -1,50 +1,52 @@
 const Registration = require("../model/Registration");
 const Event = require("../model/Event");
+const { isObjectIdOrHexString } = require("mongoose");
+const { randomBytes } = require("node:crypto");
+const logger = require("../../../common/logger");
+const { sendEmail } = require("../../../common/emailHelper");
 const { parsePagination } = require("../../../common/pagination");
+const { getEventEndDateTime } = require("./eventController");
 
-// Generate unique ticket ID
-const generateTicketId = () => {
-  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-  let result = "EVT-";
-  for (let i = 0; i < 8; i++) {
-    result += chars.charAt(Math.floor(Math.random() * chars.length));
-  }
-  return result;
-};
+const duplicateRegistrationMessage = "This email address is already registered for the event.";
 
 // POST /api/registrations
 const registerForEvent = async (req, res) => {
   try {
-    if (!req.user) {
-      return res.status(401).json({
-        success: false,
-        message: "You must create an account or log in to register for events.",
-      });
-    }
+    const { eventId, name, email, contactNumber, notes = "" } = req.body ?? {};
 
-    const { eventId, name, email, contactNumber, notes } = req.body;
-
-    if (!eventId || !name || !email || !contactNumber) {
+    if (![name, email, contactNumber].every((value) => typeof value === "string" && value.trim())) {
       return res.status(400).json({ success: false, message: "Please fill in all required fields (name, email, contact number)." });
     }
 
-    const emailClean = String(email).trim().toLowerCase();
+    if (typeof eventId !== "string" || !isObjectIdOrHexString(eventId)) {
+      return res.status(400).json({ success: false, message: "Please select a valid event." });
+    }
+
+    if (name.trim().length > 150 || typeof notes !== "string" || notes.length > 2000) {
+      return res.status(400).json({ success: false, message: "Please enter a name of up to 150 characters and notes of up to 2,000 characters." });
+    }
+
+    const emailClean = email.trim().toLowerCase();
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-    if (!emailRegex.test(emailClean)) {
+    if (emailClean.length > 254 || !emailRegex.test(emailClean)) {
       return res.status(400).json({ success: false, message: "Please enter a valid email address." });
     }
 
-    const cleanPhone = String(contactNumber).replace(/[\s\-()]/g, "");
-    if (!/^\+?[0-9]{9,15}$/.test(cleanPhone)) {
+    const cleanPhone = contactNumber.replace(/[\s\-()]/g, "");
+    if (contactNumber.trim().length > 40 || !/^\+?[0-9]{9,15}$/.test(cleanPhone)) {
       return res.status(400).json({ success: false, message: "Please enter a valid contact phone number." });
     }
 
     const event = await Event.findById(eventId);
-    if (!event) {
+    if (!event || event.status === "draft") {
       return res.status(404).json({ success: false, message: "Event not found" });
     }
 
-    if (event.status === "past") {
+    if (await Registration.exists({ eventId, email: emailClean })) {
+      return res.status(409).json({ success: false, message: duplicateRegistrationMessage });
+    }
+
+    if (event.status === "past" || getEventEndDateTime(event.date, event.time) < new Date()) {
       return res.status(400).json({ success: false, message: "Cannot register for past events." });
     }
 
@@ -52,7 +54,7 @@ const registerForEvent = async (req, res) => {
     const updatedEvent = await Event.findOneAndUpdate(
       {
         _id: eventId,
-        status: { $ne: "past" },
+        status: "upcoming",
         $expr: { $lt: ["$registeredCount", "$capacity"] },
       },
       { $inc: { registeredCount: 1 } },
@@ -63,45 +65,45 @@ const registerForEvent = async (req, res) => {
       return res.status(400).json({ success: false, message: "Sorry, this event is fully booked or closed for registration." });
     }
 
-    // Check if user is already registered for this event
-    const existingRegistration = await Registration.findOne({ eventId, email: email.toLowerCase() });
-    if (existingRegistration) {
-      // Revert increment
-      await Event.findByIdAndUpdate(eventId, { $inc: { registeredCount: -1 } });
-      return res.status(400).json({
-        success: false,
-        message: "You are already registered for this event with this email address.",
-        data: existingRegistration,
-      });
-    }
-
-    const ticketId = generateTicketId();
-
-    const registration = new Registration({
-      eventId: event._id,
-      eventTitle: event.title,
-      eventDate: event.date,
-      eventLocation: event.location,
-      name,
-      email: email.toLowerCase(),
-      contactNumber,
-      notes: notes || "",
-      ticketId,
-      status: "Confirmed",
-    });
-
+    let registration;
     try {
-      await registration.save();
+      registration = await Registration.create({
+        eventId: updatedEvent._id,
+        eventTitle: updatedEvent.title,
+        eventDate: updatedEvent.date,
+        eventLocation: updatedEvent.location,
+        name: name.trim(),
+        email: emailClean,
+        contactNumber: contactNumber.trim(),
+        notes: notes.trim(),
+        ticketId: `EVT-${randomBytes(5).toString("hex").toUpperCase()}`,
+        status: "Confirmed",
+      });
     } catch (saveErr) {
       // Revert reservation on failure
       await Event.findByIdAndUpdate(eventId, { $inc: { registeredCount: -1 } });
-      if (saveErr.code === 11000) {
-        return res.status(400).json({
-          success: false,
-          message: "You are already registered for this event with this email address.",
-        });
+      if (saveErr.code === 11000 && saveErr.keyPattern?.email) {
+        return res.status(409).json({ success: false, message: duplicateRegistrationMessage });
       }
       throw saveErr;
+    }
+
+    const notification = await sendEmail({
+      to: "connect@trace.lk",
+      subject: "New TRACE event registration",
+      text: [
+        "A new attendee registered for a TRACE event.",
+        "",
+        `Attendee: ${registration.name}`,
+        `Event: ${registration.eventTitle}`,
+        `Registration reference: ${registration.ticketId}`,
+        "",
+        "See Events & Spaces → Registrations in the TRACE Admin Portal for the attendee's contact details.",
+      ].join("\n"),
+      allowTestFallback: false,
+    });
+    if (!notification.success) {
+      logger.warn({ registrationId: registration._id }, "Event registration was saved but its notification email could not be delivered");
     }
 
     res.status(201).json({
@@ -110,16 +112,17 @@ const registerForEvent = async (req, res) => {
       data: {
         registration,
         event: {
-          title: event.title,
-          date: event.date,
-          time: event.time,
-          location: event.location,
-          description: event.description,
+          title: updatedEvent.title,
+          date: updatedEvent.date,
+          time: updatedEvent.time,
+          location: updatedEvent.location,
+          description: updatedEvent.description,
         },
       },
     });
   } catch (error) {
-    res.status(500).json({ success: false, message: "Registration failed", error: error.message });
+    logger.error({ code: error.code, name: error.name }, "Event registration failed");
+    res.status(500).json({ success: false, message: "Registration failed. Please try again." });
   }
 };
 

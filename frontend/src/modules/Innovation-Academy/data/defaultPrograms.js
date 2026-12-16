@@ -1,3 +1,33 @@
+export const MASTERCLASS_ACTIVITIES = [
+  {
+    title: 'Vision Building & Innovative Mindset – Active Learning Session',
+    topics: [
+      'Vision building and the personal vision statement',
+      'Innovation definition – breaking common misconceptions about innovation',
+      'Disruptive innovation – why do we need to disrupt?',
+      'How to improve innovation – simple things you can start doing today',
+    ],
+  },
+  { title: 'Introduction to Design Thinking and Grand Global Challenges – Session' },
+  {
+    title: 'Design Thinking and Rapid Prototyping – Group Activity / Workshop',
+    duration: '180 min',
+    topics: [
+      'Redefine problem statements',
+      'Ideation exercise, idea sharing and convergence',
+      'Prototypes and sketches of solutions',
+    ],
+  },
+  {
+    title: 'Idea Pitching by Teams',
+    duration: '90 min',
+    topics: ['Five-minute presentation per team', 'Ten-minute Q&A', 'Debriefing'],
+  },
+];
+
+export const isMasterclassProgram = ({ programId, slug }) =>
+  programId === 'program-01' || slug === 'program-01';
+
 export const DEFAULT_PROGRAMS = [
   {
     programId: 'program-01',
@@ -11,18 +41,8 @@ export const DEFAULT_PROGRAMS = [
     duration: '1 Month',
     fee: 'LKR 15,000 per month',
     cohort: 'Admissions Open',
-    highlights: [
-      'Innovation Mindset & Vision Building',
-      'Design Thinking',
-      'Rapid Prototyping',
-      'Idea Pitching & Feedback',
-    ],
-    activities: [
-      'Week 1: Empathy Mapping & Problem Discovery Sprint',
-      'Week 2: Ideation, Solution Trees & Crazy Eights',
-      'Week 3: Rapid Prototyping & Maker Space Bench Testing',
-      'Week 4: Demo Day Showcase & Executive Jury Pitch',
-    ],
+    highlights: MASTERCLASS_ACTIVITIES.map(({ title }) => title),
+    activities: MASTERCLASS_ACTIVITIES.map(({ title }) => title),
     targetAudience: [
       'Engineering, Computer Science & Design Undergraduates',
       'Early-stage tech founders and innovation leads',
@@ -89,3 +109,13 @@ export const DEFAULT_PROGRAMS = [
 export const getDefaultProgramBySlug = (slug) =>
   DEFAULT_PROGRAMS.find((p) => p.slug === slug || p.programId === slug) || null;
 
+export const getProgramFocusAreas = (program) => {
+  if (isMasterclassProgram(program)) return MASTERCLASS_ACTIVITIES;
+
+  const defaults = getDefaultProgramBySlug(program.slug) || getDefaultProgramBySlug(program.programId);
+  const highlights = Array.isArray(program.highlights) && program.highlights.length
+    ? program.highlights
+    : defaults?.highlights || [];
+
+  return highlights.map((title) => ({ title }));
+};

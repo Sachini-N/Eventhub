@@ -45,64 +45,194 @@
   cursor: pointer;
 }
 
-.trace-admin-overview,
 .trace-admin-content {
   max-width: 1280px;
   margin: 0 auto;
   padding: clamp(20px, 4vw, 48px);
 }
 
-.trace-admin-overview h1,
 .trace-admin-sign-in h2 {
   margin: 0 0 22px;
   font: 700 clamp(25px, 3vw, 36px) var(--font-display);
 }
 
+.trace-admin-header--overview {
+  padding-inline: max(clamp(16px, 4vw, 40px), calc((100% - 1200px) / 2));
+}
+
+.trace-admin-header--overview .trace-admin-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1.05rem;
+}
+
+.trace-admin-header--overview .trace-admin-brand span {
+  padding-inline-start: 0.8rem;
+  border-inline-start: 1px solid var(--trace-slate-300);
+}
+
+.trace-admin-header--overview button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.trace-admin-overview {
+  width: min(1200px, calc(100% - 2 * clamp(16px, 4vw, 40px)));
+  margin: 0 auto;
+  padding-block: clamp(1.75rem, 5vw, 4rem);
+}
+
+.trace-admin-overview-intro {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  min-height: clamp(175px, 24vw, 275px);
+  overflow: hidden;
+  margin-bottom: 1.4rem;
+  padding: clamp(1.5rem, 5vw, 3.4rem);
+  border-radius: clamp(18px, 3vw, 28px);
+  background: radial-gradient(ellipse at 90% -25%, var(--trace-iris-700), transparent 65%),
+    linear-gradient(120deg, var(--trace-ink), var(--trace-violet-900));
+  color: var(--trace-white);
+}
+
+.trace-admin-overview-intro::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url('../../../../TRACE_Complete_Branding/assets/logos/svg/trace-hologram.svg') no-repeat right clamp(0rem, 6vw, 4rem) center / min(42vw, 25rem);
+  opacity: 0.4;
+}
+
+.trace-admin-overview .trace-admin-overview-intro h1 {
+  margin: 0;
+  font: 700 clamp(2.1rem, 4.9vw, 4rem) / 1.04 var(--font-display);
+  letter-spacing: -0.045em;
+}
+
+.trace-admin-overview-intro p {
+  margin: 0.75rem 0 0;
+  color: var(--trace-slate-200);
+  overflow-wrap: anywhere;
+}
+
 .trace-admin-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
 }
 
 .trace-admin-card {
+  --workspace-color: var(--trace-iris-700);
+  --workspace-tint: var(--trace-iris-50);
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 22px;
+  gap: 0.7rem;
+  min-height: 225px;
+  padding: clamp(1rem, 2.2vw, 1.5rem);
   border: 1px solid var(--trace-slate-200);
-  border-radius: 16px;
+  border-radius: 19px;
   background: var(--trace-white);
   box-shadow: 0 6px 18px rgb(11 13 31 / 5%);
+  transition: translate 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.trace-admin-card[data-workspace="academy"] {
+  --workspace-color: var(--trace-royal-700);
+  --workspace-tint: var(--trace-royal-50);
+}
+
+.trace-admin-card[data-workspace="blog"] {
+  --workspace-color: var(--trace-violet-700);
+  --workspace-tint: var(--trace-violet-50);
+}
+
+.trace-admin-card[data-workspace="contact-messages"] {
+  --workspace-color: var(--trace-mango-700);
+  --workspace-tint: var(--trace-mango-50);
 }
 
 .trace-admin-card:hover {
-  border-color: var(--trace-iris-300);
+  translate: 0 -3px;
+  border-color: color-mix(in srgb, var(--workspace-color) 35%, var(--trace-slate-200));
+  box-shadow: 0 16px 30px rgb(11 13 31 / 9%);
+}
+
+.trace-admin-card-icon {
+  display: grid;
+  width: 49px;
+  height: 49px;
+  place-items: center;
+  margin-bottom: 0.35rem;
+  border-radius: 14px;
+  background: var(--workspace-tint);
+  color: var(--workspace-color);
 }
 
 .trace-admin-card h2 {
   margin: 0;
-  font: 700 20px var(--font-display);
+  font: 700 clamp(1.14rem, 2vw, 1.35rem) / 1.2 var(--font-display);
 }
 
 .trace-admin-card p {
-  margin: 0 0 4px;
+  margin: 0 0 0.45rem;
   color: var(--trace-slate-700);
   font-size: 14px;
   line-height: 1.5;
 }
 
-.trace-admin-card > svg,
-.trace-admin-card span {
-  color: var(--trace-iris-700);
-}
-
-.trace-admin-card span {
+.trace-admin-card-action {
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: space-between;
+  gap: 0.5rem;
   margin-top: auto;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--trace-slate-200);
+  color: var(--workspace-color);
   font-size: 14px;
   font-weight: 700;
+}
+
+@media (max-width: 960px) {
+  .trace-admin-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 670px) {
+  .trace-admin-header--overview nav {
+    order: 1;
+    width: 100%;
+  }
+
+  .trace-admin-header--overview nav a {
+    padding-inline: 0.45rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .trace-admin-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .trace-admin-card {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trace-admin-card {
+    transition: none;
+  }
+
+  .trace-admin-card:hover {
+    translate: none;
+  }
 }
 
 .trace-admin-sign-in {

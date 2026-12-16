@@ -49,6 +49,16 @@
   gap: 16px;
 }
 
+.trace-spaces-network .spaces-network-grid[data-show-map="false"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 821px) {
+  .trace-spaces-network .spaces-network-grid[data-show-map="false"] .spaces-network-features {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .trace-spaces-network .spaces-network-feature {
   display: flex;
   align-items: flex-start;

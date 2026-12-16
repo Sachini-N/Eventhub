@@ -792,8 +792,6 @@ export default function App() {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               showToast={showToast}
-              openLoginModal={() => setShowLogin(true)}
-              openSignupModal={() => setShowSignup(true)}
             />
           )}
 
@@ -852,14 +850,6 @@ export default function App() {
               fetchEvents(); // refresh counts
             }}
             showToast={showToast}
-            openLoginModal={() => {
-              setRegEvent(null);
-              setShowLogin(true);
-            }}
-            openSignupModal={() => {
-              setRegEvent(null);
-              setShowSignup(true);
-            }}
           />
         )}
 

@@ -6,6 +6,13 @@ import breadCenterImg from '../assets/bread-center.jpeg';
 import theoryToTradeImg from '../assets/theory-to-trade.jpeg';
 import unicornsImg from '../assets/unicorns.jpeg';
 import speakupImg from '../assets/speakup-sri-lanka.jpeg';
+import expertCityBanner from '../assets/expert-city-banner.jpeg';
+import angelXBanner from '../assets/angel-x-banner.jpeg';
+import researchPlusBanner from '../assets/research-plus-banner.jpeg';
+import breadCenterBanner from '../assets/bread-center-banner.jpeg';
+import theoryToTradeBanner from '../assets/theory-to-trade-banner.jpeg';
+import unicornsBanner from '../assets/student-founder-banner.jpeg';
+import speakupBanner from '../assets/speak-up-sri-lanka-banner.jpeg';
 
 export const projects = [
   {
@@ -17,6 +24,7 @@ export const projects = [
     statusLabel: 'Active Hub',
     eyebrow: 'TRACE Flagship • Technology & Innovation Park in the heart of colombo',
     image: expertCityImg,
+    detailImage: expertCityBanner,
     imageFit: 'contain',
     imageBg: '#FFFFFF',
     intro:
@@ -27,10 +35,10 @@ export const projects = [
       { icon: 'Cpu', label: 'Core Focus', value: 'Enterprise & Incubation' },
     ],
     about: {
-      title: 'Physical & Intellectual Epicentre',
+      title: 'About TRACE Expert City',
       paragraphs: [
-        'Expert City serves as the physical and intellectual epicentre of TRACE Sri Lanka. Built within a revitalized heritage framework combined with modern corporate architecture, the park creates an environment where technological ingenuity thrives.',
-        'By bringing together multinational tech leaders, agile scale-ups, premier academic institutions, and national policy architects, Expert City diminishes the friction between conceptual breakthrough and cross-border commercial realization.',
+        'TRACE Expert City is a technology and innovation park in Maradana, Colombo. Its restored heritage buildings house technology companies, startups and research teams alongside private offices, co-working spaces and venues for meetings and events.',
+        'Companies such as CodeGen, Vega, AI Grow and Jendo work across software, electric vehicles, agricultural technology and biomedical engineering. The campus gives businesses and researchers a place to develop new products, share expertise and connect with Sri Lanka’s startup community.',
       ],
     },
     whatWeDo: [
@@ -149,6 +157,7 @@ export const projects = [
     statusLabel: 'Active Platform',
     eyebrow: 'TRACE Venture Network • Capital & Angel Syndication',
     image: angelXImg,
+    detailImage: angelXBanner,
     imageFit: 'contain',
     imageBg: '#FFFFFF',
     intro:
@@ -294,6 +303,7 @@ export const projects = [
     statusLabel: 'Grant Open',
     eyebrow: 'Our Research and Development Fund • TRACE Research Plus',
     image: researchPlusImg,
+    detailImage: researchPlusBanner,
     imageFit: 'contain',
     imageBg: '#FFFFFF',
     intro:
@@ -471,6 +481,7 @@ export const projects = [
     statusLabel: 'National Hub',
     eyebrow: 'TRACE Sector Hub • Food & Agriculture Innovation',
     image: breadCenterImg,
+    detailImage: breadCenterBanner,
     imageFit: 'contain',
     imageBg: '#FFFFFF',
     intro:
@@ -681,6 +692,7 @@ export const projects = [
     statusLabel: 'Talent Pipeline',
     eyebrow: 'TRACE Talent Initiative • Industry Immersion & Careers',
     image: theoryToTradeImg,
+    detailImage: theoryToTradeBanner,
     imageFit: 'contain',
     imageBg: '#FFFFFF',
     intro:
@@ -813,6 +825,7 @@ export const projects = [
     statusLabel: 'National Network',
     eyebrow: 'TRACE Campus Ecosystem • University Incubator Network',
     image: unicornsImg,
+    detailImage: unicornsBanner,
     imageFit: 'contain',
     imageBg: '#FFFFFF',
     intro:
@@ -945,6 +958,7 @@ export const projects = [
     statusLabel: 'Advocacy Platform',
     eyebrow: 'TRACE Civic Tech Platform • Citizen Voice & Policy Action',
     image: speakupImg,
+    detailImage: speakupBanner,
     imageFit: 'contain',
     imageBg: '#F8F8F8',
     intro:

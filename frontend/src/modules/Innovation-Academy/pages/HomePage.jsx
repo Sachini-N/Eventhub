@@ -199,6 +199,8 @@ export default function HomePage() {
     };
 
     fetchData();
+    window.addEventListener('focus', fetchData);
+    return () => window.removeEventListener('focus', fetchData);
   }, []);
 
   // Handle smooth scroll when navigating to an anchor hash (e.g. #workshops, #about, #programs, #contact)

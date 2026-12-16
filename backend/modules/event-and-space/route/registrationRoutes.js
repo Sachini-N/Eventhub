@@ -11,7 +11,7 @@ const {
 
 const { protect, authorize } = require("../middleware/authMiddleware");
 
-router.post("/", protect, registerForEvent);
+router.post("/", registerForEvent);
 router.get("/", protect, authorize("admin", "super_admin", "branch_admin"), getAllRegistrations);
 router.get("/user/:email", protect, getUserRegistrations);
 router.get("/event/:eventId", protect, authorize("admin", "super_admin", "branch_admin"), getEventRegistrations);

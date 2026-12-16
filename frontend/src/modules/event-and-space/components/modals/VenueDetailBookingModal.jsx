@@ -17,8 +17,11 @@ export default function VenueDetailBookingModal({
   setBookingConfirmation,
   getVenuePriceDetails,
   isRealVenuePhoto,
+  getVenueCover,
   getModalImages,
 }) {
+  const cover = activeVenueModal && getVenueCover(activeVenueModal);
+
   return (
     <>
       {activeVenueModal && (
@@ -126,10 +129,10 @@ export default function VenueDetailBookingModal({
               <div className="venue-booking-split-grid" style={{ minHeight: '560px', maxHeight: 'calc(90vh - 65px)', overflowY: 'auto' }}>
                 {/* Left Side: Space Snapshot */}
                 <div className="venue-booking-sidebar" style={{ padding: '1.75rem', background: 'var(--trace-slate-100)', borderRight: '1px solid var(--trace-slate-200)', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                  {activeVenueModal.coverImage && isRealVenuePhoto(activeVenueModal.coverImage) ? (
+                  {isRealVenuePhoto(cover) ? (
                     <div style={{ height: '180px', borderRadius: '12px', overflow: 'hidden', background: 'var(--trace-ink)' }}>
                       <img
-                        src={optimizeImageUrl(activeVenueModal.coverImage, 600)}
+                        src={optimizeImageUrl(cover, 600)}
                         alt={activeVenueModal.name}
                         loading="lazy"
                         decoding="async"

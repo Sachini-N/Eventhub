@@ -1,0 +1,189 @@
+.projects-app .expert-city-hero {
+  margin: 0 0 clamp(2rem, 5vw, 3.5rem);
+}
+
+.expert-city-hero-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 28rem;
+  aspect-ratio: 1600 / 451;
+  border-radius: clamp(0.9rem, 2vw, 1.5rem);
+  background: var(--trace-ink);
+  object-fit: contain;
+}
+
+.expert-city-directory,
+.expert-city-group {
+  scroll-margin-top: calc(var(--trace-navbar-offset, 5rem) + 1rem);
+}
+
+.expert-city-directory {
+  margin-bottom: clamp(2.75rem, 6vw, 4.5rem);
+}
+
+.expert-city-directory-header {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--trace-iris-100);
+  border-radius: 1.5rem;
+  background: linear-gradient(135deg, var(--trace-iris-50), var(--trace-white) 70%);
+  box-shadow: 0 12px 30px rgb(48 38 132 / 6%);
+}
+
+.expert-city-directory-header h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+}
+
+.expert-city-jump-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.expert-city-jump-links a {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) 1rem;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 4.25rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--trace-iris-100);
+  border-radius: 0.85rem;
+  background: var(--trace-white);
+  color: var(--trace-ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.35;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.expert-city-jump-links a:hover {
+  border-color: var(--trace-iris-300);
+  background-color: var(--trace-iris-50);
+  color: var(--trace-iris-700);
+}
+
+.expert-city-jump-links a:focus-visible,
+.expert-city-offering[href]:focus-visible {
+  outline: 2px solid var(--trace-iris);
+  outline-offset: 3px;
+}
+
+.expert-city-jump-icon {
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 0.6rem;
+  background: var(--trace-iris-100);
+  color: var(--trace-iris-700);
+}
+
+.expert-city-jump-arrow {
+  color: var(--trace-iris-700);
+}
+
+@media (max-width: 900px) {
+  .expert-city-jump-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .expert-city-jump-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.expert-city-groups {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.expert-city-group {
+  padding-top: clamp(1rem, 2.5vw, 1.75rem);
+  border-top: 1px solid var(--trace-slate-200);
+}
+
+.expert-city-group > header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.expert-city-icon {
+  display: inline-grid;
+  flex: 0 0 42px;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 0.7rem;
+  background: var(--trace-iris-100);
+  color: var(--trace-iris-700);
+}
+
+.expert-city-group h3 {
+  font-size: clamp(1.25rem, 2.6vw, 1.7rem);
+  line-height: 1.2;
+}
+
+.expert-city-offerings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 1rem;
+}
+
+.expert-city-offering {
+  overflow: hidden;
+  border: 1px solid var(--trace-slate-200);
+  border-radius: 1rem;
+  background: var(--trace-white);
+  box-shadow: 0 4px 14px rgb(11 13 31 / 4%);
+}
+
+.expert-city-offering-media {
+  height: clamp(8rem, 14vw, 10rem);
+  border-bottom: 1px solid var(--trace-slate-200);
+  background: var(--trace-iris-50);
+}
+
+.expert-city-offering-copy {
+  display: grid;
+  gap: 0.4rem;
+  padding: 1rem 1.125rem 1.125rem;
+}
+
+.expert-city-offering-copy h4 {
+  font-size: 1.125rem;
+  line-height: 1.25;
+}
+
+.expert-city-offering[href] h4 {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.expert-city-offering[href] svg {
+  flex-shrink: 0;
+  color: var(--trace-iris-700);
+}
+
+.expert-city-offering[href]:hover {
+  border-color: var(--trace-iris-300);
+}
+
+.expert-city-offering[href]:hover h4 {
+  color: var(--trace-iris-700);
+}
+
+.expert-city-offering-copy p {
+  color: var(--trace-slate-700);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}

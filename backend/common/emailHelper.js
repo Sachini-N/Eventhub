@@ -3,9 +3,9 @@ const logger = require("./logger");
 
 /**
  * Send Email Notification helper using configured Gmail SMTP or Ethereal fallback
- * @param {Object} options { to, subject, html, replyTo }
+ * @param {Object} options { to, subject, html, text, replyTo, allowTestFallback }
  */
-const sendEmail = async ({ to, subject, html, replyTo }) => {
+const sendEmail = async ({ to, subject, html, text, replyTo, allowTestFallback = true }) => {
   try {
     let transporter;
     const cleanUser = (process.env.EMAIL_USER || "").trim();
@@ -17,17 +17,21 @@ const sendEmail = async ({ to, subject, html, replyTo }) => {
       !cleanUser.includes("your_gmail_address");
 
     if (isRealConfigured) {
+      const port = parseInt(process.env.EMAIL_PORT || "587", 10);
       logger.info({ to, subject }, "[SMTP] Dispatching email");
       transporter = nodemailer.createTransport({
         host: process.env.EMAIL_HOST || "smtp.gmail.com",
-        port: parseInt(process.env.EMAIL_PORT || "587", 10),
-        secure: false, // 587 uses STARTTLS
+        port,
+        secure: port === 465,
+        connectionTimeout: 5000,
+        greetingTimeout: 5000,
+        socketTimeout: 10000,
         auth: {
           user: cleanUser,
           pass: cleanPass,
         },
       });
-    } else {
+    } else if (allowTestFallback) {
       logger.info({ to }, "[SMTP Test] Dispatching test email via Ethereal");
       const testAccount = await nodemailer.createTestAccount();
       transporter = nodemailer.createTransport({
@@ -39,6 +43,8 @@ const sendEmail = async ({ to, subject, html, replyTo }) => {
           pass: testAccount.pass,
         },
       });
+    } else {
+      return { success: false, error: "SMTP credentials are missing" };
     }
 
     const mailOptions = {
@@ -46,6 +52,7 @@ const sendEmail = async ({ to, subject, html, replyTo }) => {
       to,
       subject,
       html,
+      text,
     };
 
     if (replyTo) {

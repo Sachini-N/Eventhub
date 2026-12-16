@@ -174,20 +174,20 @@ const STATS = [
   },
   {
     prefix: '$',
-    n: 120,
+    n: 150,
     suffix: 'M+',
     label: 'Annual Ecosystem Revenue',
     featured: true,
     icon: 'M3 16h4v5H3zM10 12h4v9h-4zM17 9h4v12h-4zM3 12l6-6 4 3 7-6M16 3h4v4',
   },
   {
-    n: 300,
+    n: 250,
     suffix: '+',
     label: 'Startups',
     icon: 'M12 3c3 2 5 5 5 9l-2 3H9l-2-3c0-4 2-7 5-9zM9 18l-2 3M15 18l2 3M12 9v.01',
   },
   {
-    n: 650,
+    n: 700,
     suffix: '+',
     label: 'Researches',
     icon: 'M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M8 15h8',

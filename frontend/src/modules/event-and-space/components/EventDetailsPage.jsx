@@ -12,8 +12,6 @@ export default function EventDetailsPage({
   onOpenMyEvents,
   onOpenCalendar,
   showToast,
-  openLoginModal,
-  openSignupModal,
 }) {
   const [activeEvent, setActiveEvent] = useState(initialEvent);
   const [loadingEvent, setLoadingEvent] = useState(!initialEvent);
@@ -213,7 +211,7 @@ export default function EventDetailsPage({
       const title = encodeURIComponent(evt.title || 'TRACE Event');
       const location = encodeURIComponent(evt.location || 'TRACE Expert City, Colombo');
       const details = encodeURIComponent(
-        `Registered Event on TRACE Event Hub\nTicket: ${registrationData?.ticketId || 'CONFIRMED'}\nTime: ${evt.time || '10:00 AM'}\nLocation: ${evt.location || 'TRACE Expert City'}\n\nOrganized by TRACE Expert City.`
+        `Registered Event on TRACE Event Hub\nTicket: ${registrationData?.registration?.ticketId || 'CONFIRMED'}\nTime: ${evt.time || '10:00 AM'}\nLocation: ${evt.location || 'TRACE Expert City'}\n\nOrganized by TRACE Expert City.`
       );
 
       const googleCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startUtc}/${endUtc}&details=${details}&location=${location}`;
@@ -227,12 +225,6 @@ export default function EventDetailsPage({
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    if (!currentUser) {
-      showToast('Please create an account or log in to register for this event.', 'error');
-      if (openLoginModal) openLoginModal();
-      return;
-    }
 
     if (!agreed) {
       showToast('Please agree to the Terms of Service and Privacy Policy.', 'error');
@@ -254,13 +246,9 @@ export default function EventDetailsPage({
     setSubmitting(true);
 
     try {
-      const authToken = localStorage.getItem('eventhub_token');
       const response = await fetch('/api/registrations', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           eventId: event._id,
           name: name.trim(),
@@ -413,11 +401,16 @@ export default function EventDetailsPage({
                   </div>
                 </div>
 
-                {/* Reminder Notification Info Banner */}
                 <div className="reminder-info-banner">
-                  <i className="fa-solid fa-circle-info info-icon"></i>
-                  <span>You will receive a reminder notification one day before the event.</span>
+                  <i className="fa-solid fa-ticket info-icon" aria-hidden="true"></i>
+                  <span>Registration reference <strong>{registrationData?.registration?.ticketId}</strong></span>
                 </div>
+                {currentUser && (
+                  <div className="reminder-info-banner">
+                    <i className="fa-solid fa-circle-info info-icon" aria-hidden="true"></i>
+                    <span>You will receive a reminder notification one day before the event.</span>
+                  </div>
+                )}
 
                 {/* Action Buttons Row matching screenshot */}
                 <div className="success-actions-row">
@@ -428,9 +421,11 @@ export default function EventDetailsPage({
                   >
                     <i className="fa-brands fa-google"></i> Add to Calendar
                   </button>
-                  <button className="btn-view-my-events-outline" onClick={onOpenMyEvents}>
-                    View My Events
-                  </button>
+                  {currentUser && (
+                    <button className="btn-view-my-events-outline" onClick={onOpenMyEvents}>
+                      View My Events
+                    </button>
+                  )}
                   <button className="btn-back-events-link" onClick={onBack}>
                     Back to Events
                   </button>
@@ -614,229 +609,108 @@ export default function EventDetailsPage({
               {/* Right Column: Registration Card Box */}
               <div className="details-right-column">
                 <div className="registration-card-box">
-                  {!currentUser ? (
-                    <div style={{ textAlign: 'center', padding: '0.5rem 0' }}>
-                      <div
-                        style={{
-                          width: '56px',
-                          height: '56px',
-                          borderRadius: '50%',
-                          background: 'linear-gradient(135deg, var(--trace-iris-50) 0%, var(--trace-iris-100) 100%)',
-                          color: 'var(--trace-iris)',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          fontSize: '1.5rem',
-                          marginBottom: '1rem',
-                        }}
-                      >
-                        <i className="fa-solid fa-user-lock"></i>
-                      </div>
+                  <h2 className="registration-card-title">Register for this Event</h2>
+                  <p className="registration-card-subtitle">
+                    Enter your details to reserve your spot.
+                  </p>
 
-                      <span
-                        style={{
-                          display: 'inline-block',
-                          background: '#fef3c7',
-                          color: '#92400e',
-                          fontWeight: 800,
-                          fontSize: '0.75rem',
-                          textTransform: 'uppercase',
-                          letterSpacing: '0.05em',
-                          padding: '4px 10px',
-                          borderRadius: '20px',
-                          marginBottom: '0.75rem',
-                        }}
-                      >
-                        Account Required
-                      </span>
-
-                      <h2 className="registration-card-title" style={{ fontSize: '1.35rem', marginBottom: '0.5rem' }}>
-                        Register for this Event
-                      </h2>
-                      <p className="registration-card-subtitle" style={{ fontSize: '0.88rem', lineHeight: 1.5, marginBottom: '1.25rem' }}>
-                        You must create an account or log in to secure your ticket pass for <strong>{event.title}</strong>.
-                      </p>
-
-                      <div
-                        style={{
-                          background: 'var(--trace-slate-100)',
-                          border: '1px solid var(--trace-slate-200)',
-                          borderRadius: '12px',
-                          padding: '0.9rem',
-                          textAlign: 'left',
-                          marginBottom: '1.5rem',
-                          fontSize: '0.82rem',
-                          color: 'var(--trace-slate-700)',
-                          display: 'flex',
-                          flexDirection: 'column',
-                          gap: '6px',
-                        }}
-                      >
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <i className="fa-solid fa-circle-check" style={{ color: '#10b981' }}></i>
-                          <span>Instant digital ticket pass with QR Code</span>
-                        </div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <i className="fa-solid fa-circle-check" style={{ color: '#10b981' }}></i>
-                          <span>One-click registration for all future events</span>
-                        </div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <i className="fa-solid fa-circle-check" style={{ color: '#10b981' }}></i>
-                          <span>Calendar sync (.ics) and ticket recovery</span>
-                        </div>
-                      </div>
-
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            if (openSignupModal) openSignupModal();
-                          }}
-                          style={{
-                            width: '100%',
-                            padding: '0.85rem 1rem',
-                            fontSize: '0.95rem',
-                            fontWeight: 800,
-                            borderRadius: '12px',
-                            background: 'linear-gradient(135deg, var(--trace-iris) 0%, var(--trace-iris-700) 100%)',
-                            color: '#ffffff',
-                            border: 'none',
-                            cursor: 'pointer',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            gap: '8px',
-                            boxShadow: '0 4px 14px color-mix(in srgb, var(--trace-iris) 35%, transparent)',
-                          }}
-                        >
-                          <i className="fa-solid fa-user-plus"></i> Create Account to Register
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => {
-                            if (openLoginModal) openLoginModal();
-                          }}
-                          style={{
-                            width: '100%',
-                            padding: '0.75rem 1rem',
-                            fontSize: '0.9rem',
-                            fontWeight: 700,
-                            borderRadius: '12px',
-                            background: 'var(--trace-slate-100)',
-                            color: 'var(--trace-slate-700)',
-                            border: '1px solid var(--trace-slate-300)',
-                            cursor: 'pointer',
-                          }}
-                        >
-                          Already have an account? Log In
-                        </button>
-                      </div>
+                  <form onSubmit={handleSubmit} className="registration-form">
+                    <div className="form-field-group">
+                      <label htmlFor="details-name">Full Name *</label>
+                      <input
+                        type="text"
+                        id="details-name"
+                        required
+                        maxLength={150}
+                        autoComplete="name"
+                        placeholder="Your full name"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                      />
                     </div>
-                  ) : (
-                    <>
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
-                        <h2 className="registration-card-title" style={{ margin: 0 }}>Register for this Event</h2>
-                        <span style={{ fontSize: '0.75rem', background: '#ecfdf5', color: '#065f46', border: '1px solid #a7f3d0', padding: '2px 8px', borderRadius: '12px', fontWeight: 700 }}>
-                          ✓ Logged in
+
+                    <div className="form-field-group">
+                      <label htmlFor="details-email">Email Address *</label>
+                      <input
+                        type="email"
+                        id="details-email"
+                        required
+                        maxLength={254}
+                        autoComplete="email"
+                        placeholder="yourname@domain.com"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                      />
+                    </div>
+
+                    <div className="form-field-group">
+                      <label htmlFor="details-phone">Contact Number *</label>
+                      <input
+                        type="tel"
+                        id="details-phone"
+                        required
+                        maxLength={40}
+                        autoComplete="tel"
+                        placeholder="+94 77 123 4567"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                      />
+                    </div>
+
+                    <div className="form-field-group">
+                      <label htmlFor="details-message">Description / Special Requirements</label>
+                      <textarea
+                        id="details-message"
+                        rows="3"
+                        maxLength={2000}
+                        placeholder="Any special requirements or questions?"
+                        value={message}
+                        onChange={(e) => setMessage(e.target.value)}
+                      ></textarea>
+                    </div>
+
+                    <div className="form-checkbox-group">
+                      <label className="checkbox-label">
+                        <input
+                          type="checkbox"
+                          checked={agreed}
+                          onChange={(e) => setAgreed(e.target.checked)}
+                          required
+                        />
+                        <span>
+                          I agree to the Terms of Service and Privacy Policy. *
                         </span>
-                      </div>
-                      <p className="registration-card-subtitle">
-                        Your registration details are pre-filled below. Review and submit!
-                      </p>
+                      </label>
+                    </div>
 
-                      <form onSubmit={handleSubmit} className="registration-form">
-                        <div className="form-field-group">
-                          <label htmlFor="details-name">Full Name *</label>
-                          <input
-                            type="text"
-                            id="details-name"
-                            required
-                            placeholder="Your full name"
-                            value={name}
-                            onChange={(e) => setName(e.target.value)}
-                          />
-                        </div>
+                    <div className="form-button-row">
+                      <button
+                        type="submit"
+                        className="btn-submit-registration"
+                        disabled={submitting}
+                      >
+                        {submitting ? (
+                          <>
+                            <i className="fa-solid fa-spinner fa-spin"></i> Submitting...
+                          </>
+                        ) : (
+                          <>
+                            Submit Registration <i className="fa-solid fa-arrow-right"></i>
+                          </>
+                        )}
+                      </button>
+                      <button type="button" className="btn-cancel-registration" onClick={onBack}>
+                        Cancel
+                      </button>
+                    </div>
 
-                        <div className="form-field-group">
-                          <label htmlFor="details-email">Email Address *</label>
-                          <input
-                            type="email"
-                            id="details-email"
-                            required
-                            placeholder="yourname@domain.com"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                          />
-                        </div>
-
-                        <div className="form-field-group">
-                          <label htmlFor="details-phone">Contact Number *</label>
-                          <input
-                            type="tel"
-                            id="details-phone"
-                            required
-                            placeholder="+94 77 123 4567"
-                            value={phone}
-                            onChange={(e) => setPhone(e.target.value)}
-                          />
-                        </div>
-
-                        <div className="form-field-group">
-                          <label htmlFor="details-message">Description / Special Requirements</label>
-                          <textarea
-                            id="details-message"
-                            rows="3"
-                            placeholder="Any special requirements or questions?"
-                            value={message}
-                            onChange={(e) => setMessage(e.target.value)}
-                          ></textarea>
-                        </div>
-
-                        <div className="form-checkbox-group">
-                          <label className="checkbox-label">
-                            <input
-                              type="checkbox"
-                              checked={agreed}
-                              onChange={(e) => setAgreed(e.target.checked)}
-                              required
-                            />
-                            <span>
-                              I agree to the Terms of Service and Privacy Policy. *
-                            </span>
-                          </label>
-                        </div>
-
-                        <div className="form-button-row">
-                          <button
-                            type="submit"
-                            className="btn-submit-registration"
-                            disabled={submitting}
-                          >
-                            {submitting ? (
-                              <>
-                                <i className="fa-solid fa-spinner fa-spin"></i> Submitting...
-                              </>
-                            ) : (
-                              <>
-                                Submit Registration <i className="fa-solid fa-arrow-right"></i>
-                              </>
-                            )}
-                          </button>
-                          <button type="button" className="btn-cancel-registration" onClick={onBack}>
-                            Cancel
-                          </button>
-                        </div>
-
-                        <div className="security-notice-text">
-                          <i className="fa-solid fa-lock"></i>
-                          <span>
-                            Your information will only be used for event registration and ticket issuance.
-                          </span>
-                        </div>
-                      </form>
-                    </>
-                  )}
+                    <div className="security-notice-text">
+                      <i className="fa-solid fa-lock"></i>
+                      <span>
+                        Your information will only be used for event registration and ticket issuance.
+                      </span>
+                    </div>
+                  </form>
                 </div>
               </div>
             </div>

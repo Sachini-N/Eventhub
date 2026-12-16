@@ -3,9 +3,21 @@ import FormattedText from './FormattedText';
 import ImageCarouselSlider from './ImageCarouselSlider';
 import { optimizeImageUrl, getSpaceTypes, getSpaceType, getSpaceTypeIcon, AVAILABLE_SPACE_TYPES, getSpaceProvince, isWesternSpace } from '../utils/eventUtils';
 import { cachedFetchJson } from '../../../common/apiCache';
-import SpacesNetworkSection from '../../Home/SpacesNetworkSection';
+import bay07Photo from '../assets/bay-07.jpeg';
 
 const VenueDetailBookingModal = React.lazy(() => import('./modals/VenueDetailBookingModal'));
+
+const BAY_07_ID = '6ae03d4fbd0d5e22af229439';
+const BAY_07_PREVIOUS_COVER_END = 'lJRSmCBCEKoYJJ7oQAIQiyABJOyLIA//2Q==';
+
+function getVenueCover(venue) {
+  const cover = typeof venue.coverImage === 'string' ? venue.coverImage.trim() : '';
+  // Replace the previous Bay 07 photo while allowing later admin uploads to take precedence.
+  if (String(venue._id || venue.id) === BAY_07_ID && (!cover || cover.endsWith(BAY_07_PREVIOUS_COVER_END))) {
+    return bay07Photo;
+  }
+  return cover;
+}
 
 // TRACE Branch metadata definition for rich display & badges
 const TRACE_BRANCHES_META = [
@@ -281,23 +293,17 @@ export default function VenuesPage({ showToast }) {
     return true;
   };
 
-  // Helper to get database uploaded images ONLY for the venue space
   const getModalImages = (venue) => {
     if (!venue) return [];
 
-    // 1. Array of images uploaded to database
-    if (Array.isArray(venue.images) && venue.images.length > 0) {
-      const validDbImages = venue.images.filter(isRealVenuePhoto);
-      if (validDbImages.length > 0) return validDbImages;
+    const cover = getVenueCover(venue);
+    const gallery = Array.isArray(venue.images) ? venue.images.filter(isRealVenuePhoto) : [];
+    if (cover === bay07Photo) {
+      return [cover, ...gallery.filter((image) => !image.trim().endsWith(BAY_07_PREVIOUS_COVER_END))];
     }
 
-    // 2. Single cover image uploaded to database
-    if (isRealVenuePhoto(venue.coverImage)) {
-      return [venue.coverImage.trim()];
-    }
-
-    // 3. No fallback image - return empty list so "No Photo" placeholder is displayed
-    return [];
+    if (gallery.length > 0) return gallery;
+    return isRealVenuePhoto(cover) ? [cover] : [];
   };
 
   // Automatic photo rotation every 4.5 seconds for spaces modal
@@ -697,7 +703,6 @@ export default function VenuesPage({ showToast }) {
           </div>
         </div>
 
-        <SpacesNetworkSection />
 
         {/* Loading Spinner */}
         {loading && (
@@ -735,6 +740,8 @@ export default function VenuesPage({ showToast }) {
         {!loading && filteredVenues.length > 0 && (
           <div className="venues-modern-grid">
             {filteredVenues.map((v) => {
+              const cover = getVenueCover(v);
+              const hasCover = isRealVenuePhoto(cover);
               const venueBranchName = v.branch || 'TRACE Expert City (Colombo)';
               const branchMeta = TRACE_BRANCHES_META.find(
                 (b) => b.id.toLowerCase() === venueBranchName.toLowerCase()
@@ -757,9 +764,9 @@ export default function VenuesPage({ showToast }) {
                 >
                   {/* Card Banner Image */}
                   <div className="venue-banner-wrapper">
-                    {isRealVenuePhoto(v.coverImage) ? (
+                    {hasCover ? (
                       <img
-                        src={optimizeImageUrl(v.coverImage.trim(), 800)}
+                        src={optimizeImageUrl(cover, 800)}
                         alt={v.name}
                         className="venue-card-image"
                         loading="lazy"
@@ -773,7 +780,7 @@ export default function VenuesPage({ showToast }) {
                     ) : null}
                     <div
                       className="venue-card-no-image"
-                      style={{ display: isRealVenuePhoto(v.coverImage) ? 'none' : 'flex' }}
+                      style={{ display: hasCover ? 'none' : 'flex' }}
                     >
                       <i className="fa-regular fa-image no-image-icon"></i>
                       <span className="no-image-text">No Photo</span>
@@ -964,6 +971,7 @@ export default function VenuesPage({ showToast }) {
             setBookingConfirmation={setBookingConfirmation}
             getVenuePriceDetails={getVenuePriceDetails}
             isRealVenuePhoto={isRealVenuePhoto}
+            getVenueCover={getVenueCover}
             getModalImages={getModalImages}
           />
         </React.Suspense>

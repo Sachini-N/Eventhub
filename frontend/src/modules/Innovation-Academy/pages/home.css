@@ -199,6 +199,22 @@
   color: #fff;
 }
 
+.academy-home .academy-button--outline {
+  border-color: var(--trace-royal);
+  background: var(--trace-iris-50);
+  color: var(--trace-ink);
+}
+
+.academy-home .academy-button--outline:hover {
+  background: var(--trace-iris-100);
+}
+
+.academy-home .academy-button--closed {
+  background: var(--trace-slate-200);
+  color: var(--trace-slate-700);
+  cursor: not-allowed;
+}
+
 .academy-home .academy-workshops {
   background: var(--academy-mist);
 }

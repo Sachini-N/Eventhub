@@ -7,8 +7,6 @@ export default function RegistrationModal({
   currentUser,
   onSuccess,
   showToast,
-  openLoginModal,
-  openSignupModal,
 }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -37,12 +35,6 @@ export default function RegistrationModal({
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!currentUser) {
-      showToast('You must create an account or log in to register for events.', 'error');
-      if (openLoginModal) openLoginModal();
-      return;
-    }
-
     if (!name.trim()) {
       showToast('Please enter your full name.', 'error');
       return;
@@ -63,13 +55,9 @@ export default function RegistrationModal({
     setSubmitting(true);
 
     try {
-      const authToken = localStorage.getItem('eventhub_token');
       const response = await fetch('/api/registrations', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           eventId: event._id,
           name: name.trim(),
@@ -110,124 +98,78 @@ export default function RegistrationModal({
           </p>
         </div>
 
-        {!currentUser ? (
-          <div style={{ textAlign: 'center', padding: '1.25rem 0.5rem' }}>
-            <div
-              style={{
-                width: '60px',
-                height: '60px',
-                borderRadius: '50%',
-                background: 'linear-gradient(135deg, var(--trace-iris-50) 0%, var(--trace-iris-100) 100%)',
-                color: 'var(--trace-iris)',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: '1.6rem',
-                marginBottom: '1rem',
-              }}
-            >
-              <i className="fa-solid fa-user-lock"></i>
-            </div>
-
-            <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--trace-ink)', margin: '0 0 0.4rem 0' }}>
-              Account Required to Register
-            </h3>
-            <p style={{ fontSize: '0.88rem', color: 'var(--trace-slate-500)', lineHeight: 1.5, margin: '0 0 1.5rem 0' }}>
-              You must create an account or log in to secure your spot and generate your ticket pass for <strong>{event.title}</strong>.
-            </p>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              <button
-                type="button"
-                onClick={() => {
-                  onClose();
-                  if (openSignupModal) openSignupModal();
-                }}
-                className="btn btn-primary"
-                style={{ width: '100%', padding: '0.8rem', fontSize: '0.92rem', fontWeight: 800 }}
-              >
-                <i className="fa-solid fa-user-plus"></i> Create Account to Register
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  onClose();
-                  if (openLoginModal) openLoginModal();
-                }}
-                className="btn btn-outline"
-                style={{ width: '100%', padding: '0.75rem', fontSize: '0.9rem', fontWeight: 700 }}
-              >
-                Already have an account? Log In
-              </button>
-            </div>
+        <form onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label htmlFor="reg-name">Full Name *</label>
+            <input
+              type="text"
+              id="reg-name"
+              required
+              maxLength={150}
+              autoComplete="name"
+              placeholder="Your full name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
           </div>
-        ) : (
-          <form onSubmit={handleSubmit}>
-            <div className="form-group">
-              <label htmlFor="reg-name">Full Name *</label>
-              <input
-                type="text"
-                id="reg-name"
-                required
-                placeholder="Your full name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-              />
-            </div>
 
-            <div className="form-group">
-              <label htmlFor="reg-email">Email Address *</label>
-              <input
-                type="email"
-                id="reg-email"
-                required
-                placeholder="yourname@domain.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-            </div>
+          <div className="form-group">
+            <label htmlFor="reg-email">Email Address *</label>
+            <input
+              type="email"
+              id="reg-email"
+              required
+              maxLength={254}
+              autoComplete="email"
+              placeholder="yourname@domain.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+          </div>
 
-            <div className="form-group">
-              <label htmlFor="reg-phone">Contact Phone Number *</label>
-              <input
-                type="tel"
-                id="reg-phone"
-                required
-                placeholder="+94 77 123 4567 or 077 123 4567"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-              />
-            </div>
+          <div className="form-group">
+            <label htmlFor="reg-phone">Contact Phone Number *</label>
+            <input
+              type="tel"
+              id="reg-phone"
+              required
+              maxLength={40}
+              autoComplete="tel"
+              placeholder="+94 77 123 4567 or 077 123 4567"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+            />
+          </div>
 
-            <div className="form-group">
-              <label htmlFor="reg-notes">Special Requirements / Description (Optional)</label>
-              <textarea
-                id="reg-notes"
-                rows="3"
-                placeholder="Any questions for the speaker or dietary requirements..."
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-              ></textarea>
-            </div>
+          <div className="form-group">
+            <label htmlFor="reg-notes">Special Requirements / Description (Optional)</label>
+            <textarea
+              id="reg-notes"
+              rows="3"
+              maxLength={2000}
+              placeholder="Any questions for the speaker or dietary requirements..."
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+            ></textarea>
+          </div>
 
-            <div className="form-notice">
-              <i className="fa-solid fa-bell"></i> After registering, you can download a <strong>Calendar Invite (.ics)</strong> to sync directly with your calendar!
-            </div>
+          <div className="form-notice">
+            <i className="fa-solid fa-bell"></i> After registering, you can download a <strong>Calendar Invite (.ics)</strong> to sync directly with your calendar!
+          </div>
 
-            <div className="form-actions">
-              <button type="button" className="btn btn-outline" onClick={onClose}>
-                Cancel
-              </button>
-              <button type="submit" className="btn btn-teal-submit" disabled={submitting}>
-                {submitting ? (
-                  <><i className="fa-solid fa-spinner fa-spin"></i> Registering...</>
-                ) : (
-                  <><i className="fa-solid fa-check"></i> Complete Registration</>
-                )}
-              </button>
-            </div>
-          </form>
-        )}
+          <div className="form-actions">
+            <button type="button" className="btn btn-outline" onClick={onClose}>
+              Cancel
+            </button>
+            <button type="submit" className="btn btn-teal-submit" disabled={submitting}>
+              {submitting ? (
+                <><i className="fa-solid fa-spinner fa-spin"></i> Registering...</>
+              ) : (
+                <><i className="fa-solid fa-check"></i> Complete Registration</>
+              )}
+            </button>
+          </div>
+        </form>
       </div>
     </div>
   );
