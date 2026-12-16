@@ -1,5 +1,5 @@
 import React from 'react';
-import netherlandsImage from './assets/netherlands-delegation.jpeg';
+import netherlandsImage from './assets/netherlands-panel.png';
 import indiaImage from './assets/india-visit.jpg';
 import dubaiImage from './assets/dubai-visit.jpg';
 import nepalImage from './assets/nepal-visit.jpg';
@@ -42,9 +42,9 @@ const LOCATIONS = [
     country: 'Netherlands',
     description: 'Connecting Sri Lankan startups with investors in Amsterdam.',
     image: netherlandsImage,
-    imageAlt: 'Delegates in discussion around a meeting table at TRACE Expert City',
-    width: 1600,
-    height: 1066,
+    imageAlt: 'Speakers on stage during a Disrupt Asia panel discussion',
+    width: 1135,
+    height: 760,
   },
 ];
 

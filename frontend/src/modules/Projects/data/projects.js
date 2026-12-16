@@ -35,10 +35,10 @@ export const projects = [
       { icon: 'Cpu', label: 'Core Focus', value: 'Enterprise & Incubation' },
     ],
     about: {
-      title: 'Physical & Intellectual Epicentre',
+      title: 'About TRACE Expert City',
       paragraphs: [
-        'Expert City serves as the physical and intellectual epicentre of TRACE Sri Lanka. Built within a revitalized heritage framework combined with modern corporate architecture, the park creates an environment where technological ingenuity thrives.',
-        'By bringing together multinational tech leaders, agile scale-ups, premier academic institutions, and national policy architects, Expert City diminishes the friction between conceptual breakthrough and cross-border commercial realization.',
+        'TRACE Expert City is a technology and innovation park in Maradana, Colombo. Its restored heritage buildings house technology companies, startups and research teams alongside private offices, co-working spaces and venues for meetings and events.',
+        'Companies such as CodeGen, Vega, AI Grow and Jendo work across software, electric vehicles, agricultural technology and biomedical engineering. The campus gives businesses and researchers a place to develop new products, share expertise and connect with Sri Lanka’s startup community.',
       ],
     },
     whatWeDo: [

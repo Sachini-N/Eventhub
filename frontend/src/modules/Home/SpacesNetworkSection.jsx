@@ -35,7 +35,7 @@ export default function SpacesNetworkSection({ showMap = true }) {
     <section className="trace-spaces-network" aria-labelledby={sectionTitleId}>
       <div className="spaces-network-content">
         <div className="spaces-network-heading">
-          <h2 id={sectionTitleId}>TRACE Island Wide Spaces Network</h2>
+          <h2 id={sectionTitleId}>Island Wide Spaces Network</h2>
           <p>Empowering Sri Lanka’s technology, startup, and innovation ecosystem through connected regional spaces and events.</p>
         </div>
 
