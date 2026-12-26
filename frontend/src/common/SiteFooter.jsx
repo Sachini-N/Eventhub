@@ -20,7 +20,7 @@ const SOCIAL_LINKS = [
 ];
 
 const DEFAULT_PHONES = [
-  { label: '+94 70 670 6791', href: 'tel:+94 70 670 6791' },
+  { label: '0701800786', href: 'tel:+94701800786' },
 ];
 
 const handleSpaAnchor = (event, href) => {
@@ -66,7 +66,7 @@ export default function SiteFooter({
               <div className="trace-footer__phones">
                 {phoneNumbers.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
               </div>
-              <a href="mailto:connect@trace.lk">connect@trace.lk</a>
+              <a href="mailto:projects@trace.lk">projects@trace.lk</a>
             </address>
           </div>
 

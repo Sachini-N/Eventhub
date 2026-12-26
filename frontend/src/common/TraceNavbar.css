@@ -32,7 +32,7 @@
 }
 
 .trace-header .nav-wrap {
-  max-width: 1200px;
+  max-width: 1296px;
   margin: 0 auto;
   padding: 0 28px;
 }
@@ -98,7 +98,7 @@
 
 .trace-header nav ul {
   display: flex;
-  gap: 28px;
+  gap: 16px;
   list-style: none;
   padding: 0;
   margin: 0;
@@ -148,6 +148,7 @@
 
 .trace-header .trace-nav-with-actions {
   position: relative;
+  margin-inline-end: 6px;
 }
 
 .trace-header .trace-nav-actions summary {
@@ -207,6 +208,9 @@
 }
 
 @media (max-width: 1280px) {
+  .trace-header .nav-wrap {
+    max-width: 1200px;
+  }
   .trace-header .nav,
   .trace-header nav ul {
     gap: 14px;
