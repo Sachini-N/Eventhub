@@ -68,8 +68,8 @@ const sivarajahRamanathan = {
   linkedinUrl: 'https://www.linkedin.com/in/sivarajahr/',
 };
 
-const geethaTharmaratnam = {
-  name: 'Geetha Tharmaratnam',
+const geethaThamarathnam = {
+  name: 'Geetha Thamarathnam',
   image: '/about-us/team/geetha-tharmaratnam.jpeg',
   initials: 'GT',
   hasLinkedIn: true,
@@ -171,8 +171,8 @@ export const GOVERNANCE_GROUPS = [
     ],
   },
   {
-    id: 'global-innovation-ambassadors',
-    title: 'Global Innovation Ambassadors',
+    id: 'global-innovation-advisors',
+    title: 'Global Innovation Advisors',
     members: [
       {
         name: 'Dr. Bandula Wijay',
@@ -183,7 +183,15 @@ export const GOVERNANCE_GROUPS = [
         linkedinUrl: 'https://www.linkedin.com/in/bandula-wijay-phd-dsc-b7581224/',
       },
       { ...aroshaBrouwer, country: 'Netherlands' },
-      { ...geethaTharmaratnam, country: 'United Kingdom' },
+      { ...geethaThamarathnam, country: 'United Kingdom' },
+      {
+        name: 'Leif Ohlson',
+        country: 'Sweden',
+        image: '/about-us/team/leif-ohlson.webp',
+        initials: 'LO',
+        hasLinkedIn: true,
+        linkedinUrl: 'https://www.linkedin.com/in/leif-i-ohlson-63a28347/',
+      },
       { ...sivarajahRamanathan, country: 'India' },
       {
         name: 'Sojan Prajapati',
@@ -288,13 +296,19 @@ export const GOVERNANCE_GROUPS = [
         hasLinkedIn: true,
         linkedinUrl: 'https://www.linkedin.com/in/roshanfernando/',
       },
-      geethaTharmaratnam,
+      geethaThamarathnam,
+      {
+        name: 'Manju Gunawardane',
+        initials: 'MG',
+        hasLinkedIn: true,
+        linkedinUrl: 'https://www.linkedin.com/in/manju-gunawardana-83398687/',
+      },
       sivarajahRamanathan,
     ],
   },
   {
     id: 'operations-team',
-    title: 'Corporate Office Staffs',
+    title: 'Management Team',
     members: [
       {
         name: 'Heminda Jayaweera',
