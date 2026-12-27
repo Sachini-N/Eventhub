@@ -90,6 +90,11 @@
   padding: 1rem 1.125rem 1.125rem;
 }
 
+.expert-city-offering-copy:only-child {
+  height: 100%;
+  align-content: center;
+}
+
 .expert-city-offering-copy h4 {
   font-size: 1.125rem;
   line-height: 1.25;

@@ -1,26 +1,6 @@
 // University representatives from the Uni Reps tab with profile photos.
 export const UNIVERSITY_REPRESENTATIVE_GROUPS = [
   {
-    university: "University of Vavuniya",
-    representatives: [
-      {
-        name: "G.M.E.Hansika",
-        image: "/about-us/university-representatives/g-m-e-hansika.jpg",
-        linkedinUrl: "https://www.linkedin.com/in/erandi-hansika-a286ab225/"
-      },
-      {
-        name: "B.H.Dinithi Wijayasinghe",
-        image: "/about-us/university-representatives/b-h-dinithi-wijayasinghe.png",
-        linkedinUrl: "https://www.linkedin.com/in/dinithi-wijayasinghe/"
-      },
-      {
-        name: "L.K.Madushankha",
-        image: "/about-us/university-representatives/l-k-madushankha.png",
-        linkedinUrl: "https://www.linkedin.com/in/kavindu-madushankha/"
-      }
-    ]
-  },
-  {
     university: "University of Moratuwa",
     representatives: [
       {
@@ -171,15 +151,6 @@ export const UNIVERSITY_REPRESENTATIVE_GROUPS = [
         name: "Esandi Sanathmi Methnuli Liyanapathirana",
         image: "/about-us/university-representatives/esandi-sanathmi-methnuli-liyanapathirana.jpg",
         linkedinUrl: "https://www.linkedin.com/in/esandi-liyanapathirana-60377a3ab/"
-      }
-    ]
-  },
-  {
-    university: "University of Jaffna",
-    representatives: [
-      {
-        name: "Farhan N. M",
-        image: "/about-us/university-representatives/farhan-n-m.png"
       }
     ]
   },
