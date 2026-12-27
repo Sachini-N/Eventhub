@@ -24,14 +24,16 @@ function OfferingCard({ item: { name, description, href, image, imageFit } }) {
 
   return (
     <Card className="expert-city-offering" href={href}>
-      <img
-        className="expert-city-offering-media"
-        src={image}
-        alt=""
-        loading="lazy"
-        decoding="async"
-        style={{ objectFit: imageFit }}
-      />
+      {image && (
+        <img
+          className="expert-city-offering-media"
+          src={image}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          style={{ objectFit: imageFit }}
+        />
+      )}
       <div className="expert-city-offering-copy">
         <h4>{name}{href && <ArrowUpRight size={17} aria-hidden="true" />}</h4>
         <p>{description}</p>

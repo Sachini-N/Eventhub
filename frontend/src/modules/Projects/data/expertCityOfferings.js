@@ -2,10 +2,9 @@ import bay06 from '../assets/expert-city/bay-06.webp';
 import bay07 from '../assets/expert-city/bay-07.jpg';
 import bay09 from '../assets/expert-city/bay-09.webp';
 import bay12 from '../assets/expert-city/bay-12.webp';
-import bayX from '../assets/expert-city/bay-x.webp';
+import bayX from '../assets/expert-city/bay-x.jpeg';
 import ceylonZest from '../assets/expert-city/ceylon-zest.jpg';
 import codegen from '../assets/expert-city/codegen.jpeg';
-import containerHub from '../assets/expert-city/container-hub.jpg';
 import goodLifeX from '../assets/expert-city/good-life-x.jpg';
 import greenSpace from '../assets/expert-city/green-space.jpg';
 import greenhouse from '../assets/expert-city/greenhouse.jpg';
@@ -45,6 +44,7 @@ export const expertCityOfferings = [
       {
         name: 'TRACE Park Walkthrough',
         image: parkWalkthrough,
+        imageFit: 'contain',
         description: 'A walk through the Expert City campus and its facilities.',
         href: 'https://tracesrilanka.lk/industryvisit',
       },
@@ -87,7 +87,7 @@ export const expertCityOfferings = [
     items: [
       { name: 'Bay X', image: bayX, description: 'Managed private office space at Expert City.' },
       { name: 'Bay 12', image: bay12, description: 'Managed private offices for teams at Expert City.' },
-      { name: 'Connects Boxes', image: containerHub, description: 'Private office units at the Expert City Connects Boxes.' },
+      { name: 'Connects Boxes', description: 'Private office units at the Expert City Connects Boxes.' },
     ],
   },
   {
