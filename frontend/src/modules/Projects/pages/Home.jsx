@@ -26,7 +26,7 @@ const MODE_CONFIG = {
     title: 'Incubators &',
     accentTitle: 'Accelerators',
     subtitle:
-      'Empowering startups and early-stage ventures across Sri Lanka through Neo Ventures, Unicorns, BREAD Center, and Nalanda Innovation.',
+      'Empowering startups and early-stage ventures across Sri Lanka through Neo Ventures, Unicorns, and BREAD Center.',
     searchPlaceholder: 'Search programmes by name or keyword...',
     itemNoun: 'programmes',
     projects: acceleratorProjects,

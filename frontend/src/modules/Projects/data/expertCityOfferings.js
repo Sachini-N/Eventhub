@@ -1,7 +1,7 @@
 import bay06 from '../assets/expert-city/bay-06.webp';
 import bay07 from '../assets/expert-city/bay-07.jpg';
 import bay09 from '../assets/expert-city/bay-09.webp';
-import bay12 from '../assets/expert-city/bay-12.webp';
+import bay12 from '../assets/expert-city/bay-12.jpg';
 import bayX from '../assets/expert-city/bay-x.jpeg';
 import ceylonZest from '../assets/expert-city/ceylon-zest.jpg';
 import codegen from '../assets/expert-city/codegen.jpeg';
@@ -112,7 +112,7 @@ export const expertCityOfferings = [
     icon: 'Utensils',
     items: [
       { name: 'Love Cafe', image: loveCafe, description: 'A café for food and refreshments at Expert City.' },
-      { name: 'Ceylon Zest', image: ceylonZest, imageFit: 'contain', description: 'A food and refreshment outlet at Expert City.' },
+      { name: 'Ceylon Zest', image: ceylonZest, description: 'A food and refreshment outlet at Expert City.' },
       { name: 'The Third Place Coffee Shop', image: thirdPlace, description: 'A coffee shop at The Third Place.', href: '/spaces' },
     ],
   },

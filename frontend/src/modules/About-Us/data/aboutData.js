@@ -52,7 +52,6 @@ export const IMPACT_DATA = {
 
 const aroshaBrouwer = {
   name: 'Arosha Brouwer',
-  role: 'Chief Impact Officer for TrueTribe',
   image: '/about-us/team/arosha-brouwer.jpg',
   initials: 'AB',
   hasLinkedIn: true,
@@ -61,7 +60,6 @@ const aroshaBrouwer = {
 
 const sivarajahRamanathan = {
   name: 'Sivarajah Ramanathan',
-  role: 'Former Mission Director at Startup TN',
   image: '/about-us/team/sivarajah-ramanathan.png',
   initials: 'SR',
   hasLinkedIn: true,

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { PILLARS_DATA } from '../../common/data/pillarsData';
 import GlobalInnovationSection from './GlobalInnovationSection';
 import DelegationVisitsSection from './DelegationVisitsSection';
@@ -8,10 +8,13 @@ import './index.css';
 
 const SLIDE_DURATION = 5000;
 const HERO_IMAGES = [
-  '/home-hero.jpg',
-  '/home-hero-2.jpeg',
-  '/home-hero-3.jpeg',
-  '/home-hero-4.jpeg',
+  { src: '/home-hero.jpg', alt: 'TRACE Expert City heritage walkway' },
+  { src: '/home-hero-3.jpeg', alt: 'Vega electric supercar and EV fleet' },
+  { src: '/home-hero-bay-07.jpeg', alt: 'Bay 07 Disrupt Asia 2025 main stage' },
+  { src: '/home-hero-disrupt-night.jpg', alt: 'Disrupt Asia 2025 evening innovation festival' },
+  { src: '/home-hero-2.jpeg', alt: 'Jendo biomedical innovation showcase' },
+  { src: '/home-hero-disrupt-panel.jpg', alt: 'Disrupt Asia 2025 panel discussion' },
+  { src: '/home-hero-4.jpeg', alt: 'Drone technology over Colombo' },
 ];
 
 const STATS = [
@@ -33,7 +36,7 @@ const STATS = [
     icon: 'M3 16h4v5H3zM10 12h4v9h-4zM17 9h4v12h-4zM3 12l6-6 4 3 7-6M16 3h4v4',
   },
   {
-    n: 250,
+    n: 300,
     suffix: '+',
     label: 'Startups',
     href: '/community/startups',
@@ -111,13 +114,35 @@ export default function App() {
   const [paused, setPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const rootRef = useRef(null);
   const animatedRefs = useRef(new Set());
+  const remainingMsRef = useRef(SLIDE_DURATION);
+  const slideStartedAtRef = useRef(Date.now());
+  const lastSlideRef = useRef(heroSlideIndex);
+
+  const goToSlide = (index) => {
+    setHeroSlideIndex((index + HERO_IMAGES.length) % HERO_IMAGES.length);
+  };
 
   useEffect(() => {
+    if (lastSlideRef.current !== heroSlideIndex) {
+      remainingMsRef.current = SLIDE_DURATION;
+      lastSlideRef.current = heroSlideIndex;
+    }
     if (paused) return;
+    let completed = false;
+    slideStartedAtRef.current = Date.now();
+    const wait = Math.max(0, remainingMsRef.current);
     const timer = window.setTimeout(() => {
-      setHeroSlideIndex((heroSlideIndex + 1) % HERO_IMAGES.length);
-    }, SLIDE_DURATION);
-    return () => window.clearTimeout(timer);
+      completed = true;
+      remainingMsRef.current = SLIDE_DURATION;
+      setHeroSlideIndex((prev) => (prev + 1) % HERO_IMAGES.length);
+    }, wait);
+    return () => {
+      window.clearTimeout(timer);
+      if (!completed) {
+        const elapsed = Date.now() - slideStartedAtRef.current;
+        remainingMsRef.current = Math.max(0, remainingMsRef.current - elapsed);
+      }
+    };
   }, [heroSlideIndex, paused]);
 
   useEffect(() => {
@@ -180,11 +205,11 @@ export default function App() {
       <main id="home">
         <section className="hero" aria-label="TRACE highlights" aria-roledescription="carousel">
           <div className="hero-slides" aria-hidden="true">
-            {HERO_IMAGES.map((src, idx) => (
+            {HERO_IMAGES.map((slide, idx) => (
               <div
-                key={src}
+                key={slide.src}
                 className={`hero-slide${idx === heroSlideIndex ? ' is-active' : ''}`}
-                style={{ backgroundImage: `url('${src}')` }}
+                style={{ backgroundImage: `url('${slide.src}')` }}
               />
             ))}
             <div className="hero-shade" />
@@ -207,22 +232,55 @@ export default function App() {
               </div>
             </div>
           </div>
-          <div className="hero-controls" role="group" aria-label="Homepage photos">
-            {HERO_IMAGES.map((src, idx) => {
-              const active = idx === heroSlideIndex;
-              const action = active ? (paused ? 'Play slideshow' : 'Pause slideshow') : 'Show photo';
-              return (
-                <button
-                  key={src}
-                  type="button"
-                  className="hero-marker"
-                  aria-label={`${action}, ${idx + 1} of ${HERO_IMAGES.length}`}
-                  aria-current={active ? 'true' : undefined}
-                  title={action}
-                  onClick={() => active ? setPaused(!paused) : setHeroSlideIndex(idx)}
-                />
-              );
-            })}
+          <div
+            className="hero-controls"
+            role="group"
+            aria-label="Homepage slideshow controls"
+            style={{ '--slide-duration': `${SLIDE_DURATION}ms` }}
+          >
+            <button
+              type="button"
+              className="hero-nav-btn"
+              aria-label="Previous photo"
+              title="Previous photo"
+              onClick={() => goToSlide(heroSlideIndex - 1)}
+            >
+              <ChevronLeft size={16} aria-hidden="true" />
+            </button>
+
+            <div className="hero-markers">
+              {HERO_IMAGES.map((slide, idx) => {
+                const active = idx === heroSlideIndex;
+                const action = active ? (paused ? 'Play slideshow' : 'Pause slideshow') : 'Show photo';
+                return (
+                  <button
+                    key={slide.src}
+                    type="button"
+                    className={`hero-marker${active ? ' is-active' : ''}${active && paused ? ' is-paused' : ''}`}
+                    aria-label={`${action}, ${idx + 1} of ${HERO_IMAGES.length}: ${slide.alt}`}
+                    aria-current={active ? 'true' : undefined}
+                    onClick={() => (active ? setPaused((prev) => !prev) : goToSlide(idx))}
+                  >
+                    <span className="hero-marker-track" aria-hidden="true">
+                      <span
+                        key={active ? `${heroSlideIndex}-active` : idx}
+                        className="hero-marker-fill"
+                      />
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              className="hero-nav-btn"
+              aria-label="Next photo"
+              title="Next photo"
+              onClick={() => goToSlide(heroSlideIndex + 1)}
+            >
+              <ChevronRight size={16} aria-hidden="true" />
+            </button>
           </div>
         </section>
 

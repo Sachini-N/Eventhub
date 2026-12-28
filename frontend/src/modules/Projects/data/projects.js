@@ -63,7 +63,7 @@ export const nalandaInnovation = {
   name: 'Nalanda Innovation',
   externalUrl: 'https://nalandainnovationhub.lk/',
   shortDescription: 'Explore the Nalanda Innovation Hub.',
-  category: 'Innovation Hub',
+  category: 'Regional Projects',
 };
 
 const unicornDescription = 'Sri Lanka’s largest university incubator network helps university students turn their ideas into prototypes and startups.';
@@ -955,7 +955,6 @@ export const acceleratorProjects = [
   neoVentureProject,
   projects.find((p) => p.slug === 'unicorn'),
   projects.find((p) => p.slug === 'bread-center'),
-  nalandaInnovation,
 ].filter(Boolean);
 
 export const grantInvestmentProjects = [
