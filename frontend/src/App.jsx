@@ -306,7 +306,7 @@ export default function App() {
   } else if (activeModule === 'projects') {
     moduleElement = <ProjectsApp />;
   } else if (pillar) {
-    moduleElement = <PillarPage title={pillar.title} />;
+    moduleElement = <PillarPage pillarId={pillar.id} title={pillar.title} description={pillar.description} />;
   } else if (activeModule === 'accelerator') {
     moduleElement = <ProjectsApp mode="accelerator" />;
   } else if (activeModule === 'grant-investment') {

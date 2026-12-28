@@ -4,12 +4,16 @@ import traceLogo from '../../../TRACE_Complete_Branding/assets/logos/svg/trace-l
 import './trace-footer.css';
 
 const DEFAULT_EXPLORE_LINKS = [
-  { label: 'About Us', href: '/about' },
+  { label: 'Home', href: '/home' },
+  { label: 'About', href: '/about' },
   { label: 'Projects', href: '/projects' },
-  { label: 'Innovation Academy', href: '/innovation-academy' },
-  { label: 'Events & Spaces', href: '/events' },
+  { label: 'Incubators & Accelerators', href: '/accelerator-incubator' },
+  { label: 'Grants & Investments', href: '/grant-investment' },
+  { label: 'Startups', href: '/community/startups' },
+  { label: 'Events', href: '/events' },
+  { label: 'Spaces', href: '/spaces' },
   { label: 'Community', href: '/community' },
-  { label: 'Blog & News', href: '/blog' },
+  { label: 'Blog', href: '/blog' },
 ];
 
 const SOCIAL_LINKS = [

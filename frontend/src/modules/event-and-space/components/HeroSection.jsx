@@ -17,6 +17,7 @@ const DEFAULT_SETTINGS = {
 export default function HeroSection({ children }) {
   const videoRef = useRef(null);
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
+  const [showBay07Cover, setShowBay07Cover] = useState(true);
   const [settings, setSettings] = useState(() => {
     try {
       const cached = localStorage.getItem('eventhub_hero_settings');
@@ -61,14 +62,6 @@ export default function HeroSection({ children }) {
     return () => window.removeEventListener('hero_settings_updated', handleUpdate);
   }, []);
 
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    // Keep Bay 07 visible for one slide before the configured video starts.
-    const timer = setTimeout(() => video.play().catch(() => {}), SLIDE_DURATION_MS);
-    return () => clearTimeout(timer);
-  }, [settings.heroMediaType, settings.heroVideoUrl]);
-
   const configuredImages = (Array.isArray(settings.heroImages) && settings.heroImages.length > 0)
     ? settings.heroImages
     : (settings.heroImageUrl ? [settings.heroImageUrl] : []);
@@ -76,6 +69,25 @@ export default function HeroSection({ children }) {
 
   const isImageMode = settings.heroMediaType === 'image';
   const isCustomVideoMode = settings.heroMediaType === 'video' && Boolean(settings.heroVideoUrl);
+
+  // In video mode, show Bay 07 for one slide, play the video through, then return to Bay 07.
+  useEffect(() => {
+    if (isImageMode) return;
+    if (showBay07Cover) {
+      const timer = setTimeout(() => setShowBay07Cover(false), SLIDE_DURATION_MS);
+      return () => clearTimeout(timer);
+    }
+    const video = videoRef.current;
+    if (!video) return;
+    video.currentTime = 0;
+    video.play().catch(() => {});
+  }, [isImageMode, showBay07Cover, settings.heroMediaType, settings.heroVideoUrl]);
+
+  // Reset to Bay 07 whenever media mode or video URL changes.
+  useEffect(() => {
+    setShowBay07Cover(true);
+    setCurrentSlideIndex(0);
+  }, [settings.heroMediaType, settings.heroVideoUrl]);
 
   // Auto transition photos one by one every 4.5 seconds
   useEffect(() => {
@@ -144,20 +156,39 @@ export default function HeroSection({ children }) {
             ))}
           </div>
         ) : (
-          <video
-            ref={videoRef}
-            key={isCustomVideoMode ? settings.heroVideoUrl : 'default'}
-            className="hero-video-element video-ready"
-            poster={bay07Photo}
-            loop
-            muted
-            playsInline
-            preload="none"
-          >
-            {isCustomVideoMode
-              ? <source src={settings.heroVideoUrl} />
-              : <source src={import.meta.env.VITE_HERO_VIDEO_URL || '/trace-video.mp4'} type="video/mp4" />}
-          </video>
+          <>
+            <video
+              ref={videoRef}
+              key={isCustomVideoMode ? settings.heroVideoUrl : 'default'}
+              className="hero-video-element video-ready"
+              poster={bay07Photo}
+              muted
+              playsInline
+              preload="auto"
+              onEnded={() => setShowBay07Cover(true)}
+            >
+              {isCustomVideoMode
+                ? <source src={settings.heroVideoUrl} />
+                : <source src={import.meta.env.VITE_HERO_VIDEO_URL || '/trace-video.mp4'} type="video/mp4" />}
+            </video>
+            <img
+              src={bay07Photo}
+              alt="Bay 07 at TRACE Expert City"
+              aria-hidden={!showBay07Cover}
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                objectPosition: 'center',
+                opacity: showBay07Cover ? 1 : 0,
+                transition: 'opacity 1.1s ease-in-out',
+                pointerEvents: 'none',
+                zIndex: 1,
+              }}
+            />
+          </>
         )}
 
         <div className="trace-photo-shade" aria-hidden="true" />
