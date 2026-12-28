@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { getEventCover } from '../utils/eventCovers';
 import {
   isEventPast,
   stripHtml,
@@ -22,7 +23,10 @@ export default function PastEventsSection({
 
   // Filter real past events from database (events where date and set time have finished)
   const dbPastEvents = useMemo(() => {
-    return events.filter((e) => isEventPast(e));
+    return events.filter((e) => isEventPast(e)).map((event) => ({
+      ...event,
+      coverImage: getEventCover(event),
+    }));
   }, [events]);
 
   // Only use events from database

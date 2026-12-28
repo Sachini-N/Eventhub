@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { FilterBar } from './FilterBar';
 import { StartupCard } from './StartupCard';
-import startups from './startups.json';
+import startupRows from './startups.json';
 import '../../../common/tailwind-modules.css';
 import './directory.css';
 
@@ -14,6 +14,8 @@ const INITIAL_FILTERS = {
   status: 'all',
 };
 const PAGE_SIZE = 24;
+// The sheet repeats some company names. Keep each row's identity across filters.
+const startups = startupRows.map((startup, rowId) => ({ ...startup, rowId }));
 const domains = [...new Set(startups.flatMap((startup) => startup.domains ?? []))].sort();
 const stages = [...new Set(startups.map((startup) => startup.businessStage).filter(Boolean))];
 const statuses = [...new Set(startups.map((startup) => startup.status ?? 'Unspecified'))];
@@ -44,15 +46,15 @@ export default function StartupDirectory() {
 
   return (
     <main className="startup-directory">
-      <header className="directory-header">
-        <div className="directory-wrap directory-header__inner">
-          <div className="brand-block">
-            <a className="inline-flex items-center gap-2 mb-3 text-sm font-semibold text-trace-iris-hover hover:underline" href="/community#startups">
-              <ArrowLeft size={16} aria-hidden="true" /> Back to Community
-            </a>
-            <h1 className="brand-title">Startup Directory</h1>
-            <p className="brand-subtitle">Find startups in the TRACE community by industry, name or business stage.</p>
-          </div>
+      <header className="directory-wrap directory-header">
+        <div className="brand-block">
+          <h1 className="brand-title">Startup Directory</h1>
+          <p className="brand-subtitle">Find startups in the TRACE community by industry, name or business stage.</p>
+        </div>
+        <div className="directory-header__inner">
+          <a className="inline-flex items-center gap-2 text-sm font-semibold text-trace-iris-hover hover:underline" href="/community#startups">
+            <ArrowLeft size={16} aria-hidden="true" /> Back to Community
+          </a>
           <div className="header-stats">
             {stats.map(([label, count]) => (
               <div className="stat-pill" key={label}>
@@ -76,7 +78,7 @@ export default function StartupDirectory() {
         {results.length ? (
           <div className="startup-grid">
             {results.slice(0, limit).map((startup) => (
-              <StartupCard key={startup.companyName} startup={startup} />
+              <StartupCard key={startup.rowId} startup={startup} />
             ))}
           </div>
         ) : (

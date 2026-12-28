@@ -1,12 +1,14 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { ADMIN_HUB_HREF, PRIVACY_HREF, SPA_NAVIGATE_EVENT, TERMS_HREF, getLegacyAdminHref } from './common/navigation';
 import SiteLayout from './common/SiteLayout';
+import { PILLARS_DATA } from './common/data/pillarsData';
 
 const EventsSpacesApp = lazy(() => import('./modules/event-and-space/EventsSpacesApp'));
 const CommunityApp = lazy(() => import('./modules/Community/App.tsx'));
 const StartupDirectory = lazy(() => import('./modules/Community/directory/StartupDirectory.jsx'));
 const AcademyApp = lazy(() => import('./modules/Innovation-Academy/App.jsx'));
 const ProjectsApp = lazy(() => import('./modules/Projects/App.jsx'));
+const PillarPage = lazy(() => import('./modules/Projects/pages/PillarPage.jsx'));
 const AboutUsApp = lazy(() => import('./modules/About-Us/App.jsx'));
 const BlogPageApp = lazy(() => import('./modules/Blog-Page/App.jsx'));
 const HomeApp = lazy(() => import('./modules/Home/App.jsx'));
@@ -88,7 +90,7 @@ const MODULE_LAYOUT_CONFIG = {
   about: {
     title: 'About Us | TRACE Sri Lanka',
     description:
-      'Discover TRACE Sri Lanka’s mission, five innovation pillars, leadership team, and university representatives driving Sri Lanka’s technology ecosystem.',
+      'Discover TRACE Sri Lanka’s mission, six innovation pillars, leadership team, and university representatives driving Sri Lanka’s technology ecosystem.',
     canonicalPath: '/about',
     wrapperClassName: 'tw-module about-us-app',
     defaultNav: { activeKey: 'about', fixed: true },
@@ -100,10 +102,13 @@ const MODULE_LAYOUT_CONFIG = {
     canonicalPath: '/projects',
     defaultNav: { activeKey: 'projects', fixed: false },
   },
+  pillar: {
+    defaultNav: { activeKey: 'projects', fixed: false },
+  },
   accelerator: {
     title: 'Incubators & Accelerators | TRACE Sri Lanka',
     description:
-      'Explore TRACE Sri Lanka startup incubator and accelerator programmes including Neo Ventures, Unicorns, and BREAD Center.',
+      'Explore TRACE Sri Lanka startup incubator and accelerator programmes including Neo Ventures, Unicorns, BREAD Center, and Nalanda Innovation.',
     canonicalPath: '/accelerator-incubator',
     defaultNav: { activeKey: 'accelerator', fixed: false },
   },
@@ -214,7 +219,9 @@ const ModuleLoader = () => (
 
 export default function App() {
   const [pathname, setPathname] = useState(() => window.location.pathname || '/');
-  const activeModule = getActiveModule(pathname);
+  const path = pathname.toLowerCase().replace(/\/$/, '');
+  const pillar = path.startsWith('/pillars/') && PILLARS_DATA.items.find((item) => item.href === path);
+  const activeModule = pillar ? 'pillar' : getActiveModule(pathname);
 
   useEffect(() => {
     const syncLocation = () => setPathname(window.location.pathname || '/');
@@ -262,12 +269,12 @@ export default function App() {
               ? '/'
               : pathname.replace(/\/+$/, '') || config.canonicalPath;
       updateHeadMeta({
-        title: config.title,
-        description: config.description || MODULE_LAYOUT_CONFIG.home.description,
+        title: pillar ? `${pillar.title} | TRACE Sri Lanka` : config.title,
+        description: pillar ? pillar.description : config.description || MODULE_LAYOUT_CONFIG.home.description,
         canonicalUrl: `${SITE_ORIGIN}${normalizedPath}`,
       });
     }
-  }, [activeModule, pathname]);
+  }, [activeModule, pathname, pillar]);
 
   if (activeModule === 'admin') {
     return (
@@ -298,6 +305,8 @@ export default function App() {
     moduleElement = <AcademyApp />;
   } else if (activeModule === 'projects') {
     moduleElement = <ProjectsApp />;
+  } else if (pillar) {
+    moduleElement = <PillarPage title={pillar.title} />;
   } else if (activeModule === 'accelerator') {
     moduleElement = <ProjectsApp mode="accelerator" />;
   } else if (activeModule === 'grant-investment') {

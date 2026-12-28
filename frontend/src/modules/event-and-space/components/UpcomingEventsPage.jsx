@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { getEventCover, shedPosters } from '../utils/eventCovers';
 import { isEventPast, stripHtml, optimizeImageUrl, DEFAULT_EVENT_BANNER } from '../utils/eventUtils';
 
 const EVENT_TITLES = {
@@ -299,6 +300,7 @@ export default function UpcomingEventsPage({
           <div className="events-grid-3col">
             {filteredEvents.map((event) => {
               const catClass = getCategoryClass(event.category);
+              const cover = getEventCover(event);
               const formattedDate = formatEventDate(event.date, event.time);
               const completed = isEventPast(event);
               const isRegistered = Boolean(
@@ -323,22 +325,25 @@ export default function UpcomingEventsPage({
                     title="Click / tap to view event details"
                   >
                     <img
-                      src={
-                        optimizeImageUrl(event.coverImage, 800) ||
-                        DEFAULT_EVENT_BANNER
-                      }
+                      src={optimizeImageUrl(cover, 800) || DEFAULT_EVENT_BANNER}
                       alt={event.title}
                       loading="lazy"
                       decoding="async"
                       onError={(e) => {
                         const target = e.currentTarget;
-                        if (!target.dataset.retried && event.coverImage) {
+                        const poster = shedPosters.get(event._id || event.id);
+                        if (poster && target.getAttribute('src') !== poster.image && !target.dataset.retried) {
                           target.dataset.retried = 'true';
-                          const separator = event.coverImage.includes('?') ? '&' : '?';
-                          target.src = `${event.coverImage}${separator}t=${Date.now()}`;
+                          target.src = poster.image;
                           return;
                         }
-                        target.src = DEFAULT_EVENT_BANNER;
+                        if (!target.dataset.retried && cover && !poster) {
+                          target.dataset.retried = 'true';
+                          const separator = cover.includes('?') ? '&' : '?';
+                          target.src = `${cover}${separator}t=${Date.now()}`;
+                          return;
+                        }
+                        if (target.src !== DEFAULT_EVENT_BANNER) target.src = DEFAULT_EVENT_BANNER;
                       }}
                     />
                     <span className={`cat-pill ${catClass}`}>

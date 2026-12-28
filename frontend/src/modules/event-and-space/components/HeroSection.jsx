@@ -1,5 +1,8 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { optimizeImageUrl } from '../utils/eventUtils';
+import bay07Photo from '../assets/bay-07.jpeg';
+
+const SLIDE_DURATION_MS = 4500;
 
 const DEFAULT_SETTINGS = {
   heroMediaType: 'default',
@@ -59,17 +62,19 @@ export default function HeroSection({ children }) {
   }, []);
 
   useEffect(() => {
-    if (settings.heroMediaType !== 'image' && videoRef.current) {
-      videoRef.current.play().catch(() => { });
-    }
+    const video = videoRef.current;
+    if (!video) return;
+    // Keep Bay 07 visible for one slide before the configured video starts.
+    const timer = setTimeout(() => video.play().catch(() => {}), SLIDE_DURATION_MS);
+    return () => clearTimeout(timer);
   }, [settings.heroMediaType, settings.heroVideoUrl]);
 
-  // Derive multiple hero images (supporting up to 10 photos)
-  const heroImagesList = (Array.isArray(settings.heroImages) && settings.heroImages.length > 0)
-    ? settings.heroImages.filter(Boolean)
+  const configuredImages = (Array.isArray(settings.heroImages) && settings.heroImages.length > 0)
+    ? settings.heroImages
     : (settings.heroImageUrl ? [settings.heroImageUrl] : []);
+  const heroImagesList = [bay07Photo, ...configuredImages.filter((url) => url && url !== bay07Photo)];
 
-  const isImageMode = settings.heroMediaType === 'image' && heroImagesList.length > 0;
+  const isImageMode = settings.heroMediaType === 'image';
   const isCustomVideoMode = settings.heroMediaType === 'video' && Boolean(settings.heroVideoUrl);
 
   // Auto transition photos one by one every 4.5 seconds
@@ -77,7 +82,7 @@ export default function HeroSection({ children }) {
     if (isImageMode && heroImagesList.length > 1) {
       const timer = setInterval(() => {
         setCurrentSlideIndex((prev) => (prev + 1) % heroImagesList.length);
-      }, 4500);
+      }, SLIDE_DURATION_MS);
       return () => clearInterval(timer);
     }
   }, [isImageMode, heroImagesList.length]);
@@ -114,7 +119,7 @@ export default function HeroSection({ children }) {
               >
                 <img
                   src={optimizeImageUrl(imgUrl, 1600)}
-                  alt={`Hero Banner Photo ${index + 1}`}
+                  alt={index === 0 ? 'Bay 07 at TRACE Expert City' : `Hero Banner Photo ${index + 1}`}
                   className="hero-image-element"
                   loading={index === 0 ? 'eager' : 'lazy'}
                   fetchPriority={index === 0 ? 'high' : 'auto'}
@@ -138,30 +143,20 @@ export default function HeroSection({ children }) {
               </div>
             ))}
           </div>
-        ) : isCustomVideoMode ? (
-          <video
-            ref={videoRef}
-            key={settings.heroVideoUrl}
-            className="hero-video-element video-ready"
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="none"
-          >
-            <source src={settings.heroVideoUrl} />
-          </video>
         ) : (
           <video
             ref={videoRef}
+            key={isCustomVideoMode ? settings.heroVideoUrl : 'default'}
             className="hero-video-element video-ready"
-            autoPlay
+            poster={bay07Photo}
             loop
             muted
             playsInline
             preload="none"
           >
-            <source src={import.meta.env.VITE_HERO_VIDEO_URL || "/trace-video.mp4"} type="video/mp4" />
+            {isCustomVideoMode
+              ? <source src={settings.heroVideoUrl} />
+              : <source src={import.meta.env.VITE_HERO_VIDEO_URL || '/trace-video.mp4'} type="video/mp4" />}
           </video>
         )}
 

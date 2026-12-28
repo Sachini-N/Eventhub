@@ -26,16 +26,28 @@ export function projectSlug(slug) {
   return slug === 'student-founder' ? 'unicorn' : slug;
 }
 
+function updatePodcastName(text) {
+  return typeof text === 'string' ? text.replace(/Veritas Task Podcast/gi, 'Veritas Podcast') : text;
+}
+
 export function mergeProjects(items) {
   const bySlug = new Map(projects.map((project) => [project.slug, project]));
   return items.map((item) => {
     const base = bySlug.get(projectSlug(item.slug));
-    if (['unicorn', 'speakup-sri-lanka', 'research-plus'].includes(base?.slug)) return base;
+    if (['unicorn', 'speakup-sri-lanka', 'research-plus', 'nalanda-innovation'].includes(base?.slug)) return base;
     const merged = { ...base, ...item, image: item.image || base?.image };
     if (base?.slug === 'podcast') {
       merged.name = base.name;
       merged.category = base.category;
-      merged.about = { ...merged.about, title: base.about.title };
+      merged.intro = updatePodcastName(merged.intro);
+      merged.shortDescription = updatePodcastName(merged.shortDescription);
+      merged.about = {
+        ...merged.about,
+        title: base.about.title,
+        paragraphs: Array.isArray(merged.about?.paragraphs)
+          ? merged.about.paragraphs.map(updatePodcastName)
+          : base.about.paragraphs,
+      };
     }
     if (base?.slug === 'southern-innovation-hub') {
       merged.href = undefined;
@@ -44,6 +56,17 @@ export function mergeProjects(items) {
     return merged;
   });
 }
+
+export const nalandaInnovation = {
+  id: 'nalanda-innovation',
+  slug: 'nalanda-innovation',
+  name: 'Nalanda Innovation',
+  externalUrl: 'https://nalandainnovationhub.lk/',
+  shortDescription: 'Explore the Nalanda Innovation Hub.',
+  category: 'Innovation Hub',
+};
+
+const unicornDescription = 'Sri Lanka’s largest university incubator network helps university students turn their ideas into prototypes and startups.';
 
 export const projects = [
   {
@@ -702,14 +725,14 @@ export const projects = [
     id: 'unicorn',
     slug: 'unicorn',
     name: 'Unicorns',
-    shortDescription: 'Helping university students turn their ideas into prototypes and startups.',
+    shortDescription: unicornDescription,
     category: 'Student Entrepreneurship',
     image: studentFounderImg,
     detailImage: studentFounderBanner,
     about: {
       title: 'About Unicorns',
       paragraphs: [
-        'The Unicorns initiative aims to inspire, encourage, and empower the next generation of innovators and entrepreneurs. It focuses on supporting university students who are passionate about innovation by nurturing their creativity, developing their potential, and connecting them with the TRACE ecosystem to bring their innovative ideas to life.',
+        unicornDescription,
         'The initiative also encourages and empowers Sri Lankan students who aspire to become entrepreneurs by providing the necessary guidance, support, and opportunities to transform their ideas into meaningful business ventures and take their first steps towards launching their own startups.',
       ],
     },
@@ -858,7 +881,7 @@ export const projects = [
     image: podcastImg,
     detailImage: podcastBanner,
     intro:
-      'Watch inspiring founder stories, youth innovation spotlights, and ecosystem conversations across 1000 Young Innovators, TRACE Talks, Real Stories, Veritas Task Podcast, and Neo Ventures Podcast.',
+      'Watch inspiring founder stories, youth innovation spotlights, and ecosystem conversations across 1000 Young Innovators, TRACE Talks, Real Stories, Veritas Podcast, and Neo Ventures Podcast.',
     heroStats: [
       { icon: 'Lightbulb', label: 'Series 01', value: '1000 Young Innovators' },
       { icon: 'MessageSquare', label: 'Series 02', value: 'TRACE Talks' },
@@ -868,10 +891,11 @@ export const projects = [
       title: 'About Community Podcasts',
       paragraphs: [
         'TRACE Community Podcasts bring together creators, young innovators, and industry leaders to share real experiences from building technology, research, and startups in Sri Lanka.',
-        'Explore featured episodes across our five series: 1000 Young Innovators, TRACE Talks, Real Stories, Veritas Task Podcast, and Neo Ventures Podcast.',
+        'Explore featured episodes across 1000 Young Innovators, TRACE Talks, Real Stories, Veritas Podcast, and Neo Ventures Podcast.',
       ],
     },
   },
+  nalandaInnovation,
 ];
 
 export const neoVentureProject = {
@@ -931,6 +955,7 @@ export const acceleratorProjects = [
   neoVentureProject,
   projects.find((p) => p.slug === 'unicorn'),
   projects.find((p) => p.slug === 'bread-center'),
+  nalandaInnovation,
 ].filter(Boolean);
 
 export const grantInvestmentProjects = [

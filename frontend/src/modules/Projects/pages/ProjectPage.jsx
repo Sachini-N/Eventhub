@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { ProjectDetails } from '../components/ProjectDetails';
-import { allProjects as staticProjects, mergeProjects, projectSlug } from '../data/projects';
+import { allProjects as staticProjects, mergeProjects, nalandaInnovation, projectSlug } from '../data/projects';
 import { cachedFetchJson } from '../../../common/apiCache';
 
 export function ProjectPage() {
@@ -11,6 +11,8 @@ export function ProjectPage() {
   useEffect(() => {
     if (slug === 'innovation-academy') {
       window.location.replace('/innovation-academy');
+    } else if (slug === nalandaInnovation.slug) {
+      window.location.replace(nalandaInnovation.externalUrl);
     }
   }, [slug]);
 
@@ -41,6 +43,7 @@ export function ProjectPage() {
       : 'Project Not Found | TRACE Sri Lanka';
   }, [project]);
 
+  if (slug === nalandaInnovation.slug) return null;
   return <ProjectDetails project={project} />;
 }
 
