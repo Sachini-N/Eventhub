@@ -22,7 +22,7 @@ export const HERO_DATA = {
   title: 'Establishing Sri Lanka as a leading hub for technology and innovation in the region',
   lead: "TRACE is committed to advancing Sri Lanka's technology and innovation ecosystem by creating a dynamic environment that enables and empowers innovation, creativity, and next-gen products and services.",
   description:
-    'Established in 2013 by a group of Sri Lankan tech pioneers in partnership  of Sri Lanka, TRACE is the nucleus of a wider innovation ecosystem connecting a plethora of stakeholders including the government, entrepreneurs, universities, private sector organizations, international bodies, and investors.',
+    'Established in 2013 by a group of Sri Lankans, TRACE is the nucleus of a wider innovation ecosystem connecting researchers, startups, universities, private sector organizations, international and national bodies, and investors.',
   imageBadge: 'MARADANA, COLOMBO 10',
   imageCaption: 'TRACE Expert City',
   image: '/about-us/hero.jpeg',
@@ -182,8 +182,6 @@ export const GOVERNANCE_GROUPS = [
         hasLinkedIn: true,
         linkedinUrl: 'https://www.linkedin.com/in/bandula-wijay-phd-dsc-b7581224/',
       },
-      { ...aroshaBrouwer, country: 'Netherlands' },
-      { ...geethaThamarathnam, country: 'United Kingdom' },
       {
         name: 'Leif Ohlson',
         country: 'Sweden',
@@ -193,6 +191,8 @@ export const GOVERNANCE_GROUPS = [
         linkedinUrl: 'https://www.linkedin.com/in/leif-i-ohlson-63a28347/',
       },
       { ...sivarajahRamanathan, country: 'India' },
+      { ...geethaThamarathnam, country: 'United Kingdom' },
+      { ...aroshaBrouwer, country: 'Netherlands' },
       {
         name: 'Sojan Prajapati',
         country: 'Nepal',
@@ -434,7 +434,7 @@ export const FOOTER_ABOUT_LINKS = [
   { label: 'Our Purpose', href: '#story' },
   { label: PILLARS_DATA.title, href: '#pillars' },
   { label: 'Heritage Transformed', href: '#ecosystem' },
-  { label: 'Our Core Team', href: '#governance' },
+  { label: 'Leadership & People', href: '#governance' },
 ];
 
 export const FOOTER_CONTACT = {

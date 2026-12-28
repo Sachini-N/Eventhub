@@ -1,5 +1,5 @@
 import React from 'react';
-import netherlandsImage from './assets/netherlands-panel.webp';
+import swedenImage from './assets/sweden-visit.jpg';
 import indiaImage from './assets/india-visit.jpg';
 import dubaiImage from './assets/dubai-visit.jpg';
 import nepalImage from './assets/nepal-visit.jpg';
@@ -10,9 +10,25 @@ const LOCATIONS = [
     country: 'Germany',
     description: 'Exploring technology partnerships and startup exchanges with a German parliamentary delegation.',
     image: germanyImage,
-    imageAlt: 'Delegates around a conference table during a TRACE presentation',
+    imageAlt: 'German delegates in and beside an electric three-wheeler at TRACE Expert City',
     width: 2048,
     height: 1152,
+  },
+  {
+    country: 'Sweden',
+    description: 'Connecting Swedish researchers and startups with Sri Lanka’s innovation ecosystem.',
+    image: swedenImage,
+    imageAlt: 'Swedish visitors and the TRACE team outside a brick building at Expert City',
+    width: 1280,
+    height: 914,
+  },
+  {
+    country: 'India',
+    description: 'Connecting Sri Lankan startups with India’s technology and innovation ecosystem.',
+    image: indiaImage,
+    imageAlt: 'Attendees seated around a presentation area with the Indian flag on display',
+    width: 1344,
+    height: 756,
   },
   {
     country: 'Dubai',
@@ -23,28 +39,12 @@ const LOCATIONS = [
     height: 791,
   },
   {
-    country: 'India',
-    description: 'Connecting Sri Lankan startups with Coimbatore’s innovation ecosystem.',
-    image: indiaImage,
-    imageAlt: 'Attendees seated around a presentation area with the Indian flag on display',
-    width: 1344,
-    height: 756,
-  },
-  {
     country: 'Nepal',
     description: 'Sharing ideas and exploring partnerships with Nepal’s startup community.',
     image: nepalImage,
     imageAlt: 'A group posing outside a brick building',
     width: 1600,
     height: 1068,
-  },
-  {
-    country: 'Netherlands',
-    description: 'Connecting Sri Lankan startups with investors in Amsterdam.',
-    image: netherlandsImage,
-    imageAlt: 'Speakers on stage during a Disrupt Asia panel discussion',
-    width: 1135,
-    height: 760,
   },
 ];
 

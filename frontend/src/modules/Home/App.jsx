@@ -33,7 +33,7 @@ const STATS = [
     icon: 'M3 16h4v5H3zM10 12h4v9h-4zM17 9h4v12h-4zM3 12l6-6 4 3 7-6M16 3h4v4',
   },
   {
-    n: 300,
+    n: 250,
     suffix: '+',
     label: 'Startups',
     href: '/community/startups',
@@ -42,7 +42,7 @@ const STATS = [
   {
     n: 750,
     suffix: '+',
-    label: 'Researches',
+    label: 'Researchers',
     href: '/projects/research-directory',
     icon: 'M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M8 15h8',
   },
@@ -278,24 +278,24 @@ export default function App() {
             </div>
             <div className="pillars-grid">
               {PILLARS_DATA.items.map((pillar) => (
-                  <article key={pillar.id} className="pillar-card trace-pillar-card rv" data-trace-pillar={pillar.visualType}>
-                    <div>
-                      <div className="pillar-img-wrap">
-                        <img src={pillar.image} alt={pillar.title} loading="lazy" />
-                      </div>
-                      <div className="trace-pillar-badge">
-                        <img src={pillar.icon} alt="" loading="lazy" />
-                      </div>
-                      <h3>{pillar.title}</h3>
-                      <p>{pillar.description}</p>
+                <article key={pillar.id} className="pillar-card trace-pillar-card rv" data-trace-pillar={pillar.visualType}>
+                  <div>
+                    <div className="pillar-img-wrap">
+                      <img src={pillar.image} alt={pillar.title} loading="lazy" />
                     </div>
-                    <div className="pillar-footer">
-                      <a href={pillar.href || '/about#pillars'} className="pillar-learn-more" aria-label={`Learn more about ${pillar.title}`}>
-                        <span>Learn More</span>
-                        <ArrowRight size={14} aria-hidden="true" />
-                      </a>
+                    <div className="trace-pillar-badge">
+                      <img src={pillar.icon} alt="" loading="lazy" />
                     </div>
-                  </article>
+                    <h3>{pillar.title}</h3>
+                    <p>{pillar.description}</p>
+                  </div>
+                  <div className="pillar-footer">
+                    <a href={pillar.href} className="pillar-learn-more" aria-label={`Learn more about ${pillar.title}`}>
+                      <span>Learn More</span>
+                      <ArrowRight size={14} aria-hidden="true" />
+                    </a>
+                  </div>
+                </article>
               ))}
             </div>
           </div>

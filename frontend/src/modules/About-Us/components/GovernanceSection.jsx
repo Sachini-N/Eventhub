@@ -7,15 +7,9 @@ export default function GovernanceSection({ onSelectMember }) {
   return (
     <section id="governance" className="bg-trace-surface py-16 sm:py-24 border-t border-trace-line">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Heading */}
-        <div className="mb-12">
-          <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-trace-royal mb-2">
-            04 / LEADERSHIP &amp; PEOPLE
-          </p>
-          <h2 className="text-2xl sm:text-3xl font-bold text-trace-ink tracking-tight">
-            Our core team
-          </h2>
-        </div>
+        <h2 className="text-[11px] font-bold tracking-[0.14em] uppercase text-trace-royal mb-5">
+          04 / LEADERSHIP &amp; PEOPLE
+        </h2>
 
         <div className="space-y-11">
           {GOVERNANCE_GROUPS.map(({ id, title, members }) => (

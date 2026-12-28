@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { cachedFetchJson } from '../../../common/apiCache';
 import FormattedText from './FormattedText';
 import { getEventSeriesCategory } from '../utils/eventUtils';
+import { getEventCover } from '../utils/eventCovers';
 
 // oxlint-disable-next-line react/only-export-components
 export const getPhotoUrl = (item) => {
@@ -179,7 +180,7 @@ export default function PastEventDetailsPage({
     );
   }
 
-  const pastEvent = activeEvent;
+  const pastEvent = { ...activeEvent, coverImage: getEventCover(activeEvent) };
   const hasVideoUrl = Boolean(pastEvent.videoUrl && pastEvent.videoUrl.trim());
 
   // Filter gallery to only valid image URLs to prevent broken [object Object] boxes
@@ -324,11 +325,6 @@ export default function PastEventDetailsPage({
                 <span style={{ textDecoration: 'underline', color: 'var(--trace-royal)', fontWeight: '600' }}>{pastEvent.location || 'TRACE Expert City'}</span>
                 <i className="fa-solid fa-arrow-up-right-from-square" style={{ fontSize: '0.68rem', color: 'var(--trace-royal)', marginLeft: '2px' }}></i>
               </a>
-
-              <div className="past-meta-pill">
-                <i className="fa-solid fa-users"></i>
-                <span>{pastEvent.attendeesCount || (pastEvent.registeredCount ? `${pastEvent.registeredCount} Attendees` : '300+ Attendees')}</span>
-              </div>
 
               {pastEvent.winners && (
                 <div className="past-meta-pill winner-pill">

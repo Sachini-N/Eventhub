@@ -4,8 +4,7 @@ import { cachedFetchJson } from '../../../common/apiCache';
 import { isEventPast, optimizeImageUrl, SERIES_CATEGORIES } from '../../event-and-space/utils/eventUtils';
 import { DynamicIcon } from './IconMap';
 import { SpeakUpReport } from './SpeakUpReport';
-import shed11 from '../assets/shed-11.jpg';
-import shed12 from '../assets/shed-12.jpg';
+import { getEventCover, shedPosters } from '../../event-and-space/utils/eventCovers';
 import './SpeakUpDetails.css';
 
 const shed = SERIES_CATEGORIES.find((series) => series.id === 'shed');
@@ -13,24 +12,10 @@ const eventDate = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Colombo',
 });
 
-// Only use the bundled posters for their original Events records.
-const posters = new Map([
-  ['6ab0ea12f6bd124e043de0dc', {
-    title: 'The SHED 11.0 | Climate & EarthTech Community Meetup',
-    image: shed11,
-  }],
-  ['6b1f8ac0c020b78dcda708d4', {
-    title: 'The SHED 12.0 | Research & Innovation Community Meetup',
-    image: shed12,
-  }],
-]);
-
 function ShedEvent({ event, past }) {
   const [imageFailed, setImageFailed] = useState(false);
-  const local = posters.get(event._id || event.id);
-  const image = imageFailed || !event.coverImage
-    ? local?.image
-    : optimizeImageUrl(event.coverImage, 600);
+  const local = shedPosters.get(event._id || event.id);
+  const image = imageFailed ? local?.image : optimizeImageUrl(getEventCover(event), 600);
   const id = encodeURIComponent(event._id || event.id);
   const url = past ? `/events/past-details?id=${id}` : `/events/event-details?id=${id}`;
   const title = event.title.normalize('NFKC');

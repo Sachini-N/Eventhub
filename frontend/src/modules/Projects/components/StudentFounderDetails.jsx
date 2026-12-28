@@ -47,7 +47,7 @@ const podcastProgrammes = [
   },
   {
     id: 'very-task-podcast',
-    title: 'Veritas Task Podcast',
+    title: 'Veritas Podcast',
     summary: 'Practical execution and builder insights',
     icon: 'Users',
     accent: 'teal',
@@ -96,7 +96,7 @@ const PODCAST_SERIES = [
     id: 'very-task-podcast',
     headingId: 'very-task-title',
     label: 'Series 04 · Builder Playbooks',
-    title: 'Veritas Task Podcast',
+    title: 'Veritas Podcast',
     description:
       'Focused discussions on product execution, engineering craft, and the day-to-day realities of shipping impactful solutions.',
     videoId: '8nhyHnwxH7g',

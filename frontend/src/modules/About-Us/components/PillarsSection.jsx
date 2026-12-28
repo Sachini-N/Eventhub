@@ -17,7 +17,6 @@ export default function PillarsSection() {
           </p>
         </div>
 
-        {/* Uniform Centered 3 + 2 Card Grid */}
         <div className="flex flex-wrap justify-center gap-6">
           {PILLARS_DATA.items.map((pillar) => (
               <article
@@ -39,26 +38,14 @@ export default function PillarsSection() {
                     {pillar.description}
                   </p>
                 </div>
-                {pillar.href ? (
-                  <a
-                    href={pillar.href}
-                    aria-label={`Learn more about ${pillar.title}`}
-                    className="pillar-learn-more mt-5 pt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-trace-iris-hover hover:text-trace-royal"
-                  >
-                    Learn More
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </a>
-                ) : pillar.showLearnMore && (
-                  <div className="mt-5 pt-2">
-                    <button
-                      type="button"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-trace-iris-hover hover:text-trace-royal transition-colors"
-                    >
-                      Learn More
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                )}
+                <a
+                  href={pillar.href}
+                  aria-label={`Learn more about ${pillar.title}`}
+                  className="pillar-learn-more mt-5 pt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-trace-iris-hover hover:text-trace-royal"
+                >
+                  Learn More
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
               </article>
           ))}
         </div>
