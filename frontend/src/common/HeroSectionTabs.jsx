@@ -1,6 +1,5 @@
 import React from 'react';
 import { ArrowDown, ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
 
 function scrollToSection(id) {
   const section = document.getElementById(id);
@@ -24,7 +23,7 @@ export default function HeroSectionTabs({ label, sections, onSelect }) {
           </>
         );
         if (to) {
-          return <Link key={id} to={to} className="trace-hero-section-tab">{content}</Link>;
+          return <a key={id} href={to} className="trace-hero-section-tab">{content}</a>;
         }
         return (
           <button

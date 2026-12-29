@@ -17,7 +17,7 @@ export default function GovernanceSection({ onSelectMember }) {
           ))}
           <div id="university-representatives">
             <h3 className="text-base sm:text-lg font-bold text-trace-ink mb-5">
-              University Innovation Representation
+              Research and Innovation Representatives
             </h3>
             <div className="space-y-8">
               {UNIVERSITY_REPRESENTATIVE_GROUPS.map(({ university, representatives }) => (

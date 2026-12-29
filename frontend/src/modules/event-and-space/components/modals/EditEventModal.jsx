@@ -462,6 +462,7 @@ export default function EditEventModal({
                 <option value="Sprint">Sprint</option>
                 <option value="Keynote">Keynote</option>
                 <option value="Hackathon">Hackathon</option>
+                <option value="Public Event">Public Event</option>
               </select>
             </div>
           </div>

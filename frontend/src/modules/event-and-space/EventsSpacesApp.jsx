@@ -74,7 +74,6 @@ const PATH_TO_TAB_MAP = {
 const EVENT_LIST_TABS = [
   { id: 'upcoming', label: 'Upcoming Events' },
   { id: 'past', label: 'Past Events' },
-  { id: 'all', label: 'All Events' },
 ];
 
 const EVENT_STATUS_FILTERS = [
@@ -85,8 +84,9 @@ const EVENT_STATUS_FILTERS = [
 
 const EVENT_LIST_HEADING_ID = 'trace-events-list';
 const HERO_EVENT_TABS = [
-  { id: 'past', targetId: EVENT_LIST_HEADING_ID, label: 'Past Events', icon: History },
-  { id: 'upcoming', targetId: EVENT_LIST_HEADING_ID, label: 'Upcoming Events', icon: CalendarDays },
+  { id: 'all', to: '/events/all', label: 'All Events', icon: CalendarDays },
+  { id: 'past', to: '/events/past', label: 'Past Events', icon: History },
+  { id: 'upcoming', to: '/events/upcoming', label: 'Upcoming Events', icon: CalendarDays },
 ];
 
 const isEventAdmin = (user) => ['admin', 'super_admin', 'branch_admin'].includes(user?.role);
@@ -702,7 +702,6 @@ export default function App() {
 
   useEffect(() => {
     if (!siteLayout) return;
-    const isAdmin = ['admin', 'super_admin', 'branch_admin'].includes(currentUser?.role);
     const goToTab = (tab) => {
       setActiveTab(tab);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -714,21 +713,10 @@ export default function App() {
       goToTab(key === 'events' ? 'home' : 'venues-page');
     };
 
-    const actions = [];
-    if (currentUser) {
-      if (isAdmin) {
-        actions.push({ label: 'Admin', onClick: openEventAdmin });
-      } else {
-        actions.push(
-          { label: 'My Events', onClick: () => goToTab('my-events') },
-          { label: 'Calendar', onClick: () => goToTab('calendar') },
-        );
-      }
-      actions.push(
-        { label: 'Profile', onClick: () => goToTab('profile') },
-        { label: 'Log Out', onClick: promptLogout },
-      );
-    }
+    const actions = [
+      { label: 'Upcoming Events', onClick: () => goToTab('upcoming') },
+      { label: 'Previous Events', onClick: () => goToTab('past') },
+    ];
 
     siteLayout.setNavOverrides({
       activeKey: activeTab === 'venues-page' ? 'spaces' : 'events',
@@ -740,7 +728,7 @@ export default function App() {
   // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [siteLayout, activeTab, currentUser]);
 
-  const isEventList = EVENT_LIST_TABS.some(({ id }) => id === activeTab);
+  const isEventList = activeTab === 'upcoming';
   const eventNavigation = (
     <nav className="event-list-tabs" aria-label="Browse events">
       {EVENT_LIST_TABS.map(({ id, label }) => (
@@ -769,7 +757,7 @@ export default function App() {
         {activeTab === 'home' && (
           <>
             <HeroSection>
-              <HeroSectionTabs label="Event sections" sections={HERO_EVENT_TABS} onSelect={setEventStatus} />
+              <HeroSectionTabs label="Event sections" sections={HERO_EVENT_TABS} />
             </HeroSection>
             <UpcomingEventsPage
               events={events}
