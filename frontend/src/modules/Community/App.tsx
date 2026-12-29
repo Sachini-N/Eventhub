@@ -18,6 +18,59 @@ const corporateLogos = new Map(
     .map(org => [org.slug, org.logo] as const),
 );
 
+const CORPORATE_ORDER = [
+  'CodeGen', 'Calcey', '99x', 'LSEG', 'VEGA', 'NCINGA', 'Nagarro',
+  'Effective Solutions', 'HNB', 'SLT-Mobitel', 'Engenuity AI', 'SLTC', 'DMS', 'NIBM', 'OREL Corporation',
+];
+
+const STARTUP_ORDER = [
+  'JENDO', 'Electrateq', 'Scouts', 'Optha Finance', 'Generation Alpha', 'Feynman Global',
+  'Ting Ting', 'Nester AI', 'Elexi', 'Makers Holdings', 'Third Place', 'Ufill', 'AI Grow',
+  'ChargeNet', 'Iterative Labs', 'Good Life X', 'Centre for Smart Future', 'Colombo Urban Labs',
+  'Ovita Organics', '3H Innovations',
+];
+
+const COMMUNITY_FEATURED: Organization[] = [
+  { name: 'JENDO', slug: 'jendo', category: 'startup', logo: '/corporate/jendo.png', website: 'https://jendo.health/', shortDescription: '', description: '', featured: true, isActive: true },
+  { name: 'Electrateq', slug: 'elektrateq', category: 'startup', logo: '/startup/eLECTRTEK.png', website: 'https://elektrateq.com/', shortDescription: '', description: '', featured: true, isActive: true },
+  { name: 'Scouts', slug: 'scouts', category: 'startup', logo: '/startup/scouts-logo.webp', website: '', shortDescription: '', description: '', featured: true, isActive: true },
+  { name: 'Optha Finance', slug: 'optha-finance', category: 'startup', logo: '', website: '', shortDescription: '', description: '', featured: true, isActive: true },
+  { name: 'Generation Alpha', slug: 'generation-alpha', category: 'startup', logo: '/startup/generation-alpha.png', website: 'https://thegenerationalpha.com/', shortDescription: '', description: '', featured: true, isActive: true },
+  { name: 'Feynman Global', slug: 'feynman-global', category: 'startup', logo: '/startup-logos/feynmanquantum.jpeg', website: 'https://feynman.global/', shortDescription: '', description: '', featured: true, isActive: true },
+  { name: 'Ting Ting', slug: 'tingting', category: 'startup', logo: '/startup/ting-tang.png', website: 'https://www.tingting.io/', shortDescription: '', description: '', featured: true, isActive: true },
+  { name: 'Nester AI', slug: 'nester-ai', category: 'startup', logo: '/startup-logos/nestorai.jpeg', website: 'https://embuldeniya.github.io', shortDescription: '', description: '', featured: true, isActive: true },
+  { name: 'Elexi', slug: 'elexi', category: 'startup', logo: '/startup-logos/elexi.jpeg', website: '', shortDescription: '', description: '', featured: true, isActive: true },
+  { name: 'Makers Holdings', slug: 'makers-holdings', category: 'startup', logo: '/startup/makers-holdings.avif', website: 'https://thegenerationalpha.com/', shortDescription: '', description: '', featured: true, isActive: true },
+  { name: 'Third Place', slug: 'third-place', category: 'startup', logo: '/startup/third-place.jfif', website: '', shortDescription: '', description: '', featured: true, isActive: true },
+  { name: 'Ufill', slug: 'ufill', category: 'startup', logo: '/startup/Ufill.jfif', website: 'https://ufill.net/', shortDescription: '', description: '', featured: true, isActive: true },
+  { name: 'AI Grow', slug: 'ai-grow', category: 'startup', logo: '', website: 'https://aigrow.lk/', shortDescription: '', description: '', featured: true, isActive: true },
+  { name: 'ChargeNet', slug: 'chargenet', category: 'startup', logo: '', website: 'https://chargenet.lk/', shortDescription: '', description: '', featured: true, isActive: true },
+  { name: 'Iterative Labs', slug: 'iterative-labs', category: 'startup', logo: '/logos/iterativelab.svg', website: 'https://iterativelab.lk/', shortDescription: '', description: '', featured: true, isActive: true },
+  { name: 'Good Life X', slug: 'good-life-x', category: 'startup', logo: '/corporate/goodlifex.png', website: 'https://www.goodlifex.com/', shortDescription: '', description: '', featured: true, isActive: true },
+  { name: 'Centre for Smart Future', slug: 'centre-for-smart-future', category: 'startup', logo: '', website: '', shortDescription: '', description: '', featured: true, isActive: true },
+  { name: 'Colombo Urban Labs', slug: 'colombo-urban-labs', category: 'startup', logo: '', website: '', shortDescription: '', description: '', featured: true, isActive: true },
+  { name: 'Ovita Organics', slug: 'ovita-organics', category: 'startup', logo: '', website: 'https://owita.lk/', shortDescription: '', description: '', featured: true, isActive: true },
+  { name: '3H Innovations', slug: '3h-innovations', category: 'startup', logo: '/startup-logos/3hinnovations.jpeg', website: 'https://researchandinnovations.lovable.app', shortDescription: '', description: '', featured: true, isActive: true },
+];
+
+const normalizeName = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '');
+const orderedFeatured = (items: Organization[], requested: string[], defaults: Organization[]) => {
+  const byName = new Map(items.map((item) => [normalizeName(item.name), item]));
+  const defaultByName = new Map(defaults.map((item) => [normalizeName(item.name), item]));
+  return requested.map((name) => {
+    const key = normalizeName(name);
+    const matching = [...byName.entries()].find(([candidate]) => candidate.includes(key) || key.includes(candidate));
+    return matching?.[1] ?? defaultByName.get(key);
+  }).filter((item): item is Organization => Boolean(item));
+};
+
+const CORPORATE_DEFAULTS: Organization[] = [
+  { name: 'DMS', slug: 'dms', category: 'corporate', logo: '', website: '', shortDescription: '', description: '', featured: true, isActive: true },
+  { name: 'SLTC', slug: 'sltc-corporate', category: 'corporate', logo: '/university-partners/sltc.svg', website: '', shortDescription: '', description: '', featured: true, isActive: true },
+  { name: 'NIBM', slug: 'nibm-corporate', category: 'corporate', logo: '/university-partners/NIBM.png', website: '', shortDescription: '', description: '', featured: true, isActive: true },
+  { name: 'OREL Corporation', slug: 'orel-corporation', category: 'corporate', logo: '', website: '', shortDescription: '', description: '', featured: true, isActive: true },
+];
+
 function resolveCorporateLogo(org: Organization) {
   // Older CMS entries still point to the original "coparate" directory.
   const logo = org.category === 'corporate' && corporateLogos.get(org.slug);
@@ -66,8 +119,8 @@ export const App: React.FC = () => {
   }, [organizations]);
 
   // Filter organizations by category
-  const corporate = organizations.filter((o) => o.category === 'corporate');
-  const startups = organizations.filter((o) => o.category === 'startup');
+  const corporate = orderedFeatured(organizations.filter((o) => o.category === 'corporate'), CORPORATE_ORDER, CORPORATE_DEFAULTS);
+  const startups = orderedFeatured(organizations.filter((o) => o.category === 'startup'), STARTUP_ORDER, COMMUNITY_FEATURED);
   const local = organizations.filter((o) => o.category === 'local-partner');
   const international = organizations.filter((o) => o.category === 'international-partner');
   const government = organizations.filter((o) => o.category === 'government-partner');

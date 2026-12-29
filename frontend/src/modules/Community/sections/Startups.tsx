@@ -35,13 +35,6 @@ export const Startups: React.FC<StartupsProps> = ({
               <Rocket className="w-3.5 h-3.5" />
               <span aria-live="polite">{visibleCount} {visibleCount === 1 ? 'Organization' : 'Organizations'}</span>
             </span>
-            <a
-              href="/community/startups"
-              className="inline-flex items-center gap-1.5 text-sm font-display font-semibold text-trace-iris hover:text-trace-iris-hover transition-colors"
-            >
-              <span>Explore More</span>
-              <ArrowRight size={15} aria-hidden="true" />
-            </a>
           </div>
         </div>
 
@@ -51,6 +44,15 @@ export const Startups: React.FC<StartupsProps> = ({
             onCardClick={onCardClick}
             highlightedSlug={highlightedSlug}
           />
+        </div>
+        <div className="mt-7 flex justify-center">
+          <a
+            href="/community/startups"
+            className="inline-flex items-center gap-2 rounded-lg bg-trace-iris px-5 py-3 text-sm font-display font-semibold text-white hover:bg-trace-iris-hover transition-colors"
+          >
+            <span>Explore More</span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>

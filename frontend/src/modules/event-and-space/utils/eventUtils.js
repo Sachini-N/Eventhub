@@ -197,7 +197,29 @@ export function optimizeImageUrl(url, width = 800) {
   return cleanUrl;
 }
 
+export const isPublicEvent = (event) => {
+  const category = (event?.category || '').trim().toLowerCase();
+  const title = (event?.title || '').trim().toLowerCase();
+  return category === 'public event' || title.includes('disrupt asia 2025');
+};
+
 export const SERIES_CATEGORIES = [
+  {
+    id: 'public-event',
+    name: 'Public Event',
+    displayName: 'Public Event',
+    slug: 'public-event',
+    description: 'Public events at TRACE Expert City, open to the wider community.',
+    badgeText: 'PUBLIC EVENT',
+    badgeClass: 'cat-badge-talk',
+    icon: 'fa-solid fa-calendar-check',
+    accentColor: 'var(--trace-royal)',
+    gradient: 'linear-gradient(135deg, var(--trace-royal), var(--trace-royal-900))',
+    bgLight: 'var(--trace-royal-50)',
+    borderLight: 'var(--trace-royal-100)',
+    defaultCover: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=75',
+    match: isPublicEvent,
+  },
   {
     id: 'midweek',
     name: 'Midweek Boost',

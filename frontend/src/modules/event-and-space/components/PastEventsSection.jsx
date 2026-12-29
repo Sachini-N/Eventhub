@@ -25,12 +25,22 @@ export default function PastEventsSection({
   const dbPastEvents = useMemo(() => {
     return events.filter((e) => isEventPast(e)).map((event) => ({
       ...event,
+      category: (event.title || '').toLowerCase().includes('disrupt asia 2025')
+        ? 'Public Event'
+        : event.category,
       coverImage: getEventCover(event),
     }));
   }, [events]);
 
   // Only use events from database
-  const allPastEvents = dbPastEvents;
+  const allPastEvents = useMemo(() => [...dbPastEvents].sort((a, b) => {
+    const priority = (event) => {
+      const title = (event.title || '').toLowerCase();
+      if (title.includes('disrupt asia 2025')) return 0;
+      return getEventSeriesCategory(event)?.id === 'public-event' ? 1 : 2;
+    };
+    return priority(a) - priority(b);
+  }), [dbPastEvents]);
 
   // Compute event counts and preview assets for each of the 4 primary series
   const seriesStats = useMemo(() => {

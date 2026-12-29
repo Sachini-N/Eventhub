@@ -35,7 +35,7 @@ export const PILLARS_DATA = {
       id: 'industry-transformation',
       title: 'Industry & Business Transformation',
       description:
-        "Fueling Sri Lanka's technological transformation through strategic industry collaborations, applied R&D initiatives, and investments that help businesses scale and innovate.",
+        "TRACE Expert City is a flagship project advancing Sri Lanka's technological transformation through a dedicated innovation hub, strategic industry collaborations, applied R&D initiatives, and investment that help businesses scale and innovate.",
       icon: industryIcon,
       featured: false,
       visualType: 'industry',

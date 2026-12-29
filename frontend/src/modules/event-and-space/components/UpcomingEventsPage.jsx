@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { getEventCover, shedPosters } from '../utils/eventCovers';
-import { isEventPast, stripHtml, optimizeImageUrl, DEFAULT_EVENT_BANNER } from '../utils/eventUtils';
+import { isEventPast, isPublicEvent, stripHtml, optimizeImageUrl, DEFAULT_EVENT_BANNER } from '../utils/eventUtils';
 
 const EVENT_TITLES = {
   all: 'All Events',
@@ -69,6 +69,7 @@ export default function UpcomingEventsPage({
       'REBOOT.health',
       'Community Meetup',
       'Policy Discussion',
+      'Public Event',
     ]);
     events.forEach((e) => {
       if (e.status !== 'draft' && e.category?.trim()) cats.add(e.category.trim());
@@ -130,6 +131,8 @@ export default function UpcomingEventsPage({
         } else if (selCat === 'policy discussion') {
           const isPolicy = evtCat.includes('policy') || evtTitle.includes('shed');
           if (!isPolicy) return false;
+        } else if (selCat === 'public event') {
+          if (!isPublicEvent(event)) return false;
         } else {
           if (evtCat !== selCat) {
             return false;
@@ -158,6 +161,13 @@ export default function UpcomingEventsPage({
       }
 
       return true;
+    }).sort((a, b) => {
+      const priority = (event) => {
+        const title = (event.title || '').toLowerCase();
+        if (title.includes('disrupt asia 2025')) return 0;
+        return isPublicEvent(event) ? 1 : 2;
+      };
+      return priority(a) - priority(b);
     });
   }, [events, eventStatus, searchQuery, selectedCategory, selectedLocation, selectedDate]);
 
@@ -299,7 +309,8 @@ export default function UpcomingEventsPage({
         {!loading && filteredEvents.length > 0 && (
           <div className="events-grid-3col">
             {filteredEvents.map((event) => {
-              const catClass = getCategoryClass(event.category);
+              const displayCategory = isPublicEvent(event) ? 'Public Event' : event.category;
+              const catClass = getCategoryClass(displayCategory);
               const cover = getEventCover(event);
               const formattedDate = formatEventDate(event.date, event.time);
               const completed = isEventPast(event);
@@ -347,7 +358,7 @@ export default function UpcomingEventsPage({
                       }}
                     />
                     <span className={`cat-pill ${catClass}`}>
-                      {(event.category || 'EVENT').toUpperCase()}
+                      {(displayCategory || 'EVENT').toUpperCase()}
                     </span>
 
                     {completed ? (
