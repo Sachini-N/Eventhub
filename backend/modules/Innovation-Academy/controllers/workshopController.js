@@ -32,6 +32,7 @@ const ALLOWED_WORKSHOP_UPDATE_FIELDS = [
   'learningOutcomes',
   'additionalInstructions',
   'status',
+  'displaySection',
   'capacity',
 ];
 
@@ -210,6 +211,7 @@ export const createWorkshop = async (req, res, next) => {
       learningOutcomes,
       additionalInstructions,
       status,
+      displaySection,
       capacity,
       coverImage,
       albumImages,
@@ -261,6 +263,7 @@ export const createWorkshop = async (req, res, next) => {
         learningOutcomes: parseTextList(learningOutcomes),
         additionalInstructions: additionalInstructions || '',
         status: status || 'Upcoming',
+        displaySection: displaySection || (status === 'Completed' ? 'Previous' : 'Upcoming'),
         capacity: capacity || 50,
       });
 
@@ -302,6 +305,7 @@ export const createWorkshop = async (req, res, next) => {
       learningOutcomes: parseTextList(learningOutcomes),
       additionalInstructions: additionalInstructions || '',
       status: status || 'Upcoming',
+      displaySection: displaySection || (status === 'Completed' ? 'Previous' : 'Upcoming'),
       capacity: capacity || 50,
       createdAt: new Date(),
     };
@@ -369,6 +373,12 @@ export const updateWorkshop = async (req, res, next) => {
 
     if (updateData.isOnline !== undefined) {
       updateData.isOnline = Boolean(updateData.isOnline);
+    }
+
+    if (updateData.displaySection !== undefined) {
+      updateData.displaySection = updateData.displaySection === 'Previous' ? 'Previous' : 'Upcoming';
+    } else if (updateData.status !== undefined) {
+      updateData.displaySection = updateData.status === 'Completed' ? 'Previous' : 'Upcoming';
     }
 
     ['date', 'startTime', 'endTime', 'coverImage', 'meetingLink', 'speakerDescription', 'additionalInstructions'].forEach(

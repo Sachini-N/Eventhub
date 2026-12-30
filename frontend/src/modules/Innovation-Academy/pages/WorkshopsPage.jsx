@@ -47,6 +47,7 @@ export default function WorkshopsPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProgram, setSelectedProgram] = useState('all');
   const [selectedFormat, setSelectedFormat] = useState('all');
+  const [selectedStatus, setSelectedStatus] = useState('all');
 
   useEffect(() => {
     const fetchData = async () => {
@@ -84,6 +85,12 @@ export default function WorkshopsPage() {
 
   // Filter logic
   const filteredWorkshops = workshops.filter((w) => {
+    const isCompleted = w.status?.toLowerCase() === 'completed' || w.displaySection === 'Previous';
+    const matchesStatus =
+      selectedStatus === 'all' ||
+      (selectedStatus === 'completed' && isCompleted) ||
+      (selectedStatus === 'upcoming' && !isCompleted);
+
     // Search query match
     const query = searchQuery.toLowerCase().trim();
     const titleMatch = w.title?.toLowerCase().includes(query);
@@ -110,8 +117,13 @@ export default function WorkshopsPage() {
       (selectedFormat === 'online' && w.isOnline) ||
       (selectedFormat === 'physical' && !w.isOnline);
 
-    return matchesSearch && matchesProgram && matchesFormat;
+    return matchesStatus && matchesSearch && matchesProgram && matchesFormat;
   });
+
+  const completedCount = workshops.filter(
+    (w) => w.status?.toLowerCase() === 'completed' || w.displaySection === 'Previous'
+  ).length;
+  const upcomingCount = workshops.length - completedCount;
 
   return (
     <div className="min-h-screen flex flex-col bg-trace-iris-tint">
@@ -213,9 +225,20 @@ export default function WorkshopsPage() {
                 )}
               </div>
 
-              {/* Format Filter */}
-              <div className="flex items-center gap-2">
+              {/* Status and Format Filters */}
+              <div className="flex flex-wrap items-center gap-2">
                 <select
+                  aria-label="Filter workshops by status"
+                  value={selectedStatus}
+                  onChange={(e) => setSelectedStatus(e.target.value)}
+                  className="px-3 py-2 rounded-xl border border-trace-line text-xs font-semibold text-trace-copy bg-white focus:outline-none focus:ring-2 focus:ring-trace-royal/30"
+                >
+                  <option value="all">All Statuses ({workshops.length})</option>
+                  <option value="upcoming">Upcoming ({upcomingCount})</option>
+                  <option value="completed">Completed ({completedCount})</option>
+                </select>
+                <select
+                  aria-label="Filter workshops by format"
                   value={selectedFormat}
                   onChange={(e) => setSelectedFormat(e.target.value)}
                   className="px-3 py-2 rounded-xl border border-trace-line text-xs font-semibold text-trace-copy bg-white focus:outline-none focus:ring-2 focus:ring-trace-royal/30"
@@ -254,6 +277,7 @@ export default function WorkshopsPage() {
                   setSearchQuery('');
                   setSelectedProgram('all');
                   setSelectedFormat('all');
+                  setSelectedStatus('all');
                 }}
                 className="px-4 py-2 rounded-lg bg-trace-iris text-white text-xs font-bold hover:bg-trace-iris-hover transition-colors"
               >

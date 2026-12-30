@@ -54,6 +54,7 @@ export default function AdminWorkshops() {
     learningOutcomes: '',
     additionalInstructions: '',
     status: 'Upcoming',
+    displaySection: 'Upcoming',
     capacity: 45,
     coverImage: '',
     albumImages: [],
@@ -164,6 +165,7 @@ export default function AdminWorkshops() {
       learningOutcomes: 'Practical design thinking skills',
       additionalInstructions: '',
       status: 'Upcoming',
+      displaySection: 'Upcoming',
       capacity: 45,
       coverImage: '',
       albumImages: [],
@@ -214,6 +216,7 @@ export default function AdminWorkshops() {
         : w.learningOutcomes || '',
       additionalInstructions: w.additionalInstructions || '',
       status: w.status || 'Upcoming',
+      displaySection: w.displaySection || (w.status === 'Completed' ? 'Previous' : 'Upcoming'),
       capacity: w.capacity || 45,
       coverImage: w.coverImage || '',
       albumImages: Array.isArray(w.albumImages) ? w.albumImages : [],
@@ -226,8 +229,17 @@ export default function AdminWorkshops() {
   };
 
   const handleFormChange = (e) => {
+    const { name } = e.target;
     const value = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
-    setFormData({ ...formData, [e.target.name]: value });
+    setFormData((prev) => {
+      if (name === 'status') {
+        return { ...prev, status: value, displaySection: value === 'Completed' ? 'Previous' : 'Upcoming' };
+      }
+      if (name === 'displaySection') {
+        return { ...prev, displaySection: value, status: value === 'Previous' ? 'Completed' : 'Upcoming' };
+      }
+      return { ...prev, [name]: value };
+    });
   };
 
   const handleFacilitatorChange = (idx, field, value) => {
@@ -898,7 +910,7 @@ export default function AdminWorkshops() {
                 </div>
 
                 {/* Status & Capacity */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
                     <label className="block text-xs font-bold text-trace-ink mb-1">Status</label>
                     <select
@@ -909,8 +921,21 @@ export default function AdminWorkshops() {
                     >
                       <option value="Upcoming">Upcoming</option>
                       <option value="Ongoing">Ongoing</option>
-                      <option value="Completed">Completed</option>
+                      <option value="Completed">Completed (Previous)</option>
                       <option value="Cancelled">Cancelled</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-trace-ink mb-1">Display under</label>
+                    <select
+                      name="displaySection"
+                      value={formData.displaySection}
+                      onChange={handleFormChange}
+                      className="w-full h-10 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none bg-white"
+                    >
+                      <option value="Upcoming">Upcoming Workshops</option>
+                      <option value="Previous">Previous Workshops</option>
                     </select>
                   </div>
 
