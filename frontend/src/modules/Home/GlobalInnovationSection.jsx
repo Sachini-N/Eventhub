@@ -58,7 +58,7 @@ export default function GlobalInnovationSection() {
 
         <div className="home-photo-grid">
           {LOCATIONS.map(({ country, description, image, imageAlt, width, height }) => (
-            <article className="home-photo-card" key={country}>
+            <article className="home-photo-card rv" key={country}>
               <img src={image} alt={imageAlt} width={width} height={height} loading="lazy" decoding="async" />
               <div className="home-photo-card-body">
                 <div>

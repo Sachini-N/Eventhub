@@ -71,7 +71,7 @@ export default function SpacesNetworkSection({ showMap = true }) {
 
           <div className="spaces-network-features">
             {SPACES_FEATURES.map(({ title, description, Icon, theme }) => (
-              <article className="spaces-network-feature" data-theme={theme} key={title}>
+              <article className="spaces-network-feature rv" data-theme={theme} key={title}>
                 <span className="spaces-network-feature-icon" aria-hidden="true">
                   <Icon size={24} />
                 </span>

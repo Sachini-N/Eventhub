@@ -36,6 +36,7 @@ export const OrganizationCard: React.FC<OrganizationCardProps> = ({
   };
 
   const rawWebsite = organization.website?.trim() || '';
+  const isIiba = organization.slug?.toLowerCase() === 'iiba';
   const hasWebsite = rawWebsite.length > 0;
   const targetUrl = hasWebsite
     ? (rawWebsite.startsWith('http://') || rawWebsite.startsWith('https://')
@@ -53,7 +54,7 @@ export const OrganizationCard: React.FC<OrganizationCardProps> = ({
       <div>
         {/* Logo container */}
         <div
-          className="community-logo w-full h-24 rounded-lg bg-trace-surface group-hover:bg-trace-iris-tint border border-trace-line flex items-center justify-center p-2.5 mb-3 transition"
+          className={`community-logo w-full h-24 rounded-lg ${isIiba ? 'bg-[#586b70] group-hover:bg-[#586b70]' : 'bg-trace-surface group-hover:bg-trace-iris-tint'} border border-trace-line flex items-center justify-center p-2.5 mb-3 transition`}
           title={hasWebsite ? `Visit official website for ${organization.name}` : organization.name}
         >
           {!imageError && organization.logo ? (

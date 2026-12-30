@@ -70,6 +70,26 @@
   box-shadow: 0 4px 15px rgb(0 0 0 / 4%);
 }
 
+.trace-spaces-network .spaces-network-feature.rv {
+  opacity: 0;
+  transform: translateY(-52px) scale(0.97);
+  transition: opacity 0.65s ease, transform 0.72s cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 0.2s ease;
+}
+
+.trace-spaces-network .spaces-network-feature.rv.in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trace-spaces-network .spaces-network-feature.rv {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    transition-delay: 0ms !important;
+  }
+}
+
 .trace-spaces-network .spaces-network-feature-icon {
   display: grid;
   flex: 0 0 clamp(40px, 5vw, 54px);

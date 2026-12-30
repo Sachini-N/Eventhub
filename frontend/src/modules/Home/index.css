@@ -664,6 +664,10 @@
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.home-page .pillar-card.rv {
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+
 .home-page .pillar-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 14px 28px color-mix(in srgb, var(--trace-iris) 10%, transparent);
@@ -684,8 +688,23 @@
   display: block;
 }
 
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-page .pillar-img-wrap img {
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .home-page .pillar-card:hover .pillar-img-wrap img {
+    transform: scale(1.045);
+  }
+
+  .home-page .pillar-card:hover .trace-pillar-badge {
+    transform: translateY(-2px) scale(1.06);
+  }
+}
+
 .home-page .trace-pillar-badge {
   margin: 0 auto 16px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .home-page .pillar-card h3 {
@@ -753,6 +772,26 @@
   border-radius: 20px;
   background: var(--white);
   box-shadow: 0 8px 24px color-mix(in srgb, var(--trace-royal) 8%, transparent);
+}
+
+.home-page .home-global-innovation .home-photo-card.rv {
+  opacity: 0;
+  transform: translateY(-52px) scale(0.97);
+  transition: opacity 0.65s ease, transform 0.72s cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 0.2s ease;
+}
+
+.home-page .home-global-innovation .home-photo-card.rv.in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page .home-global-innovation .home-photo-card.rv {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    transition-delay: 0ms !important;
+  }
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -900,6 +939,16 @@
   transform: none;
 }
 
+.home-page .pillars-grid .pillar-card.rv {
+  opacity: 0;
+  transform: translateY(24px) scale(0.97);
+}
+
+.home-page .pillars-grid .pillar-card.rv.in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .home-page .hero-slide {
     transition: none;
@@ -910,6 +959,12 @@
     transform: none;
     transition: none;
   }
+
+  .home-page .pillars-grid .pillar-card.rv {
+    transition: none;
+    transition-delay: 0ms !important;
+  }
+
 }
 
 @media (max-width: 1080px) {
@@ -953,6 +1008,7 @@
   .home-page .home-photo-grid .home-photo-card {
     width: 100%;
   }
+
   .home-page .stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
