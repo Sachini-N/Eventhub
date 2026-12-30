@@ -7,12 +7,14 @@ interface OrganizationGridProps {
   organizations: Organization[];
   onCardClick: (org: Organization) => void;
   highlightedSlug?: string | null;
+  appendContent?: React.ReactNode;
 }
 
 export const OrganizationGrid: React.FC<OrganizationGridProps> = ({
   organizations,
   onCardClick,
   highlightedSlug,
+  appendContent,
 }) => {
   if (!organizations || organizations.length === 0) {
     return (
@@ -34,6 +36,7 @@ export const OrganizationGrid: React.FC<OrganizationGridProps> = ({
           isHighlighted={highlightedSlug === org.slug}
         />
       ))}
+      {appendContent}
     </div>
   );
 };

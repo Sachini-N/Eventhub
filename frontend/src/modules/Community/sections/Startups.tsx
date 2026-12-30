@@ -66,16 +66,18 @@ export const Startups: React.FC<StartupsProps> = ({
             organizations={organizations}
             onCardClick={onCardClick}
             highlightedSlug={highlightedSlug}
+            appendContent={(
+              <div
+                ref={ctaRef}
+                className={`community-startups-cta col-span-2 min-h-[13rem] flex items-center justify-center${ctaVisible ? ' is-visible' : ''}`}
+              >
+                <a href="/community/startups" className="trace-cta-pill community-cta-pill">
+                  <span className="trace-cta-arrow"><ArrowRight size={20} aria-hidden="true" /></span>
+                  <span className="trace-cta-label">Access to Startup Directory</span>
+                </a>
+              </div>
+            )}
           />
-        </div>
-        <div
-          ref={ctaRef}
-          className={`community-startups-cta mt-7 flex justify-center${ctaVisible ? ' is-visible' : ''}`}
-        >
-          <a href="/community/startups" className="trace-cta-pill community-cta-pill">
-            <span className="trace-cta-arrow"><ArrowRight size={20} aria-hidden="true" /></span>
-            <span className="trace-cta-label">Access to Startup Directory</span>
-          </a>
         </div>
       </div>
     </section>

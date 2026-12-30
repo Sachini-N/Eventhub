@@ -8,15 +8,20 @@ export default function WorkshopsSection({ workshops, loading = false }) {
   const [selectedFilter, setSelectedFilter] = useState('all');
   const workshopList = Array.isArray(workshops) ? workshops : [];
   const isPreviousWorkshop = (workshop) => {
-    if (workshop.status === 'Completed') return true;
+    if (workshop.status === 'Completed' || workshop.displaySection === 'Previous') return true;
+    if (workshop.displaySection === 'Upcoming') return false;
     if (!workshop.date) return false;
-    const date = new Date(workshop.date);
+    const normalizedDate = String(workshop.date)
+      .replace(/^[A-Za-z]+,\s*/, '')
+      .replace(/(\d+)(st|nd|rd|th)\b/gi, '$1');
+    const date = new Date(normalizedDate);
     if (Number.isNaN(date.getTime())) return false;
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     date.setHours(0, 0, 0, 0);
     return date < today;
   };
+  const previousWorkshops = workshopList.filter(isPreviousWorkshop);
   const upcomingWorkshops = workshopList.filter((w) => !isPreviousWorkshop(w));
 
   // Dynamically extract program filter tabs from the database workshops
@@ -283,6 +288,51 @@ export default function WorkshopsSection({ workshops, loading = false }) {
 
         <section className="mt-16 pt-10 border-t border-trace-line" aria-labelledby="academy-previous-workshops-title">
           <h3 id="academy-previous-workshops-title" className="academy-section-title">Our Previous Workshops</h3>
+          {previousWorkshops.length > 0 && (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-7">
+              {previousWorkshops.map((w, idx) => {
+                const pSlug = w.programSlug || w.programId?.slug || 'program-01';
+                return (
+                  <Link
+                    key={w._id || w.slug || idx}
+                    to={`/programs/${pSlug}/workshops/${w.slug || w._id}`}
+                    className="academy-workshop-card rounded-2xl border overflow-hidden hover:shadow-lg transition-shadow duration-200 group flex flex-col"
+                  >
+                    {w.coverImage && (
+                      <img
+                        src={formatImageUrl(w.coverImage)}
+                        alt={w.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full aspect-[16/9] object-cover"
+                        onError={handleImageError}
+                      />
+                    )}
+                    <div className="p-5 sm:p-6 flex flex-1 flex-col">
+                      <div className="flex items-center justify-between gap-3 mb-3">
+                        <span className="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-trace-iris-light text-trace-royal-dark">Previous Workshop</span>
+                        <span className="text-xs text-trace-muted">{w.date || 'Completed'}</span>
+                      </div>
+                      <span className="text-xs font-bold uppercase tracking-wider text-trace-royal">
+                        {w.programTitle || w.programId?.title || 'Innovation Academy'}
+                      </span>
+                      <h4 className="text-base sm:text-lg font-bold text-trace-ink leading-snug mt-2 line-clamp-2 group-hover:text-trace-royal transition-colors">
+                        {w.title}
+                      </h4>
+                      {w.description && (
+                        <p className="text-xs text-trace-muted leading-relaxed mt-2 line-clamp-3 whitespace-pre-line">
+                          {w.description}
+                        </p>
+                      )}
+                      <span className="mt-auto pt-4 inline-flex items-center gap-2 text-sm font-bold text-trace-royal">
+                        View workshop <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          )}
         </section>
       </div>
     </section>

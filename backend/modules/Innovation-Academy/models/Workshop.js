@@ -127,6 +127,11 @@ const workshopSchema = new mongoose.Schema(
       enum: ['Upcoming', 'Ongoing', 'Completed', 'Cancelled'],
       default: 'Upcoming',
     },
+    displaySection: {
+      type: String,
+      enum: ['Upcoming', 'Previous'],
+      default: 'Upcoming',
+    },
     capacity: {
       type: Number,
       default: 50,

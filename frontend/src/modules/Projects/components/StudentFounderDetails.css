@@ -43,6 +43,20 @@
   margin-top: 1rem;
 }
 
+.student-founder .incubator-apply-link {
+  width: min(100%, 12.5rem);
+  min-height: 2.85rem;
+  gap: 0.55rem;
+  padding: 0.3rem 0.9rem 0.3rem 0.35rem;
+  font-size: 0.8rem;
+}
+
+.student-founder .incubator-apply-link .trace-cta-arrow {
+  width: 2rem;
+  height: 2rem;
+  flex-basis: 2rem;
+}
+
 .incubator-application-deadline {
   margin: 0 !important;
   color: var(--text-secondary);
