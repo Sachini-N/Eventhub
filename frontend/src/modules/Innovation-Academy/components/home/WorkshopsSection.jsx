@@ -134,17 +134,25 @@ export default function WorkshopsSection({ workshops, loading = false }) {
                   {w.coverImage && (
                     <Link
                       to={`/programs/${pSlug}/workshops/${w.slug || w._id}`}
-                      className="block -mt-5 -mx-5 sm:-mt-6 sm:-mx-6 mb-4 overflow-hidden rounded-t-2xl border-b border-trace-line bg-white"
+                      className="block -mt-5 -mx-5 sm:-mt-6 sm:-mx-6 mb-4 aspect-[16/9] overflow-hidden rounded-t-2xl border-b border-trace-line bg-white"
                     >
                       <img
                         src={formatImageUrl(w.coverImage)}
                         alt={w.title}
                         loading="lazy"
                         decoding="async"
-                        className="w-full h-auto block object-contain group-hover:scale-[1.01] transition-transform duration-300"
-                        onError={handleImageError}
+                        className="w-full h-full block object-contain group-hover:scale-[1.01] transition-transform duration-300"
+                        onError={(event) => {
+                          event.currentTarget.style.visibility = 'hidden';
+                        }}
                       />
                     </Link>
+                  )}
+                  {!w.coverImage && (
+                    <div
+                      className="-mt-5 -mx-5 sm:-mt-6 sm:-mx-6 mb-4 aspect-[16/9] border-b border-trace-line bg-trace-iris-tint"
+                      aria-hidden="true"
+                    />
                   )}
 
                   {/* Header: Parent Program Badge & Status */}
@@ -304,8 +312,14 @@ export default function WorkshopsSection({ workshops, loading = false }) {
                         alt={w.title}
                         loading="lazy"
                         decoding="async"
-                        className="w-full aspect-[16/9] object-cover"
+                        className="w-full h-auto max-h-[28rem] object-contain object-top bg-white"
                         onError={handleImageError}
+                      />
+                    )}
+                    {!w.coverImage && (
+                      <div
+                        className="aspect-[16/9] border-b border-trace-line bg-trace-iris-tint"
+                        aria-hidden="true"
                       />
                     )}
                     <div className="p-5 sm:p-6 flex flex-1 flex-col">

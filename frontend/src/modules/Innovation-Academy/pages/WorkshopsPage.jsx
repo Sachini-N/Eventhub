@@ -5,7 +5,7 @@ import {
   programService,
   getWorkshopFacilitators,
 } from '../services/api';
-import { formatImageUrl, handleImageError } from '../utils/imageUrl';
+import { formatImageUrl } from '../utils/imageUrl';
 import {
   Calendar,
   Clock,
@@ -306,17 +306,25 @@ export default function WorkshopsPage() {
                       {w.coverImage && (
                         <Link
                           to={`/programs/${pSlug}/workshops/${w.slug || w._id}`}
-                          className="block -mt-6 -mx-6 mb-5 overflow-hidden rounded-t-2xl border-b border-trace-line bg-white"
+                          className="block -mt-6 -mx-6 mb-5 aspect-[16/9] overflow-hidden rounded-t-2xl border-b border-trace-line bg-white"
                         >
                           <img
                             src={formatImageUrl(w.coverImage)}
                             alt={w.title}
                             loading="lazy"
                             decoding="async"
-                            className="w-full h-auto block object-contain group-hover:scale-[1.01] transition-transform duration-300"
-                            onError={handleImageError}
+                            className="w-full h-full block object-contain group-hover:scale-[1.01] transition-transform duration-300"
+                            onError={(event) => {
+                              event.currentTarget.style.visibility = 'hidden';
+                            }}
                           />
                         </Link>
+                      )}
+                      {!w.coverImage && (
+                        <div
+                          className="-mt-6 -mx-6 mb-5 aspect-[16/9] border-b border-trace-line bg-white"
+                          aria-hidden="true"
+                        />
                       )}
 
                       {/* Top Header: Parent Program Badge & Status Badge */}
