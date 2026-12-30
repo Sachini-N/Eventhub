@@ -1,0 +1,90 @@
+.trace-cta-pill {
+  display: inline-flex;
+  width: min(100%, 16rem);
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.7rem;
+  padding: 0.4rem 1.25rem 0.4rem 0.45rem;
+  border: 1px solid var(--trace-iris);
+  border-radius: 999px;
+  color: #fff;
+  background: var(--trace-iris);
+  box-shadow: 0 10px 24px rgb(77 61 242 / 22%);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.055em;
+  text-align: left;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.trace-cta-pill:hover:not(:disabled) {
+  transform: translateY(-2px);
+  color: #fff;
+  border-color: var(--trace-iris-700);
+  background-color: var(--trace-iris-700);
+  box-shadow: 0 14px 28px rgb(77 61 242 / 28%);
+}
+
+.trace-cta-pill:focus-visible {
+  outline: 3px solid var(--trace-iris-300);
+  outline-offset: 4px;
+}
+
+.trace-cta-arrow {
+  display: inline-grid;
+  width: 2.35rem;
+  height: 2.35rem;
+  flex: 0 0 2.35rem;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--trace-iris-700);
+  background: #fff;
+  transition: transform 180ms ease;
+}
+
+.trace-cta-pill:hover:not(:disabled) .trace-cta-arrow {
+  transform: translateX(2px);
+}
+
+.trace-cta-label {
+  display: inline-block;
+  padding-bottom: 0.12rem;
+  border-bottom: 2px solid currentColor;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.trace-cta-pill:hover:not(:disabled) .trace-cta-label {
+  color: #fff;
+}
+
+.trace-cta-pill:disabled,
+.trace-cta-pill--disabled {
+  color: #64748b;
+  border-color: #cbd5e1;
+  background: #e2e8f0;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.trace-cta-pill:disabled .trace-cta-arrow,
+.trace-cta-pill--disabled .trace-cta-arrow {
+  color: #64748b;
+  background: #f8fafc;
+}
+
+.community-cta-pill {
+  justify-content: flex-start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trace-cta-pill,
+  .trace-cta-arrow {
+    transition: none;
+  }
+}

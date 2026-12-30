@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Rocket } from 'lucide-react';
 import type { Organization } from '../types/organization';
 import { OrganizationGrid } from '../components/OrganizationGrid';
+import './startups.css';
+import '../../../common/TraceCta.css';
 
 interface StartupsProps {
   organizations: Organization[];
@@ -15,6 +17,27 @@ export const Startups: React.FC<StartupsProps> = ({
   highlightedSlug,
 }) => {
   const visibleCount = organizations.length;
+  const ctaRef = useRef<HTMLDivElement>(null);
+  const [ctaVisible, setCtaVisible] = useState(false);
+
+  useEffect(() => {
+    const cta = ctaRef.current;
+    if (!cta) return;
+    if (!('IntersectionObserver' in window)) {
+      setCtaVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setCtaVisible(true);
+        observer.unobserve(cta);
+      }
+    }, { threshold: 0.15 });
+
+    observer.observe(cta);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section id="startups" className="scroll-mt-32 py-12 sm:py-16 bg-trace-surface border-b border-trace-line">
@@ -45,13 +68,16 @@ export const Startups: React.FC<StartupsProps> = ({
             highlightedSlug={highlightedSlug}
           />
         </div>
-        <div className="mt-7 flex justify-center">
+        <div
+          ref={ctaRef}
+          className={`community-startups-cta mt-8 flex w-full justify-center border-t border-trace-line pt-7 sm:mt-10 sm:pt-8${ctaVisible ? ' is-visible' : ''}`}
+        >
           <a
             href="/community/startups"
-            className="inline-flex items-center gap-2 rounded-lg bg-trace-iris px-5 py-3 text-sm font-display font-semibold text-white hover:bg-trace-iris-hover transition-colors"
+            className="trace-cta-pill community-cta-pill"
           >
-            <span>Explore More</span>
-            <ArrowRight size={16} aria-hidden="true" />
+            <span className="trace-cta-arrow"><ArrowRight size={20} aria-hidden="true" /></span>
+            <span className="trace-cta-label">Explore More</span>
           </a>
         </div>
       </div>

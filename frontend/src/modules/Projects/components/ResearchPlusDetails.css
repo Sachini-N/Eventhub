@@ -2,6 +2,12 @@
   overflow-wrap: anywhere;
 }
 
+@media (width > 760px) {
+  .research-plus #rd-grant .programme-row--research-grant {
+    grid-template-columns: minmax(0, 1.35fr) minmax(17rem, 0.85fr);
+  }
+}
+
 .research-navigation {
   display: grid;
   gap: 1.25rem;

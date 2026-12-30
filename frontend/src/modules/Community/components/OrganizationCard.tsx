@@ -53,8 +53,7 @@ export const OrganizationCard: React.FC<OrganizationCardProps> = ({
       <div>
         {/* Logo container */}
         <div
-          className={`community-logo w-full h-24 rounded-lg ${organization.slug === 'slasscom' ? 'bg-trace-ink' : 'bg-trace-surface group-hover:bg-trace-iris-tint'
-            } border border-trace-line flex items-center justify-center p-2.5 mb-3 transition`}
+          className="community-logo w-full h-24 rounded-lg bg-trace-surface group-hover:bg-trace-iris-tint border border-trace-line flex items-center justify-center p-2.5 mb-3 transition"
           title={hasWebsite ? `Visit official website for ${organization.name}` : organization.name}
         >
           {!imageError && organization.logo ? (
@@ -69,12 +68,12 @@ export const OrganizationCard: React.FC<OrganizationCardProps> = ({
               alt={`${organization.name} logo`}
               loading="lazy"
               onError={() => setImageError(true)}
-              className="w-full h-full object-contain filter transition-transform duration-200 group-hover:scale-105"
+              className={`${organization.logo.startsWith('/partner-logos/') || organization.logo.endsWith('/iter8-white.webp') ? 'w-[88%] h-[88%]' : 'w-full h-full'} ${organization.logo.endsWith('/iter8-white.webp') ? 'brightness-0' : ''} object-contain filter transition-transform duration-200 group-hover:scale-105`}
               decoding="async"
             />
           ) : (
             /* Styled Monogram Fallback */
-            <div className={`flex flex-col items-center justify-center text-center ${organization.slug === 'slasscom' ? 'text-white' : 'text-trace-copy'}`}>
+            <div className="flex flex-col items-center justify-center text-center text-trace-copy">
               <Building2 className="w-7 h-7 mb-1" />
               <span className="font-heading font-bold text-xs tracking-wider uppercase">
                 {organization.name.slice(0, 3)}
@@ -94,7 +93,7 @@ export const OrganizationCard: React.FC<OrganizationCardProps> = ({
         </div>
 
         {/* Organization Name */}
-        <h3 className="font-heading font-semibold text-sm sm:text-base text-trace-ink group-hover:text-trace-royal transition line-clamp-1">
+        <h3 className="min-h-10 break-words font-heading font-semibold text-sm sm:text-base text-trace-ink group-hover:text-trace-royal transition line-clamp-2">
           {organization.name}
         </h3>
 

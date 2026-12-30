@@ -2,6 +2,54 @@
   margin: 0;
 }
 
+.incubator-application-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1.35rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.incubator-application-status--open {
+  color: #166534;
+  background: #ecfdf3;
+  border-color: #bbf7d0;
+}
+
+.incubator-status-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 3px rgb(34 197 94 / 14%);
+}
+
+.incubator-application-status--soon {
+  color: var(--trace-iris-700);
+  background: var(--trace-iris-50);
+  border-color: var(--trace-iris-100);
+}
+
+.incubator-application-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1rem;
+  margin-top: 1rem;
+}
+
+.incubator-application-deadline {
+  margin: 0 !important;
+  color: var(--text-secondary);
+  font-size: 0.9rem !important;
+  font-weight: 600;
+}
+
 @media (width > 760px) {
   .student-founder .programme-row--reverse figure {
     grid-area: 1 / 1;

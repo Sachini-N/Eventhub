@@ -5,8 +5,9 @@ import bay12 from '../assets/expert-city/bay-12.jpg';
 import bayX from '../assets/expert-city/bay-x.jpeg';
 import ceylonZest from '../assets/expert-city/ceylon-zest.jpg';
 import codegen from '../assets/expert-city/codegen.jpeg';
+import connectsBoxes from '../assets/connects-boxes.jpeg';
+import facilityManager from '../assets/facility-manager.jpeg';
 import goodLifeX from '../assets/expert-city/good-life-x.jpg';
-import greenSpace from '../assets/expert-city/green-space.jpg';
 import greenhouse from '../assets/expert-city/greenhouse.jpg';
 import iSpace from '../assets/expert-city/i-space.jpg';
 import ideaStudio from '../assets/expert-city/idea-studio.jpg';
@@ -14,7 +15,6 @@ import jendo from '../assets/expert-city/jendo.jpeg';
 import loveCafe from '../assets/expert-city/love-cafe.jpg';
 import neoVentures from '../assets/expert-city/neo-ventures.webp';
 import outdoor from '../assets/expert-city/outdoor.jpg';
-import parkWalkthrough from '../assets/expert-city/park-walkthrough.jpg';
 import promotions from '../assets/expert-city/promotions.jpg';
 import seminarHall from '../assets/expert-city/seminar-hall.webp';
 import thirdPlaceSeating from '../assets/expert-city/third-place-seating.jpg';
@@ -35,31 +35,31 @@ export const expertCityOfferings = [
       { name: 'Vega', image: vega, description: 'Electric vehicles designed and engineered in Sri Lanka.', href: 'https://www.vega.lk/' },
       { name: 'Jendo', image: jendo, description: 'Center for excellence in biomedical engineering.', href: 'https://jendo.health/' },
       { name: 'Neo Ventures', image: neoVentures, description: 'National innovation accelerator.', href: 'https://neoventures.lk/' },
+      { name: 'SLTC Hub', image: '/expert-city/sltc-hub.jpg', description: 'Innovation and industry collaboration hub.' },
       {
-        name: 'Expert City Facility Management Operations',
-        image: '/about-us/hero.jpeg',
-        description: 'An industry visit focused on the day-to-day operation of Expert City.',
+        name: 'TRACE Park Walkthrough',
+        image: '/expert-city/trace-walk-new.jpg',
+        description: 'A walk through the Expert City campus and its facilities.',
         href: 'https://tracesrilanka.lk/industryvisit',
       },
       {
-        name: 'TRACE Park Walkthrough',
-        image: parkWalkthrough,
-        imageFit: 'contain',
-        description: 'A walk through the Expert City campus and its facilities.',
+        name: 'Expert City Facility Management Operations',
+        image: facilityManager,
+        description: 'An industry visit focused on the day-to-day operation of Expert City.',
         href: 'https://tracesrilanka.lk/industryvisit',
       },
     ],
   },
   {
     id: 'event-workshop-and-meeting-spaces',
-    title: 'Events & Workshops',
+    title: 'Events, Workshops and Meeting Room',
     summary: 'Indoor venues, outdoor spaces and studios',
     accent: 'violet',
     icon: 'Users',
     items: [
+      { name: 'Green Space', image: '/expert-city/green-space-community.jpg', description: 'An outdoor setting for group activities and gatherings.', href: '/spaces' },
       { name: 'Outdoor Space', image: outdoor, description: 'Open-air space for events and gatherings at Expert City.', href: '/spaces' },
       { name: 'Bay 07', image: bay07, description: 'An indoor venue for conferences, workshops and larger events.', href: '/spaces' },
-      { name: 'Green Space', image: greenSpace, description: 'An outdoor setting for group activities and gatherings.', href: '/spaces' },
       { name: 'Creator Space', image: seminarHall, description: 'A flexible setting for creative workshops and small events.', href: '/spaces' },
       { name: 'I Space', image: iSpace, description: 'A shared venue for events, meetings and collaborative work.', href: '/spaces' },
       { name: 'Neo Hub', image: neoVentures, description: 'A space for meetings and workshops.' },
@@ -87,7 +87,7 @@ export const expertCityOfferings = [
     items: [
       { name: 'Bay X', image: bayX, description: 'Managed private office space at Expert City.' },
       { name: 'Bay 12', image: bay12, description: 'Managed private offices for teams at Expert City.' },
-      { name: 'Connects Boxes', description: 'Private office units at the Expert City Connects Boxes.' },
+      { name: 'Connects Boxes', image: connectsBoxes, description: 'Private office units at the Expert City Connects Boxes.' },
     ],
   },
   {
