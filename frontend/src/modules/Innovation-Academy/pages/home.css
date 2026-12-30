@@ -67,6 +67,19 @@
   text-shadow: 0 1px 8px rgb(0 0 0 / 85%);
 }
 
+.academy-home .academy-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 1.35rem;
+}
+
+.academy-home .academy-hero__actions .academy-button {
+  min-width: 10rem;
+}
+
 .academy-hero .trace-hero-section-tabs {
   margin-top: 1.75rem;
 }

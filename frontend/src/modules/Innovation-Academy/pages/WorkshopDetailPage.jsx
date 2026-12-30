@@ -27,6 +27,18 @@ import {
   GraduationCap,
 } from 'lucide-react';
 
+const getYouTubeEmbedUrl = (value = '') => {
+  try {
+    const url = new URL(value);
+    const id = url.hostname.includes('youtu.be')
+      ? url.pathname.slice(1)
+      : url.searchParams.get('v') || url.pathname.match(/\/embed\/([^/?]+)/)?.[1] || url.pathname.match(/\/shorts\/([^/?]+)/)?.[1];
+    return id ? `https://www.youtube-nocookie.com/embed/${id}` : '';
+  } catch {
+    return '';
+  }
+};
+
 export default function WorkshopDetailPage() {
   const { programSlug, workshopSlug } = useParams();
 
@@ -141,6 +153,8 @@ export default function WorkshopDetailPage() {
   const outcomes = Array.isArray(workshop.learningOutcomes)
     ? workshop.learningOutcomes.filter(Boolean)
     : [];
+  const youtubeEmbedUrl = getYouTubeEmbedUrl(workshop.youtubeUrl);
+  const albumImages = Array.isArray(workshop.albumImages) ? workshop.albumImages.filter(Boolean) : [];
 
   const facilitatorsList = getWorkshopFacilitators(workshop);
 
@@ -516,6 +530,31 @@ export default function WorkshopDetailPage() {
                   </div>
                 )}
               </div>
+
+              {(youtubeEmbedUrl || albumImages.length > 0) && (
+                <section className="rounded-2xl bg-white border border-trace-line p-4 sm:p-5 shadow-sm space-y-5" aria-label="Workshop media">
+                  {youtubeEmbedUrl && (
+                    <div>
+                      <h3 className="text-sm font-bold text-trace-ink mb-3">Workshop video</h3>
+                      <div className="aspect-video overflow-hidden rounded-xl bg-black">
+                        <iframe src={youtubeEmbedUrl} title={`${workshop.title} video`} className="w-full h-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+                      </div>
+                    </div>
+                  )}
+                  {albumImages.length > 0 && (
+                    <div>
+                      <h3 className="text-sm font-bold text-trace-ink mb-3">Workshop album</h3>
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                        {albumImages.map((image, idx) => (
+                          <a key={`${image}-${idx}`} href={formatImageUrl(image)} target="_blank" rel="noreferrer" className="block aspect-[4/3] overflow-hidden rounded-xl bg-trace-surface">
+                            <img src={formatImageUrl(image)} alt={`${workshop.title} album photo ${idx + 1}`} loading="lazy" decoding="async" className="w-full h-full object-cover hover:scale-105 transition-transform duration-200" onError={handleImageError} />
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </section>
+              )}
 
               {/* 3. Facilitators Stack */}
               {facilitatorsList.length > 0 && (

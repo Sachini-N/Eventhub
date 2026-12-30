@@ -13,6 +13,8 @@ const ALLOWED_WORKSHOP_UPDATE_FIELDS = [
   'slug',
   'description',
   'coverImage',
+  'albumImages',
+  'youtubeUrl',
   'programId',
   'programSlug',
   'programTitle',
@@ -210,6 +212,8 @@ export const createWorkshop = async (req, res, next) => {
       status,
       capacity,
       coverImage,
+      albumImages,
+      youtubeUrl,
     } = req.body;
 
     const normalizedSpeaker = normalizeFacilitators(
@@ -238,6 +242,8 @@ export const createWorkshop = async (req, res, next) => {
         slug,
         description,
         coverImage: coverImage || '',
+        albumImages: parseTextList(albumImages),
+        youtubeUrl: youtubeUrl || '',
         programId: parentProgram._id,
         programSlug: parentProgram.slug,
         programTitle: parentProgram.title,
@@ -277,6 +283,8 @@ export const createWorkshop = async (req, res, next) => {
       slug,
       description,
       coverImage: coverImage || '',
+      albumImages: parseTextList(albumImages),
+      youtubeUrl: youtubeUrl || '',
       programId: parentProgram._id || parentProgram.id,
       programSlug: parentProgram.slug,
       programTitle: parentProgram.title,
@@ -325,6 +333,9 @@ export const updateWorkshop = async (req, res, next) => {
 
     if (updateData.learningOutcomes !== undefined) {
       updateData.learningOutcomes = parseTextList(updateData.learningOutcomes);
+    }
+    if (updateData.albumImages !== undefined) {
+      updateData.albumImages = parseTextList(updateData.albumImages);
     }
 
     if (

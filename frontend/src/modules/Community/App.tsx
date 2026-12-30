@@ -35,7 +35,7 @@ const COMMUNITY_FEATURED: Organization[] = [
   { name: 'Electrateq', slug: 'elektrateq', category: 'startup', logo: '/startup/eLECTRTEK.png', website: 'https://elektrateq.com/', shortDescription: '', description: '', featured: true, isActive: true },
   { name: 'Scouts', slug: 'scouts', category: 'startup', logo: '/startup/scouts-logo.webp', website: '', shortDescription: '', description: '', featured: true, isActive: true },
   { name: 'Optha Innovations', slug: 'optha-innovations', category: 'startup', logo: '/partner-logos/ophtha-innovations.jpg', website: 'https://ophtha.health/#home', shortDescription: '', description: '', featured: true, isActive: true },
-  { name: 'Generation Alpha', slug: 'generation-alpha', category: 'startup', logo: '/startup/generation-alpha.png', website: 'https://thegenerationalpha.com/', shortDescription: '', description: '', featured: true, isActive: true },
+  { name: 'Generation Alpha', slug: 'generation-alpha', category: 'startup', logo: '/startup-logos/generationalpha.jpeg', website: 'https://thegenerationalpha.com/', shortDescription: '', description: '', featured: true, isActive: true },
   { name: 'Feynman Global', slug: 'feynman-global', category: 'startup', logo: '/startup-logos/feynmanquantum.jpeg', website: 'https://feynman.global/', shortDescription: '', description: '', featured: true, isActive: true },
   { name: 'Ting Ting', slug: 'tingting', category: 'startup', logo: '/startup/ting-ting-logo.png', website: 'https://www.tingting.io/', shortDescription: '', description: '', featured: true, isActive: true },
   { name: 'Nester AI', slug: 'nester-ai', category: 'startup', logo: '/startup-logos/nestorai.jpeg', website: 'https://embuldeniya.github.io', shortDescription: '', description: '', featured: true, isActive: true },
@@ -110,6 +110,15 @@ const COMMUNITY_LOGOS: Record<string, string> = {
 };
 
 function resolveCommunityLogo(org: Organization) {
+  if (normalizeName(org.slug) === 'gudppl' || normalizeName(org.name) === 'gudppl') {
+    return { ...org, logo: '/logos/gudppl-logo.png', website: 'http://localhost:4000/community' };
+  }
+  if (normalizeName(org.slug) === 'iiba' || normalizeName(org.name) === 'iiba') {
+    return { ...org, logo: '/logos/iiba.svg', website: 'https://www.iiba.org/' };
+  }
+  if (normalizeName(org.slug).includes('generationalpha') || normalizeName(org.name).includes('generationalpha')) {
+    return { ...org, logo: '/startup-logos/generationalpha.jpeg' };
+  }
   const logo = COMMUNITY_LOGOS[normalizeName(org.slug)] ?? COMMUNITY_LOGOS[normalizeName(org.name)];
   if (logo) {
     const website = normalizeName(org.slug) === 'neda' || normalizeName(org.name) === 'neda'

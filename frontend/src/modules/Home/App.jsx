@@ -174,8 +174,15 @@ export default function App() {
     };
 
     const revealEls = Array.from(root.querySelectorAll('.rv'));
+    const pillarCards = Array.from(root.querySelectorAll('.pillars-grid .pillar-card'));
+    const networkCards = Array.from(root.querySelectorAll('.spaces-network-features .spaces-network-feature'));
+    const globalCards = Array.from(root.querySelectorAll('.home-global-innovation .home-photo-card'));
     revealEls.forEach((el, i) => {
-      el.style.transitionDelay = `${(i % 5) * 70}ms`;
+      const pillarIndex = pillarCards.indexOf(el);
+      const networkIndex = networkCards.indexOf(el);
+      const globalIndex = globalCards.indexOf(el);
+      const staggerIndex = pillarIndex >= 0 ? pillarIndex : networkIndex >= 0 ? networkIndex : globalIndex;
+      el.style.transitionDelay = `${staggerIndex >= 0 ? staggerIndex * 170 : (i % 5) * 70}ms`;
     });
 
     const io = new IntersectionObserver(

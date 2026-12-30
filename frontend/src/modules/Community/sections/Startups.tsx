@@ -70,14 +70,11 @@ export const Startups: React.FC<StartupsProps> = ({
         </div>
         <div
           ref={ctaRef}
-          className={`community-startups-cta mt-8 flex w-full justify-center border-t border-trace-line pt-7 sm:mt-10 sm:pt-8${ctaVisible ? ' is-visible' : ''}`}
+          className={`community-startups-cta mt-7 flex justify-center${ctaVisible ? ' is-visible' : ''}`}
         >
-          <a
-            href="/community/startups"
-            className="trace-cta-pill community-cta-pill"
-          >
+          <a href="/community/startups" className="trace-cta-pill community-cta-pill">
             <span className="trace-cta-arrow"><ArrowRight size={20} aria-hidden="true" /></span>
-            <span className="trace-cta-label">Explore More</span>
+            <span className="trace-cta-label">Access to Startup Directory</span>
           </a>
         </div>
       </div>

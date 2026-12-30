@@ -4,7 +4,7 @@ import bay09 from '../assets/expert-city/bay-09.webp';
 import bay12 from '../assets/expert-city/bay-12.jpg';
 import bayX from '../assets/expert-city/bay-x.jpeg';
 import ceylonZest from '../assets/expert-city/ceylon-zest.jpg';
-import codegen from '../assets/expert-city/codegen.jpeg';
+import codegen from '../assets/expert-city/codegen-2.jpeg';
 import connectsBoxes from '../assets/connects-boxes.jpeg';
 import facilityManager from '../assets/facility-manager.jpeg';
 import goodLifeX from '../assets/expert-city/good-life-x.jpg';

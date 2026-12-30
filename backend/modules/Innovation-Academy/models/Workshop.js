@@ -46,6 +46,15 @@ const workshopSchema = new mongoose.Schema(
       type: String,
       default: '',
     },
+    albumImages: {
+      type: [String],
+      default: [],
+    },
+    youtubeUrl: {
+      type: String,
+      default: '',
+      trim: true,
+    },
     programId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'Program',
