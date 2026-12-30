@@ -7,12 +7,23 @@ import { getWorkshopFacilitators } from '../../services/api';
 export default function WorkshopsSection({ workshops, loading = false }) {
   const [selectedFilter, setSelectedFilter] = useState('all');
   const workshopList = Array.isArray(workshops) ? workshops : [];
+  const isPreviousWorkshop = (workshop) => {
+    if (workshop.status === 'Completed') return true;
+    if (!workshop.date) return false;
+    const date = new Date(workshop.date);
+    if (Number.isNaN(date.getTime())) return false;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    date.setHours(0, 0, 0, 0);
+    return date < today;
+  };
+  const upcomingWorkshops = workshopList.filter((w) => !isPreviousWorkshop(w));
 
   // Dynamically extract program filter tabs from the database workshops
   const programTabs = [];
   const seenSlugs = new Set();
 
-  workshopList.forEach((w) => {
+  upcomingWorkshops.forEach((w) => {
     const slug =
       w.programSlug ||
       w.programId?.slug ||
@@ -31,7 +42,7 @@ export default function WorkshopsSection({ workshops, loading = false }) {
     }
   });
 
-  const filteredWorkshops = workshopList.filter((w) => {
+  const filteredWorkshops = upcomingWorkshops.filter((w) => {
     if (selectedFilter === 'all') return true;
     const pSlug = w.programSlug || w.programId?.slug;
     return pSlug === selectedFilter;
@@ -68,11 +79,11 @@ export default function WorkshopsSection({ workshops, loading = false }) {
               onClick={() => setSelectedFilter('all')}
               className="academy-workshop-filter px-4 py-2 rounded-xl text-xs font-semibold transition-colors shrink-0"
             >
-              All Workshops ({workshopList.length})
+              All Workshops ({upcomingWorkshops.length})
             </button>
 
             {programTabs.map((tab) => {
-              const count = workshopList.filter((w) => {
+              const count = upcomingWorkshops.filter((w) => {
                 const pSlug = w.programSlug || w.programId?.slug;
                 return pSlug === tab.slug;
               }).length;
@@ -269,6 +280,10 @@ export default function WorkshopsSection({ workshops, loading = false }) {
             );
           })}
         </div>
+
+        <section className="mt-16 pt-10 border-t border-trace-line" aria-labelledby="academy-previous-workshops-title">
+          <h3 id="academy-previous-workshops-title" className="academy-section-title">Our Previous Workshops</h3>
+        </section>
       </div>
     </section>
   );

@@ -479,7 +479,7 @@ export const fallbackOrganizations: Organization[] = [
     name: 'IIBA',
     slug: 'iiba',
     category: 'international-partner',
-    logo: '/logos/iiba.svg',
+    logo: '/community/logos/iiba.svg',
     website: 'https://www.iiba.org/',
     shortDescription: 'International Institute of Business Analysis global professional network.',
     description: 'Global organization partnering with TRACE to create worldwide opportunities.',

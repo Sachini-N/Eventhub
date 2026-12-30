@@ -110,6 +110,9 @@ const COMMUNITY_LOGOS: Record<string, string> = {
 };
 
 function resolveCommunityLogo(org: Organization) {
+  if (normalizeName(org.slug) === 'iiba' || normalizeName(org.name) === 'iiba') {
+    return { ...org, logo: '/community/logos/iiba.svg', website: 'https://www.iiba.org/' };
+  }
   const logo = COMMUNITY_LOGOS[normalizeName(org.slug)] ?? COMMUNITY_LOGOS[normalizeName(org.name)];
   if (logo) {
     const website = normalizeName(org.slug) === 'neda' || normalizeName(org.name) === 'neda'

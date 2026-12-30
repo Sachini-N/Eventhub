@@ -34,6 +34,7 @@ export default function AdminWorkshops() {
   const [isSaving, setIsSaving] = useState(false);
   const [deleteConfirmId, setDeleteConfirmId] = useState(null);
   const [uploadingCover, setUploadingCover] = useState(false);
+  const [uploadingAlbum, setUploadingAlbum] = useState(false);
   const [uploadingAvatarIdx, setUploadingAvatarIdx] = useState(null);
   const [avatarUploadError, setAvatarUploadError] = useState({ idx: null, message: '' });
   const [uploadError, setUploadError] = useState('');
@@ -55,6 +56,8 @@ export default function AdminWorkshops() {
     status: 'Upcoming',
     capacity: 45,
     coverImage: '',
+    albumImages: [],
+    youtubeUrl: '',
   });
 
   const [errorMsg, setErrorMsg] = useState('');
@@ -114,6 +117,36 @@ export default function AdminWorkshops() {
     }
   };
 
+  const handleAlbumUpload = async (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    const invalid = files.find((file) => !file.type.startsWith('image/') || file.size > 10 * 1024 * 1024);
+    if (invalid) {
+      setUploadError(invalid.size > 10 * 1024 * 1024 ? `${invalid.name} exceeds the 10MB limit.` : 'Select image files for the album.');
+      e.target.value = '';
+      return;
+    }
+    setUploadingAlbum(true);
+    setUploadError('');
+    try {
+      const urls = [];
+      for (const file of files) {
+        const res = await uploadService.uploadImage(file);
+        if (!res.success || !res.url) throw new Error(res.message || `Failed to upload ${file.name}`);
+        urls.push(res.url);
+      }
+      setFormData((prev) => ({ ...prev, albumImages: [...(prev.albumImages || []), ...urls] }));
+      toast.success(`${urls.length} album photo${urls.length === 1 ? '' : 's'} uploaded`);
+    } catch (err) {
+      const msg = err.response?.data?.message || err.message || 'Album upload failed';
+      setUploadError(msg);
+      toast.error(msg);
+    } finally {
+      setUploadingAlbum(false);
+      e.target.value = '';
+    }
+  };
+
   const openCreateModal = () => {
     setIsEditing(false);
     setFormData({
@@ -133,6 +166,8 @@ export default function AdminWorkshops() {
       status: 'Upcoming',
       capacity: 45,
       coverImage: '',
+      albumImages: [],
+      youtubeUrl: '',
     });
     setErrorMsg('');
     setUploadError('');
@@ -181,6 +216,8 @@ export default function AdminWorkshops() {
       status: w.status || 'Upcoming',
       capacity: w.capacity || 45,
       coverImage: w.coverImage || '',
+      albumImages: Array.isArray(w.albumImages) ? w.albumImages : [],
+      youtubeUrl: w.youtubeUrl || '',
     });
     setErrorMsg('');
     setUploadError('');
@@ -1063,6 +1100,36 @@ export default function AdminWorkshops() {
                   </div>
                 </div>
 
+                <div className="p-4 rounded-xl bg-white border border-trace-line space-y-3">
+                  <div>
+                    <label className="block text-xs font-bold text-trace-ink">Workshop Photo Album</label>
+                    <p className="text-[11px] text-trace-muted mt-1">Choose multiple photos to add to this workshop’s album.</p>
+                  </div>
+                  {formData.albumImages?.length > 0 && (
+                    <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                      {formData.albumImages.map((image, idx) => (
+                        <div key={`${image}-${idx}`} className="relative aspect-square rounded-lg overflow-hidden border border-trace-line">
+                          <img src={formatImageUrl(image)} alt={`Workshop album photo ${idx + 1}`} className="w-full h-full object-cover" onError={handleImageError} />
+                          <button type="button" onClick={() => setFormData((prev) => ({ ...prev, albumImages: prev.albumImages.filter((_, imageIdx) => imageIdx !== idx) }))} className="absolute top-1 right-1 p-1 rounded-md bg-red-600 text-white" aria-label={`Remove album photo ${idx + 1}`}>
+                            <X className="w-3 h-3" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  <label className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-bold cursor-pointer ${uploadingAlbum ? 'bg-trace-line text-trace-muted' : 'bg-trace-iris text-white hover:bg-trace-iris-hover'}`}>
+                    {uploadingAlbum ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
+                    <span>{uploadingAlbum ? 'Uploading album…' : 'Add photos to album'}</span>
+                    <input type="file" accept="image/*" multiple className="hidden" onChange={handleAlbumUpload} disabled={uploadingAlbum} />
+                  </label>
+                </div>
+
+                <div>
+                  <label htmlFor="workshop-youtube-url" className="block text-xs font-bold text-trace-ink mb-1.5">YouTube Workshop Video</label>
+                  <input id="workshop-youtube-url" type="url" name="youtubeUrl" value={formData.youtubeUrl} onChange={handleFormChange} placeholder="Paste a YouTube video link" className="w-full h-10 px-3 rounded-lg border border-trace-border text-xs focus:border-trace-royal outline-none" />
+                  <p className="text-[11px] text-trace-muted mt-1">Paste the YouTube link after the video is uploaded to YouTube.</p>
+                </div>
+
                 <div className="flex items-center justify-between gap-3 pt-4 mt-6 border-t border-trace-line">
                   {errorMsg ? (
                     <div className="text-red-600 text-xs font-semibold flex items-center gap-1.5 truncate max-w-xs sm:max-w-md">
@@ -1082,7 +1149,7 @@ export default function AdminWorkshops() {
                     </button>
                     <button
                       type="submit"
-                      disabled={isSaving || uploadingCover || uploadingAvatarIdx !== null}
+                      disabled={isSaving || uploadingCover || uploadingAlbum || uploadingAvatarIdx !== null}
                       className="px-5 py-2 rounded-lg bg-trace-iris hover:bg-trace-iris-hover text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm transition-all hover:shadow cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       {isSaving ? (
