@@ -1,10 +1,11 @@
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, Clock3 } from 'lucide-react';
 import { ProjectJumpLinks } from './ProjectJumpLinks';
 import uwuCampus from '../assets/uwu-campus.jpg';
 import japuraCampus from '../assets/japura-campus.jpg';
 import './ProjectProgrammes.css';
 import './StudentFounderDetails.css';
+import '../../../common/TraceCta.css';
 
 const programmes = [
   {
@@ -166,6 +167,22 @@ export function StudentFounderDetails() {
           <span className="section-label">University Startup Incubator Programme</span>
           <h2 id="uwu-incubator-title">Uva Wellassa University</h2>
           <p>At the Badulla campus, students work with other founders and meet TRACE mentors to explore how their research could become a business.</p>
+          <div className="incubator-application-status incubator-application-status--open">
+            <span className="incubator-status-dot" aria-hidden="true" />
+            Applications Open
+          </div>
+          <div className="incubator-application-actions">
+            <p className="incubator-application-deadline">Apply by 8 January 2027</p>
+            <a
+              className="trace-cta-pill incubator-apply-link"
+              href="https://forms.gle/rob1Enb2gsJAY3S18"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="trace-cta-arrow"><ArrowRight size={18} aria-hidden="true" /></span>
+              <span className="trace-cta-label">Apply Now</span>
+            </a>
+          </div>
           <a className="founder-partnership" href="/blog/trace-and-uva-wellassa-university-join-forces">
             Read about the partnership <ArrowUpRight size={18} aria-hidden="true" />
           </a>
@@ -181,6 +198,16 @@ export function StudentFounderDetails() {
           <span className="section-label">University Startup Incubator Programme</span>
           <h2 id="japura-incubator-title">University of Sri Jayewardenepura</h2>
           <p>Through the Japura incubator, student entrepreneurs connect with TRACE mentors and industry partners for guidance in the early stages of building a startup.</p>
+          <div className="incubator-application-status incubator-application-status--soon">
+            <Clock3 size={16} aria-hidden="true" />
+            Applications Coming Soon
+          </div>
+          <div className="incubator-application-actions">
+            <button className="trace-cta-pill incubator-apply-link incubator-apply-link--disabled" type="button" disabled>
+              <span className="trace-cta-arrow"><ArrowRight size={18} aria-hidden="true" /></span>
+              <span className="trace-cta-label">Apply Now</span>
+            </button>
+          </div>
         </div>
         <figure>
           <img src={japuraCampus} width="1504" height="1000" alt="Sumangala Building and Science Faculty at the University of Sri Jayewardenepura" loading="lazy" />

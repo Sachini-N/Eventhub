@@ -9,6 +9,8 @@ import {
 } from '../data/projects';
 import { cachedFetchJson } from '../../../common/apiCache';
 
+const projectDirectory = staticProjects;
+
 const MODE_CONFIG = {
   projects: {
     documentTitle: 'Our Projects | TRACE Sri Lanka',
@@ -17,7 +19,7 @@ const MODE_CONFIG = {
     subtitle: 'Discover the projects, driving innovation and entrepreneurship through TRACE Sri Lanka.',
     searchPlaceholder: 'Search projects by name, sector, or keyword...',
     itemNoun: 'projects',
-    projects: staticProjects,
+    projects: projectDirectory,
     fetchDynamic: true,
     showFilters: true,
   },
@@ -65,7 +67,7 @@ export function Home({ mode = 'projects' }) {
         if (res?.success && Array.isArray(res.data) && res.data.length > 0) {
           const merged = mergeProjects(res.data);
           const mergedSlugs = new Set(merged.map((m) => m.slug));
-          const extras = staticProjects.filter((p) => !mergedSlugs.has(p.slug));
+          const extras = projectDirectory.filter((p) => !mergedSlugs.has(p.slug));
           setProjectsList([...merged, ...extras]);
         }
       })

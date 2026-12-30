@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowUpRight, Mail, Phone } from 'lucide-react';
 import { ProjectJumpLinks } from './ProjectJumpLinks';
-import workshopPhoto from '../assets/research-team-workshop.jpg';
 import universityRepsPhoto from '../assets/innovation-university-representatives.jpg';
 import './ProjectProgrammes.css';
 import './ResearchPlusDetails.css';
@@ -24,7 +23,7 @@ export function ResearchPlusDetails() {
       </div>
 
       <section id="rd-grant" aria-labelledby="grant-title" tabIndex={-1}>
-        <div className="programme-row">
+        <div className="programme-row programme-row--research-grant">
           <div>
             <span className="section-label">Research funding</span>
             <h2 id="grant-title">{links[0].title}</h2>
@@ -37,10 +36,10 @@ export function ResearchPlusDetails() {
             </a>
           </div>
           <img
-            src={workshopPhoto}
-            width="4080"
-            height="3060"
-            alt="Workshop participants discussing their projects around a table with laptops"
+            src="/projects/research-plus-cohort.jpg"
+            width="636"
+            height="458"
+            alt="University startup cohort gathered for a group photo"
             loading="lazy"
             decoding="async"
           />

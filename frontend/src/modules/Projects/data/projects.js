@@ -20,6 +20,7 @@ import innovationAcademyBanner from '../assets/innovation-academy-banner.png';
 import southernInnovationHubBanner from '../assets/southern-innovation-hub-banner.png';
 import neoVentureBanner from '../assets/neo-venture-banner.png';
 import podcastBanner from '../assets/podcast-banner.png';
+import nalandaInnovationImg from '../assets/nalanda-innovation.jpeg';
 
 // Keep existing /projects/student-founder links and older CMS records working.
 export function projectSlug(slug) {
@@ -33,6 +34,9 @@ function updatePodcastName(text) {
 export function mergeProjects(items) {
   const bySlug = new Map(projects.map((project) => [project.slug, project]));
   return items.map((item) => {
+    if (projectSlug(item.slug) === nalandaInnovation.slug) {
+      return { ...nalandaInnovation, ...item, image: nalandaInnovationImg, externalUrl: nalandaInnovation.externalUrl };
+    }
     const base = bySlug.get(projectSlug(item.slug));
     if (['unicorn', 'speakup-sri-lanka', 'research-plus', 'nalanda-innovation'].includes(base?.slug)) return base;
     const merged = { ...base, ...item, image: item.image || base?.image };
@@ -62,6 +66,7 @@ export const nalandaInnovation = {
   slug: 'nalanda-innovation',
   name: 'Nalanda Innovation',
   externalUrl: 'https://nalandainnovationhub.lk/',
+  image: nalandaInnovationImg,
   shortDescription: 'Explore the Nalanda Innovation Hub.',
   category: 'Regional Projects',
 };
