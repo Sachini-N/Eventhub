@@ -2,11 +2,12 @@ import { useEffect } from 'react';
 import {
   Award,
   Building2,
-  ExternalLink,
+  ArrowRight,
   FileText,
   Layers,
   X,
 } from 'lucide-react';
+import { CONTACT_HREF, navigateTo, shouldHandleSpaClick } from '../../../common/navigation';
 
 export default function ProposalDetailsModal({ proposal, onClose }) {
   useEffect(() => {
@@ -148,13 +149,19 @@ export default function ProposalDetailsModal({ proposal, onClose }) {
           </button>
 
           <a
-            href="https://www.traceprojects.org.lk/contact"
-            target="_blank"
-            rel="noopener noreferrer"
+            href={CONTACT_HREF}
+            onClick={(event) => {
+              onClose();
+              if (shouldHandleSpaClick(event, CONTACT_HREF)) {
+                event.preventDefault();
+                navigateTo(CONTACT_HREF);
+              }
+            }}
+            style={{ color: '#ffffff' }}
             className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#4F35E3] px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#3B22D4] focus:outline-none focus:ring-2 focus:ring-[#4F35E3]/40 sm:w-auto"
           >
             <span>Contact Us</span>
-            <ExternalLink className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
       </div>

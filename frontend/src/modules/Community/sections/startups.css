@@ -11,16 +11,22 @@
 }
 
 .community-startups-cta .community-cta-pill {
-  width: min(100%, 22rem);
+  width: fit-content;
   max-width: 100%;
   min-height: 4rem;
-  padding-right: 1.1rem;
+  padding-right: 1.5rem;
   font-size: 0.84rem;
   letter-spacing: 0.025em;
 }
 
 .community-startups-cta .trace-cta-label {
-  white-space: normal;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .community-startups-cta .trace-cta-label {
+    white-space: normal;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

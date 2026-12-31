@@ -15,10 +15,19 @@ export function ResearchPlusDetails() {
   return (
     <div className="project-programmes research-plus">
       <div className="research-navigation">
-        <Link id="research-directory" to="/projects/research-directory" className="research-directory-link">
-          <span>TRACE Research Directory</span>
-          <ArrowUpRight aria-hidden="true" />
-        </Link>
+        <div className="angelx-explore-section">
+          <div className="angelx-explore-eyebrow">Explore</div>
+          <h2 className="angelx-explore-title">
+            TRACE Research <span>Directory</span>
+          </h2>
+          <p className="angelx-explore-subtitle">
+            Browse research proposals and projects across universities, domains, and cohorts in one place.
+          </p>
+          <Link id="research-directory" to="/projects/research-directory" className="research-directory-link">
+            <span>TRACE Research Directory</span>
+            <ArrowUpRight aria-hidden="true" />
+          </Link>
+        </div>
         <ProjectJumpLinks label="Explore Research Plus" links={links} />
       </div>
 

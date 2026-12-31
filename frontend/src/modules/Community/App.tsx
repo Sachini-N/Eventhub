@@ -19,14 +19,14 @@ const corporateLogos = new Map(
 );
 
 const CORPORATE_ORDER = [
-  'CodeGen', 'Calcey', '99x', 'LSEG', 'VEGA', 'NCINGA', 'Nagarro',
-  'Effective Solutions', 'HNB', 'SLT-Mobitel', 'Engenuity AI', 'SLTC', 'PMS', 'NIBM', 'OREL Corporation',
+  'CodeGen', 'Calcey', '99x', 'LSEG', 'NCINGA', 'Nagarro', 'VEGA', 'OREL Corporation',
+  'Effective Solutions', 'HNB', 'SLT-Mobitel', 'Engenuity AI', 'SLTC', 'NIBM', 'PMS',
 ];
 
 const STARTUP_ORDER = [
   'JENDO', 'Electrateq', 'Scouts', 'Optha Innovations', 'Generation Alpha', 'Feynman Global',
   'Ting Ting', 'Nester AI', 'Elexi', 'Makers Holdings', 'Third Place', 'Ufill', 'AI Grow',
-  'ChargeNet', 'Iterative Labs', 'Good Life X', 'Centre for Smart Future', 'Colombo Urban Labs',
+  'ChargeNet', 'Iterative Labs', 'Colombo Urban Labs',
   'Ovita Organics', '3H Innovations',
 ];
 
@@ -46,8 +46,6 @@ const COMMUNITY_FEATURED: Organization[] = [
   { name: 'AI Grow', slug: 'ai-grow', category: 'startup', logo: '/partner-logos/ai-grow-vega-innovations.jpg', website: 'https://aigrow.lk/', shortDescription: '', description: '', featured: true, isActive: true },
   { name: 'ChargeNet', slug: 'chargenet', category: 'startup', logo: '/partner-logos/chargenet-vega-innovations.webp', website: 'https://chargenet.lk/', shortDescription: '', description: '', featured: true, isActive: true },
   { name: 'Iterative Labs', slug: 'iterative-labs', category: 'startup', logo: '/logos/iter8-white.webp', website: 'https://iterativelab.lk/', shortDescription: '', description: '', featured: true, isActive: true },
-  { name: 'Good Life X', slug: 'good-life-x', category: 'startup', logo: '/corporate/goodlifex.png', website: 'https://www.goodlifex.com/', shortDescription: '', description: '', featured: true, isActive: true },
-  { name: 'Centre for Smart Future', slug: 'centre-for-smart-future', category: 'startup', logo: '/partner-logos/centre-for-smart-future.jpg', website: '', shortDescription: '', description: '', featured: true, isActive: true },
   { name: 'Colombo Urban Labs', slug: 'colombo-urban-labs', category: 'startup', logo: '/partner-logos/colombo-urban-labs.jpg', website: '', shortDescription: '', description: '', featured: true, isActive: true },
   { name: 'Ovita Organics', slug: 'ovita-organics', category: 'startup', logo: '/partner-logos/ovita-organics.jpg', website: 'https://owita.lk/', shortDescription: '', description: '', featured: true, isActive: true },
   { name: '3H Innovations', slug: '3h-innovations', category: 'startup', logo: '/startup-logos/3hinnovations.jpeg', website: 'https://researchandinnovations.lovable.app', shortDescription: '', description: '', featured: true, isActive: true },

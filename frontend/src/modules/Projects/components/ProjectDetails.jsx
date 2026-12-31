@@ -215,17 +215,93 @@ export function ProjectDetails({ project }) {
         )}
 
         {project.slug === 'angel-x' && (
-          <div className="detail-section research-plus">
-            <a
-              href="https://angel-x.programs-296.workers.dev"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="research-directory-link"
-            >
-              <span>TRACE Angel X Platform</span>
-              <ArrowUpRight aria-hidden="true" />
-            </a>
-          </div>
+          <>
+            <section className="detail-section" aria-labelledby="angelx-activities-heading">
+              <div className="angelx-section-head">
+                <h2 id="angelx-activities-heading" className="section-heading" style={{ marginBottom: '0.5rem' }}>
+                  Empowering Startups. Engaging Investors.
+                </h2>
+                <p className="angelx-section-subtitle">
+                  Four key activities driving the TRACE Angel X initiative.
+                </p>
+              </div>
+              <div className="what-we-do-grid">
+                {[
+                  {
+                    icon: 'Rocket',
+                    title: 'Startup Development',
+                    description:
+                      'Strengthening business models, improving investment readiness, and preparing startups for sustainable growth.',
+                  },
+                  {
+                    icon: 'BookOpen',
+                    title: 'Investor Education',
+                    description:
+                      'Equipping investors with knowledge of startup evaluation, investment considerations, and the investment process.',
+                  },
+                  {
+                    icon: 'MessageSquare',
+                    title: 'Mock Pitch Sessions',
+                    description:
+                      'Helping startups practise their pitches, receive constructive feedback, and improve their presentation capabilities.',
+                  },
+                  {
+                    icon: 'Handshake',
+                    title: 'Direct Investor Engagement',
+                    description:
+                      'Creating opportunities for startups and investors to connect, exchange perspectives, and explore potential investments.',
+                  },
+                ].map((activity, idx) => (
+                  <article className="pillar-card" key={activity.title}>
+                    <div className={`icon-badge ${idx % 2 === 1 ? 'sky' : ''}`}>
+                      <DynamicIcon name={activity.icon} size={22} />
+                    </div>
+                    <h3 className="pillar-title">{activity.title}</h3>
+                    <p className="pillar-desc">{activity.description}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section className="detail-section" aria-labelledby="angelx-support-heading">
+              <div className="angelx-support-card">
+                <span className="section-label">Supporting Startups Beyond Investment Readiness</span>
+                <h2 id="angelx-support-heading" className="section-heading" style={{ marginBottom: '1rem' }}>
+                  More Than Just Investment Connections
+                </h2>
+                <p>
+                  Recognising that not every promising startup is immediately investment-ready, TRACE Angel X extends its support beyond direct investor engagement.
+                </p>
+                <p>
+                  Through TRACE-initiated development programmes, including initiatives under the TRACE Innovation Academy, startups can access additional learning, guidance, and capacity-building opportunities to strengthen their business capabilities and prepare for future investment opportunities.
+                </p>
+              </div>
+            </section>
+
+            <section className="detail-section research-plus" aria-labelledby="angelx-explore-heading">
+              <div className="angelx-explore-section">
+                <div className="angelx-explore-eyebrow">Digital Platform</div>
+                <h2 id="angelx-explore-heading" className="angelx-explore-title">
+                  A Digital Gateway to <span>Investment Opportunities</span>
+                </h2>
+                <p className="angelx-explore-subtitle">
+                  The TRACE Angel X Platform provides a dedicated digital space for startups and investors to engage within the TRACE ecosystem.
+                </p>
+                <p className="angelx-explore-subtitle angelx-explore-subtitle--secondary">
+                  Designed to support a structured investment journey, the platform brings together startup profiles, investor participation, and engagement opportunities, helping create a more connected and accessible investment ecosystem.
+                </p>
+                <a
+                  href="https://angel-x.programs-296.workers.dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="research-directory-link"
+                >
+                  <span>TRACE Angel X Platform</span>
+                  <ArrowUpRight aria-hidden="true" />
+                </a>
+              </div>
+            </section>
+          </>
         )}
 
         {/* Optional Executive Spotlight Section */}

@@ -3,7 +3,6 @@ import '../../common/tailwind-modules.css';
 import HeroSection from './components/HeroSection';
 import StorySection from './components/StorySection';
 import PillarsSection from './components/PillarsSection';
-import ImpactSection from './components/ImpactSection';
 import GovernanceSection from './components/GovernanceSection';
 import { MemberModal } from './components/Modals';
 
@@ -21,20 +20,12 @@ export default function App() {
     };
   }, []);
 
-  const handleExploreFacilities = () => {
-    const el = document.getElementById('pillars');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
     <div className="min-h-screen flex flex-col bg-white text-trace-ink">
       <main className="flex-1">
         <HeroSection />
         <StorySection />
         <PillarsSection />
-        <ImpactSection onExploreFacilities={handleExploreFacilities} />
         <GovernanceSection onSelectMember={setSelectedMember} />
       </main>
 

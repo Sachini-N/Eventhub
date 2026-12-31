@@ -55,6 +55,7 @@ function ShedEvents() {
           typeof event.date === 'string' && Number.isFinite(Date.parse(event.date)) &&
           event.isPublished !== false &&
           !['draft', 'cancelled', 'canceled'].includes(String(event.status).toLowerCase()) &&
+          !/disrupt\s+asia/i.test(event.title.normalize('NFKC')) &&
           shed.match({ title: event.title.normalize('NFKC'), category: String(event.category || '') })
         );
         setEvents(published.sort((a, b) => Date.parse(a.date) - Date.parse(b.date)));
