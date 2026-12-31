@@ -41,7 +41,7 @@ const COMMUNITY_FEATURED: Organization[] = [
   { name: 'Nester AI', slug: 'nester-ai', category: 'startup', logo: '/startup-logos/nestorai.jpeg', website: 'https://embuldeniya.github.io', shortDescription: '', description: '', featured: true, isActive: true },
   { name: 'Elexi', slug: 'elexi', category: 'startup', logo: '/startup-logos/elexi.jpeg', website: '', shortDescription: '', description: '', featured: true, isActive: true },
   { name: 'Makers Holdings', slug: 'makers-holdings', category: 'startup', logo: '/startup/makers-holdings.avif', website: 'https://thegenerationalpha.com/', shortDescription: '', description: '', featured: true, isActive: true },
-  { name: 'Third Place', slug: 'third-place', category: 'startup', logo: '/startup/third-place.jfif', website: '', shortDescription: '', description: '', featured: true, isActive: true },
+  { name: 'Third Place', slug: 'third-place', category: 'startup', logo: '/startup/third-place.png', website: '', shortDescription: '', description: '', featured: true, isActive: true },
   { name: 'Ufill', slug: 'ufill', category: 'startup', logo: '/startup/Ufill.jfif', website: 'https://ufill.net/', shortDescription: '', description: '', featured: true, isActive: true },
   { name: 'AI Grow', slug: 'ai-grow', category: 'startup', logo: '/partner-logos/ai-grow-vega-innovations.jpg', website: 'https://aigrow.lk/', shortDescription: '', description: '', featured: true, isActive: true },
   { name: 'ChargeNet', slug: 'chargenet', category: 'startup', logo: '/partner-logos/chargenet-vega-innovations.webp', website: 'https://chargenet.lk/', shortDescription: '', description: '', featured: true, isActive: true },
@@ -72,6 +72,7 @@ const CORPORATE_DEFAULTS: Organization[] = [
 const COMMUNITY_LOGOS: Record<string, string> = {
   slasscom: '/local-partners/slasscom-new.png',
   tingting: '/startup/ting-ting-logo.png',
+  thirdplace: '/startup/third-place.png',
   sltc: '/partner-logos/sltc-research-university.webp',
   sltccorporate: '/partner-logos/sltc-research-university.webp',
   sltcresearchuniversity: '/partner-logos/sltc-research-university.webp',
