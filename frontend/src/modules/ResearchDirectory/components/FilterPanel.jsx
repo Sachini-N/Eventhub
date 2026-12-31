@@ -1,6 +1,6 @@
 import { RotateCcw, Search } from 'lucide-react';
 
-export const COHORT_OPTIONS = [
+const COHORT_OPTIONS = [
   { value: '', label: 'All Cohorts' },
   { value: '2026', label: '2026 Cohort' },
   { value: '2025', label: '2025 Cohort' },

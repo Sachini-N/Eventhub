@@ -196,7 +196,7 @@ export default function SearchableSelect({
                 No matching affiliation found for "{query.trim()}"
               </li>
             ) : (
-              renderItems.map((entry, idx) => {
+              renderItems.map((entry, _idx) => {
                 if (entry.type === 'header') {
                   return (
                     <li
