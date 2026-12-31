@@ -28,6 +28,7 @@ const uploadRoutes = require("./modules/event-and-space/route/uploadRoutes");
 const chatRoutes = require("./modules/event-and-space/route/chatRoutes");
 const siteSettingRoutes = require("./modules/event-and-space/route/siteSettingRoutes");
 const blogRoutes = require("./modules/Blog-Page/route/blogRoutes");
+const researchDirectoryRoutes = require("./modules/Research-Directory/route/researchDirectoryRoutes");
 
 const { seedInitialEvents } = require("./modules/event-and-space/controllers/eventController");
 const { seedAdminUser } = require("./modules/event-and-space/controllers/authController");
@@ -329,6 +330,7 @@ app.use("/api/upload", uploadRoutes);
 app.use("/api/chat", chatRateLimiter, chatRoutes);
 app.use("/api/settings", siteSettingRoutes);
 app.use("/api/blogs", blogRoutes);
+app.use("/api/research-directory", researchDirectoryRoutes);
 
 // Return JSON 404 for unhandled /api requests (Prevents returning HTML to API callers)
 app.use((req, res, next) => {

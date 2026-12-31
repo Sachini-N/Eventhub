@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   CheckCircle2,
   Mail,
   BookOpen,
@@ -20,6 +21,7 @@ import { ProjectJumpLinks } from './ProjectJumpLinks';
 import { StudentFounderDetails, PodcastDetails } from './StudentFounderDetails';
 import { ResearchPlusDetails } from './ResearchPlusDetails';
 import { SpeakUpDetails } from './SpeakUpDetails';
+import './ResearchPlusDetails.css';
 
 const projectSections = {
   'expert-city': ExpertCityOfferings,
@@ -59,7 +61,7 @@ export function ProjectDetails({ project }) {
   }
 
   const ProjectSections = projectSections[project.slug];
-  const hasPhotoHero = Boolean(ProjectSections || project.sectionLinks);
+  const hasPhotoHero = Boolean(ProjectSections || project.sectionLinks || project.slug === 'angel-x');
   const hasDetailBanner = Boolean(project.detailImage);
 
   const handleOpenContact = () => {
@@ -161,7 +163,7 @@ export function ProjectDetails({ project }) {
                 {project.about.title}
               </h2>
               <div className="about-heading-accent" aria-hidden="true" />
-              {project.sectionLinks && (
+              {(project.sectionLinks || (hasPhotoHero && !ProjectSections)) && project.heroStats?.length > 0 && (
                 <dl className="project-facts">
                   {project.heroStats.map(({ label, value, icon }) => (
                     <div key={label}>
@@ -178,7 +180,7 @@ export function ProjectDetails({ project }) {
                 <p key={index}>{paragraph}</p>
               ))}
 
-              {project.about.applyNow && (
+              {project.about.applyNow && project.slug !== 'angel-x' && (
                 <div className="about-actions">
                   {project.about.applyNow.url && !project.about.applyNow.url.includes('...') ? (
                     <a
@@ -206,14 +208,28 @@ export function ProjectDetails({ project }) {
           </div>
         </section>
 
-        {project.sectionLinks && (
+        {project.sectionLinks && project.slug !== 'angel-x' && (
           <div className="detail-section">
             <ProjectJumpLinks label={`Explore ${project.name}`} links={project.sectionLinks} />
           </div>
         )}
 
+        {project.slug === 'angel-x' && (
+          <div className="detail-section research-plus">
+            <a
+              href="https://angel-x.programs-296.workers.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="research-directory-link"
+            >
+              <span>TRACE Angel X Platform</span>
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
+        )}
+
         {/* Optional Executive Spotlight Section */}
-        {project.spotlight && (
+        {project.spotlight && project.slug !== 'angel-x' && (
           <section id="spotlight" className="detail-section" aria-labelledby="spotlight-heading" tabIndex={-1}>
             <div className="spotlight-card">
               <div className="spotlight-icon-wrap" aria-hidden="true">
@@ -343,67 +359,73 @@ export function ProjectDetails({ project }) {
         {ProjectSections ? <ProjectSections project={project} /> : (
           <>
             {/* 5. What We Do section */}
-            <section id="what-we-do" className="detail-section" aria-labelledby="what-we-do-heading" tabIndex={-1}>
-              <h2 id="what-we-do-heading" className="section-heading">
-                What We Do
-              </h2>
+            {project.whatWeDo?.length > 0 && (
+              <section id="what-we-do" className="detail-section" aria-labelledby="what-we-do-heading" tabIndex={-1}>
+                <h2 id="what-we-do-heading" className="section-heading">
+                  What We Do
+                </h2>
 
-              <div className="what-we-do-grid">
-                {project.whatWeDo.map((pillar, idx) => (
-                  <article className="pillar-card" key={pillar.title}>
-                    <div className={`icon-badge ${idx % 2 === 1 ? 'sky' : ''}`}>
-                      <DynamicIcon name={pillar.icon} size={22} />
-                    </div>
-                    <h3 className="pillar-title">{pillar.title}</h3>
-                    <p className="pillar-desc">{pillar.description}</p>
-                  </article>
-                ))}
-              </div>
-            </section>
+                <div className="what-we-do-grid">
+                  {project.whatWeDo.map((pillar, idx) => (
+                    <article className="pillar-card" key={pillar.title}>
+                      <div className={`icon-badge ${idx % 2 === 1 ? 'sky' : ''}`}>
+                        <DynamicIcon name={pillar.icon} size={22} />
+                      </div>
+                      <h3 className="pillar-title">{pillar.title}</h3>
+                      <p className="pillar-desc">{pillar.description}</p>
+                    </article>
+                  ))}
+                </div>
+              </section>
+            )}
 
             {/* 6. Key Features section with icons */}
-            <section id="features" className="detail-section" aria-labelledby="features-heading" tabIndex={-1}>
-              <h2 id="features-heading" className="section-heading">
-                Key Features
-              </h2>
+            {project.keyFeatures?.length > 0 && (
+              <section id="features" className="detail-section" aria-labelledby="features-heading" tabIndex={-1}>
+                <h2 id="features-heading" className="section-heading">
+                  Key Features
+                </h2>
 
-              <div className="features-grid">
-                {project.keyFeatures.map((feature, idx) => (
-                  <article className="feature-card" key={feature.title}>
-                    <div className={`icon-badge ${idx % 2 === 1 ? 'sky' : ''}`}>
-                      <DynamicIcon name={feature.icon} size={20} />
-                    </div>
-                    <h3 className="feature-title">{feature.title}</h3>
-                    <p className="feature-desc">{feature.description}</p>
-                  </article>
-                ))}
-              </div>
-            </section>
+                <div className="features-grid">
+                  {project.keyFeatures.map((feature, idx) => (
+                    <article className="feature-card" key={feature.title}>
+                      <div className={`icon-badge ${idx % 2 === 1 ? 'sky' : ''}`}>
+                        <DynamicIcon name={feature.icon} size={20} />
+                      </div>
+                      <h3 className="feature-title">{feature.title}</h3>
+                      <p className="feature-desc">{feature.description}</p>
+                    </article>
+                  ))}
+                </div>
+              </section>
+            )}
 
             {/* 7. Target Audience section */}
-            <section id="audience" className="detail-section" aria-labelledby="audience-heading" tabIndex={-1}>
-              <h2 id="audience-heading" className="section-heading">
-                Target Audience
-              </h2>
+            {project.targetAudience?.length > 0 && (
+              <section id="audience" className="detail-section" aria-labelledby="audience-heading" tabIndex={-1}>
+                <h2 id="audience-heading" className="section-heading">
+                  Target Audience
+                </h2>
 
-              <div className="audience-grid">
-                {project.targetAudience.map((audience) => (
-                  <article className="audience-card" key={audience.number}>
-                    <span className="audience-num">{audience.number}</span>
-                    <h3 className="audience-title">{audience.title}</h3>
-                    <p className="audience-desc">{audience.description}</p>
-                    <span className="audience-tag">
-                      <span>{audience.tag}</span>
-                      <ArrowRight size={14} aria-hidden="true" />
-                    </span>
-                  </article>
-                ))}
-              </div>
-            </section>
+                <div className="audience-grid">
+                  {project.targetAudience.map((audience) => (
+                    <article className="audience-card" key={audience.number}>
+                      <span className="audience-num">{audience.number}</span>
+                      <h3 className="audience-title">{audience.title}</h3>
+                      <p className="audience-desc">{audience.description}</p>
+                      <span className="audience-tag">
+                        <span>{audience.tag}</span>
+                        <ArrowRight size={14} aria-hidden="true" />
+                      </span>
+                    </article>
+                  ))}
+                </div>
+              </section>
+            )}
           </>
         )}
 
-        {!ProjectSections && project.cta && (
+        {!ProjectSections && project.slug !== 'angel-x' && project.cta && (
           <section id="project-contact" className="cta-banner" aria-labelledby="cta-heading" tabIndex={-1}>
             <div className="cta-copy">
               <h2 id="cta-heading" className="cta-title">
@@ -473,10 +495,10 @@ export function ProjectDetails({ project }) {
                     Thank you for your interest in <strong>{project.name}</strong>. You can also reach
                     the TRACE Sri Lanka coordination desk directly at{' '}
                     <a
-                      href={`mailto:${project.cta.email}`}
+                      href={`mailto:${project.cta?.email || 'projects@trace.lk'}`}
                       style={{ color: 'var(--trace-blue)', fontWeight: 600 }}
                     >
-                      {project.cta.email}
+                      {project.cta?.email || 'projects@trace.lk'}
                     </a>
                     .
                   </p>
