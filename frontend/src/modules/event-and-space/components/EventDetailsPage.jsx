@@ -63,24 +63,6 @@ export default function EventDetailsPage({
     }
   }, [initialEvent]);
 
-  // Universal YouTube Embed URL generator
-  const getYouTubeEmbedUrl = (url) => {
-    if (!url || typeof url !== 'string') return null;
-    const clean = url.trim();
-    if (!clean) return null;
-
-    if (/^[a-zA-Z0-9_-]{11}$/.test(clean)) {
-      return `https://www.youtube.com/embed/${clean}`;
-    }
-
-    const regExp = /(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|shorts\/|watch\?v=|watch\?.+&v=))([\w-]{11})/;
-    const match = clean.match(regExp);
-    if (match && match[1]) {
-      return `https://www.youtube.com/embed/${match[1]}`;
-    }
-    return null;
-  };
-
   // Listen for live updates across components and tabs
   useEffect(() => {
     const handleUpdate = (updated) => {

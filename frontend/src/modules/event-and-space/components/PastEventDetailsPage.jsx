@@ -41,7 +41,6 @@ export default function PastEventDetailsPage({
     return null;
   });
   const [loadingEvent, setLoadingEvent] = useState(() => !initialEvent && !activeEvent);
-  const [isPlayingVideo, setIsPlayingVideo] = useState(false);
 
   // Keep activeEvent in sync and fetch full event data if gallery URLs are missing
   React.useEffect(() => {
@@ -140,25 +139,6 @@ export default function PastEventDetailsPage({
       if (bc) bc.close();
     };
   }, [activeEvent, onBack, showToast]);
-
-  const getYouTubeEmbedUrl = (url) => {
-    if (!url || typeof url !== 'string') return null;
-    const clean = url.trim();
-    if (!clean) return null;
-
-    // Bare 11-char ID
-    if (/^[a-zA-Z0-9_-]{11}$/.test(clean)) {
-      return `https://www.youtube.com/embed/${clean}?autoplay=1`;
-    }
-
-    // Matches youtu.be, youtube.com/watch, youtube.com/embed, youtube.com/v, youtube.com/shorts
-    const regExp = /(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|shorts\/|watch\?v=|watch\?.+&v=))([\w-]{11})/;
-    const match = clean.match(regExp);
-    if (match && match[1]) {
-      return `https://www.youtube.com/embed/${match[1]}?autoplay=1`;
-    }
-    return null;
-  };
 
   if (loadingEvent) {
     return (

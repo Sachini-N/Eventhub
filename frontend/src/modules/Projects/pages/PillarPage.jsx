@@ -28,14 +28,16 @@ const INDUSTRY_PILLAR_CARDS = [
     category: 'Community Partner',
     image: '/community/corporate/pms.png',
     description: 'A corporate partner connected with the TRACE Sri Lanka innovation ecosystem.',
-    href: '/community#corporate',
+    href: 'https://praxismagnus.com/',
+    external: true,
   },
   {
     name: 'Innomentis',
     category: 'Industry & Business',
     image: innomentisLogo,
     description: 'Insight. Innovate. Real Impact.',
-    href: '/community#corporate',
+    href: 'https://innomentisconsulting.com/',
+    external: true,
   },
 ];
 
