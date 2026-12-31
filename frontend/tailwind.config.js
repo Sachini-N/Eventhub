@@ -14,6 +14,7 @@ export default {
     './src/modules/Blog-Page/**/*.{js,ts,jsx,tsx}',
     './src/modules/Community/**/*.{js,ts,jsx,tsx}',
     './src/modules/Innovation-Academy/**/*.{js,ts,jsx,tsx}',
+    './src/modules/ResearchDirectory/**/*.{js,ts,jsx,tsx}',
   ],
   darkMode: 'class',
   corePlugins: {

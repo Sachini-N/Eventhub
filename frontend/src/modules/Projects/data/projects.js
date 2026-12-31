@@ -57,6 +57,18 @@ export function mergeProjects(items) {
       merged.href = undefined;
       merged.externalUrl = base.externalUrl;
     }
+    if (base?.slug === 'angel-x') {
+      delete merged.sectionLinks;
+      delete merged.spotlight;
+      delete merged.whatWeDo;
+      delete merged.keyFeatures;
+      delete merged.targetAudience;
+      delete merged.cta;
+      if (merged.about) {
+        merged.about = { ...merged.about };
+        delete merged.about.applyNow;
+      }
+    }
     return merged;
   });
 }
@@ -217,12 +229,6 @@ export const projects = [
     eyebrow: 'TRACE Venture Network • Capital & Angel Syndication',
     image: angelXImg,
     detailImage: angelXBanner,
-    sectionLinks: [
-      { id: 'spotlight', title: 'Investment Forum', summary: 'Hear from the TRACE Executive Director', icon: 'MessageSquare', accent: 'gold' },
-      { id: 'what-we-do', title: 'What We Do', summary: 'From startup selection to investment', icon: 'TrendingUp', accent: 'violet' },
-      { id: 'features', title: 'Key Features', summary: 'Pitch events, screening and term sheets', icon: 'Layers', accent: 'blue' },
-      { id: 'audience', title: 'Who Can Join', summary: 'Founders, investors and funding partners', icon: 'Users', accent: 'teal' },
-    ],
     imageFit: 'contain',
     imageBg: '#FFFFFF',
     intro:
@@ -237,102 +243,7 @@ export const projects = [
         'TRACE ANGEL X is an elite, private investment showcase connecting curated, investment ready startups with both a premier network of angel investors and corporate capital. In this investment forum, TRACE actively co invests alongside angel networks, offering direct funding and equity partnerships to scalable ventures.',
         'By bypassing general tech hype, the program serves as a transactional gateway where founders secure the strategic capital and institutional backing needed to accelerate growth.',
       ],
-      applyNow: {
-        label: 'Apply Now',
-        // Paste your Google Drive link below when ready
-        url: '',
-      },
     },
-    spotlight: {
-      eyebrow: 'Executive Insight',
-      title: 'The Investment Opportunity Every Startup Should Know About',
-      description:
-        'What is TRACE Angel X, and why should entrepreneurs apply for the TRACE Angel X investment round. Let’s hear it from TRACE Executive Director Mr. Heminda Jayaweera.',
-      speaker: 'Mr. Heminda Jayaweera',
-      role: 'Executive Director, TRACE Sri Lanka',
-    },
-    whatWeDo: [
-      {
-        icon: 'Target',
-        title: 'Curated Deal Flow Sourcing',
-        description:
-          'Screening and preparing high-potential technology and innovation startups across Sri Lanka for investor-ready pitch showcases.',
-      },
-      {
-        icon: 'Users',
-        title: 'Angel Syndicate Formation',
-        description:
-          'Enabling local and diaspora angel investors to co-invest seamlessly through structured SPVs and pooled syndication models.',
-      },
-      {
-        icon: 'BarChart3',
-        title: 'Due Diligence & Valuation',
-        description:
-          'Providing standardized financial modeling, IP verification, and market validation memos to de-risk early-stage angel decisions.',
-      },
-      {
-        icon: 'Rocket',
-        title: 'Post-Investment Growth Support',
-        description:
-          'Connecting portfolio founders with advisory boards, regional expansion channels, and Series A institutional investors.',
-      },
-    ],
-    keyFeatures: [
-      {
-        icon: 'ShieldCheck',
-        title: 'Vetted Startup Pipeline',
-        description:
-          'Multi-stage technical and commercial screening ensuring investors review high-conviction opportunities.',
-      },
-      {
-        icon: 'FileText',
-        title: 'Standardized Term Sheets',
-        description:
-          'Founder-friendly, transparent investment instruments aligned with international venture benchmarks.',
-      },
-      {
-        icon: 'Globe',
-        title: 'Diaspora Capital Bridge',
-        description:
-          'Frictionless participation pathways for Sri Lankan professionals and investors worldwide.',
-      },
-      {
-        icon: 'Lightbulb',
-        title: 'Quarterly Pitch Summits',
-        description:
-          'Closed-door demo days and thematic sector briefings uniting founders and active capital allocators.',
-      },
-    ],
-    targetAudience: [
-      {
-        number: '01',
-        title: 'Early-Stage Founders',
-        description:
-          'Scalable tech startups with validated MVPs seeking their first institutional or angel capital round.',
-        tag: 'Seed Capital',
-      },
-      {
-        number: '02',
-        title: 'Angel Investors',
-        description:
-          'High-net-worth individuals and senior executives looking to back vetted Sri Lankan innovation.',
-        tag: 'Deal Access',
-      },
-      {
-        number: '03',
-        title: 'Global Diaspora',
-        description:
-          'International professionals eager to invest capital and expertise into Sri Lanka’s digital economy.',
-        tag: 'Cross-Border',
-      },
-      {
-        number: '04',
-        title: 'Co-Investment Partners',
-        description:
-          'Family offices and early-stage funds seeking credible local co-investment syndicates.',
-        tag: 'Syndication',
-      },
-    ],
     impact: {
       title: 'Catalyzing Venture Velocity',
       subtitle:
@@ -343,19 +254,6 @@ export const projects = [
       ],
       progressLabel: 'Cohort Follow-On Rate',
       progressValue: 78,
-    },
-    cta: {
-      title: 'Join the Angel X Investment Network',
-      description:
-        'Whether you are a founder raising pre-seed capital or an investor seeking curated deal flow, connect with our venture desk.',
-      email: 'angelx@tracesrilanka.org',
-      learnMoreSummary:
-        'Angel X runs quarterly investment cohorts and private investor briefings backed by TRACE Sri Lanka’s mentor guild.',
-      highlights: [
-        'Pitch readiness workshops and financial data-room coaching',
-        'Quarterly syndicate demo days in Colombo and virtually',
-        'Co-investment opportunities alongside experienced lead angels',
-      ],
     },
   },
   {
