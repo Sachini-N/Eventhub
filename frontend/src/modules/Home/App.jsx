@@ -43,7 +43,7 @@ const STATS = [
     icon: 'M12 3c3 2 5 5 5 9l-2 3H9l-2-3c0-4 2-7 5-9zM9 18l-2 3M15 18l2 3M12 9v.01',
   },
   {
-    n: 750,
+    n: 700,
     suffix: '+',
     label: 'Researchers',
     href: '/projects/research-directory',

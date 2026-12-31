@@ -58,16 +58,14 @@ export function mergeProjects(items) {
       merged.externalUrl = base.externalUrl;
     }
     if (base?.slug === 'angel-x') {
+      merged.heroStats = base.heroStats;
+      merged.about = base.about;
       delete merged.sectionLinks;
       delete merged.spotlight;
       delete merged.whatWeDo;
       delete merged.keyFeatures;
       delete merged.targetAudience;
       delete merged.cta;
-      if (merged.about) {
-        merged.about = { ...merged.about };
-        delete merged.about.applyNow;
-      }
     }
     return merged;
   });
@@ -236,12 +234,14 @@ export const projects = [
     heroStats: [
       { icon: 'Handshake', label: 'Network', value: '80+ Angel Investors' },
       { icon: 'TrendingUp', label: 'Focus Stage', value: 'Pre-Seed & Seed' },
+      { icon: 'Target', label: 'Core Objective', value: 'Investment Readiness' },
     ],
     about: {
       title: 'About Angel X',
       paragraphs: [
-        'TRACE ANGEL X is an elite, private investment showcase connecting curated, investment ready startups with both a premier network of angel investors and corporate capital. In this investment forum, TRACE actively co invests alongside angel networks, offering direct funding and equity partnerships to scalable ventures.',
-        'By bypassing general tech hype, the program serves as a transactional gateway where founders secure the strategic capital and institutional backing needed to accelerate growth.',
+        'TRACE Angel X is an initiative by TRACE Sri Lanka designed to strengthen the startup and investment ecosystem by bringing promising startups and potential investors together through a structured engagement platform.',
+        'Going beyond traditional investor connections, the initiative focuses on preparing startups for investment, empowering investors with the necessary knowledge, and facilitating meaningful investment opportunities.',
+        'Through startup development, investor education, mock pitch sessions, and direct investor engagement, TRACE Angel X creates an environment where both startups and investors can prepare for successful investment partnerships.',
       ],
     },
     impact: {

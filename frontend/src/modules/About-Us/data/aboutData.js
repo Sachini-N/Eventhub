@@ -297,6 +297,7 @@ export const GOVERNANCE_GROUPS = [
       geethaThamarathnam,
       {
         name: 'Manju Gunawardane',
+        image: '/about-us/team/manju-gunawardane.jpg',
         initials: 'MG',
         hasLinkedIn: true,
         linkedinUrl: 'https://www.linkedin.com/in/manju-gunawardana-83398687/',

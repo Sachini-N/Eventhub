@@ -8,7 +8,7 @@ import '../index.css';
 
 const PILLAR_PROJECT_SLUGS = {
   'education-talent': ['theory-to-trade', 'innovation-academy'],
-  'industry-transformation': [],
+  'industry-transformation': ['innovation-academy'],
   'design-creativity': ['expert-city', 'neo-venture', 'bread-center'],
   'community-hub': ['expert-city', 'podcast'],
   'public-policy-lobbying': ['speakup-sri-lanka'],
@@ -17,15 +17,22 @@ const PILLAR_PROJECT_SLUGS = {
 const INDUSTRY_PILLAR_CARDS = [
   {
     name: 'Good Life X',
-    category: 'Community Startup',
+    category: 'Industry & Business',
     image: '/community/corporate/goodlifex.png',
     description: 'A sustainable business accelerator and circular economy hub supporting innovative ventures.',
     href: 'https://www.goodlifex.com/',
     external: true,
   },
   {
+    name: 'Centre for Smart Future',
+    category: 'Industry & Business',
+    image: '/community/partner-logos/centre-for-smart-future.jpg',
+    description: 'An interdisciplinary research and policy centre supporting sustainable and inclusive growth.',
+    href: '/community#startups',
+  },
+  {
     name: 'PMS',
-    category: 'Community Partner',
+    category: 'Industry & Business',
     image: '/community/corporate/pms.png',
     description: 'A corporate partner connected with the TRACE Sri Lanka innovation ecosystem.',
     href: '/community#corporate',
@@ -135,7 +142,12 @@ export default function PillarPage({ pillarId, title, description }) {
             <div className="container">
               <div className="projects-grid">
                 {pillarId === 'industry-transformation'
-                  ? INDUSTRY_PILLAR_CARDS.map((item) => <IndustryPillarCard key={item.name} item={item} />)
+                  ? (
+                    <>
+                      {matchingProjects.map((project) => <ProjectCard key={project.id} project={project} />)}
+                      {INDUSTRY_PILLAR_CARDS.map((item) => <IndustryPillarCard key={item.name} item={item} />)}
+                    </>
+                  )
                   : pillarId === 'community-hub'
                     ? (
                       <>
