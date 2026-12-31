@@ -232,7 +232,7 @@ export const projects = [
     intro:
       'A curated early-stage investment platform bridging Sri Lanka’s most promising founders with seasoned angel investors, diaspora capital, and institutional syndicates.',
     heroStats: [
-      { icon: 'Handshake', label: 'Network', value: '80+ Angel Investors' },
+      { icon: 'Handshake', label: 'Network', value: '40+ Angel Investors' },
       { icon: 'TrendingUp', label: 'Focus Stage', value: 'Pre-Seed & Seed' },
       { icon: 'Target', label: 'Core Objective', value: 'Investment Readiness' },
     ],
