@@ -31,7 +31,7 @@ export const HERO_DATA = {
 export const STORY_DATA = {
   eyebrow: '01 / OUR PURPOSE',
   title: 'The catalyst and cornerstone of Sri Lanka’s technology renaissance',
-  lead: 'TRACE exists to be the catalyst and cornerstone of Sri Lanka’s technology and innovation renaissance. Since its inception in 2013, born from the vision of pioneering Sri Lankan tech entrepreneurs in partnership with the Government of Sri Lanka, TRACE has transformed from a revitalized heritage site into a vibrant, nation-wide innovation ecosystem.',
+  lead: 'TRACE exists to be the catalyst and cornerstone of Sri Lanka’s technology and innovation renaissance. Since its inception in 2013, born from the vision of pioneering Sri Lankan tech entrepreneurs, TRACE has transformed from a revitalized heritage site into a vibrant, nation-wide innovation ecosystem.',
   body: 'Our purpose is to create and sustain a dynamic environment that empowers creativity, fosters next-generation technologies, and accelerates groundbreaking products and services that will shape the future of Sri Lanka and beyond. We are committed to bridging diverse stakeholders — from visionary entrepreneurs and academic institutions to government bodies, private enterprises, international collaborators, and investors — uniting them in a shared mission to ignite innovation and entrepreneurship across the island.',
   callout:
     'TRACE is more than a place; it is the nucleus of a transformative movement that nurtures talent, drives collaboration, and cultivates an enduring legacy of technological advancement and inclusive economic growth. Through unwavering dedication, we aspire to empower Sri Lanka to become a global beacon of innovation and creativity.',

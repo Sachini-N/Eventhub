@@ -79,7 +79,7 @@ export const nalandaInnovation = {
   name: 'Nalanda Innovation',
   externalUrl: 'https://nalandainnovationhub.lk/',
   image: nalandaInnovationImg,
-  shortDescription: 'Explore the Nalanda Innovation Hub.',
+  shortDescription: 'Expanding technology, entrepreneurship, and regional startup incubation across Sabaragamuwa Province, Sri Lanka.',
   category: 'Regional Projects',
 };
 
