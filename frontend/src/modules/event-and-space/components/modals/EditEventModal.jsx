@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import RichTextEditor from '../RichTextEditor';
+import YouTubeVideoListInput from '../admin/YouTubeVideoListInput';
 import { notifyEventUpdated, optimizeImageUrl, DEFAULT_EVENT_BANNER } from '../../utils/eventUtils';
+import { normalizeEventVideos, isValidYouTubeUrl } from '../../utils/youtubeUtils';
 
 export default function EditEventModal({
   isOpen,
@@ -25,7 +27,7 @@ export default function EditEventModal({
   const [speakerBio, setSpeakerBio] = useState('');
   const [speakerAvatar, setSpeakerAvatar] = useState('');
   const [uploadingSpeakerAvatar, setUploadingSpeakerAvatar] = useState(false);
-  const [videoUrl, setVideoUrl] = useState('');
+  const [videoUrls, setVideoUrls] = useState(['']);
   const [facebookLink, setFacebookLink] = useState('');
   const [instagramLink, setInstagramLink] = useState('');
   const [twitterLink, setTwitterLink] = useState('');
@@ -67,7 +69,8 @@ export default function EditEventModal({
     setSpeakerRole(event.speaker?.role || '');
     setSpeakerBio(event.speaker?.bio || '');
     setSpeakerAvatar(event.speaker?.avatar || '');
-    setVideoUrl(event.videoUrl || '');
+    const initialVideos = normalizeEventVideos(event);
+    setVideoUrls(initialVideos.length > 0 ? initialVideos : ['']);
     setFacebookLink(event.socialLinks?.facebook || '');
     setInstagramLink(event.socialLinks?.instagram || '');
     setTwitterLink(event.socialLinks?.twitter || '');
@@ -87,8 +90,12 @@ export default function EditEventModal({
             if (d.coverImage) {
               setCoverImage((prev) => prev || d.coverImage);
             }
-            if (d.videoUrl) {
-              setVideoUrl((prev) => prev || d.videoUrl);
+            const fetchedVideos = normalizeEventVideos(d);
+            if (fetchedVideos.length > 0) {
+              setVideoUrls((prev) => {
+                const hasExisting = prev.some((u) => (u || '').trim().length > 0);
+                return hasExisting ? prev : fetchedVideos;
+              });
             }
             if (d.description) {
               setDescription((prev) => prev || d.description);
@@ -336,7 +343,8 @@ export default function EditEventModal({
               avatar: speakerAvatar || '',
             }
           : null,
-        videoUrl: videoUrl.trim(),
+        videoUrls: videoUrls.map((u) => (u || '').trim()).filter((u) => isValidYouTubeUrl(u)),
+        videoUrl: videoUrls.map((u) => (u || '').trim()).find((u) => isValidYouTubeUrl(u)) || '',
         socialLinks: {
           facebook: facebookLink.trim(),
           instagram: instagramLink.trim(),
@@ -381,11 +389,13 @@ export default function EditEventModal({
         onClose();
         if (showToast) showToast('Event updated successfully!', 'success');
         const targetId = String(event._id || event.id || '');
+        const cleanVideos = videoUrls.map((u) => (u || '').trim()).filter((u) => isValidYouTubeUrl(u));
         const updatedData = {
           ...event,
           ...(result.data || {}),
           _id: targetId,
-          videoUrl: videoUrl.trim(),
+          videoUrls: cleanVideos,
+          videoUrl: cleanVideos[0] || '',
         };
         try {
           const cachedStr = localStorage.getItem('eventhub_cached_events') || sessionStorage.getItem('eventhub_cached_events');
@@ -761,19 +771,6 @@ export default function EditEventModal({
                 />
               </div>
               <div className="form-group" style={{ marginBottom: 0 }}>
-                <label htmlFor="edit-video-url" style={{ fontSize: '0.8rem', color: '#ff0000', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                  <i className="fa-brands fa-youtube"></i> YouTube Video Link
-                </label>
-                <input
-                  type="url"
-                  id="edit-video-url"
-                  placeholder="https://youtube.com/watch?v=..."
-                  value={videoUrl}
-                  onChange={(e) => setVideoUrl(e.target.value)}
-                  style={{ fontSize: '0.85rem' }}
-                />
-              </div>
-              <div className="form-group" style={{ marginBottom: 0 }}>
                 <label style={{ fontSize: '0.8rem', color: '#0a66c2', display: 'flex', alignItems: 'center', gap: '4px' }}>
                   <i className="fa-brands fa-linkedin"></i> LinkedIn Link
                 </label>
@@ -786,6 +783,12 @@ export default function EditEventModal({
                 />
               </div>
             </div>
+
+            <YouTubeVideoListInput
+              videoUrls={videoUrls}
+              onChange={setVideoUrls}
+              idPrefix="edit-video-url"
+            />
           </div>
 
           {/* Past Event Photo Gallery Section */}

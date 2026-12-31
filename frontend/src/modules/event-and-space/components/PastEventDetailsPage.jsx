@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { cachedFetchJson } from '../../../common/apiCache';
 import FormattedText from './FormattedText';
+import EventVideoGrid from './EventVideoGrid';
 import { getEventSeriesCategory } from '../utils/eventUtils';
 import { getEventCover } from '../utils/eventCovers';
+import { normalizeEventVideos } from '../utils/youtubeUtils';
 
 // oxlint-disable-next-line react/only-export-components
 export const getPhotoUrl = (item) => {
@@ -181,7 +183,8 @@ export default function PastEventDetailsPage({
   }
 
   const pastEvent = { ...activeEvent, coverImage: getEventCover(activeEvent) };
-  const hasVideoUrl = Boolean(pastEvent.videoUrl && pastEvent.videoUrl.trim());
+  const eventVideos = normalizeEventVideos(pastEvent);
+  const hasVideoUrl = eventVideos.length > 0;
 
   // Filter gallery to only valid image URLs to prevent broken [object Object] boxes
   const rawGallery = pastEvent.gallery || [];
@@ -207,7 +210,7 @@ export default function PastEventDetailsPage({
       return;
     }
     if (platform === 'youtube') {
-      const ytUrl = pastEvent.videoUrl || customLinks.youtube;
+      const ytUrl = eventVideos[0] || pastEvent.videoUrl || customLinks.youtube;
       if (ytUrl && ytUrl.trim()) {
         window.open(ytUrl.trim(), '_blank', 'noopener,noreferrer');
       } else {
@@ -389,49 +392,25 @@ export default function PastEventDetailsPage({
               </div>
             )}
 
-            {/* Keynote Video Recording Card (Only displayed if YouTube video link exists) */}
+            {/* Keynote Video Recording Card (Only displayed if YouTube video link(s) exist) */}
             {hasVideoUrl && (
               <div className="past-content-card">
-                <h2 className="past-card-heading">
-                  <i className="fa-solid fa-circle-play"></i> Keynote Recording & Media Session
-                </h2>
-                <div className="video-player-container">
-                  {isPlayingVideo && getYouTubeEmbedUrl(pastEvent.videoUrl) ? (
-                    <iframe
-                      src={getYouTubeEmbedUrl(pastEvent.videoUrl)}
-                      title={`${pastEvent.title} Keynote Recording`}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    ></iframe>
-                  ) : (
-                    <>
-                      <img
-                        src={pastEvent.coverImage}
-                        alt="Keynote Recording Thumbnail"
-                        className="video-thumbnail"
-                        loading="lazy" decoding="async"
-                      />
-                      <div className="video-play-overlay">
-                        <div
-                          className="video-play-btn"
-                          onClick={() => {
-                            const embedUrl = getYouTubeEmbedUrl(pastEvent.videoUrl);
-                            if (embedUrl) {
-                              setIsPlayingVideo(true);
-                              if (showToast) showToast('Playing Keynote Recording Video...', 'info');
-                            } else if (pastEvent.videoUrl) {
-                              if (showToast) showToast('Opening Keynote Recording Video...', 'info');
-                              window.open(pastEvent.videoUrl, '_blank');
-                            }
-                          }}
-                        >
-                          <i className="fa-solid fa-play"></i>
-                        </div>
-                        <span className="video-label">Watch Full Keynote Recording</span>
-                      </div>
-                    </>
+                <h2 className="past-card-heading" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
+                  <span>
+                    <i className="fa-solid fa-circle-play"></i> Keynote Recording & Media Session
+                  </span>
+                  {eventVideos.length > 1 && (
+                    <span style={{ fontSize: '0.8rem', color: 'var(--trace-slate-500)', fontWeight: '700', background: 'var(--trace-slate-100)', padding: '4px 12px', borderRadius: '14px' }}>
+                      {eventVideos.length} Videos
+                    </span>
                   )}
-                </div>
+                </h2>
+                <EventVideoGrid
+                  videos={eventVideos}
+                  eventTitle={pastEvent.title}
+                  fallbackThumbnail={pastEvent.coverImage}
+                  showToast={showToast}
+                />
               </div>
             )}
 
