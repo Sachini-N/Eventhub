@@ -16,6 +16,7 @@ const ALLOWED_EVENT_FIELDS = [
   "status",
   "coverImage",
   "videoUrl",
+  "videoUrls",
   "createdBy",
   "gallery",
   "highlights",
@@ -161,12 +162,56 @@ const saveBase64ToFile = (dataUri, prefix) => {
   }
 };
 
+const ALLOWED_YOUTUBE_HOSTS = new Set([
+  "youtube.com",
+  "www.youtube.com",
+  "m.youtube.com",
+  "youtu.be",
+  "www.youtube-nocookie.com",
+]);
+
+const isValidYouTubeUrl = (raw) => {
+  if (typeof raw !== "string") return false;
+  const trimmed = raw.trim();
+  if (!trimmed || trimmed.length > 500) return false;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return false;
+    return ALLOWED_YOUTUBE_HOSTS.has(parsed.hostname.toLowerCase());
+  } catch {
+    return false;
+  }
+};
+
+const sanitizeVideoUrls = (rawList, legacyUrl) => {
+  const combined = [];
+  if (Array.isArray(rawList)) {
+    combined.push(...rawList);
+  }
+  if (typeof legacyUrl === "string" && legacyUrl.trim()) {
+    combined.push(legacyUrl);
+  }
+  const seen = new Set();
+  const clean = [];
+  for (const item of combined) {
+    if (typeof item !== "string") continue;
+    const trimmed = item.trim();
+    if (!trimmed || seen.has(trimmed)) continue;
+    if (!isValidYouTubeUrl(trimmed)) continue;
+    seen.add(trimmed);
+    clean.push(trimmed);
+  }
+  return clean;
+};
+
 // Ensure all event images are clean static URLs, not multi-megabyte base64 strings
 const sanitizeEvent = (evt) => {
   if (!evt) return evt;
   let updated = false;
   let cover = evt.coverImage;
   let gallery = evt.gallery;
+  const cleanVideoUrls = sanitizeVideoUrls(evt.videoUrls, evt.videoUrl);
+  const primaryVideoUrl = cleanVideoUrls[0] || "";
 
   if (cover && cover.startsWith("data:image")) {
     cover = saveBase64ToFile(cover, `event-cover-${evt._id || Date.now()}`);
@@ -192,6 +237,8 @@ const sanitizeEvent = (evt) => {
   const cleanEvt = {
     ...evt,
     coverImage: cover,
+    videoUrl: primaryVideoUrl,
+    videoUrls: cleanVideoUrls,
     gallery: gallery || [],
   };
 

@@ -229,7 +229,7 @@ export const fallbackOrganizations: Organization[] = [
     name: 'Third Place',
     slug: 'third-place',
     category: 'startup',
-    logo: '/startup/third-place.jfif',
+    logo: '/startup/third-place.png',
     website: '',
     shortDescription: 'Collaborative community workspace & venture hub at TRACE Expert City.',
     description: 'Startup venture creating new solutions within the TRACE community.',

@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { isEventPast, notifyEventUpdated } from '../utils/eventUtils';
+import { isValidYouTubeUrl } from '../utils/youtubeUtils';
 import RichTextEditor from './RichTextEditor';
+import YouTubeVideoListInput from './admin/YouTubeVideoListInput';
 
 const TRACE_VENUE_PRESETS = [
   { label: '🏛️ Bay 07 - TRACE Main Auditorium & Event Center', venue: 'Bay 07 - TRACE Main Auditorium', address: 'Bay 07, TRACE Expert City, Maradana Road, Colombo 01000, Sri Lanka' },
@@ -35,7 +37,7 @@ export default function CreateEventPage({ onCancel, onEventCreated, showToast, c
 
   const [coverImage, setCoverImage] = useState('');
   const [coverFileName, setCoverFileName] = useState('');
-  const [videoUrl, setVideoUrl] = useState('');
+  const [videoUrls, setVideoUrls] = useState(['']);
   const [facebookLink, setFacebookLink] = useState('');
   const [instagramLink, setInstagramLink] = useState('');
   const [twitterLink, _setTwitterLink] = useState('');
@@ -193,7 +195,8 @@ export default function CreateEventPage({ onCancel, onEventCreated, showToast, c
       coverImage:
         coverImage ||
         'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80',
-      videoUrl: videoUrl.trim(),
+      videoUrls: videoUrls.map((u) => (u || '').trim()).filter((u) => isValidYouTubeUrl(u)),
+      videoUrl: videoUrls.map((u) => (u || '').trim()).find((u) => isValidYouTubeUrl(u)) || '',
       socialLinks: {
         facebook: facebookLink.trim(),
         instagram: instagramLink.trim(),
@@ -574,18 +577,6 @@ export default function CreateEventPage({ onCancel, onEventCreated, showToast, c
                     />
                   </div>
                   <div className="profile-form-group" style={{ marginBottom: 0 }}>
-                    <label htmlFor="evt-video-url" style={{ fontSize: '0.82rem', color: '#ff0000', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: '700' }}>
-                      <i className="fa-brands fa-youtube"></i> YouTube Video Link
-                    </label>
-                    <input
-                      type="url"
-                      id="evt-video-url"
-                      placeholder="https://youtube.com/watch?v=..."
-                      value={videoUrl}
-                      onChange={(e) => setVideoUrl(e.target.value)}
-                    />
-                  </div>
-                  <div className="profile-form-group" style={{ marginBottom: 0 }}>
                     <label style={{ fontSize: '0.82rem', color: '#0a66c2', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: '700' }}>
                       <i className="fa-brands fa-linkedin"></i> LinkedIn Link
                     </label>
@@ -597,6 +588,12 @@ export default function CreateEventPage({ onCancel, onEventCreated, showToast, c
                     />
                   </div>
                 </div>
+
+                <YouTubeVideoListInput
+                  videoUrls={videoUrls}
+                  onChange={setVideoUrls}
+                  idPrefix="evt-video-url"
+                />
               </div>
             </div>
           </div>

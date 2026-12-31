@@ -48,6 +48,10 @@ const eventSchema = new mongoose.Schema(
       type: String,
       default: "",
     },
+    videoUrls: {
+      type: [String],
+      default: [],
+    },
     createdBy: {
       type: String,
       default: "Community User",

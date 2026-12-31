@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { cachedFetchJson } from '../../../common/apiCache';
 import FormattedText from './FormattedText';
+import EventVideoGrid from './EventVideoGrid';
+import { normalizeEventVideos } from '../utils/youtubeUtils';
 
 export default function EventDetailsPage({
   event: initialEvent,
@@ -543,21 +545,25 @@ export default function EventDetailsPage({
                     </div>
                   )}
 
-                  {/* YouTube Video Preview / Keynote Recording */}
-                  {event.videoUrl && getYouTubeEmbedUrl(event.videoUrl) && (
+                  {/* YouTube Video Previews / Keynote Recordings */}
+                  {normalizeEventVideos(event).length > 0 && (
                     <div className="details-highlights-box" style={{ marginTop: '1.5rem' }}>
-                      <h3 style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--trace-ink)' }}>
-                        <i className="fa-brands fa-youtube" style={{ color: '#ef4444', fontSize: '1.25rem' }}></i> Event Video Recording & Media
+                      <h3 style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', color: 'var(--trace-ink)', flexWrap: 'wrap' }}>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                          <i className="fa-brands fa-youtube" style={{ color: '#ef4444', fontSize: '1.25rem' }}></i> Event Video Recording & Media
+                        </span>
+                        {normalizeEventVideos(event).length > 1 && (
+                          <span style={{ fontSize: '0.78rem', color: 'var(--trace-slate-500)', fontWeight: 700, background: 'var(--trace-slate-100)', padding: '3px 10px', borderRadius: '999px' }}>
+                            {normalizeEventVideos(event).length} Videos
+                          </span>
+                        )}
                       </h3>
-                      <div style={{ position: 'relative', width: '100%', paddingBottom: '56.25%', height: 0, borderRadius: '12px', overflow: 'hidden', marginTop: '0.85rem', boxShadow: '0 4px 16px rgba(0,0,0,0.06)' }}>
-                        <iframe
-                          src={getYouTubeEmbedUrl(event.videoUrl)}
-                          title={`${event.title} Video Preview`}
-                          style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 'none' }}
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                          allowFullScreen
-                        ></iframe>
-                      </div>
+                      <EventVideoGrid
+                        videos={normalizeEventVideos(event)}
+                        eventTitle={event.title}
+                        fallbackThumbnail={event.coverImage}
+                        showToast={showToast}
+                      />
                     </div>
                   )}
 
