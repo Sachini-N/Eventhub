@@ -291,7 +291,7 @@ export function ProjectDetails({ project }) {
                   Designed to support a structured investment journey, the platform brings together startup profiles, investor participation, and engagement opportunities, helping create a more connected and accessible investment ecosystem.
                 </p>
                 <a
-                  href="https://angel-x.programs-296.workers.dev"
+                  href="https://traceprojects.org.lk/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="research-directory-link"
