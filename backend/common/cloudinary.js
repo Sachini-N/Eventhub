@@ -1,3 +1,10 @@
+// Validate before loading the SDK, which automatically reads CLOUDINARY_URL.
+const credentials = process.env.CLOUDINARY_URL?.match(
+  /^cloudinary:\/\/([0-9]{1,32}):([A-Za-z0-9_-]{1,256})@([a-zA-Z0-9_-]{1,128})\/?$/
+);
+if (process.env.CLOUDINARY_URL && !credentials) {
+  throw new Error('Invalid CLOUDINARY_URL. Check the API key, secret and cloud name.');
+}
 const cloudinaryModule = require('cloudinary');
 const cloudinary = cloudinaryModule.v2;
 const multerCloudinary = require('multer-storage-cloudinary');
@@ -13,21 +20,22 @@ try {
 } catch (e) {}
 
 // Configure Cloudinary SDK
-const cloudName = process.env.CLOUDINARY_CLOUD_NAME?.trim();
+const cloudName = credentials?.[3] ?? process.env.CLOUDINARY_CLOUD_NAME?.trim();
+const apiKey = credentials?.[1] ?? process.env.CLOUDINARY_API_KEY?.trim();
+const apiSecret = credentials?.[2] ?? process.env.CLOUDINARY_API_SECRET?.trim();
 const isCloudinaryConfigured = Boolean(
   cloudName && /^[a-z0-9_-]{1,128}$/i.test(cloudName) && !/^(root|eventhub|your_cloud_name)$/i.test(cloudName) &&
-  process.env.CLOUDINARY_API_KEY?.trim() &&
-  process.env.CLOUDINARY_API_SECRET?.trim()
+  apiKey && apiSecret
 );
 
 if (isCloudinaryConfigured) {
   cloudinary.config({
     secure: true,
     cloud_name: cloudName,
-    api_key: process.env.CLOUDINARY_API_KEY.trim(),
-    api_secret: process.env.CLOUDINARY_API_SECRET.trim(),
+    api_key: apiKey,
+    api_secret: apiSecret,
   });
-} else if (cloudName || process.env.CLOUDINARY_API_KEY || process.env.CLOUDINARY_API_SECRET) {
+} else if (cloudName || apiKey || apiSecret) {
   logger.warn('Cloudinary disabled. Check the cloud name and API credentials for the same product environment. Uploads will use fallback storage.');
 }
 

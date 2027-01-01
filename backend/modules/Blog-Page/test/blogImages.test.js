@@ -6,6 +6,7 @@ const { Writable } = require('node:stream');
 const express = require('express');
 
 process.env.JWT_SECRET = randomUUID();
+delete process.env.CLOUDINARY_URL;
 process.env.CLOUDINARY_CLOUD_NAME = ' RoOt ';
 process.env.CLOUDINARY_API_KEY = randomUUID();
 process.env.CLOUDINARY_API_SECRET = randomUUID();
