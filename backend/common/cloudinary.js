@@ -15,17 +15,20 @@ try {
 // Configure Cloudinary SDK
 const cloudName = process.env.CLOUDINARY_CLOUD_NAME?.trim();
 const isCloudinaryConfigured = Boolean(
-  cloudName && !/^(root|eventhub|your_cloud_name)$/i.test(cloudName) &&
+  cloudName && /^[a-z0-9_-]{1,128}$/i.test(cloudName) && !/^(root|eventhub|your_cloud_name)$/i.test(cloudName) &&
   process.env.CLOUDINARY_API_KEY?.trim() &&
   process.env.CLOUDINARY_API_SECRET?.trim()
 );
 
 if (isCloudinaryConfigured) {
   cloudinary.config({
+    secure: true,
     cloud_name: cloudName,
     api_key: process.env.CLOUDINARY_API_KEY.trim(),
     api_secret: process.env.CLOUDINARY_API_SECRET.trim(),
   });
+} else if (cloudName || process.env.CLOUDINARY_API_KEY || process.env.CLOUDINARY_API_SECRET) {
+  logger.warn('Cloudinary disabled. Check the cloud name and API credentials for the same product environment. Uploads will use fallback storage.');
 }
 
 const ALLOWED_IMAGE_MIMES = new Set([
@@ -50,7 +53,7 @@ const buildUploadParams = (file) => {
     folder: 'eventhub_uploads',
     resource_type: 'image',
     allowed_formats: ['jpg', 'jpeg', 'png', 'webp', 'gif', 'avif'],
-    transformation: [{ width: 1200, crop: 'limit', quality: 'auto', fetch_format: 'auto' }],
+    transformation: [{ width: 1200, crop: 'limit', quality: 'auto' }],
   };
 };
 
@@ -82,8 +85,8 @@ if (isCloudinaryConfigured) {
         });
       }
     }
-  } catch (err) {
-    logger.error({ err: err.message }, 'Failed to initialize Cloudinary storage, falling back to local disk storage');
+  } catch {
+    logger.error('Failed to initialize Cloudinary storage, falling back to local disk storage');
     storage = null;
   }
 }

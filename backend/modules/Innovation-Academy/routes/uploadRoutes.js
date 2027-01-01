@@ -1,5 +1,5 @@
 import express from 'express';
-import { v2 as cloudinary } from 'cloudinary';
+import storage from '../../../common/cloudinary.js';
 import fs from 'fs';
 import { upload } from '../middleware/upload.js';
 import { protect, adminOnly } from '../middleware/auth.js';
@@ -7,23 +7,6 @@ import logger from '../../../common/logger.js';
 
 const router = express.Router();
 const inlineImageLimit = 2 * 1024 * 1024;
-
-const getCloudinaryConfig = () => ({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-});
-
-const isCloudinaryConfigured = () => {
-  const { cloud_name, api_key, api_secret } = getCloudinaryConfig();
-  return Boolean(
-    cloud_name &&
-      cloud_name !== 'Root' &&
-      cloud_name !== 'eventhub' &&
-      api_key &&
-      api_secret
-  );
-};
 
 const handleImageUpload = (req, res, next) => {
   upload.single('image')(req, res, (err) => {
@@ -48,14 +31,13 @@ router.post('/', protect, adminOnly, handleImageUpload, async (req, res) => {
   }
 
   // If Cloudinary is configured, upload to Cloudinary Cloud CDN
-  if (isCloudinaryConfigured()) {
+  if (storage.isCloudinaryConfigured) {
     try {
-      cloudinary.config(getCloudinaryConfig());
-
-      const result = await cloudinary.uploader.upload(req.file.path, {
+      const result = await storage.cloudinary.uploader.upload(req.file.path, {
         folder: 'trace_innovation_academy',
-        resource_type: 'auto',
-        transformation: [{ width: 1200, crop: 'limit', quality: 'auto', fetch_format: 'auto' }],
+        resource_type: 'image',
+        allowed_formats: ['jpg', 'jpeg', 'png', 'webp', 'gif', 'avif'],
+        transformation: [{ width: 1200, crop: 'limit', quality: 'auto' }],
       });
 
       // Remove temporary local file
@@ -72,8 +54,8 @@ router.post('/', protect, adminOnly, handleImageUpload, async (req, res) => {
         format: result.format,
         message: 'Image uploaded to Cloudinary successfully',
       });
-    } catch (cloudErr) {
-      logger.warn({ err: cloudErr.message }, '[Cloudinary Upload Warning] Fallback to local storage');
+    } catch {
+      logger.warn('[Cloudinary Upload Warning] Fallback to local storage');
     }
   }
 
