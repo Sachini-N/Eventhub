@@ -9,12 +9,10 @@ const traceColor = (name) => ({ opacityValue }) => {
 export default {
   content: [
     './index.html',
-    './src/App.jsx',
-    './src/modules/About-Us/**/*.{js,ts,jsx,tsx}',
-    './src/modules/Blog-Page/**/*.{js,ts,jsx,tsx}',
-    './src/modules/Community/**/*.{js,ts,jsx,tsx}',
-    './src/modules/Innovation-Academy/**/*.{js,ts,jsx,tsx}',
-    './src/modules/ResearchDirectory/**/*.{js,ts,jsx,tsx}',
+    './src/routes/**/*.{js,ts,jsx,tsx}',
+    './src/{features,pages}/{about,blog,community,academy,research-directory}/**/*.{js,ts,jsx,tsx}',
+    './src/pages/{admin,participant}/academy/**/*.jsx',
+    './src/layouts/*Layout.jsx',
   ],
   darkMode: 'class',
   corePlugins: {

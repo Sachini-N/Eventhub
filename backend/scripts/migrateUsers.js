@@ -13,8 +13,8 @@
  * - Normalizes emails and mirrors missing accounts across both collections with consistent roles.
  */
 const mongoose = require("mongoose");
-const { loadSharedEnv } = require("../common/env");
-const { mapEventRoleToAcademy, mapAcademyRoleToEvent, isAdminRole } = require("../common/auth/sessionCookies");
+const { loadSharedEnv } = require("../src/shared/env");
+const { mapEventRoleToAcademy, mapAcademyRoleToEvent, isAdminRole } = require("../src/shared/auth/sessionCookies");
 
 loadSharedEnv();
 
