@@ -1,6 +1,7 @@
-import { existsSync } from 'node:fs';
+import { seoPages } from './scripts/seoPages.js';
+import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { defineConfig, loadEnv, searchForWorkspaceRoot } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 
 // Unified TRACE Projects Frontend (Events, Spaces, Community, Innovation Academy, Projects)
@@ -9,7 +10,7 @@ export default defineConfig(({ mode }) => {
   const backendTarget = env.VITE_BACKEND_URL || 'http://localhost:5000';
 
   return {
-    plugins: [react()],
+    plugins: [react(), seoPages(), bundledMedia()],
     optimizeDeps: {
       include: ['react-markdown', 'dompurify'],
     },
@@ -45,12 +46,7 @@ export default defineConfig(({ mode }) => {
     server: {
       host: '0.0.0.0',
       port: 4000,
-      fs: {
-        allow: [
-          searchForWorkspaceRoot(process.cwd()),
-          fileURLToPath(new URL('../TRACE_Complete_Branding/', import.meta.url)),
-        ],
-      },
+      fs: { allow: [fileURLToPath(new URL('./', import.meta.url))] },
       proxy: {
         '/api': {
           target: backendTarget,
@@ -61,13 +57,9 @@ export default defineConfig(({ mode }) => {
         },
         '/uploads': {
           target: backendTarget,
-          // Match production: serve bundled event photos even if the API has lost its local uploads.
           bypass(req) {
-            const pathname = req.url.split('?')[0];
-            if (/^\/uploads\/[\w-]+\.(?:jpe?g|png|webp)$/i.test(pathname) &&
-                existsSync(new URL(`./public${pathname}`, import.meta.url))) {
-              return req.url;
-            }
+            const file = bundledImages.get(req.url.split('?')[0]);
+            if (file) return '/static-media/' + file;
           },
           changeOrigin: true,
           secure: false,
@@ -76,3 +68,26 @@ export default defineConfig(({ mode }) => {
     },
   };
 });
+
+// A fixed manifest keeps historical URLs working without exposing runtime storage.
+const mediaRoot = new URL('./static-media/', import.meta.url);
+const bundledImages = new Map(readdirSync(mediaRoot, { recursive: true })
+  .map(file => file.replaceAll('\\', '/'))
+  .filter(file => /^(?:venues\/)?[\w-]+\.(?:jpe?g|png|webp)$/i.test(file))
+  .map(file => ['/uploads/' + file, file]));
+
+function bundledMedia() {
+  return {
+    name: 'bundled-event-media',
+    apply: 'build',
+    generateBundle() {
+      for (const [url, file] of bundledImages) {
+        this.emitFile({
+          type: 'asset',
+          fileName: url.slice(1),
+          source: readFileSync(new URL(file, mediaRoot)),
+        });
+      }
+    },
+  };
+}

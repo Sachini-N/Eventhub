@@ -1,0 +1,12 @@
+{
+  "name": "trace-platform",
+  "private": true,
+  "workspaces": ["backend", "frontend"],
+  "scripts": {
+    "dev": "node start-all.mjs",
+    "start": "npm start --workspace backend",
+    "test": "npm test --workspaces",
+    "lint": "npm run lint --workspace frontend",
+    "build": "npm run build --workspace frontend"
+  }
+}

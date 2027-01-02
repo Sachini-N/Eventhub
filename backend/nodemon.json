@@ -1,15 +1,12 @@
 {
   "watch": [
-    "app.js",
-    "server.js",
-    "common",
-    "modules"
+    "src"
   ],
   "ignore": [
     "public/uploads/*",
     "public/*",
     "uploads/*",
-    "modules/event-and-space/data/*",
+    "src/modules/events/data/*",
     "node_modules/*",
     "*.log"
   ],
